@@ -1,5 +1,7 @@
 """Small dispatch boundary tested with fake agents, without importing ABIDES."""
 
+from __future__ import annotations
+
 from .allocation import OrderView, plan_rebalance
 from .config import ExecutionConfig
 

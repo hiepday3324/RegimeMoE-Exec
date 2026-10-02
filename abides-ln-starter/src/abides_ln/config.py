@@ -1,5 +1,7 @@
 """Explicit, versionable choices for the starter MDP."""
 
+from __future__ import annotations
+
 from dataclasses import dataclass
 import json
 import math

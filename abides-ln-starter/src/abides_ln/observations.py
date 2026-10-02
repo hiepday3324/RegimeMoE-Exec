@@ -1,5 +1,7 @@
 """Shared observable-feature and cash-flow conventions for both backends."""
 
+from __future__ import annotations
+
 import numpy as np
 from .config import ExecutionConfig
 from .allocation import OrderView

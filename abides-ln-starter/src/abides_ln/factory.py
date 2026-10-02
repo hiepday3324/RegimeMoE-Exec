@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from .config import ExecutionConfig
 
 
@@ -10,7 +12,7 @@ def make_env(backend="toy", config: ExecutionConfig | None = None, repo_root=Non
         from .live_abides import AbidesLogisticNormalEnv
 
         return AbidesLogisticNormalEnv(
-            config, repo_root, market=backend.removeprefix("abides-")
+            config, repo_root, market=backend[len("abides-") :]
         )
     raise ValueError(f"unknown backend: {backend}")
 

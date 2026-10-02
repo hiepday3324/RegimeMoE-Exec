@@ -26,7 +26,9 @@ def load_abides(repo_root=None):
                 raise ValueError(f"missing ABIDES source directory: {source}")
             if module in sys.modules:
                 imported = Path(sys.modules[module].__file__).resolve()
-                if not imported.is_relative_to(source):
+                try:
+                    imported.relative_to(source.resolve())
+                except ValueError:
                     raise RuntimeError(f"{module} was already imported from {imported}")
             if str(source) not in sys.path:
                 sys.path.insert(0, str(source))

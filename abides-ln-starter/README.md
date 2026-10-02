@@ -1,8 +1,8 @@
-# Logistic-Normal execution policy for ABIDES — starter v0.1.0
+# Logistic-Normal execution policy for ABIDES — Python 3.8 revision v0.1.1
 
 This package starts **Hiếu's Logistic-Normal → ABIDES task** in RegimeMoE-Exec. It provides working probability, allocation, policy-training, and simulator-integration code without changing the supplied ABIDES or RLTE files.
 
-**Status:** 55 automated tests passed against the supplied source snapshot, including six real-ABIDES-kernel integration tests. Small CPU training and checkpoint-reload runs passed on both the toy and ABIDES fixture backends. The full RMSC-4 market, paper reproduction, and MoE are **not validated or completed**. See [VALIDATION.md](VALIDATION.md).
+**Status:** This revision targets the existing Python 3.8 ABIDES environment. The earlier v0.1.0 validation record (55 tests) applies to Python 3.12 and does not validate this compatibility revision. The 3.8-specific source and dependency changes still need to be run in that environment. The full RMSC-4 market, paper reproduction, and MoE are **not validated or completed**. See [VALIDATION.md](VALIDATION.md).
 
 ## 1. What this first version does
 
@@ -37,29 +37,18 @@ The `--repo-root ..` and `--abides-repo ..` arguments therefore refer to `Regime
 
 ## 3. Install and run the smallest example
 
-Python 3.12 was used for validation. The package declares Python 3.10 or newer, but other versions and operating systems have not been tested. Use a separate virtual environment so the old simulator requirements do not replace the starter's dependencies.
-
-### Create an environment
-
-Linux/macOS:
+This revision targets Python 3.8 to match the supplied ABIDES environment. In the active `(abides)` Conda environment, confirm the interpreter and install the starter from its directory:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -e ".[dev]"
+python --version
+cd /mnt/f/RegimeMoE-Exec/abides-ln-starter
+python -m pip install -r requirements.txt
+python -c "import sys, abides_ln, gymnasium; print(sys.version); print(abides_ln.__file__); print(gymnasium.__version__)"
 ```
 
-Windows PowerShell:
+The first line should report Python 3.8.x. The import check should print a path inside this starter folder and Gymnasium `0.29.1`.
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -e ".[dev]"
-```
-
-If PowerShell activation is unavailable under your execution policy, use `.\.venv\Scripts\python.exe` instead of `python`; activation is not required. Do not weaken a managed execution policy to run this package.
+The requirements file performs an editable install of this package and its development dependencies. It does not install PyTorch or replace ABIDES's pinned Gym, NumPy, pandas, or SciPy packages. The starter adds Gymnasium separately; the code uses the Gymnasium API, while the supplied ABIDES packages may continue using legacy Gym.
 
 ### Run a toy rollout
 
@@ -84,7 +73,7 @@ The toy backend's passive fills are a seeded binomial test law. **It is not ABID
 Install the additional adapter dependencies and point the package at the supplied source:
 
 ```bash
-python -m pip install -e ".[dev,abides]"
+python -m pip install -e ".[abides]"
 python -m abides_ln.smoke --backend abides-fixture --repo-root .. --policy market
 python -m abides_ln.smoke --backend abides-fixture --repo-root .. --policy random
 python -m pytest -q --abides-repo ..
@@ -109,14 +98,13 @@ These are compatibility choices for the supplied snapshot, not promises about ot
 
 ## 5. Add the policy and run a tiny training job
 
-The policy needs PyTorch. For the validated Linux/Windows CPU setup:
+The policy-training tests and commands need PyTorch. The Python 3.8 extra is capped at the 2.4 release line, which has Python 3.8 wheels:
 
 ```bash
-python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -e ".[train]"
 ```
 
-On macOS, use the platform-appropriate PyTorch installation; the CPU index command above is not a cross-platform installation guarantee.
+The toy smoke commands do not need PyTorch. Install this extra only for policy-training tests and training/evaluation commands. Choose a CPU or CUDA PyTorch build that matches the machine when installing it.
 
 Run two small updates, then reload the checkpoint:
 
@@ -133,7 +121,7 @@ python -m abides_ln.evaluate runs/abides-smoke/policy.pt --repo-root .. --episod
 python -m pytest -q --abides-repo ..
 ```
 
-With all extras and the supplied ABIDES source available, the validated suite reports **55 passed**. It emits known warnings described in [VALIDATION.md](VALIDATION.md).
+The **55 passed** result in [VALIDATION.md](VALIDATION.md) belongs to the earlier Python 3.12 v0.1.0 build. Re-run the suite after installing the extras in the Python 3.8 environment before treating this revision as validated.
 
 Each training run writes `policy.pt` and `metrics.json` into a **new** output directory. Existing output directories are rejected to prevent accidental overwriting. Choose another `--out` to repeat a run. Checkpoints contain the execution configuration and backend, and evaluation reconstructs those settings.
 

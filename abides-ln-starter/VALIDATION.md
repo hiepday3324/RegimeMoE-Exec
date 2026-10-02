@@ -1,4 +1,18 @@
-# Validation record — v0.1.0
+# Historical validation record — v0.1.0
+
+> Scope warning: every result below applies to the original v0.1.0 build on Python 3.12. It does **not** validate the Python 3.8 compatibility revision v0.1.1. The v0.1.1 revision has been updated to target the Python 3.8 ABIDES stack, but has not yet been executed in the user's Conda environment. Re-run the commands in `README.md` before treating v0.1.1 as validated.
+
+## Python 3.8 compatibility revision — current checks
+
+| Check | Result |
+|---|---|
+| Parse all 22 source and test files using Python 3.8 grammar | **Passed** |
+| Compile source modules with the available Python 3.12 interpreter | **Passed** |
+| Parse editable requirement and build wheel metadata on Python 3.12, bypassing the target-version guard for build-only checks | **Passed** |
+| Runtime tests in Python 3.8 | **Not run here**; this workspace has Python 3.12, with neither pytest nor Gymnasium installed |
+| Real ABIDES fixture in the user's Conda environment | **Not run here**; that environment is not mounted in this workspace |
+
+The source changes remove the Python 3.9-only `str.removeprefix` and `Path.is_relative_to` calls and postpone modern type-hint evaluation. Runtime compatibility still needs confirmation with the commands in `README.md`.
 
 Validated on 2026-09-29 using the supplied RegimeMoE-Exec source snapshot. This record concerns implementation mechanics, not execution-strategy performance.
 

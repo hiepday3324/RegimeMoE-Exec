@@ -1,5 +1,7 @@
 """Synthetic test fixture. This is NOT ABIDES and NOT a realistic LOB model."""
 
+from __future__ import annotations
+
 from dataclasses import replace
 import gymnasium as gym
 import numpy as np
