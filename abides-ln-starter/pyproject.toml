@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "abides-ln-starter"
-version = "0.1.1"
+version = "0.2.0"
 description = "A Python 3.8-compatible Logistic-Normal execution-policy scaffold for ABIDES"
 readme = "README.md"
 requires-python = ">=3.8,<3.9"

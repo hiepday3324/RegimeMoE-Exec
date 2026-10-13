@@ -1,3 +1,11 @@
+# v0.2.0 original-Gym validation
+
+See [ORIGINAL_GYM.md](ORIGINAL_GYM.md#validation-performed) for the current
+60-pass integration report and runtime limitations. The older records below
+apply only to their named versions and custom-MDP backends.
+
+---
+
 # Historical validation record — v0.1.0
 
 > Scope warning: every result below applies to the original v0.1.0 build on Python 3.12. It does **not** validate the Python 3.8 compatibility revision v0.1.1. The v0.1.1 revision has been updated to target the Python 3.8 ABIDES stack, but has not yet been executed in the user's Conda environment. Re-run the commands in `README.md` before treating v0.1.1 as validated.

@@ -1,7 +1,6 @@
 import json
 
 import numpy as np
-from pomegranate import GeneralMixtureModel
 
 
 order_size = {
@@ -92,6 +91,9 @@ order_size = {
 
 class OrderSizeModel:
     def __init__(self) -> None:
+        # Needed only when constructing the reference market, not on import.
+        from pomegranate import GeneralMixtureModel
+
         self.model = GeneralMixtureModel.from_json(json.dumps(order_size))
 
     def sample(self, random_state: np.random.RandomState) -> float:

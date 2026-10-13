@@ -56,7 +56,10 @@ class AbidesGymCoreEnv(gym.Env, ABC):
         """
 
         # get seed to initialize random states for ABIDES
-        seed = self.np_random.randint(low=0, high=2 ** 32, dtype="uint64")
+        draw_seed = getattr(self.np_random, "integers", None)
+        if draw_seed is None:  # Gym 0.18 RandomState API
+            draw_seed = self.np_random.randint
+        seed = int(draw_seed(low=0, high=2 ** 32, dtype="uint64"))
         # instanciate back ground config state
         background_config_args = self.background_config_pair[1]
         background_config_args.update(

@@ -1,0 +1,14 @@
+# Reproducible Python 3.8 execution/training environment used for this delivery.
+# Install build tools first (see MOE_QUICKSTART.md); do not replace the root pins.
+numpy==1.22.4
+pandas==1.5.3
+scipy==1.10.1
+gym==0.26.2
+gymnasium==0.29.1
+pomegranate==0.14.5
+coloredlogs==15.0.1
+psutil==7.2.2
+tqdm==4.70.1
+scikit-optimize==0.10.2
+scikit-learn==1.3.2
+pytest==8.3.5

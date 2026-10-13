@@ -278,6 +278,23 @@ class SubGymMarketsExecutionEnv_v0(AbidesGymMarketsEnv):
         # initialize previous_marked_to_market to starting_cash (No holding at the beginning of the episode)
         self.previous_marked_to_market: int = self.starting_cash
 
+    def reset(self):
+        # reset() creates a fresh market, so its entry price and metrics are new.
+        self.step_index = 0
+        self.entry_price = 1
+        self.pnl = 0
+        counters = {key: 0 for key in self.custom_metrics_tracker.action_counter}
+        max_steps = self.custom_metrics_tracker.num_max_steps_per_episode
+        self.custom_metrics_tracker = self.CustomMetricsTracker()
+        self.custom_metrics_tracker.action_counter = counters
+        self.custom_metrics_tracker.num_max_steps_per_episode = max_steps
+        self.state = None
+        self.reward = None
+        self.done = False
+        self.info = None
+        self.state = super().reset()
+        return self.state
+
     def _map_action_space_to_ABIDES_SIMULATOR_SPACE(
         self, action: int
     ) -> List[Dict[str, Any]]:
@@ -523,24 +540,11 @@ class SubGymMarketsExecutionEnv_v0(AbidesGymMarketsEnv):
         parent_order_size = self.parent_order_size
 
         # 3) Compute update_reward
-        if (self.direction == "BUY") and (holdings >= parent_order_size):
-            update_reward = (
-                abs(holdings - parent_order_size) * self.too_much_reward_update
-            )  # executed buy too much
-
-        elif (self.direction == "BUY") and (holdings < parent_order_size):
-            update_reward = (
-                abs(holdings - parent_order_size) * self.not_enough_reward_update
-            )  # executed buy not enough
-
-        elif (self.direction == "SELL") and (holdings <= -parent_order_size):
-            update_reward = (
-                abs(holdings - parent_order_size) * self.too_much_reward_update
-            )  # executed sell too much
-        elif (self.direction == "SELL") and (holdings > -parent_order_size):
-            update_reward = (
-                abs(holdings - parent_order_size) * self.not_enough_reward_update
-            )  # executed sell not enough
+        executed = holdings if self.direction == "BUY" else -holdings
+        if executed > parent_order_size:
+            update_reward = (executed - parent_order_size) * self.too_much_reward_update
+        elif executed < parent_order_size:
+            update_reward = (parent_order_size - executed) * self.not_enough_reward_update
         else:
             update_reward = self.just_quantity_reward_update
 

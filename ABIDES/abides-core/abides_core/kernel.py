@@ -95,7 +95,7 @@ class Kernel:
         self.gym_agents: List[Agent] = list(
             filter(
                 lambda agent: "CoreGymAgent"
-                in [c.__name__ for c in agent.__class__.__bases__],
+                in [c.__name__ for c in agent.__class__.__mro__],
                 agents,
             )
         )

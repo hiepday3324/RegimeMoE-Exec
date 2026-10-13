@@ -1,3 +1,15 @@
+# Original ABIDES-Gym integration (v0.2.0)
+
+**Start here:** [ORIGINAL_GYM.md](ORIGINAL_GYM.md) documents the newly implemented
+Logistic-Normal allocation interface on the original ABIDES-Gym execution MDP,
+its runnable no-training examples, source fixes and validation limits.
+
+The following v0.1.1 documentation describes the older custom-MDP path, which
+is retained for compatibility. Its statements about leaving ABIDES source
+untouched do not apply to v0.2.0; see the new source-change table above.
+
+---
+
 # Logistic-Normal execution policy for ABIDES — Python 3.8 revision v0.1.1
 
 This package starts **Hiếu's Logistic-Normal → ABIDES task** in RegimeMoE-Exec. It provides working probability, allocation, policy-training, and simulator-integration code without changing the supplied ABIDES or RLTE files.
