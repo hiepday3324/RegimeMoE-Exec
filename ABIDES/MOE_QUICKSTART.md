@@ -2,8 +2,10 @@
 
 The implementation lives inside the original `abides-gym/abides_gym/execution/`
 package. One execution environment and one action adapter serve single LN and MoE.
-The delivered `checkpoints/rmsc04-smoke` contains actual trained F/G/A networks
-and a validation-calibrated router. This is a short training smoke run, not a
+The delivered `checkpoints/rmsc04-draft-formulas` contains actual trained F/G/A networks
+and a validation-calibrated router following RegimeMoE(1).pdf equations (33)–(111).
+The former rmsc04-smoke bundle is retained as a legacy source; its product router
+is rejected by the current inference loader rather than silently reinterpreted. This is a short training smoke run, not a
 converged model or evidence that MoE improves execution.
 
 ## Setup (verified on Linux / WSL, Python 3.8)
@@ -26,8 +28,8 @@ so an editable install is unnecessary. No Ray dependency is needed for these run
 ## Run the saved models on original rmsc04
 
 ```bash
-python ABIDES/run_execution.py --policy moe --market rmsc04 --checkpoint ABIDES/checkpoints/rmsc04-smoke --seed 22
-python ABIDES/run_execution.py --policy logistic-normal --market rmsc04 --checkpoint ABIDES/checkpoints/rmsc04-smoke --seed 22
+python ABIDES/run_execution.py --policy moe --market rmsc04 --checkpoint ABIDES/checkpoints/rmsc04-draft-formulas --seed 22
+python ABIDES/run_execution.py --policy logistic-normal --market rmsc04 --checkpoint ABIDES/checkpoints/rmsc04-draft-formulas --seed 22
 ```
 
 Without `--checkpoint`, the runner explicitly uses untrained demo heads.
@@ -69,18 +71,28 @@ by the sign of the cached oracle fundamental change over an inactive baseline
 execution episode: positive -> F, negative -> A, zero -> generalist only.
 It reads existing oracle logs without advancing its RNG. This retrospective
 fundamental-direction proxy is a concrete experimental choice, not a proven label
-of directional buying/selling pressure and not a specification already in Report2.
+of directional buying/selling pressure and not a specification supplied by the mathematical draft.
 The oracle trajectory may depend on the background agents' query times; therefore
 these labels describe the baseline seed partition, not guaranteed regimes in every
 subsequent execution trajectory. Review this choice before paper experiments.
 
 Validation, test and inference never read oracle values or labels. The router uses
 observed depth imbalance, signed transacted buy/sell volume and one-decision
-midprice drift. Its exact product-score formula follows Report2. Cold-start,
-missing or stale observations select G. Signal units are unchanged: drift is in
-native price units. Bayesian search bounds are theta I/M in [0,1], theta D in
-[0,20], and temperature in [0.05,2], the last searched logarithmically. These
-bounds and the label proxy are implementation choices requiring sensitivity work.
+midprice drift. The source of truth is **RegimeMoE(1).pdf (Luồng Logic dự án)**,
+not Report2's Methodology. Raw router signals are z-scored using mean/std fitted
+on frozen-generalist trajectories from TRAIN seeds only. These statistics are
+stored separately from the expert observation preprocessing and stay fixed during
+validation, testing and inference. Each signal has its own positive threshold
+and temperature. Signal importance is softmax(beta); directional evidence uses
+weighted sums, and generalist evidence is 1 - abs(EF - EA).
+
+Bayesian optimisation searches nine coordinates in PDF equation (85) order:
+beta I/M/P in [-3,3], theta I/M/P in [0.01,3], tau I/M/P in [0.05,2] (log scale).
+Bounds are implementation settings, not numbers prescribed by the draft.
+Missing or stale signals fall back to G. A constant training feature uses scale 1
+to avoid division by zero. Without a checkpoint, demo heads use explicitly
+uncalibrated identity signal normalization and are not a fitted research model.
+
 ABIDES transacted volume includes aggressive limit executions as well as market
 orders; it is an observable aggressive-flow proxy, not a pure market-order-only
 measure.
@@ -97,29 +109,21 @@ best bid is observable it waits without changing orders and reports the reason.
 Original terminal penalties do not force liquidation, and integer rounding may
 leave residual shares. These are not exact RLTE environment semantics.
 
-## Verified results
+## Recalibrate existing experts without changing their weights
 
-75 tests passed on Python 3.8 (including Torch); two pre-existing unbounded
-observation-space warnings remain. Full rmsc04 ran with pomegranate 0.14.5 and
-its original background-agent population. Training completed 24 updates (8 per
-expert), four router trials, and separate held-out rollouts.
+```bash
+python ABIDES/calibrate_execution.py --checkpoint ABIDES/checkpoints/rmsc04-smoke --output ABIDES/checkpoints/my-draft-router --bo-calls 4
+```
 
-| Test seed | Policy | Executed / 1000 | Reward |
-|---|---|---:|---:|
-| 21 | MoE | 139 | -887.9015 |
-| 21 | G | 139 | -887.9015 |
-| 22 | MoE | 986 | -50.7700 |
-| 22 | G | 997 | -44.0990 |
-
-These short-run results do not show an MoE advantage. `trained: true` means
-optimiser updates were performed, not that training converged or the strategy
-is ready for use. Checkpoint reload reproduces the seed-22 MoE result.
+This fits training signal statistics, calibrates the nine-parameter router on
+validation, and saves a format-v2 checkpoint in a new directory. F/G/A weight
+files are copied byte-for-byte, checked with SHA-256. No new regime definition or
+expert-training method is introduced. Seed 21/22 were already used for earlier
+smoke tests: reruns demonstrate integration, not a new research benchmark.
+See DRAFT_FORMULAS.md for the equation/code mapping and current validation.
 
 ```bash
 python -m pytest -q ABIDES/abides-gym/tests
 cd abides-ln-starter
 python -m pytest -q tests --abides-repo ..
 ```
-
-GitHub publishing is blocked: the connected account receives 404 for
-`hiepday3324/RegimeMoE-Exec`. No remote commit, branch update or push was made.
