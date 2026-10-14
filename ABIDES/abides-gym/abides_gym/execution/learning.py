@@ -12,7 +12,7 @@ import numpy as np
 import torch
 from .actor_critic import LogisticNormalActorCritic
 from .distributions import logistic_transform
-from .moe import RegimeMoEPolicy, SymbolicRouter, ObservableSignals
+from .moe import RegimeMoEPolicy, SymbolicRouter, ObservableSignals, SignalNormalizer
 from abides_gym.envs.markets_execution_allocation import OriginalGymAllocationEnv
 
 
@@ -164,21 +164,23 @@ def evaluate(experts, seeds, router=None, mode='moe'):
 
 
 def save_bundle(path, models, mean, scale, std, metadata, router):
+    if router.normalizer.source != 'training_only' or router.normalizer.sample_count < 2:
+        raise ValueError('saved learned router requires training-fitted signal statistics')
     path = Path(path)
     path.mkdir(parents=True, exist_ok=True)
     for name, model in zip(('F', 'G', 'A'), models):
         torch.save(model.state_dict(), path / (name + '.pt'))
-    manifest = dict(metadata, format_version=1, action_dim=models[0].action_dim,
+    manifest = dict(metadata, format_version=2, router_formula=SymbolicRouter.FORMULA, action_dim=models[0].action_dim,
                     hidden_size=models[0].hidden_size, observation_mean=np.asarray(mean).tolist(),
                     observation_scale=np.asarray(scale).tolist(), gaussian_std=std,
-                    router={'thresholds': router.thresholds.tolist(), 'temperature': router.temperature})
+                    router=router.as_dict())
     (path / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
 
 
-def load_bundle(path):
+def load_experts(path):
     path = Path(path)
     m = json.loads((path / 'manifest.json').read_text())
-    if m['format_version'] != 1:
+    if m['format_version'] not in (1, 2):
         raise ValueError('unsupported checkpoint format')
     mean, scale = np.asarray(m['observation_mean']), np.asarray(m['observation_scale'])
     if mean.shape != (11,) or scale.shape != (11,) or not np.all(np.isfinite(mean)) or not np.all(np.isfinite(scale)) or np.any(scale <= 0):
@@ -193,7 +195,72 @@ def load_bundle(path):
         if not all(torch.isfinite(p).all() for p in model.parameters()):
             raise ValueError('nonfinite checkpoint parameters')
         experts.append(LearnedExpert(model, mean, scale, std))
-    return experts, SymbolicRouter(**m['router']), m
+    return experts, m
+
+
+def load_bundle(path):
+    # Reject legacy product routers; changing formula silently invalidates the
+    # recorded calibration. Use calibrate_execution.py to keep expert weights.
+    manifest = json.loads((Path(path) / 'manifest.json').read_text())
+    if manifest.get('format_version') != 2 or manifest.get('router_formula') != SymbolicRouter.FORMULA:
+        raise ValueError('legacy/different router formula; run calibrate_execution.py into a NEW checkpoint directory')
+    experts, m = load_experts(path)
+    config = dict(m['router'])
+    config['normalizer'] = SignalNormalizer(**config['normalizer'])
+    if config['normalizer'].source != 'training_only' or config['normalizer'].sample_count < 2:
+        raise ValueError('checkpoint lacks training-fitted router normalization')
+    return experts, SymbolicRouter(**config), m
+
+
+def fit_router_normalizer(experts, training_seeds):
+    """Eq. (33): fit raw signal statistics on frozen-G TRAIN trajectories only."""
+    samples = []
+    for seed in training_seeds:
+        env = make_env(experts[1].action_dim - 2)
+        signals = ObservableSignals()
+        rng = np.random.default_rng(int(seed))
+        try:
+            env.seed(int(seed))
+            obs = env.reset()
+            for _ in range(100):
+                z = signals.observe(env.gym_agent)
+                if z is not None:
+                    samples.append(z.copy())
+                obs, _, done, _ = env.step(experts[1].act(obs, rng))
+                if done:
+                    break
+            else:
+                raise RuntimeError('router statistics episode did not terminate')
+        finally:
+            env.close()
+    return SignalNormalizer.from_training(samples)
+
+
+def calibrate_router(experts, training, validation, bo_calls=4, seed=7):
+    if not training or not validation or set(training) & set(validation):
+        raise ValueError('nonempty disjoint train/validation seeds required')
+    if bo_calls < 2:
+        raise ValueError('at least two BO calls required')
+    normalizer = fit_router_normalizer(experts, training)
+    from skopt import gp_minimize
+    from skopt.space import Real
+    trials = []
+    def objective(parameters):
+        router = SymbolicRouter.from_vector(parameters, normalizer)
+        values = evaluate(experts, validation, router)
+        score = float(np.mean([x['reward'] for x in values]))
+        trials.append(dict(parameters=[float(x) for x in parameters], mean_reward=score, episodes=values))
+        print(json.dumps(dict(event='router_trial', **trials[-1])), flush=True)
+        return -score
+    # Eq. (85) order: beta I/M/P, theta I/M/P, tau I/M/P.
+    # Bounds are explicit numerical search choices, not specified in the PDF.
+    bounds = ([Real(-3., 3.) for _ in range(3)] +
+              [Real(.01, 3.) for _ in range(3)] +
+              [Real(.05, 2., prior='log-uniform') for _ in range(3)])
+    result = gp_minimize(objective, bounds, n_calls=bo_calls,
+                         n_initial_points=min(2, bo_calls-1), random_state=seed)
+    return SymbolicRouter.from_vector(result.x, normalizer), trials
+
 
 
 def run_training(output, seed=7, train_seeds=12, episodes=8, bo_calls=4):
@@ -217,19 +284,7 @@ def run_training(output, seed=7, train_seeds=12, episodes=8, bo_calls=4):
     am, da = train_stage(adverse, aseeds, episodes, mean, scale, .5, 3e-4, seed+2, 'A')
     models = [favorable, generalist, adverse]
     experts = [LearnedExpert(m, mean, scale, .5) for m in models]
-    from skopt import gp_minimize
-    from skopt.space import Real
-    trials = []
-    def objective(parameters):
-        router = SymbolicRouter(parameters[:3], parameters[3])
-        values = evaluate(experts, validation, router)
-        score = float(np.mean([x['reward'] for x in values]))
-        trials.append(dict(parameters=[float(x) for x in parameters], mean_reward=score, episodes=values))
-        print(json.dumps(dict(event='router_trial', **trials[-1])), flush=True)
-        return -score
-    result = gp_minimize(objective, [Real(0., 1.), Real(0., 1.), Real(0., 20.), Real(.05, 2., prior='log-uniform')],
-                         n_calls=bo_calls, n_initial_points=min(2, bo_calls-1), random_state=seed)
-    router = SymbolicRouter(result.x[:3], result.x[3])
+    router, trials = calibrate_router(experts, training, validation, bo_calls, seed)
     # Test seeds never select parameters or influence preprocessing.
     test_results = evaluate(experts, testing, router) + evaluate(experts, testing, router, mode='single')
     metadata = dict(trained=True, status='short training smoke run; not a validated execution strategy',

@@ -7,15 +7,16 @@ import pytest
 root = Path(__file__).resolve().parents[2]
 for name in ('abides-core', 'abides-markets', 'abides-gym'):
     sys.path.insert(0, str(root / name))
-from abides_gym.execution.moe import SymbolicRouter, RegimeMoEPolicy, ObservableSignals, demo_experts
+from abides_gym.execution.moe import SymbolicRouter, RegimeMoEPolicy, ObservableSignals, demo_experts, SignalNormalizer
 from abides_gym.envs.markets_execution_allocation import OriginalGymAllocationEnv
 from abides_gym.execution.fixture import fixture_config
 from abides_gym.execution.config import ExecutionConfig
 
 
-def test_report2_router():
-    router = SymbolicRouter()
-    np.testing.assert_allclose(router.weights([0, 0, 0]), [1/9, 7/9, 1/9])
+def test_draft_router_neutral_and_directional_limits():
+    router = SymbolicRouter(thresholds=[np.log(3)]*3)
+    # Each membership = 1/4, EF=EA=1/4, EG=1, denominator=3/2.
+    np.testing.assert_allclose(router.weights([0, 0, 0]), [1/6, 2/3, 1/6])
     assert router.weights([100, 100, 100])[0] > .999
     assert router.weights([-100, -100, -100])[2] > .999
     np.testing.assert_array_equal(router.weights(None), [0, 1, 0])
@@ -87,3 +88,53 @@ def test_empty_bid_book_waits_without_order_mutation():
     assert result.targets == (200,300,100,400)
     assert not result.submissions and not result.cancellations
     assert 'no observed best bid' in result.note
+
+
+def test_weighted_evidence_with_conflicting_signals():
+    # Dominant signal favorable, another adverse, third neutral. Product-rule
+    # evidence would collapse; the draft weighted sum must retain both sides.
+    router = SymbolicRouter(thresholds=[np.log(3)]*3, betas=np.log([.6,.3,.1]))
+    weights, details = router.route([100.,-100.,0.])
+    np.testing.assert_allclose(details['signal_importance'], [.6,.3,.1])
+    np.testing.assert_allclose(details['evidence'], [.625,.7,.325])
+    np.testing.assert_allclose(weights, np.array([.625,.7,.325])/1.65)
+
+
+def test_normalization_frozen_and_distinct_softness():
+    samples = np.array([[8.,16.,25.], [12.,24.,35.]])
+    norm = SignalNormalizer.from_training(samples)
+    np.testing.assert_allclose(norm.mean, [10.,20.,30.])
+    np.testing.assert_allclose(norm.scale, [2.,4.,5.])
+    theta = np.array([.2,.4,.6])
+    tau = np.array([.5,1.,2.])
+    beta = np.log([.2,.3,.5])
+    router = SymbolicRouter.from_vector(np.r_[beta, theta, tau], norm)
+    weights, details = router.route([12.,16.,40.])
+    z = np.array([1.,-1.,2.])
+    mf = 1/(1+np.exp(-(z-theta)/tau))
+    ma = 1/(1+np.exp(-(-z-theta)/tau))
+    ef, ea = [.2,.3,.5] @ mf, [.2,.3,.5] @ ma
+    expected = np.array([ef,1-abs(ef-ea),ea])
+    np.testing.assert_allclose(details['normalized_signals'], z)
+    np.testing.assert_allclose(weights, expected/expected.sum())
+    router.weights([999.,999.,999.])
+    np.testing.assert_array_equal(norm.mean, [10.,20.,30.])
+    assert norm.sample_count == 2
+
+
+def test_router_parameter_constraints_and_constant_signal():
+    for kwargs in ({'thresholds':[0,1,1]}, {'temperatures':[1,-1,1]}, {'betas':[1,2]}):
+        with pytest.raises(ValueError):
+            SymbolicRouter(**kwargs)
+    with pytest.raises(ValueError):
+        SymbolicRouter.from_vector([1]*4, SignalNormalizer())
+    norm = SignalNormalizer.from_training([[1,2,3],[1,2,3]])
+    np.testing.assert_array_equal(norm.transform([1,2,3]), [0,0,0])
+
+
+def test_additive_logistic_matches_draft_equations_10_15():
+    from abides_gym.execution.distributions import logistic_transform, inverse_logistic
+    latent = np.log([1.,2.,4.])
+    action = logistic_transform(latent)
+    np.testing.assert_allclose(action, [1/8,2/8,4/8,1/8])
+    np.testing.assert_allclose(inverse_logistic(action), latent, atol=1e-15)

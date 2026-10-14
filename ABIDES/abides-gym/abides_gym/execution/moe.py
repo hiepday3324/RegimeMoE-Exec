@@ -1,4 +1,4 @@
-"""Inference-only Logistic-Normal experts and Report2's product symbolic router.
+"""Inference-only Logistic-Normal experts and RegimeMoE(1).pdf's weighted-evidence symbolic router.
 
 No optimiser or simulator step is called here. A convex mixture of sampled
 allocations is not asserted to have a Logistic-Normal density.
@@ -36,31 +36,93 @@ class LogisticNormalPolicy:
         return logistic_transform(rng.normal(mean, self.scale))
 
 
-class SymbolicRouter:
-    """F/G/A order; signals are imbalance, signed trade flow, midprice drift.
+class SignalNormalizer:
+    """Eq. (33): frozen training-set mean/std; identity is DEMO ONLY.
 
-    Thresholds use native signal units (drift is in native price units).
-    Default thresholds/temperature are demo choices, not tuned parameters.
+    Population std (ddof=0). A constant training feature uses scale 1 to avoid
+    division by zero; its training z-scores are zero. No online fitting occurs.
     """
-    def __init__(self, thresholds=(0., 0., 0.), temperature=1.):
-        self.thresholds = np.asarray(thresholds, dtype=float)
-        self.temperature = float(temperature)
-        if self.thresholds.shape != (3,) or not np.all(np.isfinite(self.thresholds)) or np.any(self.thresholds < 0):
-            raise ValueError('three finite nonnegative thresholds required')
-        if not np.isfinite(self.temperature) or self.temperature <= 0:
-            raise ValueError('temperature must be positive')
+    def __init__(self, mean=(0., 0., 0.), scale=(1., 1., 1.),
+                 sample_count=0, source='demo_identity'):
+        self.mean = np.asarray(mean, dtype=float).copy()
+        self.scale = np.asarray(scale, dtype=float).copy()
+        if self.mean.shape != (3,) or self.scale.shape != (3,) or not np.all(np.isfinite(self.mean)) or not np.all(np.isfinite(self.scale)) or np.any(self.scale <= 0):
+            raise ValueError('normalizer needs three finite means and positive scales')
+        self.sample_count, self.source = int(sample_count), str(source)
+        self.mean.setflags(write=False)
+        self.scale.setflags(write=False)
+
+    @classmethod
+    def from_training(cls, samples):
+        x = np.asarray(samples, dtype=float)
+        if x.ndim != 2 or x.shape[1] != 3 or len(x) < 2 or not np.all(np.isfinite(x)):
+            raise ValueError('at least two finite training signal rows required')
+        std = x.std(axis=0, ddof=0)
+        return cls(x.mean(axis=0), np.where(std > 0., std, 1.), len(x), 'training_only')
+
+    def transform(self, signals):
+        x = np.asarray(signals, dtype=float)
+        if x.shape != (3,) or not np.all(np.isfinite(x)):
+            raise ValueError('three finite raw router signals required')
+        return (x - self.mean) / self.scale
+
+    def as_dict(self):
+        return dict(mean=self.mean.tolist(), scale=self.scale.tolist(),
+                    sample_count=self.sample_count, source=self.source)
+
+
+class SymbolicRouter:
+    """RegimeMoE(1).pdf eqs. (33), (39)-(70), not Report2 methodology.
+
+    Nine parameters in order beta[3], theta[3], tau[3]; F/G/A expert order.
+    Default normalization is explicitly uncalibrated and only for demo use.
+    """
+    FORMULA = 'RegimeMoE(1):weighted-evidence-v1'
+
+    def __init__(self, thresholds=(.5, .5, .5), temperatures=(1., 1., 1.),
+                 betas=(0., 0., 0.), normalizer=None):
+        self.thresholds = np.asarray(thresholds, dtype=float).copy()
+        self.temperatures = np.asarray(temperatures, dtype=float).copy()
+        self.betas = np.asarray(betas, dtype=float).copy()
+        for name, vector in [('thresholds', self.thresholds), ('temperatures', self.temperatures), ('betas', self.betas)]:
+            if vector.shape != (3,) or not np.all(np.isfinite(vector)):
+                raise ValueError(name + ' must contain three finite values')
+        if np.any(self.thresholds <= 0) or np.any(self.temperatures <= 0):
+            raise ValueError('theta and tau must be strictly positive')
+        self.normalizer = normalizer if normalizer is not None else SignalNormalizer()
+        for vector in (self.thresholds, self.temperatures, self.betas):
+            vector.setflags(write=False)
+
+    @classmethod
+    def from_vector(cls, parameters, normalizer):
+        p = np.asarray(parameters, dtype=float)
+        if p.shape != (9,):
+            raise ValueError('router needs 9 parameters: beta[3], theta[3], tau[3]')
+        return cls(p[3:6], p[6:9], p[:3], normalizer)
+
+    def as_dict(self):
+        return dict(thresholds=self.thresholds.tolist(), temperatures=self.temperatures.tolist(),
+                    betas=self.betas.tolist(), normalizer=self.normalizer.as_dict())
+
+    def route(self, signals):
+        if signals is None:
+            return np.array([0., 1., 0.]), {'normalized_signals': None, 'evidence': None}
+        z = self.normalizer.transform(signals)
+        alpha = np.exp(self.betas - self.betas.max())
+        alpha /= alpha.sum()  # Eq. (50)
+        sigmoid = lambda x: np.exp(-np.logaddexp(0., -x))
+        mf = sigmoid((z - self.thresholds) / self.temperatures)
+        ma = sigmoid((-z - self.thresholds) / self.temperatures)
+        favorable, adverse = float(alpha @ mf), float(alpha @ ma)  # (52), (54)
+        generalist = 1. - abs(favorable - adverse)  # (56)
+        scores = np.array([favorable, generalist, adverse])
+        weights = scores / scores.sum()  # (64)-(69)
+        return weights, {'normalized_signals': z.tolist(), 'signal_importance': alpha.tolist(),
+                         'favorable_membership': mf.tolist(), 'adverse_membership': ma.tolist(),
+                         'evidence': scores.tolist()}
 
     def weights(self, signals):
-        if signals is None:
-            return np.array([0., 1., 0.])
-        z = np.asarray(signals, dtype=float)
-        if z.shape != (3,) or not np.all(np.isfinite(z)):
-            raise ValueError('three finite router signals required')
-        sigmoid = lambda x: np.exp(-np.logaddexp(0., -x))
-        favorable = np.prod(sigmoid((z - self.thresholds) / self.temperature))
-        adverse = np.prod(sigmoid((-z - self.thresholds) / self.temperature))
-        scores = np.array([favorable, 1. - max(favorable, adverse), adverse])
-        return scores / scores.sum()
+        return self.route(signals)[0]
 
 
 class ObservableSignals:
@@ -127,11 +189,13 @@ class RegimeMoEPolicy:
         self.rngs = [np.random.default_rng(s) for s in np.random.SeedSequence(seed).spawn(3)]
 
     def act(self, observation, signals=None):
-        weights = self.router.weights(signals)
+        weights, router_details = self.router.route(signals)
         actions = np.stack([validate_simplex(e.act(observation, rng), self.action_dim)
                             for e, rng in zip(self.experts, self.rngs)])
         action = validate_simplex(weights @ actions, self.action_dim)
-        return action, {'router_weights': weights.tolist(), 'expert_actions': actions.tolist(),
+        return action, {**router_details, 'router_formula': self.router.FORMULA,
+                        'normalization_source': self.router.normalizer.source,
+                        'router_weights': weights.tolist(), 'expert_actions': actions.tolist(),
                         'signals': None if signals is None else np.asarray(signals).tolist(),
                         'generalist_fallback': signals is None}
 

@@ -1,0 +1,562 @@
+{
+  "trained": true,
+  "status": "short training smoke run; not a validated execution strategy",
+  "algorithm": "Monte Carlo actor-critic, fixed diagonal Gaussian std, gamma=1",
+  "label_rule": "train-only inactive-baseline oracle endpoint change; positive F, negative A, zero G",
+  "seed": 7,
+  "training_seeds": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "validation_seeds": [
+    19,
+    20
+  ],
+  "test_seeds": [
+    21,
+    22
+  ],
+  "training_partition": [
+    {
+      "seed": 7,
+      "fundamental_change": 18.0,
+      "label": "F"
+    },
+    {
+      "seed": 8,
+      "fundamental_change": -27.0,
+      "label": "A"
+    },
+    {
+      "seed": 9,
+      "fundamental_change": 16.0,
+      "label": "F"
+    },
+    {
+      "seed": 10,
+      "fundamental_change": -66.0,
+      "label": "A"
+    },
+    {
+      "seed": 11,
+      "fundamental_change": -27.0,
+      "label": "A"
+    },
+    {
+      "seed": 12,
+      "fundamental_change": -10.0,
+      "label": "A"
+    },
+    {
+      "seed": 13,
+      "fundamental_change": -15.0,
+      "label": "A"
+    },
+    {
+      "seed": 14,
+      "fundamental_change": 30.0,
+      "label": "F"
+    },
+    {
+      "seed": 15,
+      "fundamental_change": 41.0,
+      "label": "F"
+    },
+    {
+      "seed": 16,
+      "fundamental_change": -38.0,
+      "label": "A"
+    },
+    {
+      "seed": 17,
+      "fundamental_change": 2.0,
+      "label": "F"
+    },
+    {
+      "seed": 18,
+      "fundamental_change": 62.0,
+      "label": "F"
+    }
+  ],
+  "episodes_per_stage": 8,
+  "actor_parameter_l1_change": {
+    "G": 4.761330500245094,
+    "F": 5.064327158033848,
+    "A": 4.590966138988733
+  },
+  "updates": [
+    {
+      "stage": "G",
+      "episode": 1,
+      "seed": 7,
+      "reward": -30.36,
+      "remaining": 42,
+      "loss": -0.2829417288303375,
+      "gradient_norm": 0.6907729506492615
+    },
+    {
+      "stage": "G",
+      "episode": 2,
+      "seed": 8,
+      "reward": -333.792,
+      "remaining": 318,
+      "loss": -0.621412456035614,
+      "gradient_norm": 1.541318655014038
+    },
+    {
+      "stage": "G",
+      "episode": 3,
+      "seed": 9,
+      "reward": -999.002,
+      "remaining": 999,
+      "loss": -1.1992090940475464,
+      "gradient_norm": 2.5185022354125977
+    },
+    {
+      "stage": "G",
+      "episode": 4,
+      "seed": 10,
+      "reward": -120.95,
+      "remaining": 118,
+      "loss": -0.2815258800983429,
+      "gradient_norm": 0.3898746967315674
+    },
+    {
+      "stage": "G",
+      "episode": 5,
+      "seed": 11,
+      "reward": 26.631000000000004,
+      "remaining": 10,
+      "loss": -0.16549435257911682,
+      "gradient_norm": 0.5475695729255676
+    },
+    {
+      "stage": "G",
+      "episode": 6,
+      "seed": 12,
+      "reward": -104.031,
+      "remaining": 83,
+      "loss": -0.11761116981506348,
+      "gradient_norm": 0.36067578196525574
+    },
+    {
+      "stage": "G",
+      "episode": 7,
+      "seed": 13,
+      "reward": -33.384,
+      "remaining": 13,
+      "loss": -0.015129461884498596,
+      "gradient_norm": 0.12871599197387695
+    },
+    {
+      "stage": "G",
+      "episode": 8,
+      "seed": 14,
+      "reward": -1.6179999999999999,
+      "remaining": 5,
+      "loss": -0.014980088919401169,
+      "gradient_norm": 0.0883045494556427
+    },
+    {
+      "stage": "F",
+      "episode": 1,
+      "seed": 7,
+      "reward": 13.132499999999999,
+      "remaining": 1,
+      "loss": -0.28114810585975647,
+      "gradient_norm": 0.9331966042518616
+    },
+    {
+      "stage": "F",
+      "episode": 2,
+      "seed": 9,
+      "reward": -999.002,
+      "remaining": 999,
+      "loss": -2.444622039794922,
+      "gradient_norm": 2.926859140396118
+    },
+    {
+      "stage": "F",
+      "episode": 3,
+      "seed": 14,
+      "reward": -1.287,
+      "remaining": 3,
+      "loss": 0.03091863915324211,
+      "gradient_norm": 0.08215826004743576
+    },
+    {
+      "stage": "F",
+      "episode": 4,
+      "seed": 15,
+      "reward": 54.35,
+      "remaining": 2,
+      "loss": 0.00354920350946486,
+      "gradient_norm": 0.4588165879249573
+    },
+    {
+      "stage": "F",
+      "episode": 5,
+      "seed": 17,
+      "reward": -910.0,
+      "remaining": 900,
+      "loss": -1.2019703388214111,
+      "gradient_norm": 2.651196241378784
+    },
+    {
+      "stage": "F",
+      "episode": 6,
+      "seed": 18,
+      "reward": -9.264,
+      "remaining": 5,
+      "loss": 0.13250932097434998,
+      "gradient_norm": 0.2159384787082672
+    },
+    {
+      "stage": "F",
+      "episode": 7,
+      "seed": 7,
+      "reward": -12.094,
+      "remaining": 22,
+      "loss": 0.022657012566924095,
+      "gradient_norm": 0.2782410681247711
+    },
+    {
+      "stage": "F",
+      "episode": 8,
+      "seed": 9,
+      "reward": -999.002,
+      "remaining": 999,
+      "loss": -2.114285945892334,
+      "gradient_norm": 3.263620615005493
+    },
+    {
+      "stage": "A",
+      "episode": 1,
+      "seed": 8,
+      "reward": -147.304,
+      "remaining": 133,
+      "loss": -0.28594982624053955,
+      "gradient_norm": 0.4171924591064453
+    },
+    {
+      "stage": "A",
+      "episode": 2,
+      "seed": 10,
+      "reward": -74.59100000000001,
+      "remaining": 69,
+      "loss": -0.05008652061223984,
+      "gradient_norm": 0.12009519338607788
+    },
+    {
+      "stage": "A",
+      "episode": 3,
+      "seed": 11,
+      "reward": 5.428999999999995,
+      "remaining": 33,
+      "loss": -0.05878303945064545,
+      "gradient_norm": 0.45107749104499817
+    },
+    {
+      "stage": "A",
+      "episode": 4,
+      "seed": 12,
+      "reward": -55.436,
+      "remaining": 34,
+      "loss": 0.16312025487422943,
+      "gradient_norm": 0.2847287654876709
+    },
+    {
+      "stage": "A",
+      "episode": 5,
+      "seed": 13,
+      "reward": -94.091,
+      "remaining": 75,
+      "loss": -0.0865902379155159,
+      "gradient_norm": 0.24559880793094635
+    },
+    {
+      "stage": "A",
+      "episode": 6,
+      "seed": 16,
+      "reward": -110.2645,
+      "remaining": 111,
+      "loss": -0.09615965932607651,
+      "gradient_norm": 0.16805720329284668
+    },
+    {
+      "stage": "A",
+      "episode": 7,
+      "seed": 8,
+      "reward": -44.634,
+      "remaining": 18,
+      "loss": 0.1334584653377533,
+      "gradient_norm": 0.20099030435085297
+    },
+    {
+      "stage": "A",
+      "episode": 8,
+      "seed": 10,
+      "reward": -16.443,
+      "remaining": 12,
+      "loss": 0.1235407218337059,
+      "gradient_norm": 0.23115655779838562
+    }
+  ],
+  "router_trials": [
+    {
+      "parameters": [
+        -1.6359655210412085,
+        -1.0861666453595804,
+        2.869337382471496,
+        1.3721988908513538,
+        0.9309581679113409,
+        0.7989738087233172,
+        0.06885542809801007,
+        0.23487102555550446,
+        0.05302239699426347
+      ],
+      "mean_reward": -74.9965,
+      "episodes": [
+        {
+          "seed": 19,
+          "mode": "moe",
+          "reward": -6.0329999999999995,
+          "executed": 987,
+          "remaining": 13,
+          "steps": 10
+        },
+        {
+          "seed": 20,
+          "mode": "moe",
+          "reward": -143.96,
+          "executed": 917,
+          "remaining": 83,
+          "steps": 10
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.16658876892462393,
+        2.212808749246853,
+        -1.0149645039018482,
+        1.184897506513817,
+        2.026247964587475,
+        2.0202286469912876,
+        0.6469194729264583,
+        0.17915931924311038,
+        1.5421617608038698
+      ],
+      "mean_reward": -68.481,
+      "episodes": [
+        {
+          "seed": 19,
+          "mode": "moe",
+          "reward": -1.5350000000000001,
+          "executed": 991,
+          "remaining": 9,
+          "steps": 10
+        },
+        {
+          "seed": 20,
+          "mode": "moe",
+          "reward": -135.427,
+          "executed": 926,
+          "remaining": 74,
+          "steps": 10
+        }
+      ]
+    },
+    {
+      "parameters": [
+        2.5223348316764866,
+        2.6030884400859042,
+        -0.8130264611076092,
+        1.1859191576902435,
+        2.047747264911267,
+        1.2275558685590493,
+        0.0500411524963274,
+        0.13616058413091464,
+        1.0996712299917575
+      ],
+      "mean_reward": -63.2675,
+      "episodes": [
+        {
+          "seed": 19,
+          "mode": "moe",
+          "reward": -0.4759999999999991,
+          "executed": 992,
+          "remaining": 8,
+          "steps": 10
+        },
+        {
+          "seed": 20,
+          "mode": "moe",
+          "reward": -126.059,
+          "executed": 934,
+          "remaining": 66,
+          "steps": 10
+        }
+      ]
+    },
+    {
+      "parameters": [
+        2.742291353942286,
+        2.881674287596387,
+        -0.648632645365721,
+        1.5037606106563899,
+        1.2668665436926598,
+        0.7291775228536646,
+        0.05,
+        0.10320545901158223,
+        0.3400030769124704
+      ],
+      "mean_reward": -70.3125,
+      "episodes": [
+        {
+          "seed": 19,
+          "mode": "moe",
+          "reward": -4.929,
+          "executed": 988,
+          "remaining": 12,
+          "steps": 10
+        },
+        {
+          "seed": 20,
+          "mode": "moe",
+          "reward": -135.696,
+          "executed": 926,
+          "remaining": 74,
+          "steps": 10
+        }
+      ]
+    }
+  ],
+  "test_results": [
+    {
+      "seed": 21,
+      "mode": "moe",
+      "reward": -887.9014999999999,
+      "executed": 139,
+      "remaining": 861,
+      "steps": 10
+    },
+    {
+      "seed": 22,
+      "mode": "moe",
+      "reward": -51.735,
+      "executed": 985,
+      "remaining": 15,
+      "steps": 10
+    },
+    {
+      "seed": 21,
+      "mode": "single",
+      "reward": -887.9014999999999,
+      "executed": 139,
+      "remaining": 861,
+      "steps": 10
+    },
+    {
+      "seed": 22,
+      "mode": "single",
+      "reward": -44.09899999999999,
+      "executed": 997,
+      "remaining": 3,
+      "steps": 10
+    }
+  ],
+  "market": "rmsc04 original defaults",
+  "router_label_access": false,
+  "format_version": 2,
+  "action_dim": 4,
+  "hidden_size": 64,
+  "observation_mean": [
+    0.0,
+    0.44999998807907104,
+    -0.44999998807907104,
+    0.5062655806541443,
+    0.4913491904735565,
+    -4.376899596536532e-05,
+    2.3333332538604736,
+    -0.949999988079071,
+    0.6083333492279053,
+    0.3083333373069763,
+    -0.02083333395421505
+  ],
+  "observation_scale": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    5.416539669036865,
+    8.936907768249512,
+    10.009201049804688,
+    10.193784713745117,
+    10.565744400024414
+  ],
+  "gaussian_std": 0.5,
+  "router": {
+    "thresholds": [
+      1.1859191576902435,
+      2.047747264911267,
+      1.2275558685590493
+    ],
+    "temperatures": [
+      0.0500411524963274,
+      0.13616058413091464,
+      1.0996712299917575
+    ],
+    "betas": [
+      2.5223348316764866,
+      2.6030884400859042,
+      -0.8130264611076092
+    ],
+    "normalizer": {
+      "mean": [
+        -0.047815495898789535,
+        -0.07176848757588411,
+        -0.4803921568627451
+      ],
+      "scale": [
+        0.3972051525390271,
+        0.3086876719204515,
+        8.595462086104734
+      ],
+      "sample_count": 102,
+      "source": "training_only"
+    }
+  },
+  "router_formula": "RegimeMoE(1):weighted-evidence-v1",
+  "recalibration": {
+    "previous_formula": "Report2:product-evidence",
+    "previous_router": {
+      "thresholds": [
+        0.22733907982646523,
+        0.3189722257734033,
+        19.564457941571654
+      ],
+      "temperature": 0.26843823005174894
+    },
+    "expert_weights_unchanged": true,
+    "normalization_trajectories": "frozen generalist on training seeds only",
+    "test_note": "reused smoke seeds, not a fresh research benchmark",
+    "expert_sha256": {
+      "F.pt": "f7212266f2c20fecacd66958a6a62bd2a6a6ea730c68966d76d79f9bc1782974",
+      "G.pt": "62a020eaad76dd80c2ea466dc1b4a81754400b65a464bcf5e90f7e6843958b47",
+      "A.pt": "c1d3b8691034134769379f65677fda8f070d2487a7c2718bba45854885858cad"
+    }
+  }
+}

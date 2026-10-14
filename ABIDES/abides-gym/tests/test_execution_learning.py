@@ -9,7 +9,7 @@ for name in ('abides-core', 'abides-markets', 'abides-gym'):
 torch = pytest.importorskip('torch')
 from abides_gym.execution.actor_critic import LogisticNormalActorCritic
 from abides_gym.execution.learning import LearnedExpert, load_bundle, save_bundle, finite_observation
-from abides_gym.execution.moe import SymbolicRouter, RegimeMoEPolicy
+from abides_gym.execution.moe import SymbolicRouter, RegimeMoEPolicy, SignalNormalizer
 
 
 def test_checkpoint_roundtrip_frozen_and_repeatable(tmp_path):
@@ -17,10 +17,13 @@ def test_checkpoint_roundtrip_frozen_and_repeatable(tmp_path):
     models = [LogisticNormalActorCritic(11, 4, 8) for _ in range(3)]
     mean, scale = np.arange(11), np.ones(11)*2
     expected = [LearnedExpert(m, mean, scale, .5) for m in models]
-    save_bundle(tmp_path, models, mean, scale, .5, {'trained': True}, SymbolicRouter([.1,.2,3], .4))
+    save_bundle(tmp_path, models, mean, scale, .5, {'trained': True}, SymbolicRouter([.1,.2,3], [.4,.5,.6], [1.,2.,3.], SignalNormalizer.from_training([[0,0,0],[2,4,6]])))
     experts, router, metadata = load_bundle(tmp_path)
     assert metadata['trained']
-    assert router.temperature == .4
+    np.testing.assert_allclose(router.temperatures, [.4,.5,.6])
+    assert router.normalizer.source == 'training_only'
+    assert metadata['format_version'] == 2
+    assert metadata['router_formula'] == SymbolicRouter.FORMULA
     for expert, original in zip(experts, expected):
         assert not any(p.requires_grad for p in expert.model.parameters())
         np.testing.assert_array_equal(expert.act(np.zeros((11, 1)), np.random.default_rng(3)),
@@ -51,3 +54,10 @@ def test_actor_gradient_reaches_gaussian_mean():
 def test_bad_observation_rejected():
     with pytest.raises(ValueError):
         finite_observation(np.full(11, np.nan))
+
+
+def test_legacy_checkpoint_router_is_not_silently_reused(tmp_path):
+    import json
+    (tmp_path/'manifest.json').write_text(json.dumps({'format_version':1}))
+    with pytest.raises(ValueError, match='legacy/different router'):
+        load_bundle(tmp_path)

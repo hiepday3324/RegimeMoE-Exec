@@ -8,7 +8,7 @@ for package in ('abides-core', 'abides-markets', 'abides-gym'):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', default=str(root / 'checkpoints' / 'rmsc04-smoke'))
+    parser.add_argument('--output', default=str(root / 'checkpoints' / 'rmsc04-draft-trained'))
     parser.add_argument('--seed', type=int, default=7)
     parser.add_argument('--train-seeds', type=int, default=12)
     parser.add_argument('--episodes', type=int, default=8, help='episodes per G/F/A stage; increase for research runs')
