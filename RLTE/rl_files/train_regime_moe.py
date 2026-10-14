@@ -1,7 +1,7 @@
 """Chay tu thu muc RLTE: python rl_files/train_regime_moe.py --smoke-test.
 
-G -> copy sang F/A -> fine-tune theo training signals -> freeze ->
-Bayesian Optimize symbolic router tren validation -> test tren seeds rieng.
+G -> copy sang F/A -> full-episode specialization by EXOGENOUS strategic BUY/SELL
+(training only) -> freeze -> Bayesian Optimize router on unmodified markets.
 """
 
 from __future__ import annotations
@@ -39,27 +39,47 @@ def environment(args, market_type: str, seed: int):
                        args.time_delta, args.drop_feature, seed)
 
 
+def specialist_direction(stage: str) -> Optional[str]:
+    """Train-only exogenous regime labels, never an input to the router."""
+    if stage == "favorable":
+        return "buy"
+    if stage == "adverse":
+        return "sell"
+    if stage == "generalist":
+        return None
+    raise ValueError(f"Unknown expert stage: {stage}")
+
+
 def train_expert(expert: LogisticNormalExpert, args, stage: str, budget: int,
                  seed_start: int, normalizer: Optional[SignalNormalizer], output: Path,
                  writer=None):
-    """On-policy actor-critic voi full-episode return (gamma=1 mac dinh).
+    """Train G across market modes and F/A on complete strategic BUY/SELL episodes.
 
-    Specialist chi update loss tai training states co signed standardized
-    score thuoc nhom cua no. Khong loc bang future return hay oracle label.
-    Full episode duoc giu de tinh return; KHONG xoa cac buoc trung gian.
+    The full on-policy trajectory is retained. Unlike state masking, selecting
+    episodes does not discard intermediate policy-gradient contributions.
+    Expert labels are training-only; evaluation always samples market normally.
     """
     expert.train().requires_grad_(True)
     optimizer = torch.optim.Adam(expert.parameters(), lr=args.learning_rate, eps=1e-5)
     steps = selected_total = updates = episode = 0
+    skipped_directions = 0
+    expected_direction = specialist_direction(stage)
     all_signals = []
     rows = []
     while steps < budget:
         if episode >= 200_000:
             raise RuntimeError("Training seed block exhausted; choose a new seed schedule.")
-        market_type = args.market_types[episode % len(args.market_types)]
+        market_type = ("strategic" if expected_direction else
+                       args.market_types[episode % len(args.market_types)])
         env = environment(args, market_type, seed_start + episode)
         try:
             observation, info = env.reset()
+            if expected_direction is not None:
+                actual_direction = env.agents["strategic_agent"].direction
+                if actual_direction != expected_direction:
+                    skipped_directions += 1
+                    episode += 1
+                    continue
             progress = min(1.0, steps / max(1, budget))
             expert.set_std(1.0 + (0.32 - 1.0) * progress)
             log_probs, values, rewards, signals = [], [], [], []
@@ -92,14 +112,9 @@ def train_expert(expert: LogisticNormalExpert, args, stage: str, budget: int,
         logs = torch.stack(log_probs)
         raw = np.stack(signals)
         all_signals.extend(signals)
-        if stage == "generalist":
-            mask = torch.ones(len(rewards), dtype=torch.bool, device=args.device)
-        else:
-            if normalizer is None:
-                raise ValueError("Specialization requires fitted training signal statistics.")
-            z = normalizer(torch.as_tensor(raw, dtype=torch.float32, device=args.device))
-            score = z.mean(dim=-1)
-            mask = score >= args.regime_threshold if stage == "favorable" else score <= -args.regime_threshold
+        # Entire episodes are sampled from the target market regime.
+        # Do NOT use router scores or future returns to mask loss terms.
+        mask = torch.ones(len(rewards), dtype=torch.bool, device=args.device)
         selected = int(mask.sum().item())
         loss_value = None
         if selected:
@@ -133,7 +148,7 @@ def train_expert(expert: LogisticNormalExpert, args, stage: str, budget: int,
                   f"return={row['return']:.4f} selected={selected}", flush=True)
         episode += 1
     if stage != "generalist" and selected_total == 0:
-        raise RuntimeError(f"No {stage} training states selected. Increase steps or lower --regime-threshold.")
+        raise RuntimeError(f"No {stage} training episodes were accepted.")
     expert.set_std(0.32)
     expert.eval()
     with (output / (stage + "_training.csv")).open("w", newline="", encoding="utf-8") as stream:
@@ -143,6 +158,9 @@ def train_expert(expert: LogisticNormalExpert, args, stage: str, budget: int,
     return np.stack(all_signals), {
         "requested_steps": budget, "actual_steps": steps, "episodes": episode,
         "selected_states": selected_total, "optimizer_updates": updates,
+        "skipped_opposite_direction_episodes": skipped_directions,
+        "specialist_market": "strategic" if expected_direction else "all_selected",
+        "required_strategic_direction": expected_direction,
     }
 
 
@@ -289,7 +307,6 @@ def parse_arguments(argv=None):
     parser.add_argument("--drop-feature", choices=("none", "drift", "volume", "order_info"), default="drift")
     parser.add_argument("--generalist-steps", type=int, default=5000)
     parser.add_argument("--specialist-steps", type=int, default=5000)
-    parser.add_argument("--regime-threshold", type=float, default=0.25)
     parser.add_argument("--learning-rate", type=float, default=5e-4)
     parser.add_argument("--gamma", type=float, default=1.0)
     parser.add_argument("--value-coef", type=float, default=0.5)
@@ -308,7 +325,6 @@ def parse_arguments(argv=None):
     if args.smoke_test:
         args.generalist_steps = 120
         args.specialist_steps = 120
-        args.regime_threshold = 0.0
         args.bo_trials = 4
         args.bo_initial_points = 2
         args.bo_candidates = 64
@@ -321,8 +337,10 @@ def parse_arguments(argv=None):
         parser.error("Counts must be positive and terminal-time must be divisible by time-delta.")
     if not 0 <= args.seed < 100_000 or args.validation_episodes >= 1_000_000 or args.test_episodes >= 1_000_000:
         parser.error("Seed or episode count outside the disjoint seed schedule limits.")
-    if args.regime_threshold < 0 or args.learning_rate <= 0 or not 0 <= args.gamma <= 1 or args.value_coef < 0:
+    if args.learning_rate <= 0 or not 0 <= args.gamma <= 1 or args.value_coef < 0:
         parser.error("Invalid threshold, learning rate, discount, or value loss coefficient.")
+    if not args.evaluate and "strategic" not in args.market_types:
+        parser.error("Natural F/A training requires strategic market; include --market-types strategic.")
     if args.device == "cuda" and not torch.cuda.is_available():
         parser.error("CUDA requested but unavailable. Use --device cpu.")
     return args
@@ -375,8 +393,10 @@ def main(argv=None):
                 "num_lots": args.num_lots, "terminal_time": args.terminal_time,
                 "time_delta": args.time_delta, "drop_feature": args.drop_feature,
                 "market_types": args.market_types, "gamma": args.gamma,
-                "seed": args.seed, "regime_threshold": args.regime_threshold,
-                "specialization": "mean_standardized_observable_signals_mask",
+                "seed": args.seed,
+                "specialization": "full_strategic_episodes_by_exogenous_trader_direction",
+                "F_direction": "buy", "A_direction": "sell",
+                "specialists_train_on": "strategic_only",
                 "normalizer_source": "generalist_training_states_only",
                 "deterministic_calibration": args.deterministic, "smoke_test": args.smoke_test,
                 "training_stats": training_stats,
