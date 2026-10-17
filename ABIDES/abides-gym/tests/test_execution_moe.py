@@ -11,6 +11,8 @@ from abides_gym.execution.moe import SymbolicRouter, RegimeMoEPolicy, Observable
 from abides_gym.envs.markets_execution_allocation import OriginalGymAllocationEnv
 from abides_gym.execution.fixture import fixture_config
 from abides_gym.execution.config import ExecutionConfig
+from abides_gym.execution.config import market_environment_kwargs
+from abides_core.utils import str_to_ns
 
 
 def test_draft_router_neutral_and_directional_limits():
@@ -37,17 +39,36 @@ def test_convex_mixture_and_seed():
 def test_causal_signals_and_reset():
     signals = ObservableSignals(max_age_ns=10)
     agent = SimpleNamespace(current_time=1, parsed_mkt_data={'bids': [(100, 30)], 'asks': [(102, 10)], 'exchange_ts': 1},
-                            parsed_volume_data={'bid_volume': 9, 'ask_volume': 1, 'exchange_ts': 1})
+                            parsed_volume_data={'bid_volume': 9, 'ask_volume': 1,
+                                                'bid_volume_excluding_agent': 9,
+                                                'ask_volume_excluding_agent': 1,
+                                                'bid_market_order_volume_excluding_agent': 9,
+                                                'ask_market_order_volume_excluding_agent': 1,
+                                                'exchange_ts': 1})
     assert signals.observe(agent) is None
     assert signals.observe(agent) is None
     agent.current_time = 2
     agent.parsed_mkt_data.update(bids=[(102, 30)], asks=[(104, 10)], exchange_ts=2)
     np.testing.assert_allclose(signals.observe(agent), [.5, .8, 2])
+    assert signals.flow_excludes_agent
     agent.current_time = 20
     assert signals.observe(agent) is None
     signals.reset()
     agent.current_time = 1
     assert signals.observe(agent) is None
+
+
+def test_router_signal_includes_marketable_limits_excluding_subscriber():
+    from abides_gym.execution.moe import observed_flow_volumes
+    buy, sell, excluded = observed_flow_volumes({
+        'bid_volume': 100,
+        'ask_volume': 100,
+        'bid_volume_excluding_agent': 30,
+        'ask_volume_excluding_agent': 10,
+        'bid_market_order_volume_excluding_agent': 3,
+        'ask_market_order_volume_excluding_agent': 1,
+    })
+    assert (buy, sell, excluded) == (30, 10, True)
 
 
 @pytest.mark.parametrize('mode', ['moe', 'single'])
@@ -76,6 +97,24 @@ def test_original_environment_episode(mode):
             if done:
                 break
         assert done
+    finally:
+        env.close()
+
+
+def test_xu_profile_returns_78_five_minute_decisions():
+    env = OriginalGymAllocationEnv(**market_environment_kwargs('xu2025'))
+    config = ExecutionConfig(
+        initial_inventory=1000, limit_levels=2, step_seconds=300, horizon_steps=78
+    )
+    env.background_config_pair = (lambda seed, **kw: fixture_config(seed, config, 30), {})
+    env.seed(17)
+    obs = env.reset()
+    first_offset = env.gym_agent.current_time - env.gym_agent.mkt_open
+    assert str_to_ns('00:00:30') <= first_offset < str_to_ns('00:00:31')
+    try:
+        for index in range(78):
+            obs, _, done, _ = env.step([0., 0., 0., 1.])
+            assert done is (index == 77)
     finally:
         env.close()
 

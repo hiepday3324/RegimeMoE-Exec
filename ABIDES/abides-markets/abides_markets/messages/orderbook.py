@@ -23,7 +23,8 @@ class OrderExecutedMsg(OrderBookMsg):
 
 @dataclass
 class OrderCancelledMsg(OrderBookMsg):
-    order: LimitOrder
+    # For a market order, quantity is only its unmatched IOC remainder.
+    order: Order
 
 
 @dataclass

@@ -139,8 +139,9 @@ class SubGymMarketsExecutionEnv_v0(AbidesGymMarketsEnv):
         assert background_config in [
             "rmsc03",
             "rmsc04",
+            "xu2025",
             "smc_01",
-        ], "Select rmsc03 or rmsc04 as config"
+        ], "Select rmsc03, rmsc04, xu2025 or smc_01 as config"
 
         assert (self.first_interval <= str_to_ns("16:00:00")) & (
             self.first_interval >= str_to_ns("00:00:00")

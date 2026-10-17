@@ -767,6 +767,12 @@ class ExchangeAgent(FinancialAgent):
 
         elif isinstance(data_sub, self.TransactedVolDataSubscription):
             bid_volume, ask_volume = book.get_transacted_volume(data_sub.lookback)
+            bid_excluding_agent, ask_excluding_agent = book.get_transacted_volume(
+                data_sub.lookback, exclude_agent_id=data_sub.agent_id
+            )
+            bid_market_excluding_agent, ask_market_excluding_agent = book.get_market_order_volume(
+                data_sub.lookback, exclude_agent_id=data_sub.agent_id
+            )
             messages.append(
                 TransactedVolDataMsg(
                     symbol,
@@ -774,6 +780,10 @@ class ExchangeAgent(FinancialAgent):
                     self.current_time,
                     bid_volume,
                     ask_volume,
+                    bid_volume_excluding_agent=bid_excluding_agent,
+                    ask_volume_excluding_agent=ask_excluding_agent,
+                    bid_market_order_volume_excluding_agent=bid_market_excluding_agent,
+                    ask_market_order_volume_excluding_agent=ask_market_excluding_agent,
                 )
             )
 

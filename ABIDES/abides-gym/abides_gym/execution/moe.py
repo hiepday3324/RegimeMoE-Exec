@@ -9,6 +9,37 @@ from .allocation import validate_simplex
 from .distributions import logistic_transform
 
 
+FLOW_DEFINITION = 'aggressive_executed_volume_excluding_agent'
+
+
+def observed_flow_volumes(flow):
+    """Return buy/sell aggressor-executed volume and whether own flow is excluded.
+
+    Include both MarketOrder and marketable LimitOrder executions. The RMSC
+    background agents (also used by xu2025) submit limit orders, including orders
+    that cross the spread. Counting only MarketOrder objects therefore discards
+    their trading activity. Resting/unfilled limit quantities are never counted.
+
+    Exclusion removes trades initiated by the subscribing agent. Strict
+    MarketOrder counters remain available as diagnostics but do not define this
+    signal, even when nonzero; the definition must stay fixed across episodes.
+    """
+    if (
+        "bid_volume_excluding_agent" in flow
+        and "ask_volume_excluding_agent" in flow
+        and flow["bid_volume_excluding_agent"] is not None
+        and flow["ask_volume_excluding_agent"] is not None
+    ):
+        return (
+            float(flow["bid_volume_excluding_agent"]),
+            float(flow["ask_volume_excluding_agent"]),
+            True,
+        )
+    # Compatibility for old recorded fixtures/messages; same aggressive-volume
+    # definition, but self-exclusion is unavailable and is reported as False.
+    return float(flow["bid_volume"]), float(flow["ask_volume"]), False
+
+
 class LogisticNormalPolicy:
     """Gaussian latent head; optional observation-dependent linear mean.
 
@@ -141,6 +172,7 @@ class ObservableSignals:
         self.mids = deque(maxlen=self.drift_steps + 1)
         self.last_time = None
         self.cached = None
+        self.flow_excludes_agent = False
 
     def observe(self, agent):
         now = int(agent.current_time)
@@ -149,6 +181,7 @@ class ObservableSignals:
         if self.last_time is not None and now < self.last_time:
             raise ValueError('reset signals between episodes')
         self.last_time, self.cached = now, None
+        self.flow_excludes_agent = False
         book, flow = agent.parsed_mkt_data, agent.parsed_volume_data
         bids, asks = book.get('bids', []), book.get('asks', [])
         if not bids or not asks:
@@ -165,7 +198,7 @@ class ObservableSignals:
         bid = sum(float(q) for _, q in bids[:self.depth])
         ask = sum(float(q) for _, q in asks[:self.depth])
         # OrderBook records incoming BID executions as buy_transactions.
-        buy, sell = float(flow['bid_volume']), float(flow['ask_volume'])
+        buy, sell, self.flow_excludes_agent = observed_flow_volumes(flow)
         if min(bid, ask, buy, sell) < 0:
             raise ValueError('negative observed volume')
         self.cached = np.array([(bid-ask)/(bid+ask+1e-12),

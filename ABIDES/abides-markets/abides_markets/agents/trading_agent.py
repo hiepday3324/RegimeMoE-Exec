@@ -571,8 +571,8 @@ class TradingAgent(FinancialAgent):
         """
         Used by any Trading Agent subclass to place a market order.
 
-        The market order is created as multiple limit orders crossing the spread
-        walking the book until all the quantities are matched.
+        The exchange walks the opposite book and reports each fill. Any unmatched
+        remainder is cancelled rather than left resting on the book.
 
         Arguments:
             symbol: Name of the stock traded.
@@ -811,7 +811,7 @@ class TradingAgent(FinancialAgent):
         # We may later wish to add a status to the open orders so an agent can tell whether
         # a given order has been accepted or not (instead of needing to override this method).
 
-    def order_cancelled(self, order: LimitOrder) -> None:
+    def order_cancelled(self, order: Order) -> None:
         """
         Handles OrderCancelled messages from an exchange agent.
 
@@ -830,7 +830,14 @@ class TradingAgent(FinancialAgent):
         # additional logic here later, so agents can easily "look for" cancelled orders.  Of
         # course they can just override this method.
         if order.order_id in self.orders:
-            del self.orders[order.order_id]
+            outstanding = self.orders[order.order_id]
+            if isinstance(order, MarketOrder) and order.quantity < outstanding.quantity:
+                # IOC expiry can arrive before some execution messages. Release
+                # only the cancelled quantity; reserve unacknowledged fills until
+                # order_executed updates holdings and consumes that commitment.
+                outstanding.quantity -= order.quantity
+            else:
+                del self.orders[order.order_id]
         else:
             warnings.warn(
                 f"Cancellation received for order not in orders list: {order}"

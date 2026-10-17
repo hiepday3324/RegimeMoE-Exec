@@ -1,27 +1,53 @@
 """Staged Monte-Carlo actor-critic training on the original execution MDP.
 
-The ABIDES training partition is an explicit research adaptation: label market
-seeds by the sign of the observed oracle fundamental change during a separate
-inactive baseline episode. It is a privileged, retrospective TRAIN-ONLY proxy,
-not a ground-truth order-flow regime or a change to rmsc04's market dynamics.
+F/A pools are selected using signed aggressive order flow from inactive
+TRAIN-only baseline rollouts; the router never receives those seed labels.
 """
 import copy
 import json
 from pathlib import Path
+from time import monotonic
 import numpy as np
 import torch
 from .actor_critic import LogisticNormalActorCritic
 from .distributions import logistic_transform
-from .moe import RegimeMoEPolicy, SymbolicRouter, ObservableSignals, SignalNormalizer
+from .moe import (
+    RegimeMoEPolicy,
+    SymbolicRouter,
+    ObservableSignals,
+    SignalNormalizer,
+    observed_flow_volumes,
+    FLOW_DEFINITION,
+)
+from .config import market_environment_kwargs
+from .seed_screening import select_fa_pools, summarize_flow_bins
 from abides_gym.envs.markets_execution_allocation import OriginalGymAllocationEnv
+from abides_core.utils import str_to_ns
 
 
-LABEL_RULE = 'train-only inactive-baseline oracle endpoint change; positive F, negative A, zero G'
+LABEL_RULE = (
+    'train-only inactive baseline; signed aggressive executed-volume tails '
+    'and directional persistence at the recorded selection thresholds; otherwise G'
+)
 
 
-def make_env(levels=2):
-    # Keep original rmsc04 population, observation, reward and timing defaults.
-    return OriginalGymAllocationEnv(limit_levels=levels)
+def make_env(levels=2, profile='xu2025'):
+    """Create an unchanged SELL execution MDP on a named market profile."""
+    env = OriginalGymAllocationEnv(
+        limit_levels=levels,
+        **market_environment_kwargs(profile),
+    )
+    if profile == 'xu2025':
+        slots = (env.first_interval + env.execution_window) / env.timestep_duration
+        if (
+            env.mkt_close != str_to_ns('16:00:00')
+            or env.parent_order_size != 1000
+            or env.timestep_duration != str_to_ns('00:05:00')
+            or slots != 78
+        ):
+            env.close()
+            raise RuntimeError('Xu profile must provide 78 five-minute slots through 16:00')
+    return env
 
 
 def finite_observation(obs):
@@ -31,34 +57,108 @@ def finite_observation(obs):
     return obs
 
 
-def classify_training_seeds(seeds, levels=2):
+def screen_training_seeds(
+    seeds, levels=2, profile='xu2025', tail_fraction=0.25, min_persistence=0.60,
+    diagnostics_path=None,
+):
+    """Screen F/A pools from inactive-rollout signed order flow, never oracle data."""
+    if not 0 < tail_fraction <= 0.5 or not 0.5 <= min_persistence <= 1.0:
+        raise ValueError('invalid F/A flow-screening thresholds')
+    seeds = list(seeds)
+    if not seeds:
+        raise ValueError('need at least one training seed to screen')
+    started = monotonic()
+    if diagnostics_path is not None:
+        diagnostics_path = Path(diagnostics_path)
+        diagnostics_path.parent.mkdir(parents=True, exist_ok=True)
+
+    def emit(event, **fields):
+        record = dict(event=event, elapsed_seconds=round(monotonic() - started, 3), **fields)
+        line = json.dumps(record)
+        print(line, flush=True)
+        if diagnostics_path is not None:
+            with diagnostics_path.open('a', encoding='utf-8') as stream:
+                stream.write(line + '\n')
+
+    emit('screening_start', profile=profile, seeds=[int(seed) for seed in seeds],
+         flow_definition=FLOW_DEFINITION)
     rows, observations = [], []
-    for seed in seeds:
-        env = make_env(levels)
+    for seed_index, seed in enumerate(seeds, 1):
+        emit('screen_seed_start', seed=int(seed), seed_index=seed_index, total_seeds=len(seeds))
+        env = make_env(levels, profile)
+        flow_bins = []
+        last_flow_timestamp = None
+        missing_snapshots = stale_snapshots = duplicate_snapshots = 0
         try:
             env.seed(int(seed))
             obs = env.reset()
-            # Read cached oracle values only; do not query/advance it or its RNG.
-            initial = float(env.kernel.oracle.f_log['ABM'][-1]['FundamentalValue'])
             action = np.zeros(levels + 2)
             action[-1] = 1.
-            for _ in range(100):
+            emit('screen_seed_ready', seed=int(seed), sim_time_ns=int(env.gym_agent.current_time))
+            for step in range(100):
                 observations.append(finite_observation(obs))
+                flow = env.gym_agent.parsed_volume_data
+                exchange_ts = flow.get('exchange_ts') if flow else None
+                if exchange_ts is None:
+                    missing_snapshots += 1
+                elif exchange_ts == last_flow_timestamp:
+                    duplicate_snapshots += 1
+                else:
+                    age = int(env.gym_agent.current_time) - int(exchange_ts)
+                    max_age = max(str_to_ns('00:01:00'), env.timestep_duration)
+                    if 0 <= age <= max_age:
+                        buy, sell, excluded = observed_flow_volumes(flow)
+                        if not excluded:
+                            raise RuntimeError(
+                                'screening requires self-excluded aggressive-volume fields; '
+                                'check that the patched exchange and message modules are installed'
+                            )
+                        flow_bins.append([buy, sell])
+                    else:
+                        stale_snapshots += 1
+                    last_flow_timestamp = exchange_ts
                 obs, _, done, _ = env.step(action)
+                if step == 0 or (step + 1) % 10 == 0 or done:
+                    emit('screen_seed_progress', seed=int(seed), step=step + 1,
+                         sim_time_ns=int(env.gym_agent.current_time), sampled_bins=len(flow_bins),
+                         **summarize_flow_bins(flow_bins))
                 if done:
                     break
             else:
                 raise RuntimeError('baseline episode failed to terminate')
-            change = float(env.kernel.oracle.f_log['ABM'][-1]['FundamentalValue']) - initial
-            row = {'seed': int(seed), 'fundamental_change': change,
-                   'label': 'F' if change > 0 else 'A' if change < 0 else 'G'}
+            row = dict(seed=int(seed), flow_bins=flow_bins, sampled_bins=len(flow_bins),
+                       missing_snapshots=missing_snapshots, stale_snapshots=stale_snapshots,
+                       duplicate_snapshots=duplicate_snapshots)
+            row.update(summarize_flow_bins(flow_bins))
             rows.append(row)
-            print(json.dumps(dict(event='training_partition', **row)), flush=True)
+            emit('screen_seed_complete', **row)
+        except Exception as error:
+            emit('screen_seed_error', seed=int(seed), error=str(error))
+            raise
         finally:
             env.close()
+    try:
+        selection = select_fa_pools(rows, tail_fraction, min_persistence)
+    except ValueError as error:
+        emit('screening_error', error=str(error),
+             sampled_bins=sum(row['sampled_bins'] for row in rows),
+             active_bins=sum(row['active_bins'] for row in rows),
+             missing_snapshots=sum(row['missing_snapshots'] for row in rows),
+             stale_snapshots=sum(row['stale_snapshots'] for row in rows))
+        raise
+    for row in rows:
+        emit('training_partition', **row)
+    emit('training_pool_selection', **selection)
     x = np.stack(observations)
     # Fit preprocessing only on training trajectories, shared across experts.
-    return rows, x.mean(0), np.maximum(x.std(0), 1.)
+    return rows, x.mean(0), np.maximum(x.std(0), 1.), selection
+
+
+def classify_training_seeds(
+    seeds, levels=2, profile='xu2025', tail_fraction=0.25, min_persistence=0.60
+):
+    """Compatibility alias; labels now come from observed directional flow."""
+    return screen_training_seeds(seeds, levels, profile, tail_fraction, min_persistence)
 
 
 class LearnedExpert:
@@ -76,7 +176,7 @@ class LearnedExpert:
         return logistic_transform(rng.normal(mu, self.std))
 
 
-def train_stage(model, seeds, episodes, mean, scale, std, learning_rate, sampling_seed, name):
+def train_stage(model, seeds, episodes, mean, scale, std, learning_rate, sampling_seed, name, profile='xu2025'):
     if not seeds or episodes < 1:
         raise ValueError('each training stage needs seeds and positive episodes')
     model.train()
@@ -89,7 +189,9 @@ def train_stage(model, seeds, episodes, mean, scale, std, learning_rate, samplin
     metrics = []
     for episode in range(episodes):
         seed = int(seeds[episode % len(seeds)])
-        env = make_env(model.action_dim - 2)
+        print(json.dumps(dict(event='episode_start', stage=name,
+                              episode=episode + 1, total_episodes=episodes, seed=seed)), flush=True)
+        env = make_env(model.action_dim - 2, profile)
         states, latents, rewards = [], [], []
         try:
             env.seed(seed)
@@ -136,14 +238,16 @@ def train_stage(model, seeds, episodes, mean, scale, std, learning_rate, samplin
     return metrics, delta
 
 
-def evaluate(experts, seeds, router=None, mode='moe'):
+def evaluate(experts, seeds, router=None, mode='moe', profile='xu2025'):
     results = []
     for seed in seeds:
-        env = make_env(experts[0].action_dim - 2)
+        env = make_env(experts[0].action_dim - 2, profile)
         moe = RegimeMoEPolicy(experts, router=router, seed=int(seed))
         signals = ObservableSignals()
         rng = np.random.default_rng(int(seed))
         total = 0.
+        slippage_reward = 0.
+        terminal_penalty = 0.
         try:
             env.seed(int(seed))
             obs = env.reset()
@@ -152,12 +256,26 @@ def evaluate(experts, seeds, router=None, mode='moe'):
                           if mode == 'moe' else experts[1].act(obs, rng))
                 obs, reward, done, info = env.step(action)
                 total += float(reward)
+                slippage_reward += float(info.get('slippage_reward', 0.))
+                terminal_penalty += float(info.get('late_penalty_reward', 0.))
                 if done:
                     break
             else:
                 raise RuntimeError('evaluation episode failed to terminate')
-            results.append(dict(seed=int(seed), mode=mode, reward=total,
-                                executed=info['executed_quantity'], remaining=info['remaining_quantity'], steps=step+1))
+            fills = list(env.gym_agent.episode_executed_orders)
+            fill_quantity = sum(int(order.quantity) for order in fills)
+            fill_pnl = sum(
+                (float(order.fill_price) - float(env.entry_price)) * int(order.quantity)
+                for order in fills
+            )
+            results.append(dict(
+                seed=int(seed), mode=mode, market_profile=profile,
+                reward=total, slippage_reward=slippage_reward,
+                terminal_penalty=terminal_penalty,
+                executed=info['executed_quantity'], remaining=info['remaining_quantity'],
+                fill_count=len(fills), fill_quantity=fill_quantity,
+                realized_fill_pnl=fill_pnl, steps=step+1,
+            ))
         finally:
             env.close()
     return results
@@ -212,11 +330,11 @@ def load_bundle(path):
     return experts, SymbolicRouter(**config), m
 
 
-def fit_router_normalizer(experts, training_seeds):
+def fit_router_normalizer(experts, training_seeds, profile='xu2025'):
     """Eq. (33): fit raw signal statistics on frozen-G TRAIN trajectories only."""
     samples = []
     for seed in training_seeds:
-        env = make_env(experts[1].action_dim - 2)
+        env = make_env(experts[1].action_dim - 2, profile)
         signals = ObservableSignals()
         rng = np.random.default_rng(int(seed))
         try:
@@ -236,18 +354,32 @@ def fit_router_normalizer(experts, training_seeds):
     return SignalNormalizer.from_training(samples)
 
 
-def calibrate_router(experts, training, validation, bo_calls=4, seed=7):
+def _load_router_optimizer():
+    """Fail before market rollouts if Bayesian-optimization imports are missing."""
+    try:
+        from skopt import gp_minimize
+        from skopt.space import Real
+    except ImportError as error:
+        raise RuntimeError(
+            'Router calibration requires scikit-optimize (import name: skopt). '
+            'In this Python environment, run: '
+            'python -m pip install "scikit-optimize==0.10.2". '
+            'Original import error: ' + str(error)
+        ) from error
+    return gp_minimize, Real
+
+
+def calibrate_router(experts, training, validation, bo_calls=4, seed=7, profile='xu2025'):
     if not training or not validation or set(training) & set(validation):
         raise ValueError('nonempty disjoint train/validation seeds required')
     if bo_calls < 2:
         raise ValueError('at least two BO calls required')
-    normalizer = fit_router_normalizer(experts, training)
-    from skopt import gp_minimize
-    from skopt.space import Real
+    gp_minimize, Real = _load_router_optimizer()
+    normalizer = fit_router_normalizer(experts, training, profile)
     trials = []
     def objective(parameters):
         router = SymbolicRouter.from_vector(parameters, normalizer)
-        values = evaluate(experts, validation, router)
+        values = evaluate(experts, validation, router, profile=profile)
         score = float(np.mean([x['reward'] for x in values]))
         trials.append(dict(parameters=[float(x) for x in parameters], mean_reward=score, episodes=values))
         print(json.dumps(dict(event='router_trial', **trials[-1])), flush=True)
@@ -263,37 +395,68 @@ def calibrate_router(experts, training, validation, bo_calls=4, seed=7):
 
 
 
-def run_training(output, seed=7, train_seeds=12, episodes=8, bo_calls=4):
-    if train_seeds < 4 or episodes < 1 or bo_calls < 2 or seed < 0:
-        raise ValueError('need >=4 train seeds, positive episodes, >=2 BO calls, nonnegative seed')
+def run_training(
+    output, seed=7, train_seeds=12, episodes=8, bo_calls=4, profile='xu2025',
+    fa_tail_fraction=0.25, min_directional_persistence=0.60,
+    screen_only=False,
+):
+    if train_seeds < (1 if screen_only else 4) or episodes < 1 or bo_calls < 2 or seed < 0:
+        raise ValueError('need >=4 train seeds (>=1 for --screen-only), positive episodes, >=2 BO calls, nonnegative seed')
+    if not 0 < fa_tail_fraction <= 0.5 or not 0.5 <= min_directional_persistence <= 1.0:
+        raise ValueError('invalid F/A flow-screening thresholds')
+    if not screen_only:
+        _load_router_optimizer()
+        print(json.dumps(dict(event='dependencies_ready', router_optimizer='skopt')), flush=True)
     # Model/sampler seed is independent of the three disjoint market-seed ranges.
     training = list(range(seed, seed+train_seeds))
     validation = list(range(seed+train_seeds, seed+train_seeds+2))
     testing = list(range(seed+train_seeds+2, seed+train_seeds+4))
-    rows, mean, scale = classify_training_seeds(training)
-    fseeds = [r['seed'] for r in rows if r['label'] == 'F']
-    aseeds = [r['seed'] for r in rows if r['label'] == 'A']
+    rows, mean, scale, selection = screen_training_seeds(
+        training,
+        profile=profile,
+        tail_fraction=fa_tail_fraction,
+        min_persistence=min_directional_persistence,
+        diagnostics_path=Path(output) / 'screening.jsonl',
+    )
+    if screen_only:
+        summary = dict(trained=False, market_profile=profile, flow_definition=FLOW_DEFINITION,
+                       training_seeds=training, training_partition=rows,
+                       training_pool_selection=selection)
+        summary_path = Path(output) / 'screening_summary.json'
+        summary_path.write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
+        print(json.dumps(dict(event='screening_saved', output=str(summary_path), trained=False)), flush=True)
+        return summary
+    fseeds = selection['favorable_seeds']
+    aseeds = selection['adverse_seeds']
     if not fseeds or not aseeds:
-        raise RuntimeError('training seed pool lacks one direction; increase --train-seeds')
+        raise RuntimeError(
+            'training seed pool lacks an F or A direction; increase --train-seeds '
+            'or reconsider the flow-screening thresholds'
+        )
     torch.set_num_threads(1)
     torch.manual_seed(seed)
     generalist = LogisticNormalActorCritic(11, 4, hidden_size=64)
-    metrics, dg = train_stage(generalist, training, episodes, mean, scale, .5, 3e-4, seed, 'G')
+    metrics, dg = train_stage(generalist, training, episodes, mean, scale, .5, 3e-4, seed, 'G', profile)
     favorable, adverse = copy.deepcopy(generalist), copy.deepcopy(generalist)
-    fm, df = train_stage(favorable, fseeds, episodes, mean, scale, .5, 3e-4, seed+1, 'F')
-    am, da = train_stage(adverse, aseeds, episodes, mean, scale, .5, 3e-4, seed+2, 'A')
+    fm, df = train_stage(favorable, fseeds, episodes, mean, scale, .5, 3e-4, seed+1, 'F', profile)
+    am, da = train_stage(adverse, aseeds, episodes, mean, scale, .5, 3e-4, seed+2, 'A', profile)
     models = [favorable, generalist, adverse]
     experts = [LearnedExpert(m, mean, scale, .5) for m in models]
-    router, trials = calibrate_router(experts, training, validation, bo_calls, seed)
+    router, trials = calibrate_router(experts, training, validation, bo_calls, seed, profile)
     # Test seeds never select parameters or influence preprocessing.
-    test_results = evaluate(experts, testing, router) + evaluate(experts, testing, router, mode='single')
+    test_results = evaluate(experts, testing, router, profile=profile) + evaluate(experts, testing, router, mode='single', profile=profile)
     metadata = dict(trained=True, status='short training smoke run; not a validated execution strategy',
                     algorithm='Monte Carlo actor-critic, fixed diagonal Gaussian std, gamma=1',
-                    label_rule=LABEL_RULE, seed=seed, training_seeds=training,
+                    label_rule=LABEL_RULE, market_profile=profile, seed=seed, training_seeds=training,
                     validation_seeds=validation, test_seeds=testing, training_partition=rows,
+                    training_pool_selection=selection,
                     episodes_per_stage=episodes, actor_parameter_l1_change={'G': dg, 'F': df, 'A': da},
                     updates=metrics+fm+am, router_trials=trials, test_results=test_results,
-                    market='rmsc04 original defaults', router_label_access=False)
+                    market=('Xu 2025 population on local RMSC-4 behavior' if profile == 'xu2025' else 'rmsc04 original defaults'),
+                    router_label_access=False,
+                    flow_definition=FLOW_DEFINITION,
+                    router_flow_source=FLOW_DEFINITION,
+                    seed_screening_flow_excludes_execution_agent=True)
     save_bundle(output, models, mean, scale, .5, metadata, router)
     print(json.dumps(dict(event='saved', output=str(output), test_results=test_results)), flush=True)
     return metadata

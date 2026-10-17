@@ -70,6 +70,8 @@ def build_config(
     mm_cancel_limit_delay=50,  # 50 nanoseconds
     # 5) Momentum Agents
     num_momentum_agents=12,
+    # 6) Market Makers (kept last to preserve existing positional call sites)
+    num_market_makers=2,
 ):
     """
     create the background configuration for rmsc04
@@ -103,9 +105,11 @@ def build_config(
     # order size model
     ORDER_SIZE_MODEL = OrderSizeModel()  # Order size model
     # market marker derived parameters
+    if isinstance(num_market_makers, bool) or not isinstance(num_market_makers, int) or num_market_makers < 1:
+        raise ValueError("num_market_makers must be a positive integer")
     MM_PARAMS = [
-        (mm_window_size, mm_pov, mm_num_ticks, mm_wake_up_freq, mm_min_order_size),
-        (mm_window_size, mm_pov, mm_num_ticks, mm_wake_up_freq, mm_min_order_size),
+        (mm_window_size, mm_pov, mm_num_ticks, mm_wake_up_freq, mm_min_order_size)
+        for _ in range(num_market_makers)
     ]
     NUM_MM = len(MM_PARAMS)
     # noise derived parameters

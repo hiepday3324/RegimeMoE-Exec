@@ -8,7 +8,7 @@ for name in ('abides-core', 'abides-markets', 'abides-gym'):
     sys.path.insert(0, str(root / name))
 torch = pytest.importorskip('torch')
 from abides_gym.execution.actor_critic import LogisticNormalActorCritic
-from abides_gym.execution.learning import LearnedExpert, load_bundle, save_bundle, finite_observation
+from abides_gym.execution.learning import LearnedExpert, load_bundle, save_bundle, finite_observation, make_env
 from abides_gym.execution.moe import SymbolicRouter, RegimeMoEPolicy, SignalNormalizer
 
 
@@ -54,6 +54,17 @@ def test_actor_gradient_reaches_gaussian_mean():
 def test_bad_observation_rejected():
     with pytest.raises(ValueError):
         finite_observation(np.full(11, np.nan))
+
+
+def test_xu_profile_exposes_78_five_minute_decisions():
+    env = make_env(profile='xu2025')
+    try:
+        assert env.parent_order_size == 1000
+        assert env.timestep_duration == 300_000_000_000
+        assert env.first_interval + env.execution_window == 23_400_000_000_000
+        assert env.custom_metrics_tracker.num_max_steps_per_episode == 78
+    finally:
+        env.close()
 
 
 def test_legacy_checkpoint_router_is_not_silently_reused(tmp_path):

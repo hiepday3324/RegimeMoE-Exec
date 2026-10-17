@@ -18,7 +18,7 @@ from abides_markets.messages.marketdata import (
     L2SubReqMsg,
     TransactedVolSubReqMsg,
 )
-from abides_markets.orders import Order, Side
+from abides_markets.orders import MarketOrder, Order, Side
 
 
 class CoreBackgroundAgent(TradingAgent):
@@ -236,6 +236,10 @@ class CoreBackgroundAgent(TradingAgent):
         exchange_ts = message.exchange_ts
         bid_volume = message.bid_volume
         ask_volume = message.ask_volume
+        bid_volume_excluding_agent = message.bid_volume_excluding_agent
+        ask_volume_excluding_agent = message.ask_volume_excluding_agent
+        bid_market_order_volume_excluding_agent = message.bid_market_order_volume_excluding_agent
+        ask_market_order_volume_excluding_agent = message.ask_market_order_volume_excluding_agent
         total_volume = bid_volume + ask_volume
 
         volume_data = {
@@ -243,6 +247,10 @@ class CoreBackgroundAgent(TradingAgent):
             "exchange_ts": exchange_ts,
             "bid_volume": bid_volume,
             "ask_volume": ask_volume,
+            "bid_volume_excluding_agent": bid_volume_excluding_agent,
+            "ask_volume_excluding_agent": ask_volume_excluding_agent,
+            "bid_market_order_volume_excluding_agent": bid_market_order_volume_excluding_agent,
+            "ask_market_order_volume_excluding_agent": ask_market_order_volume_excluding_agent,
             "total_volume": total_volume,
         }
         return volume_data
@@ -286,6 +294,9 @@ class CoreBackgroundAgent(TradingAgent):
         # episode lists
         self.episode_executed_orders.append(order)
         self.parsed_episode_executed_orders.append((executed_qty, executed_price))
+        if isinstance(order, MarketOrder):
+            self._record_market_order_status(order, executed_qty=executed_qty)
+            return
         # update order status dictionnary
         # test if it was mkt order and first execution received from it
         try:
@@ -321,12 +332,34 @@ class CoreBackgroundAgent(TradingAgent):
 
     def order_cancelled(self, order: Order) -> None:
         super().order_cancelled(order)
+        if isinstance(order, MarketOrder):
+            self._record_market_order_status(order, cancelled_qty=order.quantity)
+            return
         order_id = order.order_id
         quantity = order.quantity
         self.order_status[order_id] = {
             "status": "cancelled",
             "order": order,
             "cancelled_qty": quantity,
+        }
+
+    def _record_market_order_status(
+        self, order: MarketOrder, executed_qty: int = 0, cancelled_qty: int = 0
+    ) -> None:
+        """Keep fill/expiry totals regardless of their message delivery order."""
+        previous = self.order_status.get(order.order_id, {})
+        executed_qty += previous.get("executed_qty", 0)
+        cancelled_qty += previous.get("cancelled_qty", 0)
+        outstanding = self.orders.get(order.order_id)
+        # These shares are awaiting acknowledgements, not resting on the book.
+        active_qty = outstanding.quantity if outstanding is not None else 0
+        status = "pending" if active_qty else ("cancelled" if cancelled_qty else "executed")
+        self.order_status[order.order_id] = {
+            "status": status,
+            "order": order,
+            "active_qty": active_qty,
+            "executed_qty": executed_qty,
+            "cancelled_qty": cancelled_qty,
         }
 
     def new_inter_wakeup_reset(self) -> None:

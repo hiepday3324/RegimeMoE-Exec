@@ -4,6 +4,8 @@ The implementation lives inside the original `abides-gym/abides_gym/execution/`
 package. One execution environment and one action adapter serve single LN and MoE.
 The delivered `checkpoints/rmsc04-draft-formulas` contains actual trained F/G/A networks
 and a validation-calibrated router following RegimeMoE(1).pdf equations (33)–(111).
+That existing checkpoint is still an rmsc04 smoke run; it was not trained with the
+new Xu population profile or the new directional-flow seed screen.
 The former rmsc04-smoke bundle is retained as a legacy source; its product router
 is rejected by the current inference loader rather than silently reinterpreted. This is a short training smoke run, not a
 converged model or evidence that MoE improves execution.
@@ -25,24 +27,37 @@ The original project requirements are retained; this separate requirements file
 records the combination actually tested. Scripts import the local ABIDES packages,
 so an editable install is unnecessary. No Ray dependency is needed for these runs.
 
-## Run the saved models on original rmsc04
+## Run a saved model
 
 ```bash
-python ABIDES/run_execution.py --policy moe --market rmsc04 --checkpoint ABIDES/checkpoints/rmsc04-draft-formulas --seed 22
-python ABIDES/run_execution.py --policy logistic-normal --market rmsc04 --checkpoint ABIDES/checkpoints/rmsc04-draft-formulas --seed 22
+python ABIDES/run_execution.py --policy moe --market auto --checkpoint ABIDES/checkpoints/rmsc04-draft-formulas --seed 22
+python ABIDES/run_execution.py --policy logistic-normal --market auto --checkpoint ABIDES/checkpoints/rmsc04-draft-formulas --seed 22
 ```
 
-Without `--checkpoint`, the runner explicitly uses untrained demo heads.
-Without `--market rmsc04`, it uses static liquidity on the real kernel/exchange,
-which is a fixture rather than a realistic market. Neither is silently substituted
-when a requested backend or checkpoint fails.
+`--market auto` follows the checkpoint manifest (`rmsc04` for older bundles).
+Choose `--market xu2025` explicitly to run the new 300/100/25/1 population profile.
+Without `--checkpoint`, the runner explicitly uses untrained demo heads. The
+`fixture` market is static liquidity on the real kernel/exchange, not a realistic market.
 
 ## Train again
+
+The training command checks the calibration dependency before any screening
+rollouts. If it reports a missing `skopt`, install the package into the same
+active Python environment:
+
+```bash
+python -m pip install "scikit-optimize==0.10.2"
+python -c "from skopt import gp_minimize; from skopt.space import Real; print('skopt imports OK')"
+```
 
 ```bash
 python ABIDES/train_execution.py --output ABIDES/checkpoints/my-run --seed 7 --train-seeds 12 --episodes 8 --bo-calls 4
 ```
 
+Training defaults to `--profile xu2025`; use `--profile rmsc04` for the original
+population and timing. The Xu profile keeps local RMSC agent behaviors and changes
+only the published population counts, session, and execution schedule. It is a
+parameter-matched local profile, not an exact reproduction of the paper's market.
 Choose a new output directory; existing checkpoint manifests are not overwritten.
 `--episodes` applies separately to each G/F/A stage. Defaults are intentionally
 small enough to exercise the complete workflow; larger budgets are needed for
@@ -51,6 +66,21 @@ research conclusions. The algorithm is Monte Carlo actor-critic (not PPO):
 0.5 -> additive logistic transform. The critic has a separate network. Reward is
 unchanged in the environment; returns are divided by 1000 inside the optimiser.
 Preprocessing mean/scale is fitted on training trajectories only, then frozen.
+
+For a one-seed data-flow check before a longer training run:
+
+```bash
+python ABIDES/train_execution.py --profile xu2025 --train-seeds 1 --screen-only --output ABIDES/checkpoints/xu2025-screen-check
+```
+
+`--screen-only` does not train networks or require both specialist pools. It still
+runs the selected market day(s). Check that `screen_seed_complete` reports
+`active_bins > 0` and positive buy/sell total volume. A one-seed check does not
+establish that a larger seed set will contain both F and A specialists.
+Screening prints startup, per-seed, and every-ten-step progress. Each event is
+also appended to `<output>/screening.jsonl`, including seed summaries before pool
+selection can fail. A successful screen-only run writes `screening_summary.json`.
+These files are diagnostics, not resumable checkpoints. Training rescreens seeds.
 
 1. Collect inactive baseline trajectories on training market seeds.
 2. Train G on training seeds, then copy its weights to F and A.
@@ -64,17 +94,16 @@ The run uses train seeds 7–18, validation 19–20 and test 21–22. Test rewar
 not select parameters. Network parameters change in all three stages, and saved
 weights are loaded with `weights_only=True` for inference.
 
-## Explicit ABIDES adaptation of the paper
+## Directional training pools and routing signals
 
-Original rmsc04 has no F/A label. This implementation partitions TRAINING seeds
-by the sign of the cached oracle fundamental change over an inactive baseline
-execution episode: positive -> F, negative -> A, zero -> generalist only.
-It reads existing oracle logs without advancing its RNG. This retrospective
-fundamental-direction proxy is a concrete experimental choice, not a proven label
-of directional buying/selling pressure and not a specification supplied by the mathematical draft.
-The oracle trajectory may depend on the background agents' query times; therefore
-these labels describe the baseline seed partition, not guaranteed regimes in every
-subsequent execution trajectory. Review this choice before paper experiments.
+For the new Xu-profile run, candidate training seeds are screened using an
+inactive-execution rollout. F uses the top 25% of signed buy/sell pressure only
+when pressure is positive and buying dominates at least 60% of traded five-minute
+bins; A uses the symmetric bottom tail and sell persistence. Other seeds remain
+available to G. The thresholds are pilot design choices, stored in the checkpoint,
+and are configurable with `--fa-tail-fraction` and
+`--min-directional-persistence`; the run fails clearly if either specialist pool
+is empty. Oracle fundamentals are not read for labels.
 
 Validation, test and inference never read oracle values or labels. The router uses
 observed depth imbalance, signed transacted buy/sell volume and one-decision
@@ -93,9 +122,27 @@ Missing or stale signals fall back to G. A constant training feature uses scale 
 to avoid division by zero. Without a checkpoint, demo heads use explicitly
 uncalibrated identity signal normalization and are not a fitted research model.
 
-ABIDES transacted volume includes aggressive limit executions as well as market
-orders; it is an observable aggressive-flow proxy, not a pure market-order-only
-measure.
+The router and F/A screener both use **aggressive executed volume**: executed
+`MarketOrder` volume plus executed marketable `LimitOrder` volume, signed by the
+incoming order's buy/sell side. Resting or unfilled quantities are not included.
+The subscribing execution agent's own initiated fills are removed. Trades where
+it is the passive counterparty remain included; this is aggressor self-exclusion.
+
+This corrects the earlier strict-`MarketOrder` filter: local RMSC/Xu background
+agents express their aggressive trades as marketable limit orders, so that filter
+reported zero despite trades occurring. Strict market-order counters remain
+diagnostics. The signal definition does not switch based on whether they are zero.
+New manifests record `flow_definition` and `router_flow_source` as
+`aggressive_executed_volume_excluding_agent`. Report this implementation definition
+explicitly when comparing ABIDES and RLTE; it is not a count restricted to the
+`MarketOrder` class. Previously fitted signal normalization/router parameters
+based on the strict counters must be refitted before comparison.
+
+The Xu profile uses a 30-second initial delay, a 6:29:30 execution window and a
+five-minute interval. Together these produce 78 nominal policy decisions and a
+16:00 deadline. `make_env()` checks this arithmetic; the market-profile tests check
+the configured agent counts. A full ABIDES smoke run is still needed to confirm the
+real event schedule on the target installation.
 
 The original execution observation (11x1), rewards, decision interval and
 termination are inherited. Router features are additional policy-side observables.
@@ -108,6 +155,11 @@ before replacements. Cancellation-only steps advance the original clock. If no
 best bid is observable it waits without changing orders and reports the reason.
 Original terminal penalties do not force liquidation, and integer rounding may
 leave residual shares. These are not exact RLTE environment semantics.
+
+Run `python ABIDES/benchmark_xu2025_baseline.py --checkpoint ABIDES/checkpoints/my-run`
+to evaluate 100 fresh seeds by default. It writes per-trajectory CSV plus a JSON
+mean/std/standard-error summary for ABIDES reward, fills, completion and residual
+inventory. These are not labeled as Xu et al.'s Profit or Execution Cost.
 
 ## Recalibrate existing experts without changing their weights
 
@@ -126,4 +178,10 @@ See DRAFT_FORMULAS.md for the equation/code mapping and current validation.
 python -m pytest -q ABIDES/abides-gym/tests
 cd abides-ln-starter
 python -m pytest -q tests --abides-repo ..
+```
+
+Focused regression checks for the flow-screening fix:
+
+```bash
+python -m unittest discover -s ABIDES/abides-gym/tests -p test_flow_screening_regression.py -v
 ```

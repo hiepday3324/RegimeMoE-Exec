@@ -2,7 +2,7 @@ import sys
 from abc import ABC
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import List, Tuple
+from typing import List, Optional, Tuple
 
 from abides_core import Message, NanosecondTime
 
@@ -301,6 +301,13 @@ class TransactedVolDataMsg(MarketDataMsg):
     # exchange_ts: NanosecondTime
     bid_volume: int
     ask_volume: int
+    # These are the same aggressor-side volumes with the subscribing agent's own
+    # initiated executions removed. Defaults preserve older message constructors.
+    bid_volume_excluding_agent: Optional[int] = None
+    ask_volume_excluding_agent: Optional[int] = None
+    # Strict MarketOrder-only flow, also excluding the subscriber's own orders.
+    bid_market_order_volume_excluding_agent: Optional[int] = None
+    ask_market_order_volume_excluding_agent: Optional[int] = None
 
     # TODO: include lookback period
 

@@ -1,4 +1,4 @@
-from abides_markets.orders import MarketOrder, Side
+from abides_markets.orders import LimitOrder, MarketOrder, Side
 
 from . import setup_book_with_orders, SYMBOL, TIME
 
@@ -125,6 +125,35 @@ def test_get_transacted_volume():
         book.handle_market_order(order)
 
     assert book.get_transacted_volume() == (sum([10, 30, 20, 10]), sum([50, 10, 40]))
+    assert book.get_transacted_volume(exclude_agent_id=1) == (0, 0)
+
+
+def test_get_transacted_volume_can_exclude_only_the_subscriber():
+    book, _, _ = setup_book_with_orders(
+        bids=[(100, [100])],
+        asks=[(101, [100])],
+    )
+    book.handle_market_order(MarketOrder(1, TIME, SYMBOL, 20, Side.BID))
+    book.handle_market_order(MarketOrder(2, TIME, SYMBOL, 30, Side.ASK))
+
+    assert book.get_transacted_volume() == (20, 30)
+    assert book.get_transacted_volume(exclude_agent_id=1) == (0, 30)
+    assert book.get_transacted_volume(exclude_agent_id=2) == (20, 0)
+
+
+def test_market_order_volume_excludes_marketable_limit_executions():
+    book, _, _ = setup_book_with_orders(
+        bids=[(99, [100])],
+        asks=[(101, [100])],
+    )
+    book.handle_market_order(MarketOrder(1, TIME, SYMBOL, 20, Side.BID))
+    book.handle_limit_order(
+        LimitOrder(3, TIME, SYMBOL, 10, Side.BID, 102)
+    )
+
+    assert book.get_transacted_volume() == (30, 0)
+    assert book.get_market_order_volume() == (20, 0)
+    assert book.get_market_order_volume(exclude_agent_id=1) == (0, 0)
 
 
 def test_get_imbalance():

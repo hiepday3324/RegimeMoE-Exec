@@ -71,6 +71,12 @@ class OrderBook:
 
         self.buy_transactions: List[Tuple[NanosecondTime, int]] = []
         self.sell_transactions: List[Tuple[NanosecondTime, int]] = []
+        # Keep aggressor IDs separately so legacy consumers retain the original
+        # (timestamp, volume) records while a subscriber can remove its own flow.
+        self.buy_aggressor_transactions: List[Tuple[NanosecondTime, int, int]] = []
+        self.sell_aggressor_transactions: List[Tuple[NanosecondTime, int, int]] = []
+        self.market_buy_transactions: List[Tuple[NanosecondTime, int, int]] = []
+        self.market_sell_transactions: List[Tuple[NanosecondTime, int, int]] = []
 
     def handle_limit_order(self, order: LimitOrder, quiet: bool = False) -> None:
         """Matches a limit order or adds it to the order book.
@@ -168,6 +174,9 @@ class OrderBook:
     def handle_market_order(self, order: MarketOrder) -> None:
         """Takes a market order and attempts to fill at the current best market price.
 
+        Market orders never rest on the book. Any unfilled remainder is cancelled
+        and acknowledged so the submitting agent can release its commitment.
+
         Arguments:
             order: The market order to process.
         """
@@ -190,6 +199,9 @@ class OrderBook:
         while order.quantity > 0:
             if self.execute_order(order) is None:
                 break
+
+        if order.quantity > 0:
+            self.owner.send_message(order.agent_id, OrderCancelledMsg(order))
 
     def execute_order(self, order: Order) -> Optional[Order]:
         """Finds a single best match for this order, without regard for quantity.
@@ -276,10 +288,24 @@ class OrderBook:
                 self.buy_transactions.append(
                     (self.owner.current_time, matched_order.quantity)
                 )
+                self.buy_aggressor_transactions.append(
+                    (self.owner.current_time, matched_order.quantity, order.agent_id)
+                )
+                if isinstance(order, MarketOrder):
+                    self.market_buy_transactions.append(
+                        (self.owner.current_time, matched_order.quantity, order.agent_id)
+                    )
             else:
                 self.sell_transactions.append(
                     (self.owner.current_time, matched_order.quantity)
                 )
+                self.sell_aggressor_transactions.append(
+                    (self.owner.current_time, matched_order.quantity, order.agent_id)
+                )
+                if isinstance(order, MarketOrder):
+                    self.market_sell_transactions.append(
+                        (self.owner.current_time, matched_order.quantity, order.agent_id)
+                    )
 
             self.history.append(
                 dict(
@@ -750,13 +776,20 @@ class OrderBook:
             for price_level in self.asks[:depth]
         ]
 
-    def get_transacted_volume(self, lookback_period: str = "10min") -> Tuple[int, int]:
+    def get_transacted_volume(
+        self,
+        lookback_period: str = "10min",
+        exclude_agent_id: Optional[int] = None,
+    ) -> Tuple[int, int]:
         """Method retrieves the total transacted volume for a symbol over a lookback
         period finishing at the current simulation time.
 
         Arguments:
             lookback_period: The period in time from the current time to calculate the
                 transacted volume for.
+            exclude_agent_id: If provided, omit trades initiated by this agent. This is
+                used to build a causal market-flow signal that excludes the subscriber's
+                own executions without changing the legacy total-volume result.
         """
 
         window_start = self.owner.current_time - str_to_ns(lookback_period)
@@ -776,7 +809,46 @@ class OrderBook:
 
             sell_transacted_volume += volume
 
+        if exclude_agent_id is not None:
+            buy_transacted_volume -= sum(
+                volume
+                for time, volume, agent_id in reversed(self.buy_aggressor_transactions)
+                if time >= window_start and agent_id == exclude_agent_id
+            )
+            sell_transacted_volume -= sum(
+                volume
+                for time, volume, agent_id in reversed(self.sell_aggressor_transactions)
+                if time >= window_start and agent_id == exclude_agent_id
+            )
+
         return (buy_transacted_volume, sell_transacted_volume)
+
+    def get_market_order_volume(
+        self,
+        lookback_period: str = "10min",
+        exclude_agent_id: Optional[int] = None,
+    ) -> Tuple[int, int]:
+        """Return only executions initiated by MarketOrder messages.
+
+        Marketable limit orders remain part of ``get_transacted_volume`` but are
+        intentionally excluded here so the research flow feature matches the
+        market-order-flow definition used for F/A seed screening.
+        """
+        window_start = self.owner.current_time - str_to_ns(lookback_period)
+
+        def recent_volume(transactions):
+            total = 0
+            for time, volume, agent_id in reversed(transactions):
+                if time < window_start:
+                    break
+                if exclude_agent_id is None or agent_id != exclude_agent_id:
+                    total += volume
+            return total
+
+        return (
+            recent_volume(self.market_buy_transactions),
+            recent_volume(self.market_sell_transactions),
+        )
 
     def get_imbalance(self) -> Tuple[float, Optional[Side]]:
         """Returns a measure of book side total volume imbalance.
