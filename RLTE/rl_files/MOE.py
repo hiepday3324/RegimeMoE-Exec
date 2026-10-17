@@ -258,7 +258,8 @@ class RegimeMoE(nn.Module):
 
 def make_market(market_type: str = "noise", num_lots: int = 20,
                 terminal_time: int = 150, time_delta: int = 15,
-                drop_feature: Optional[str] = "drift", seed: int = 0):
+                drop_feature: Optional[str] = None, seed: int = 0,
+                forced_direction: Optional[str] = None):
     """Tao Market voi dict rieng, khong sua config.py goc.
 
     RLTE giu ObservationAgent o 135/15. Wrapper dong bo thanh T-delta/delta,
@@ -267,6 +268,12 @@ def make_market(market_type: str = "noise", num_lots: int = 20,
     """
     if market_type not in ("noise", "flow", "strategic"):
         raise ValueError("Unknown market type.")
+    if forced_direction is not None:
+        if not isinstance(forced_direction, str) or forced_direction.lower() not in ("buy", "sell"):
+            raise ValueError("forced_direction must be None, buy, or sell.")
+        forced_direction = forced_direction.lower()
+        if market_type != "strategic":
+            raise ValueError("Only strategic markets support forced_direction.")
     if num_lots < 1 or time_delta < 1 or terminal_time < time_delta or terminal_time % time_delta:
         raise ValueError("Positive num_lots and T divisible by delta are required.")
     if drop_feature not in (None, "drift", "volume", "order_info"):
@@ -284,6 +291,7 @@ def make_market(market_type: str = "noise", num_lots: int = 20,
             "market_env": market_type, "execution_agent": "rl_agent",
             "volume": num_lots, "seed": int(seed), "terminal_time": terminal_time,
             "time_delta": time_delta, "drop_feature": drop_feature,
+            "forced_direction": forced_direction,
         })
     finally:
         for name, original in originals.items():
