@@ -1,22 +1,20 @@
-"""RegimeMoE V4 - training and independent router calibration per evaluation mode.
+"""RegimeMoE V4 - expert training, one stochastic router BO, MoE evaluation.
 
 Place this canonical entrypoint in RLTE/, beside rl_files/, simulation/ and config/.
 Use this file for new runs; do not replace the source of an active V2/V3 run.
-V4 does not resume old training checkpoints. Finalized V2/V3 expert/MoE weights
-can be evaluated and their routers recalibrated without retraining F/G/A.
+Only this source and identical settings can resume a run. Refactoring changes
+runner_sha256: use a fresh output directory instead of bypassing resume checks.
+Compatible finalized V2/V3/V4 RegimeMoE checkpoints can be evaluated unchanged.
 
 Windows CMD examples (use the Python executable from your rlte environment):
   python train_regime_moe_full_v4.py --check-pipeline --device cuda --workers 4
-  python train_regime_moe_full_v4.py --device cuda --workers 4 --include-heuristics
+  python train_regime_moe_full_v4.py --device cuda --workers 4
   python train_regime_moe_full_v4.py --evaluate path/to/moe_checkpoint.pt --device cuda --evaluation-mode both
-  python train_regime_moe_full_v4.py --evaluate path/to/new_selected.pt --compare-checkpoint path/to/old_generalist.pt --evaluation-mode both
-  python train_regime_moe_full_v4.py --evaluate path/to/moe_checkpoint.pt --recalibrate-router --include-heuristics
-  python train_regime_moe_full_v4.py --evaluate path/to/moe_checkpoint.pt --baseline-checkpoint ln noise 20 path/to/noise_ln.pt --baseline-checkpoint dr noise 20 path/to/noise_dr.pt
 
 REQUESTED REVIEW CONFIGURATION (default):
   Actor final latent bias = [-1,-1,-1,-1,-1,+1], following the existing repository
-  code/review. It differs from the all-negative bias in RLTE paper v2. The actual
-  choice is saved in metadata. --actor-initialization paper selects all -1.
+  code/review. --actor-initialization paper selects all -1. The actual model
+  initialization choice is saved in metadata.
   Retain whole-batch advantage normalization, separate Adam optimizers and norm
   clipping. This is actor-critic policy gradient, NOT PPO clipping.
 
@@ -27,40 +25,32 @@ SELL. These distribution/budget choices are explicit and are not prescribed by
 RegimeMoE.pdf. G latent variance decreases linearly 1 -> 0.1; F/A hold inherited
 std sqrt(0.1). Training validation is stochastic; test never selects experts.
 
---evaluation-mode both is the default. The stochastic router is fitted using
-stochastic VALIDATION actions; the deterministic router is fitted using h(mu)
-VALIDATION expert actions. Both searches start from the same default router and
-have separate GP/BO histories. Experts and train-only signal statistics remain
-fixed. ALL router calibration finishes BEFORE any test episodes. Each mode has
-its own moe_checkpoint_stochastic.pt / moe_checkpoint_deterministic.pt. No claim
-of global optimality: BO chooses the best observed validation candidate.
+Each lot size has one official MoE checkpoint. After selecting and freezing
+G/F/A, fit the nine router parameters once using stochastic VALIDATION actions
+and GP/Expected Improvement BO. Experts and train-only signal statistics stay
+fixed. Freeze and save moe_checkpoint.pt BEFORE final testing. BO chooses the
+best observed validation candidate; it does not choose actions at each timestep.
 
---evaluate never trains experts. It reuses an existing mode-matched calibrated
-router when metadata proves the match; otherwise it performs that mode's BO on
-validation. --recalibrate-router forces fresh mode-specific validation searches
-(in a new output directory), still never using test data. Bare full-observation
-LN checkpoints without a saved std require their actual --checkpoint-std.
-Evaluation of bare weights records their training provenance as unverified.
+--evaluation-mode stochastic is the default. deterministic and both evaluate
+the SAME final experts, signal normalizer and router on the SAME test seed set.
+Only expert action sampling changes. No model selection or update uses test
+rewards. --evaluate loads a finalized RegimeMoE checkpoint and runs evaluation
+only: no expert training and no BO. Missing/invalid router calibration metadata
+is an error, never an instruction to recalibrate.
 
-Native SL and linear-submit-leave TWAP are optional. The native TWAP posts at
-bid+1 after its first order, so it is labelled twap_native and not asserted to
-match a best-ask TWAP at wider spreads. LN/DR baselines require supplied trained
-checkpoints; missing baselines are never replaced by random networks. Published
-LN scores are external descriptive references. Deterministic mode alone does
-not reproduce the paper's market-specific training protocol.
-
-Full benchmark: 10000 episodes per market/lot/policy/mode. Raw rewards/seeds,
-mean, sample SD(ddof=1), SE, signed/absolute reference differences, paired old/new
-comparisons and CIs, environment profiles and hashes are saved as CSV/JSON.
+Final evaluation: MoE only, 10000 episodes per market/lot/mode. Default lots are
+20 and 60, trained independently; markets are noise, flow and strategic.
+Raw rewards/seeds, episode logs, mean, sample SD(ddof=1), SE, environment
+profiles and checkpoint hashes are saved. No external baselines are evaluated.
 Two actual MoE episodes per case/mode record and verify the PDF router equations.
 
 --check-pipeline is OPTIONAL, runs 2 tiny updates per expert and 8 test episodes
-per case/mode across 20 AND 60 lots, and exercises both router calibrations and
-native SL/TWAP. All outputs are labelled pipeline_check_not_research. It is a
-functional check, not an estimate of model quality or a research benchmark.
+per case/mode across 20 AND 60 lots. It exercises one stochastic BO per lot size
+and both inference modes with that same checkpoint. All outputs are labelled
+pipeline_check_not_research. It is a functional check, not a quality estimate.
 Training/BO/batches support --resume with the SAME V4 source and settings.
 A small check must actually be run in the installed RLTE environment before its
-success can be claimed. No guarantee of positive reward or paper-level results.
+success can be claimed. Positive reward is not guaranteed.
 """
 from __future__ import annotations
 
@@ -81,7 +71,6 @@ from pathlib import Path
 from types import SimpleNamespace
 
 VERSION = 4
-PAPER = 'https://arxiv.org/html/2507.06345v2'
 REGIME_DOCUMENT = dict(name='RegimeMoE (2).pdf',pages=13,
     sha256='22e7eaa0716f3307d9f56d03ae15a3ba3790bd600ef4cc6c5ac8f8ed72c7cf8c',
     signal_statistics='(33), train data only',memberships='(39)-(40)',
@@ -89,9 +78,7 @@ REGIME_DOCUMENT = dict(name='RegimeMoE (2).pdf',pages=13,
     action_mixture='(70), (106)',expert_training='(78)-(83)',
     router_optimization='(84)-(91)',stochastic_test='(92)-(106)',pipeline='(111)')
 MARKETS = ('noise', 'flow', 'strategic')
-POLICIES = ('generalist', 'favorable', 'adverse', 'moe')
-LN = {('noise',20):(.61,1.03), ('flow',20):(.81,.64), ('strategic',20):(1.13,2.08),
-      ('noise',60):(-.72,.90), ('flow',60):(-.25,.67), ('strategic',60):(.23,2.15)}
+POLICIES = ('moe',)
 
 
 def json_write(path, value):
@@ -202,36 +189,6 @@ def load_backend(project_root):
                                   settings.time_delta,settings.drop_feature,seed,
                                   forced_direction=forced_direction)
 
-    def heuristic_episode(settings,market_type,seed,policy):
-        # Use the native benchmark agents; a one-hot RL action would reprice orders
-        # and would NOT implement submit-and-leave correctly.
-        from simulation import market_gym
-        execution_id={'sl':'sl_agent','twap_native':'linear_sl_agent'}[policy]
-        originals={name:getattr(market_gym,name) for name in native.CONFIG_NAMES}
-        env=None
-        try:
-            for name,value in originals.items():setattr(market_gym,name,copy.deepcopy(value))
-            env=market_gym.Market(dict(market_env=market_type,execution_agent=execution_id,
-                    volume=settings.num_lots,seed=int(seed),terminal_time=150,time_delta=15,drop_feature=None))
-            _,info=env.reset()  # Native heuristic environments run through termination in reset().
-            if not info['terminated'] or info['volume']!=0 or not math.isfinite(float(info['reward'])):
-                raise AssertionError('Native heuristic did not finish with a finite reward and zero inventory.')
-            agent=env.agents[execution_id]
-            initial=env.agents['initial_agent']
-            if (agent.initial_volume!=settings.num_lots or initial.initial_bid!=1000 or initial.initial_ask!=1001
-                    or not math.isfinite(float(agent.reference_bid_price))):
-                raise AssertionError('Native heuristic starting inventory/reference bid mismatch.')
-            strategic=env.agents.get('strategic_agent')
-            return dict(market=market_type,seed=int(seed),reward=float(info['reward']),
-                        discounted_return=float(info['reward']),steps=0,remaining_volume=0,
-                        strategic_direction=strategic.direction if strategic is not None else None,
-                        mean_weights=[],mean_action=[],passive_fill_rate=float(info['passive_fill_rate']),
-                        inventory_path=[[float(info['time']),0]],decision_trace=[],policy_rng_batch_seed=None,
-                        native_reference_bid=float(agent.reference_bid_price))
-        finally:
-            if env is not None:env.close()
-            for name,value in originals.items():setattr(market_gym,name,value)
-
     def verify_environment(env,settings,market_type,forced_direction=None):
         execution=env.agents[env.execution_agent_id];initial=env.agents['initial_agent']
         if env.execution_agent_id!='rl_agent' or execution.initial_volume!=settings.num_lots:
@@ -274,8 +231,7 @@ def load_backend(project_root):
     return SimpleNamespace(PROJECT_ROOT=root,EXPERT_NAMES=native.EXPERT_NAMES,
         LogisticNormalExpert=native.LogisticNormalExpert,SignalNormalizer=native.SignalNormalizer,
         RegimeMoE=native.RegimeMoE,extract_router_signals=native.extract_router_signals,
-        environment=environment,verify_environment=verify_environment,runtime_metadata=runtime_metadata,
-        heuristic_episode=heuristic_episode)
+        environment=environment,verify_environment=verify_environment,runtime_metadata=runtime_metadata)
 
 
 def simulator_worker(connection, project_root, lots, backend_module=None):
@@ -324,9 +280,6 @@ def simulator_worker(connection, project_root, lots, backend_module=None):
                     if not np.isfinite(obs).all() or not np.isfinite(signal).all():
                         raise FloatingPointError('Non-finite reset observation/signal.')
                     result.append((slot, np.asarray(obs, dtype=np.float32), signal, pack_info(env, info)))
-            elif command == 'heuristic':
-                for slot,market,seed,policy in payload:
-                    result.append((slot,backend.heuristic_episode(settings,market,seed,policy)))
             elif command == 'step':
                 for slot, action in payload:
                     env = environments[slot]
@@ -518,17 +471,11 @@ def parse_args():
     p.add_argument('--project-root',type=Path,default=Path(__file__).resolve().parent)
     p.add_argument('--output-dir',type=Path)
     p.add_argument('--lots',type=int,nargs='+',choices=[20,60])
-    p.add_argument('--evaluate',type=Path,help='Evaluate finalized checkpoints without expert training. An uncalibrated requested MoE mode is calibrated on validation first.')
-    p.add_argument('--compare-checkpoint',type=Path,help='Optional previous G checkpoint evaluated on the same seeds.')
-    p.add_argument('--checkpoint-std',type=float,help='Explicit std for a bare LN checkpoint without an action_std buffer.')
-    p.add_argument('--evaluation-mode',choices=['stochastic','deterministic','both'],default='both',
-                   help='Separate mode-matched routers are calibrated before any test episodes.')
-    p.add_argument('--recalibrate-router',action='store_true',help='With --evaluate, recalibrate all requested MoE modes on validation, never test.')
+    p.add_argument('--evaluate',type=Path,help='Evaluate a finalized RegimeMoE checkpoint unchanged; never train experts or run BO.')
+    p.add_argument('--evaluation-mode',choices=['stochastic','deterministic','both'],default='stochastic',
+                   help='Expert action inference only; all modes use the same frozen stochastic-validation router.')
     p.add_argument('--actor-initialization',choices=['repository','paper'],default='repository',
                    help='repository: final latent bias +1, as requested in review. paper: all latent biases -1.')
-    p.add_argument('--include-heuristics',action='store_true',help='Also evaluate native SL and native linear-submit-leave TWAP.')
-    p.add_argument('--baseline-checkpoint',nargs=4,action='append',default=[],metavar=('KIND','MARKET','LOTS','PATH'),
-                   help='Optional trained ln/dr baseline for one market and lot size. Repeat for other cases.')
     p.add_argument('--check-pipeline',action='store_true',help='Optional small end-to-end execution check; never a research benchmark.')
     p.add_argument('--device',choices=['cuda','cpu'],default='cuda')
     p.add_argument('--workers',type=int,default=4)
@@ -548,13 +495,8 @@ def parse_args():
     p.add_argument('--seed',type=int,default=0)
     p.add_argument('--resume',action='store_true')
     a=p.parse_args()
-    if a.check_pipeline and (a.evaluate or a.compare_checkpoint or a.baseline_checkpoint):
-        p.error('--check-pipeline cannot be combined with external checkpoint evaluation.')
-    if a.compare_checkpoint and not a.evaluate:
-        p.error('--compare-checkpoint requires --evaluate; it never changes a running training job.')
-    if a.recalibrate_router and not a.evaluate:p.error('--recalibrate-router requires --evaluate.')
-    if a.checkpoint_std is not None and (not math.isfinite(a.checkpoint_std) or a.checkpoint_std<=0):
-        p.error('--checkpoint-std must be positive and finite.')
+    if a.check_pipeline and a.evaluate:
+        p.error('--check-pipeline cannot be combined with --evaluate.')
     a.explicit_lots=a.lots is not None
     a.lots=a.lots or [20,60]
     a.num_envs,a.trajectories_per_env,a.test_episodes=128,10,10000
@@ -564,17 +506,10 @@ def parse_args():
         a.validation_episodes=a.specialization_episodes=4
         a.validate_every=1;a.bo_trials=3;a.bo_initial_points=2;a.bo_candidates=16
         a.bo_validation_episodes=6;a.test_batch=8
-        a.evaluation_mode='both';a.include_heuristics=True
+        a.evaluation_mode='both'
     if a.output_dir is None:
         a.output_dir=Path('regime_full_runs')/('pipeline_check_v4' if a.check_pipeline else
                         'evaluation_v4' if a.evaluate else 'regime_review_v4')
-    seen=set()
-    for kind,market,lots,path in a.baseline_checkpoint:
-        if kind not in ('ln','dr') or market not in MARKETS or lots not in ('20','60'):
-            p.error('Baseline specification must be: ln|dr noise|flow|strategic 20|60 PATH')
-        identity=(kind,market,int(lots))
-        if identity in seen:p.error('Duplicate baseline checkpoint for the same case.')
-        seen.add(identity)
     if len(a.lots)!=len(set(a.lots)):
         p.error('Duplicate lot sizes.')
     if min(a.generalist_updates,a.specialist_updates)<2:
@@ -592,63 +527,70 @@ def parse_args():
     return a
 
 
-def load_evaluation_checkpoint(path,base,torch,device,missing_std=None,expected_kind='ln'):
-    """Load finalized tensor-only checkpoints, with no optimizer/model updates.
+def load_evaluation_checkpoint(path,base,torch,device,allow_pipeline_check=False):
+    """Load a finalized native RegimeMoE; never train or calibrate a router.
 
-    Bare state_dict files do not prove their training market, horizon or seed split.
-    Their provenance is explicitly marked unverified. Full-observation inputs only.
-    Training-resume pickles containing NumPy objects are deliberately not loaded.
+    V2/V3/V4 payloads retain the native RegimeMoE.save/load format. Calibration
+    provenance must identify a frozen stochastic-validation router. State and
+    environment checks also apply to resumed finalized checkpoints.
     """
     path=Path(path).resolve()
+    checkpoint_sha=file_hash(path)
     try:
         payload=torch.load(str(path),map_location='cpu',weights_only=True)
     except Exception as exc:
-        raise ValueError('Cannot safely load checkpoint. Use finalized moe_checkpoint.pt, selected.pt or generalist.pt: '+str(path)) from exc
-    if not isinstance(payload,dict):raise ValueError('Checkpoint must contain a state_dict or native MoE payload.')
-    if 'model_state_dict' in payload and 'architecture' in payload:
-        if expected_kind!='ln':raise ValueError('Expected a Dirichlet checkpoint, received MoE.')
-        model,metadata=base.RegimeMoE.load(path,device)
-        inputs=int(payload['architecture']['observation_dim'])
-        kind='moe'
-    else:
-        state=payload
-        for key in ('expert','model_state_dict','state_dict'):
-            if key in payload and isinstance(payload[key],dict):state=payload[key];break
-        if 'actor_mean.0.weight' not in state:raise ValueError('Unsupported checkpoint architecture.')
-        inputs=int(state['actor_mean.0.weight'].shape[1])
-        outputs=int(state['actor_mean.4.weight'].shape[0])
-        metadata=dict(payload.get('config',{})) if isinstance(payload.get('config'),dict) else {}
-        metadata.update(provenance='bare_or_expert_weights; training protocol not independently verified')
-        if expected_kind=='dr':
-            if outputs!=7:raise ValueError('Dirichlet actor must have 7 concentration outputs.')
-            from rl_files.actor_critic import DirichletAgent
-            spaces=SimpleNamespace(single_observation_space=SimpleNamespace(shape=(inputs,)),
-                                   single_action_space=SimpleNamespace(shape=(7,)))
-            expert=DirichletAgent(spaces).to(device)
-            expert.load_state_dict(state,strict=True)
-        else:
-            if outputs!=6:raise ValueError('Logistic-Normal actor must have 6 latent outputs.')
-            expert=base.LogisticNormalExpert(inputs,7).to(device)
-            state=dict(state)
-            if 'action_std' not in state:
-                if missing_std is None:raise ValueError('LN checkpoint has no saved std. Supply its actual --checkpoint-std for stochastic evaluation.')
-                state['action_std']=torch.full((6,),float(missing_std))
-                metadata['action_std_source']='explicit --checkpoint-std'
-            expert.load_state_dict(state,strict=True)
-        class ExpertOnly(torch.nn.Module):
-            def __init__(self,expert):
-                super().__init__();self.experts=torch.nn.ModuleDict({'generalist':expert})
-        model=ExpertOnly(expert);kind=expected_kind
+        raise ValueError('Cannot safely load final RegimeMoE checkpoint: '+str(path)) from exc
+    if not isinstance(payload,dict) or not isinstance(payload.get('model_state_dict'),dict):
+        raise ValueError('Expected final moe_checkpoint.pt saved by RegimeMoE.save(); expert-only weights are unsupported.')
+    architecture=payload.get('architecture')
+    if not isinstance(architecture,dict):raise ValueError('Missing RegimeMoE checkpoint architecture.')
+    inputs=architecture.get('observation_dim')
+    if inputs not in (67,147) or architecture.get('action_dim')!=7 or architecture.get('hidden_dim')!=128:
+        raise ValueError('Expected full-observation 20/60-lot experts with 7 actions and 2x128 hidden layers.')
     lots=(inputs-27)//2
-    if inputs not in (67,147) or inputs!=27+2*lots:
-        raise ValueError('Checkpoint is not a full-observation 20/60-lot model; input dimension='+str(inputs))
-    if metadata.get('num_lots',lots)!=lots:raise ValueError('Checkpoint inventory metadata conflicts with network dimensions.')
-    if metadata.get('smoke_test') or metadata.get('trainer_config',{}).get('run_kind')=='pipeline_check_not_research':
+    metadata=payload.get('training_config')
+    if not isinstance(metadata,dict):raise ValueError('Missing final RegimeMoE training metadata.')
+    if metadata.get('num_lots')!=lots:raise ValueError('Checkpoint inventory metadata conflicts with network dimensions.')
+    trainer_config=metadata.get('trainer_config',{})
+    if not isinstance(trainer_config,dict):raise ValueError('Invalid checkpoint trainer configuration.')
+    pipeline_check=(bool(metadata.get('smoke_test')) or
+                    trainer_config.get('run_kind')=='pipeline_check_not_research' or
+                    metadata.get('run_kind')=='pipeline_check_not_research')
+    if pipeline_check and not allow_pipeline_check:
         raise ValueError('A pipeline-check checkpoint cannot be used as a research evaluation checkpoint.')
     for key,value in [('terminal_time',150),('time_delta',15),('drop_feature',None),('gamma',1.)]:
-        if key in metadata and metadata[key]!=value:raise ValueError('Checkpoint environment mismatch: '+key)
+        if key not in metadata or metadata[key]!=value:raise ValueError('Checkpoint environment mismatch or missing field: '+key)
+    objective=metadata.get('router_best_validation_objective')
+    counts=[metadata.get('router_trials'),metadata.get('router_validation_episodes')]
+    calibration_mode=metadata.get('router_calibration_mode',metadata.get('evaluation_mode'))
+    if (calibration_mode!='stochastic' or metadata.get('deterministic_calibration',False) is not False
+            or metadata.get('experts_frozen') is not True or metadata.get('router_frozen_for_test') is not True
+            or not isinstance(objective,(int,float)) or isinstance(objective,bool) or not math.isfinite(objective)
+            or any(not isinstance(n,int) or isinstance(n,bool) or n<1 for n in counts)):
+        raise ValueError('Checkpoint lacks valid finalized stochastic-validation BO metadata. '
+                         '--evaluate never trains experts or runs BO; supply the final moe_checkpoint.pt.')
+    try:
+        model,loaded_metadata=base.RegimeMoE.load(path,device)
+    except Exception as exc:
+        raise ValueError('Incompatible RegimeMoE format, architecture or state: '+str(path)) from exc
+    if file_hash(path)!=checkpoint_sha or loaded_metadata!=metadata:
+        raise RuntimeError('Checkpoint changed while loading.')
+    if any(not torch.isfinite(value).all() for value in model.state_dict().values()):
+        raise ValueError('Checkpoint contains non-finite model tensors.')
+    if (model.normalizer.count.item()<2 or (model.normalizer.std<=0).any()
+            or (model.normalizer.signs.abs()!=1).any()):
+        raise ValueError('Checkpoint has invalid training-only signal normalization.')
+    if any((expert.action_std<=0).any() for expert in model.experts.values()):
+        raise ValueError('Checkpoint has invalid expert action standard deviation.')
+    parameters=model.router.parameter_vector()
+    if len(parameters)!=9 or not all(math.isfinite(float(v)) for v in parameters) or any(v<=0 for v in parameters[3:]):
+        raise ValueError('Checkpoint has invalid router beta/theta/tau parameters.')
+    for key,module in [('frozen_experts_sha256',model.experts),('frozen_normalizer_sha256',model.normalizer),
+                       ('frozen_router_sha256',model.router)]:
+        if key in metadata and metadata[key]!=state_fingerprint(module):
+            raise ValueError('Checkpoint frozen-state fingerprint mismatch: '+key)
     model.to(device).eval().requires_grad_(False)
-    return model,dict(metadata,num_lots=lots,checkpoint_kind=kind,checkpoint_path=str(path),checkpoint_sha256=file_hash(path)),kind
+    return model,dict(metadata,num_lots=lots,checkpoint_kind='moe',checkpoint_path=str(path),checkpoint_sha256=checkpoint_sha)
 
 
 def main():
@@ -669,18 +611,10 @@ def main():
         raise SystemExit('CUDA unavailable: Torch='+str(torch.__version__)+'. Install CUDA-enabled Torch after freeing disk space; or explicitly use --device cpu.')
     torch.set_num_threads(1)
     if args.evaluate:
-        _,info,_=load_evaluation_checkpoint(args.evaluate,base,torch,args.device,args.checkpoint_std)
+        _,info=load_evaluation_checkpoint(args.evaluate,base,torch,args.device)
         if args.explicit_lots and args.lots!=[info['num_lots']]:
             raise SystemExit('--evaluate accepts only its checkpoint inventory. Use a separate run for the other inventory.')
         args.lots=[info['num_lots']]
-    # Fail early for missing/incompatible comparison checkpoints, before hours of training.
-    if args.compare_checkpoint:
-        _,info,_=load_evaluation_checkpoint(args.compare_checkpoint,base,torch,args.device,args.checkpoint_std)
-        if info['num_lots']!=args.lots[0]:raise SystemExit('Comparison checkpoint inventory differs from --evaluate.')
-    for kind,market,lot_text,path in args.baseline_checkpoint:
-        _,info,_=load_evaluation_checkpoint(Path(path),base,torch,args.device,args.checkpoint_std,kind)
-        if info['num_lots']!=int(lot_text) or int(lot_text) not in args.lots:
-            raise SystemExit('Baseline inventory is inconsistent or outside the requested run.')
     runtime=base.runtime_metadata()
     runner_hash=file_hash(Path(__file__))
     config=dict(version=VERSION,runner_sha256=runner_hash,lots=args.lots,device=args.device,
@@ -695,17 +629,13 @@ def main():
                 test_episodes=args.test_episodes,test_batch=args.test_batch,seed=args.seed,
                 run_kind='pipeline_check_not_research' if args.check_pipeline else 'evaluation_only' if args.evaluate else 'full_training',
                 benchmark_modes=['stochastic','deterministic'] if args.evaluation_mode=='both' else [args.evaluation_mode],
-                include_heuristics=args.include_heuristics,
-                external_checkpoints={str(p.resolve()):file_hash(p) for p in
-                    ([args.evaluate] if args.evaluate else [])+([args.compare_checkpoint] if args.compare_checkpoint else [])+
-                    [Path(record[3]) for record in args.baseline_checkpoint]},
-                baseline_specifications=args.baseline_checkpoint,checkpoint_std=args.checkpoint_std,
+                evaluation_checkpoint=({str(args.evaluate.resolve()):file_hash(args.evaluate)} if args.evaluate else {}),
                 actor_initialization='from_checkpoint_unchanged' if args.evaluate else args.actor_initialization,
-                recalibrate_router=args.recalibrate_router,
                 initialization_note=('evaluation only: expert weights and their original initialization are not changed' if args.evaluate else
-                    'repository bias [-1,...,-1,+1] per review; differs from paper v2 all-negative bias' if args.actor_initialization=='repository'
-                    else 'paper v2 all-negative latent bias'),
-                router_calibration='separate validation Bayesian optimization per requested evaluation mode',
+                    'repository latent bias [-1,...,-1,+1]' if args.actor_initialization=='repository'
+                    else 'paper initialization: all-negative latent bias'),
+                router_calibration='reuse finalized stochastic-validation router; no BO' if args.evaluate else
+                                   'one stochastic validation Bayesian optimization per lot size before final testing',
                 source_sha256=runtime['source_sha256'],torch_version=str(torch.__version__),software_versions=runtime['versions'],
                 advantage_normalization='whole_batch',evaluation_mode='stochastic',
                 regime_document=REGIME_DOCUMENT,imports_old_trainer=False,
@@ -713,7 +643,6 @@ def main():
                 evaluation_batch_size=128,
                 generalist_variance='linear_1_to_0.1_per_update',specialist_variance='fixed_0.1_no_restart',
                 actor_critic_optimizers='independent_Adam',critic_loss='mean_squared_error',
-                paper_reference=PAPER,paper_reference_comparison='external_deterministic_LN_reference; stochastic_test_and_mixed_G_distribution_differ',
                 implementation_choices=['G mixed markets','whole-batch advantage normalization','separate gradient norm clipping',
                                         'validation-best expert selection','F/A training budgets and learning rate','validation/router budgets',
                                         'favorable=strategic BUY and adverse=strategic SELL for a selling execution agent',
@@ -752,7 +681,7 @@ def main():
     try:
         if not args.resume:
             json_write(output/'run_config.json',dict(config=config,runtime=runtime))
-        print('[run] RegimeMoE v4; expert validation=stochastic; routers calibrated per mode; benchmark=',args.evaluation_mode,'; actor init=',config['actor_initialization'],'; kind=',config['run_kind'],'; device=',args.device,
+        print('[run] RegimeMoE v4; one frozen stochastic-validation router per lot size; MoE evaluation=',args.evaluation_mode,'; actor init=',config['actor_initialization'],'; kind=',config['run_kind'],'; device=',args.device,
               '; GPU=',torch.cuda.get_device_name(0) if args.device=='cuda' else 'CPU',flush=True)
         print('[budget]',args.num_envs,'environments x',args.trajectories_per_env,'trajectories =',
               config['batch_trajectories'],'/update; G=',args.generalist_updates,
@@ -781,17 +710,11 @@ def execute(args,base,torch,np,config,output,runtime):
         state=rng()
         try:yield
         finally:restore(state)
-    def expert_infer(expert,deterministic=False,kind='ln'):
-        if kind=='dr':
-            def infer(states,signals):
-                alpha=torch.nn.functional.softplus(expert.actor_mean(states))
-                action=alpha/alpha.sum(-1,keepdim=True) if deterministic else torch.distributions.Dirichlet(alpha).sample()
-                return action,None
-            return infer
+    def expert_infer(expert,deterministic=False):
         return lambda states,signals:(expert.sample(states,deterministic)[0],None)
-    def model_infer(model,mode,trace_seeds=(),deterministic=False,kind='ln'):
+    def model_infer(model,mode,trace_seeds=(),deterministic=False):
         if mode in model.experts:
-            return expert_infer(model.experts[mode],deterministic,kind)
+            return expert_infer(model.experts[mode],deterministic)
         def infer(states,signals):
             actions,detail=model(states,signals,deterministic)
             if infer.trace_seeds:
@@ -1016,7 +939,7 @@ def execute(args,base,torch,np,config,output,runtime):
                    episodes_per_market=market_episodes,selected_update=best_update,best_validation_mean=best_score,
                    selection_includes_untrained_or_inherited_control=True,
                    selected_sha256=file_hash(selected_path),training_complete=True,
-                   budget_note='G budget follows LN reference; F/A budget and learning rate are explicit implementation choices.')
+                   budget_note='G/F/A budgets and learning rates are explicit RegimeMoE implementation choices.')
         json_write(done_path,stats)
         print(f'[stage complete] lots={lots} {stage}; selected update={best_update}; mean={best_score:.6f}',flush=True)
         return expert,stats,normalizer_state
@@ -1035,15 +958,15 @@ def execute(args,base,torch,np,config,output,runtime):
         report['interpretation']='Specialists must be assessed in their target directions. Mixed Strategic scores alone do not establish failed specialization.'
         json_write(target,report)
 
-    def optimize_router(pool,model,directory,evaluation_mode='stochastic'):
+    def optimize_router(pool,model,directory):
         from scipy.stats import norm as gaussian
         from sklearn.gaussian_process import GaussianProcessRegressor
         from sklearn.gaussian_process.kernels import ConstantKernel,Matern,WhiteKernel
         frozen={k:v.detach().cpu().clone() for k,v in model.experts.state_dict().items()}
         normalizer_before={k:v.detach().cpu().clone() for k,v in model.normalizer.state_dict().items()}
-        if evaluation_mode not in ('stochastic','deterministic'):raise ValueError('Unknown router calibration mode.')
+        evaluation_mode='stochastic'
         directory.mkdir(parents=True,exist_ok=True)
-        search_path=directory/f'router_search_{evaluation_mode}.json'
+        search_path=directory/'router_search.json'
         identity=dict(evaluation_mode=evaluation_mode,experts=state_fingerprint(model.experts),
                       normalizer=state_fingerprint(model.normalizer),seed=args.seed,
                       validation_seed_start=args.seed+1000000,validation_episodes=args.bo_validation_episodes,
@@ -1054,8 +977,7 @@ def execute(args,base,torch,np,config,output,runtime):
             if previous_search.get('identity')!=identity:raise RuntimeError('Router search mode/experts/normalizer/settings differ.')
             records=previous_search['trials']
         lower=np.array([-2.]*3+[.05]*6);upper=np.array([2.]*9)
-        # Identical default starting point in both searches; neither inherits the
-        # other mode's optimized router. Expert tensors are never reinitialized.
+        # Start from the default router. Expert tensors are never reinitialized.
         default=type(model.router)().parameter_vector().copy()
         bo_rng=np.random.default_rng(args.seed+700000)
         jobs=[(MARKETS[i%3],args.seed+1000000+i,None) for i in range(args.bo_validation_episodes)]
@@ -1082,7 +1004,7 @@ def execute(args,base,torch,np,config,output,runtime):
                     raise RuntimeError('Router candidate replay changed; check software/source before resuming.')
                 continue
             model.router.set_parameters(parameters)
-            result=summary(evaluate(pool,model_infer(model,'moe',deterministic=evaluation_mode=='deterministic'),jobs))
+            result=summary(evaluate(pool,model_infer(model,'moe',deterministic=False),jobs))
             records.append(dict(trial=trial,source=origin,parameters=parameters.tolist(),validation_objective=result['mean_reward'],
                                 validation_std=result['std_reward'],episodes=result['episodes'],evaluation_mode=evaluation_mode))
             json_write(search_path,dict(identity=identity,trials=records))
@@ -1099,55 +1021,7 @@ def execute(args,base,torch,np,config,output,runtime):
         json_write(search_path,result)
         return result
 
-    def prepare_mode_models(pool,model,metadata,parent_path,directory,kind):
-        """Finish ALL validation-only calibration before starting any test case."""
-        if kind!='moe':return {mode:(model,metadata,parent_path,kind) for mode in config['benchmark_modes']}
-        parent_sha=file_hash(parent_path)
-        expert_sha=state_fingerprint(model.experts);normalizer_sha=state_fingerprint(model.normalizer)
-        result={}
-        for mode in config['benchmark_modes']:
-            path=directory/f'moe_checkpoint_{mode}.pt'
-            if path.resolve()==Path(parent_path).resolve():
-                raise ValueError('Evaluation output must not overwrite the supplied checkpoint. Choose another --output-dir.')
-            if path.is_file():
-                candidate,info=base.RegimeMoE.load(path,device)
-                if (info.get('parent_checkpoint_sha256')!=parent_sha or info.get('calibration_run_config')!=config
-                        or info.get('router_calibration_mode')!=mode):
-                    raise RuntimeError('Cached mode-specific checkpoint belongs to a different calibration run.')
-                if state_fingerprint(candidate.experts)!=expert_sha or state_fingerprint(candidate.normalizer)!=normalizer_sha:
-                    raise RuntimeError('Mode-specific checkpoint changed frozen experts or normalization.')
-                print(f'[router {mode}] reuse saved mode-specific checkpoint',flush=True)
-            else:
-                candidate=copy.deepcopy(model).eval().requires_grad_(False)
-                known_mode=metadata.get('router_calibration_mode',metadata.get('evaluation_mode'))
-                already_calibrated=(known_mode==mode and metadata.get('router_frozen_for_test',False)
-                                    and 'router_best_validation_objective' in metadata)
-                if already_calibrated and not args.recalibrate_router:
-                    objective=metadata['router_best_validation_objective']
-                    origin='reuse_existing_validation_calibration'
-                    print(f'[router {mode}] reuse existing validation-calibrated router',flush=True)
-                else:
-                    report=optimize_router(pool,candidate,directory/'router_calibration',mode)
-                    objective=report['best_validation_objective'];origin='separate_mode_validation_BO'
-                if state_fingerprint(candidate.experts)!=expert_sha or state_fingerprint(candidate.normalizer)!=normalizer_sha:
-                    raise AssertionError('Mode calibration changed frozen experts or training statistics.')
-                info=dict(copy.deepcopy(metadata),evaluation_mode=mode,router_calibration_mode=mode,
-                          deterministic_calibration=mode=='deterministic',router_frozen_for_test=True,
-                          router_best_validation_objective=objective,router_calibration_origin=origin,
-                          parent_checkpoint_sha256=parent_sha,frozen_experts_sha256=expert_sha,
-                          frozen_normalizer_sha256=normalizer_sha,calibration_run_config=config)
-                model_save(candidate,path,info)
-                json_write(directory/f'router_calibration_{mode}.json',dict(evaluation_mode=mode,
-                    checkpoint=str(path),checkpoint_sha256=file_hash(path),parent_checkpoint_sha256=parent_sha,
-                    origin=origin,validation_objective=objective,experts_unchanged=True,
-                    normalizer_unchanged=True,validation_seed_start=args.seed+1000000,
-                    validation_seed_end=args.seed+1000000+args.bo_validation_episodes-1,
-                    test_used_for_calibration=False))
-            candidate.eval().requires_grad_(False)
-            result[mode]=(candidate,info,path,'moe')
-        return result
-
-    all_summaries=[];all_comparisons=[];all_profiles=[]
+    all_summaries=[];all_profiles=[]
     for lots in args.lots:
         directory=output/f'lots_{lots}';directory.mkdir(exist_ok=True)
         torch.manual_seed(args.seed);np.random.seed(args.seed);random.seed(args.seed)
@@ -1155,16 +1029,17 @@ def execute(args,base,torch,np,config,output,runtime):
         pool=CpuMarketPool(root=base.PROJECT_ROOT,lots=lots,workers=min(args.workers,args.num_envs))
         try:
             checkpoint_path=directory/'moe_checkpoint.pt'
-            model_config=None
-            main_kind='moe'
             if args.evaluate:
                 checkpoint_path=args.evaluate.resolve()
-                model,model_config,main_kind=load_evaluation_checkpoint(checkpoint_path,base,torch,device,args.checkpoint_std)
+                model,model_config=load_evaluation_checkpoint(checkpoint_path,base,torch,device)
                 if model_config['num_lots']!=lots:raise ValueError('Evaluation checkpoint lot size differs.')
+                if config['evaluation_checkpoint'].get(str(checkpoint_path))!=model_config['checkpoint_sha256']:
+                    raise RuntimeError('Evaluation checkpoint changed after run configuration was recorded.')
                 json_write(directory/'evaluation_checkpoint.json',model_config)
             elif checkpoint_path.is_file():
-                model,model_config=base.RegimeMoE.load(checkpoint_path,device)
-                if model_config.get('num_lots') != lots or model_config.get('trainer_config') != config:
+                model,model_config=load_evaluation_checkpoint(checkpoint_path,base,torch,device,
+                                                            allow_pipeline_check=args.check_pipeline)
+                if model_config.get('num_lots')!=lots or model_config.get('trainer_config')!=config:
                     raise RuntimeError('Frozen checkpoint does not match this lot size/run configuration.')
                 json_write(directory/'training_config.json',model_config)
                 print('[resume] frozen checkpoint',lots,flush=True)
@@ -1178,7 +1053,7 @@ def execute(args,base,torch,np,config,output,runtime):
                 normalizer=base.SignalNormalizer().to(device);normalizer.load_state_dict(normalizer_state,strict=True)
                 model=base.RegimeMoE(dict(favorable=favorable,generalist=generalist,adverse=adverse),normalizer).to(device)
                 model.freeze_experts()
-                model_config=dict(protocol='regime_review_v4',num_lots=lots,terminal_time=150,time_delta=15,
+                model_config=dict(protocol='regime_moe_v4',num_lots=lots,terminal_time=150,time_delta=15,
                                   drop_feature=None,gamma=1.,seed=args.seed,market_types=list(MARKETS),
                                   specialization='full_episode_strategic_direction',direction_adapter='native_constructor_parameter',
                                   deterministic_calibration=False,evaluation_mode='stochastic',smoke_test=args.check_pipeline,
@@ -1194,36 +1069,22 @@ def execute(args,base,torch,np,config,output,runtime):
                 bo=optimize_router(pool,model,directory)
                 model_config.update(router_best_validation_objective=bo['best_validation_objective'],router_trials=args.bo_trials,
                                     router_validation_episodes=args.bo_validation_episodes,experts_frozen=True,router_frozen_for_test=True,
-                                    router_calibration_mode='stochastic')
+                                    router_calibration_mode='stochastic',router_best_parameters=model.router.parameter_vector().tolist(),
+                                    frozen_experts_sha256=state_fingerprint(model.experts),
+                                    frozen_normalizer_sha256=state_fingerprint(model.normalizer),
+                                    frozen_router_sha256=state_fingerprint(model.router))
                 source_unchanged()
                 model_save(model,checkpoint_path,model_config)
                 json_write(directory/'training_config.json',model_config)
-            # Mode-specific validation BO happens before the first test episode.
-            mode_models=prepare_mode_models(pool,model,model_config,checkpoint_path,directory,main_kind)
-            # Test never updates models, selects checkpoints, or calibrates a router.
+            # One saved final checkpoint is shared by every requested inference mode.
+            # In particular, --evaluate reaches no training or BO branch.
             model.eval().requires_grad_(False)
             if any(p.requires_grad for p in model.parameters()):raise AssertionError('Unfrozen test parameter.')
-            policies=list(POLICIES) if main_kind=='moe' else ['generalist']
-            owners={policy:(model,model_config,checkpoint_path,main_kind) for policy in policies}
-            if args.compare_checkpoint:
-                previous,previous_info,previous_kind=load_evaluation_checkpoint(args.compare_checkpoint,base,torch,device,args.checkpoint_std)
-                if previous_info['num_lots']!=lots:raise ValueError('Previous checkpoint uses a different inventory size.')
-                owners['previous_generalist']=(previous,previous_info,args.compare_checkpoint.resolve(),previous_kind)
-                policies.append('previous_generalist')
-            baseline_models={}
-            for kind,market,lot_text,path in args.baseline_checkpoint:
-                if int(lot_text)!=lots:continue
-                baseline,baseline_info,baseline_kind=load_evaluation_checkpoint(Path(path),base,torch,device,args.checkpoint_std,kind)
-                if baseline_info['num_lots']!=lots:raise ValueError('Baseline checkpoint inventory mismatch.')
-                baseline_info['market_scope']=market
-                baseline_info['market_scope_source']='user supplied; verify original training configuration'
-                baseline_models[(market,'baseline_'+kind)]=(baseline,baseline_info,Path(path).resolve(),baseline_kind)
-            unique={id(value[0]):value for value in list(owners.values())+list(baseline_models.values())+list(mode_models.values())}
-            frozen={identity:{key:value.detach().cpu().clone() for key,value in item[0].state_dict().items()}
-                    for identity,item in unique.items()}
-            checkpoint_hashes={str(item[2]):file_hash(item[2]) for item in unique.values()}
-            benchmark_dir=directory/'benchmark';benchmark_dir.mkdir(exist_ok=True)
+            frozen={key:value.detach().cpu().clone() for key,value in model.state_dict().items()}
             checkpoint_sha=file_hash(checkpoint_path)
+            frozen_fingerprints=dict(experts=state_fingerprint(model.experts),
+                                     normalizer=state_fingerprint(model.normalizer),router=state_fingerprint(model.router))
+            benchmark_dir=directory/'benchmark';benchmark_dir.mkdir(exist_ok=True)
             modes=config['benchmark_modes']
             profiles=[]
             for market_index,market in enumerate(MARKETS):
@@ -1235,61 +1096,35 @@ def execute(args,base,torch,np,config,output,runtime):
                     seed_start=seed_start,seed_end=seed_start+args.test_episodes-1))
             json_write(directory/'environment_profiles.json',profiles)
             all_profiles.extend(profiles);json_write(output/'environment_profiles.json',all_profiles)
-            json_write(directory/'baseline_availability.json',[
-                dict(market=market,sl='enabled' if args.include_heuristics else 'not_requested',
-                     twap_native='enabled' if args.include_heuristics else 'not_requested',
-                     ln='checkpoint_provided' if (market,'baseline_ln') in baseline_models else 'no_trained_checkpoint',
-                     dr='checkpoint_provided' if (market,'baseline_dr') in baseline_models else 'no_trained_checkpoint')
-                for market in MARKETS])
-            json_write(benchmark_dir/'benchmark_metadata.json',dict(checkpoint_sha256=checkpoint_sha,
-                checkpoint_training_config=model_config,run_kind=config['run_kind'],evaluation_modes=modes,
+            json_write(benchmark_dir/'benchmark_metadata.json',dict(checkpoint=str(checkpoint_path),checkpoint_sha256=checkpoint_sha,
+                checkpoint_training_config=model_config,run_kind=config['run_kind'],evaluation_modes=modes,policies=list(POLICIES),
                 episodes_per_case_per_policy=args.test_episodes,standard_deviation_ddof=1,
                 policy_rng='fixed batches up to 128; exact results depend on batch configuration',
-                heuristic_notes='Native SL; native linear-submit-leave TWAP uses bid+1 after its initial order. This may differ from best-ask TWAP when spread exceeds one tick.',
-                deterministic_moe='Mix h(mu) expert actions with a router calibrated on deterministic validation; frozen before testing.',
-                mode_specific_routers={mode:dict(checkpoint=str(item[2]),checkpoint_sha256=file_hash(item[2]),
-                    calibration_mode=item[1].get('router_calibration_mode'),
-                    calibration_origin=item[1].get('router_calibration_origin')) for mode,item in mode_models.items()},
-                published_ln_comparison='descriptive_only; deterministic evaluation alone does not match training distribution or reproduce LN',
-                checkpoint_sources=[dict(label=label,metadata=item[1]) for label,item in owners.items()]+
-                                   [dict(label=label,market=market,metadata=item[1]) for (market,label),item in baseline_models.items()],runtime=runtime))
+                router_calibration_mode='stochastic',router_parameters=model.router.parameter_vector().tolist(),
+                frozen_state_sha256=frozen_fingerprints,same_final_checkpoint_for_all_modes=True,
+                same_test_seed_set_for_all_modes=True,test_used_for_selection_or_calibration=False,
+                stochastic_moe='Mix sampled expert actions with the final frozen stochastic-validation router.',
+                deterministic_moe='Mix deterministic expert actions with that same final frozen router.',runtime=runtime))
             for profile in profiles:
                 market,case,seed_start=profile['market'],profile['case'],profile['seed_start']
-                market_owners=dict(owners)
-                market_owners.update({label:item for (scope,label),item in baseline_models.items() if scope==market})
-                case_policies=list(market_owners)+(['sl','twap_native'] if args.include_heuristics else [])
                 for evaluation_mode in modes:
-                    if 'moe' in market_owners:market_owners['moe']=mode_models[evaluation_mode]
-                    rewards_by_policy={}
-                    for mode in case_policies:
+                    for policy in POLICIES:
                         source_unchanged()
-                        heuristic=mode in ('sl','twap_native')
-                        actual_mode='deterministic' if heuristic else evaluation_mode
-                        policy_model,policy_config,policy_path,kind=market_owners.get(mode,(None,{},None,'heuristic'))
-                        policy_sha=file_hash(policy_path) if policy_path else 'native_heuristic_'+mode
-                        if heuristic:infer=None
-                        else:
-                            native_policy='generalist' if mode=='previous_generalist' or mode.startswith('baseline_') else mode
-                            infer=model_infer(policy_model,native_policy,
-                                trace_seeds=(seed_start,seed_start+1) if mode=='moe' else (),
-                                deterministic=evaluation_mode=='deterministic',kind=kind)
-                        batch_dir=benchmark_dir/'batches'/f'{case}_{evaluation_mode}_{mode}'
+                        infer=model_infer(model,policy,trace_seeds=(seed_start,seed_start+1),
+                                          deterministic=evaluation_mode=='deterministic')
+                        batch_dir=benchmark_dir/'batches'/f'{case}_{evaluation_mode}_{policy}'
                         batch_dir.mkdir(parents=True,exist_ok=True)
                         rows=[]
                         for start in range(0,args.test_episodes,args.test_batch):
                             count=min(args.test_batch,args.test_episodes-start)
                             batch_path=batch_dir/f'{start:06d}.json'
-                            identity=dict(checkpoint_sha256=policy_sha,case=case,policy=mode,
-                                seed_start=seed_start+start,episodes=count,evaluation_mode=actual_mode,
-                                benchmark_mode=evaluation_mode,source_sha256=config['source_sha256'],runner_sha256=config['runner_sha256'])
+                            identity=dict(checkpoint_sha256=checkpoint_sha,case=case,policy=policy,
+                                seed_start=seed_start+start,episodes=count,evaluation_mode=evaluation_mode,
+                                source_sha256=config['source_sha256'],runner_sha256=config['runner_sha256'])
                             if batch_path.is_file():
                                 record=json.loads(batch_path.read_text(encoding='utf-8'))
                                 if record['identity']!=identity:raise RuntimeError('Benchmark batch identity differs.')
                                 part=record['rows']
-                            elif heuristic:
-                                part=[row for _,row in pool.exchange('heuristic',
-                                    [(i,market,seed_start+start+i,mode) for i in range(count)])]
-                                json_write(batch_path,dict(identity=identity,rows=part))
                             else:
                                 jobs=[(market,seed_start+start+i,None) for i in range(count)]
                                 part=evaluate(pool,infer,jobs,verbose=True)
@@ -1299,83 +1134,54 @@ def execute(args,base,torch,np,config,output,runtime):
                             if any(r['remaining_volume']!=0 or r['market']!=market or not math.isfinite(r['reward']) for r in part):
                                 raise AssertionError('Invalid benchmark episode.')
                             rows.extend(part)
-                            print(f'[test] {case} {evaluation_mode} {mode}: {len(rows)}/{args.test_episodes}',flush=True)
+                            print(f'[test] {case} {evaluation_mode} {policy}: {len(rows)}/{args.test_episodes}',flush=True)
                         stats=summary(rows)
                         if stats['episodes']!=args.test_episodes:raise AssertionError('Incorrect benchmark episode count.')
-                        stem=f'{case}_{evaluation_mode}_{mode}'
+                        stem=f'{case}_{evaluation_mode}_{policy}'
                         csv_write(benchmark_dir/f'{stem}_episodes.csv',rows)
-                        if mode=='moe':
-                            traces=[dict(case=case,seed=episode['seed'],evaluation_mode=evaluation_mode,**trace)
-                                    for episode in rows for trace in episode['decision_trace']]
-                            for trace in traces:audit_router_trace(trace)
-                            if len({r['seed'] for r in traces})!=2:raise AssertionError('Missing two MoE trace episodes.')
-                            csv_write(benchmark_dir/f'{stem}_router_trace.csv',traces)
-                            json_write(benchmark_dir/f'{stem}_router_trace_checks.json',dict(status='passed',
-                                actual_test_decisions=len(traces),test_episodes=2,evaluation_mode=evaluation_mode,
-                                document=REGIME_DOCUMENT))
+                        traces=[dict(case=case,seed=episode['seed'],evaluation_mode=evaluation_mode,**trace)
+                                for episode in rows for trace in episode['decision_trace']]
+                        for trace in traces:audit_router_trace(trace)
+                        if len({r['seed'] for r in traces})!=2:raise AssertionError('Missing two MoE trace episodes.')
+                        csv_write(benchmark_dir/f'{stem}_router_trace.csv',traces)
+                        json_write(benchmark_dir/f'{stem}_router_trace_checks.json',dict(status='passed',
+                            actual_test_decisions=len(traces),test_episodes=2,evaluation_mode=evaluation_mode,
+                            checkpoint_sha256=checkpoint_sha,router_sha256=frozen_fingerprints['router'],document=REGIME_DOCUMENT))
                         reward_array=np.asarray([r['reward'] for r in rows],dtype=float)
                         temporary=benchmark_dir/f'{stem}_rewards.tmp.npz'
                         np.savez_compressed(temporary,rewards=reward_array,seeds=np.asarray([r['seed'] for r in rows],dtype=np.int64))
                         temporary.replace(benchmark_dir/f'{stem}_rewards.npz')
-                        rewards_by_policy[mode]=reward_array
-                        published_mean,published_std=LN[(market,lots)]
-                        row=dict(case=case,market=market,num_lots=lots,policy=mode,**stats,
-                            published_ln_mean=published_mean,published_ln_std=published_std,
-                            mean_minus_published_ln=stats['mean_reward']-published_mean,
-                            absolute_reward_difference=abs(stats['mean_reward']-published_mean),
-                            published_ln_evaluation_mode='deterministic',published_ln_comparison='descriptive_not_protocol_matched',
-                            evaluation_mode=actual_mode,benchmark_mode=evaluation_mode,run_kind=config['run_kind'],
-                            checkpoint_sha256=policy_sha,seed_start=seed_start,seed_end=seed_start+args.test_episodes-1)
+                        row=dict(case=case,market=market,num_lots=lots,policy=policy,**stats,
+                            evaluation_mode=evaluation_mode,run_kind=config['run_kind'],
+                            checkpoint_sha256=checkpoint_sha,seed_start=seed_start,seed_end=seed_start+args.test_episodes-1)
                         all_summaries.append(row)
                         csv_write(output/'benchmark_summary.csv',all_summaries)
                         json_write(output/'benchmark_summary.json',dict(rows=all_summaries,config=config,runtime=runtime))
-                        print(f'[result] {case} {evaluation_mode} {mode}: E[R]={stats["mean_reward"]:.6f} sigma[R]={stats["std_reward"]:.6f} n={args.test_episodes}',flush=True)
-                    comparison=dict(case=case,num_lots=lots,market=market,episodes_per_policy=args.test_episodes,
-                        evaluation_mode=evaluation_mode,run_kind=config['run_kind'])
-                    for mode in case_policies:
-                        comparison[mode+'_mean']=float(rewards_by_policy[mode].mean())
-                        comparison[mode+'_std']=float(rewards_by_policy[mode].std(ddof=1))
-                    for candidate,reference,label in [('moe','generalist','moe_minus_generalist'),
-                                                      ('generalist','previous_generalist','new_minus_previous_generalist')]:
-                        if candidate in rewards_by_policy and reference in rewards_by_policy:
-                            diff=rewards_by_policy[candidate]-rewards_by_policy[reference]
-                            se=float(diff.std(ddof=1)/math.sqrt(len(diff)))
-                            comparison.update({label:float(diff.mean()),label+'_paired_standard_error':se,
-                                label+'_paired_ci95_low':float(diff.mean())-1.96*se,
-                                label+'_paired_ci95_high':float(diff.mean())+1.96*se})
-                    comparison.update(published_ln_mean=LN[(market,lots)][0],published_ln_std=LN[(market,lots)][1],
-                        published_ln_comparison='descriptive_not_protocol_matched')
-                    all_comparisons.append(comparison)
-                    # Baseline availability can differ by market; use the union of columns.
-                    keys=list(dict.fromkeys(key for item in all_comparisons for key in item))
-                    csv_write(output/'comparison_six_cases.csv',[{k:item.get(k,'') for k in keys} for item in all_comparisons])
-                    json_write(output/'comparison_six_cases.json',all_comparisons)
-            for identity,item in unique.items():
-                if any(not torch.equal(v,item[0].state_dict()[key].detach().cpu()) for key,v in frozen[identity].items()):
-                    raise AssertionError('A model changed during test.')
-            if any(file_hash(Path(path))!=digest for path,digest in checkpoint_hashes.items()):
-                raise AssertionError('A checkpoint file changed during test.')
+                        print(f'[result] {case} {evaluation_mode} {policy}: E[R]={stats["mean_reward"]:.6f} sigma[R]={stats["std_reward"]:.6f} n={args.test_episodes}',flush=True)
+            if any(not torch.equal(value,model.state_dict()[key].detach().cpu()) for key,value in frozen.items()):
+                raise AssertionError('Experts, normalizer or router changed during test.')
+            if file_hash(checkpoint_path)!=checkpoint_sha:raise AssertionError('Final checkpoint file changed during test.')
             json_write(directory/'complete.json',dict(status='complete',num_lots=lots,
-                run_kind=config['run_kind'],model_unchanged_during_test=True,
+                run_kind=config['run_kind'],model_unchanged_during_test=True,checkpoint_sha256=checkpoint_sha,
+                router_unchanged_during_test=True,same_final_checkpoint_for_all_modes=True,
                 test_policy_cases=sum(r['num_lots']==lots for r in all_summaries),episodes_per_policy_case=args.test_episodes))
-
         finally:
             pool.close()
     source_unchanged()
-    if len(all_comparisons)!=len(args.lots)*3*len(config['benchmark_modes']):
-        raise AssertionError('Missing benchmark market/mode cases.')
+    if len(all_summaries)!=len(args.lots)*len(MARKETS)*len(config['benchmark_modes'])*len(POLICIES):
+        raise AssertionError('Missing MoE evaluation market/mode cases.')
     completion=dict(status='complete',run_kind=config['run_kind'],lot_sizes=args.lots,
-        policy_cases=len(all_summaries),episodes_per_policy_case=args.test_episodes,
-        total_test_episodes=len(all_summaries)*args.test_episodes,model_unchanged_during_test=True,
-        summary='benchmark_summary.csv',comparison='comparison_six_cases.csv')
+        policies=list(POLICIES),evaluation_modes=config['benchmark_modes'],policy_cases=len(all_summaries),
+        episodes_per_policy_case=args.test_episodes,total_test_episodes=len(all_summaries)*args.test_episodes,
+        model_unchanged_during_test=True,router_unchanged_during_test=True,same_final_checkpoint_for_all_modes=True,
+        summary='benchmark_summary.csv')
     json_write(output/'complete.json',completion)
     if args.check_pipeline:
         json_write(output/'pipeline_check_results.json',dict(completion,training_and_bo_completed=True,
-            stochastic_and_deterministic_completed=True,heuristics_completed=True,
-            actor_initialization=config['actor_initialization'],mode_matched_routers_completed=True,
+            stochastic_and_deterministic_completed=set(config['benchmark_modes'])=={'stochastic','deterministic'},
+            actor_initialization=config['actor_initialization'],single_stochastic_router_per_lot=True,
             warning='Small end-to-end functional check only. Not a performance estimate or research benchmark.'))
     print('PIPELINE CHECK COMPLETE:' if args.check_pipeline else 'EVALUATION COMPLETE:' if args.evaluate else 'FULL PIPELINE COMPLETE:',output,flush=True)
-
 
 
 if __name__=='__main__':
