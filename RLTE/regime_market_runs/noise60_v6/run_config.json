@@ -1,0 +1,161 @@
+{
+  "config": {
+    "version": 6,
+    "target_market": "noise",
+    "policies": [
+      "moe"
+    ],
+    "generalist_markets": [
+      "noise"
+    ],
+    "specialist_markets": "noise",
+    "regime_protocol": "same_market_v6",
+    "regime_threshold": 0.0,
+    "regime_max_batches": 100,
+    "noise_flow_regime": "equal-weight standardized episode-start signals; statistics from G train starts only",
+    "strategic_regime": "same strategic market, forced BUY for F and SELL for A",
+    "runner_sha256": "bc45ec7e46dfea78e3c80da7a858aa390b604fa6131e9e66ff6ef319374cc03a",
+    "lots": [
+      60
+    ],
+    "device": "cuda",
+    "num_envs": 128,
+    "trajectories_per_env": 10,
+    "batch_trajectories": 1280,
+    "generalist_updates": 400,
+    "specialist_updates": 100,
+    "learning_rate": 0.0005,
+    "specialist_learning_rate": 0.0001,
+    "adam_epsilon": 1e-05,
+    "max_grad_norm": 1.0,
+    "validate_every": 20,
+    "validation_episodes": 100,
+    "bo_trials": 15,
+    "bo_initial_points": 5,
+    "bo_candidates": 512,
+    "bo_validation_episodes": 300,
+    "specialization_episodes": 300,
+    "test_episodes": 10000,
+    "test_batch": 1000,
+    "seed": 0,
+    "run_kind": "full_training",
+    "benchmark_modes": [
+      "stochastic"
+    ],
+    "evaluation_checkpoint": {},
+    "actor_initialization": "repository",
+    "initialization_note": "repository latent bias [-1,...,-1,+1]",
+    "router_calibration": "one stochastic validation Bayesian optimization per lot size before final testing",
+    "source_sha256": {
+      "simulation/agents.py": "2f31da650401558d8e936fa1dc03bf573ce4ecf63927d58800f1ccb553511662",
+      "simulation/market_gym.py": "9509d98cbee7c3f38d472d45097ce32cd006776807582ef46836a2011de908c6",
+      "config/config.py": "bebf43c2b6ed3a4c160186fae0119e136f302c54e5780889e9aa6b8e04242102",
+      "limit_order_book/limit_order_book.py": "52820fc2ef075a9c232c3acfbfc63f77cf49f1348eb561fe064b62f3531d1203",
+      "rl_files/actor_critic.py": "bbe66d54e0d1b4b2dfa0e5806078578e7606e9c4596eb1b6aff1f0e381df9dd2",
+      "rl_files/MOE.py": "5a994bc75aa9df75bb294b481fdc8c333964afbcecf622e6fb502c62ab6c156b",
+      "initial_shape/noise_65.npz": "4fdf6261886f0e3d2a39db70ea7c0a7e7ed89b15d030dd041a39a5d700c0d254",
+      "initial_shape/noise_flow_65.npz": "4fdf6261886f0e3d2a39db70ea7c0a7e7ed89b15d030dd041a39a5d700c0d254"
+    },
+    "torch_version": "2.2.2+cu121",
+    "software_versions": {
+      "python": "3.9.25",
+      "torch": "2.2.2+cu121",
+      "numpy": "1.26.4",
+      "gymnasium": "0.29.1",
+      "scipy": "1.11.3",
+      "scikit-learn": "1.4.1.post1",
+      "pandas": "2.2.1",
+      "sortedcontainers": "2.4.0"
+    },
+    "advantage_normalization": "whole_batch",
+    "evaluation_mode": "stochastic",
+    "regime_document": {
+      "name": "RegimeMoE (2).pdf",
+      "pages": 13,
+      "sha256": "22e7eaa0716f3307d9f56d03ae15a3ba3790bd600ef4cc6c5ac8f8ed72c7cf8c",
+      "signal_statistics": "(33), train data only",
+      "memberships": "(39)-(40)",
+      "signal_importance": "(50)",
+      "evidence": "(52)-(56)",
+      "routing_weights": "(64)-(69)",
+      "action_mixture": "(70), (106)",
+      "expert_training": "(78)-(83)",
+      "router_optimization": "(84)-(91)",
+      "stochastic_test": "(92)-(106)",
+      "pipeline": "(111)"
+    },
+    "imports_old_trainer": false,
+    "policy_rng": "Torch seed 50000000 + first environment seed of each fixed evaluation batch (<=128)",
+    "evaluation_batch_size": 128,
+    "generalist_variance": "linear_1_to_0.1_per_update",
+    "specialist_variance": "fixed_0.1_no_restart",
+    "actor_critic_optimizers": "independent_Adam",
+    "critic_loss": "mean_squared_error",
+    "implementation_choices": [
+      "G target-market only",
+      "whole-batch advantage normalization",
+      "separate gradient norm clipping",
+      "validation-best expert selection",
+      "F/A training budgets and learning rate",
+      "validation/router budgets",
+      "same-market F/A episode selection; causal start-pressure for Noise/Flow, forced BUY/SELL for Strategic",
+      "All G/F/A/router/test use noise; Noise/Flow F/A use causal start-pressure, Strategic F/A forced direction"
+    ],
+    "initial_lob_shapes_identical": true,
+    "seed_offsets": {
+      "train_G": 10000000,
+      "train_F": 20000000,
+      "train_A": 30000000,
+      "expert_G_selection": 5000000,
+      "expert_F_selection": 5100000,
+      "expert_A_selection": 5200000,
+      "specialization_buy": 600000,
+      "specialization_sell": 800000,
+      "router_validation": 1000000,
+      "test_noise": 2000000,
+      "test_flow": 3000000,
+      "test_strategic": 4000000
+    }
+  },
+  "runtime": {
+    "versions": {
+      "python": "3.9.25",
+      "torch": "2.2.2+cu121",
+      "numpy": "1.26.4",
+      "gymnasium": "0.29.1",
+      "scipy": "1.11.3",
+      "scikit-learn": "1.4.1.post1",
+      "pandas": "2.2.1",
+      "sortedcontainers": "2.4.0"
+    },
+    "git_commit": "c277995a7ecb6aab20c2e4da59d988adf589f566",
+    "tracked_worktree_dirty": true,
+    "source_sha256": {
+      "simulation/agents.py": "2f31da650401558d8e936fa1dc03bf573ce4ecf63927d58800f1ccb553511662",
+      "simulation/market_gym.py": "9509d98cbee7c3f38d472d45097ce32cd006776807582ef46836a2011de908c6",
+      "config/config.py": "bebf43c2b6ed3a4c160186fae0119e136f302c54e5780889e9aa6b8e04242102",
+      "limit_order_book/limit_order_book.py": "52820fc2ef075a9c232c3acfbfc63f77cf49f1348eb561fe064b62f3531d1203",
+      "rl_files/actor_critic.py": "bbe66d54e0d1b4b2dfa0e5806078578e7606e9c4596eb1b6aff1f0e381df9dd2",
+      "rl_files/MOE.py": "5a994bc75aa9df75bb294b481fdc8c333964afbcecf622e6fb502c62ab6c156b",
+      "initial_shape/noise_65.npz": "4fdf6261886f0e3d2a39db70ea7c0a7e7ed89b15d030dd041a39a5d700c0d254",
+      "initial_shape/noise_flow_65.npz": "4fdf6261886f0e3d2a39db70ea7c0a7e7ed89b15d030dd041a39a5d700c0d254"
+    },
+    "argv": [
+      "train_regime_moe_market_v6.py",
+      "--market",
+      "noise",
+      "--lots",
+      "60",
+      "--device",
+      "cuda",
+      "--workers",
+      "4",
+      "--policies",
+      "moe",
+      "--output-dir",
+      "regime_market_runs\\noise60_v6"
+    ],
+    "python_executable": "C:\\Users\\ADMIN\\anaconda3\\envs\\rlte\\python.exe",
+    "platform": "Windows-10-10.0.26300-SP0"
+  }
+}

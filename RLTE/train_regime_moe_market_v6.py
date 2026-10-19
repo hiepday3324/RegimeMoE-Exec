@@ -34,7 +34,9 @@ this new protocol. Original source/checkpoints are never overwritten.
 Full budget per suite: G=400 x1280 trajectories; F/A=100 x1280 each. Filtering
 adds reset/warm-up work and does not guarantee faster training or higher reward.
 Final benchmark: G/F/A/MoE, same original market/seeds, 10000 episodes each.
-Default inference stochastic; --evaluation-mode both additionally deterministic.
+Default final inference deterministic; --evaluation-mode stochastic uses sampling.
+--evaluation-mode both evaluates both modes on the same frozen checkpoint/seeds.
+Router BO remains stochastic-validation calibration for every final mode.
 --policies moe reduces benchmark to MoE but removes expert comparison.
 --check-pipeline is a tiny FUNCTIONAL check, not research performance evidence.
 --evaluate only finalized V6 checkpoints; it never trains or calibrates router.
@@ -575,8 +577,8 @@ def parse_args():
     p.add_argument('--output-dir',type=Path)
     p.add_argument('--lots',type=int,nargs='+',choices=[20,60])
     p.add_argument('--evaluate',type=Path,help='Evaluate a finalized RegimeMoE checkpoint unchanged; never train experts or run BO.')
-    p.add_argument('--evaluation-mode',choices=['stochastic','deterministic','both'],default='stochastic',
-                   help='Expert action inference only; all modes use the same frozen stochastic-validation router.')
+    p.add_argument('--evaluation-mode',choices=['stochastic','deterministic','both'],default='deterministic',
+                   help='Final expert action inference (default: deterministic); all modes use the same frozen stochastic-validation router.')
     p.add_argument('--actor-initialization',choices=['repository','paper'],default='repository',
                    help='repository: final latent bias +1, as requested in review. paper: all latent biases -1.')
     p.add_argument('--check-pipeline',action='store_true',help='Optional small end-to-end execution check; never a research benchmark.')
@@ -753,7 +755,7 @@ def main():
                 router_calibration='reuse finalized stochastic-validation router; no BO' if args.evaluate else
                                    'one stochastic validation Bayesian optimization per lot size before final testing',
                 source_sha256=runtime['source_sha256'],torch_version=str(torch.__version__),software_versions=runtime['versions'],
-                advantage_normalization='whole_batch',evaluation_mode='stochastic',
+                advantage_normalization='whole_batch',evaluation_mode=args.evaluation_mode,
                 regime_document=REGIME_DOCUMENT,imports_old_trainer=False,
                 policy_rng='Torch seed 50000000 + first environment seed of each fixed evaluation batch (<=128)',
                 evaluation_batch_size=128,
@@ -1214,6 +1216,7 @@ def execute(args,base,torch,np,config,output,runtime):
                 normalizer=base.SignalNormalizer().to(device);normalizer.load_state_dict(normalizer_state,strict=True)
                 model=base.RegimeMoE(dict(favorable=favorable,generalist=generalist,adverse=adverse),normalizer).to(device)
                 model.freeze_experts()
+                # Legacy checkpoint evaluation_mode describes router calibration, not final inference.
                 model_config=dict(protocol='regime_moe_market_v6',regime_protocol='same_market_v6',
                                   regime_calibration=regime_calibration,regime_threshold=args.regime_threshold,
                                   target_market=args.market,num_lots=lots,terminal_time=150,time_delta=15,

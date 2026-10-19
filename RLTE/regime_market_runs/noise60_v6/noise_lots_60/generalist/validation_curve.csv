@@ -1,0 +1,4 @@
+stage,updates,steps,market,scenario,evaluation_mode,mean_reward,std_reward,standard_error,episodes
+generalist,0,0,noise,random,stochastic,-1.2958333333333332,0.8332066402009599,0.083320664020096,100
+generalist,20,256000,noise,random,stochastic,-1.307166666666667,0.8828718539163599,0.08828718539163599,100
+generalist,40,512000,noise,random,stochastic,-1.229166666666667,0.7977710777412022,0.07977710777412021,100
