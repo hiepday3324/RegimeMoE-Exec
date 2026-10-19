@@ -36,7 +36,11 @@ adds reset/warm-up work and does not guarantee faster training or higher reward.
 Final benchmark: G/F/A/MoE, same original market/seeds, 10000 episodes each.
 Default final inference deterministic; --evaluation-mode stochastic uses sampling.
 --evaluation-mode both evaluates both modes on the same frozen checkpoint/seeds.
-Router BO remains stochastic-validation calibration for every final mode.
+Training actions stay stochastic. Expert selection, specialization and router BO
+use deterministic expert actions; market dynamics retain their fixed-seed randomness.
+New runs calibrate one deterministic-validation router shared by all final modes.
+--evaluate reuses the saved router and preserves its actual calibration provenance,
+including stochastic-validation calibration in older V6 checkpoints; no BO rerun.
 --policies moe reduces benchmark to MoE but removes expert comparison.
 --check-pipeline is a tiny FUNCTIONAL check, not research performance evidence.
 --evaluate only finalized V6 checkpoints; it never trains or calibrates router.
@@ -578,7 +582,7 @@ def parse_args():
     p.add_argument('--lots',type=int,nargs='+',choices=[20,60])
     p.add_argument('--evaluate',type=Path,help='Evaluate a finalized RegimeMoE checkpoint unchanged; never train experts or run BO.')
     p.add_argument('--evaluation-mode',choices=['stochastic','deterministic','both'],default='deterministic',
-                   help='Final expert action inference (default: deterministic); all modes use the same frozen stochastic-validation router.')
+                   help='Final expert action inference (default: deterministic); new runs share one frozen deterministic-validation router. --evaluate preserves the saved calibration mode.')
     p.add_argument('--actor-initialization',choices=['repository','paper'],default='repository',
                    help='repository: final latent bias +1, as requested in review. paper: all latent biases -1.')
     p.add_argument('--check-pipeline',action='store_true',help='Optional small end-to-end execution check; never a research benchmark.')
@@ -638,9 +642,9 @@ def parse_args():
 def load_evaluation_checkpoint(path,base,torch,device,allow_pipeline_check=False):
     """Load a finalized native RegimeMoE; never train or calibrate a router.
 
-    V2/V3/V4 payloads retain the native RegimeMoE.save/load format. Calibration
-    provenance must identify a frozen stochastic-validation router. State and
-    environment checks also apply to resumed finalized checkpoints.
+    The native RegimeMoE.save/load format is unchanged. New V6 routers use
+    deterministic validation; older stochastic-validation routers remain supported
+    with their actual provenance. State and environment checks still apply.
     """
     path=Path(path).resolve()
     checkpoint_sha=file_hash(path)
@@ -671,11 +675,12 @@ def load_evaluation_checkpoint(path,base,torch,device,allow_pipeline_check=False
     objective=metadata.get('router_best_validation_objective')
     counts=[metadata.get('router_trials'),metadata.get('router_validation_episodes')]
     calibration_mode=metadata.get('router_calibration_mode',metadata.get('evaluation_mode'))
-    if (calibration_mode!='stochastic' or metadata.get('deterministic_calibration',False) is not False
+    if (calibration_mode not in ('deterministic','stochastic')
+            or metadata.get('deterministic_calibration',False) is not (calibration_mode=='deterministic')
             or metadata.get('experts_frozen') is not True or metadata.get('router_frozen_for_test') is not True
             or not isinstance(objective,(int,float)) or isinstance(objective,bool) or not math.isfinite(objective)
             or any(not isinstance(n,int) or isinstance(n,bool) or n<1 for n in counts)):
-        raise ValueError('Checkpoint lacks valid finalized stochastic-validation BO metadata. '
+        raise ValueError('Checkpoint lacks consistent finalized deterministic/stochastic-validation BO metadata. '
                          '--evaluate never trains experts or runs BO; supply the final moe_checkpoint.pt.')
     try:
         model,loaded_metadata=base.RegimeMoE.load(path,device)
@@ -698,7 +703,8 @@ def load_evaluation_checkpoint(path,base,torch,device,allow_pipeline_check=False
         if key in metadata and metadata[key]!=state_fingerprint(module):
             raise ValueError('Checkpoint frozen-state fingerprint mismatch: '+key)
     model.to(device).eval().requires_grad_(False)
-    return model,dict(metadata,num_lots=lots,checkpoint_kind='moe',checkpoint_path=str(path),checkpoint_sha256=checkpoint_sha)
+    return model,dict(metadata,router_calibration_mode=calibration_mode,num_lots=lots,
+                      checkpoint_kind='moe',checkpoint_path=str(path),checkpoint_sha256=checkpoint_sha)
 
 
 def main():
@@ -752,8 +758,8 @@ def main():
                 initialization_note=('evaluation only: expert weights and their original initialization are not changed' if args.evaluate else
                     'repository latent bias [-1,...,-1,+1]' if args.actor_initialization=='repository'
                     else 'paper initialization: all-negative latent bias'),
-                router_calibration='reuse finalized stochastic-validation router; no BO' if args.evaluate else
-                                   'one stochastic validation Bayesian optimization per lot size before final testing',
+                router_calibration=(f'reuse finalized {info["router_calibration_mode"]}-validation router; no BO' if args.evaluate else
+                                    'one deterministic validation Bayesian optimization per lot size before final testing'),
                 source_sha256=runtime['source_sha256'],torch_version=str(torch.__version__),software_versions=runtime['versions'],
                 advantage_normalization='whole_batch',evaluation_mode=args.evaluation_mode,
                 regime_document=REGIME_DOCUMENT,imports_old_trainer=False,
@@ -986,7 +992,7 @@ def execute(args,base,torch,np,config,output,runtime):
                     jobs=select_regime_jobs(pool,args.market,stage,args.validation_episodes,selection_start,
                         regime_calibration,args.regime_threshold,candidate_limit=100000,chunk_size=args.num_envs)
                     scenario=stage
-                rows=evaluate(pool,expert_infer(candidate),jobs)
+                rows=evaluate(pool,expert_infer(candidate,deterministic=True),jobs)
                 if any(r['market']!=args.market for r in rows):raise AssertionError('Cross-market validation.')
                 if stage!='generalist' and args.market!='strategic':
                     if not all(matches_regime(float(start_pressure(r['initial_signals'],regime_calibration)),
@@ -994,7 +1000,7 @@ def execute(args,base,torch,np,config,output,runtime):
                         raise AssertionError('Validation episode regime differs at reset.')
                 stats=summary(rows);score=stats['mean_reward']
                 validation.append(dict(stage=stage,updates=updates,steps=steps,market=args.market,scenario=scenario,
-                                       evaluation_mode='stochastic',**stats))
+                                       evaluation_mode='deterministic',**stats))
                 if score>best_score:
                     best_score,best_update=score,updates
                     best_state={k:v.detach().cpu().clone() for k,v in candidate.state_dict().items()}
@@ -1085,7 +1091,7 @@ def execute(args,base,torch,np,config,output,runtime):
                    start_signal_calibration=(dict(count=initial_count,mean=initial_mean.tolist(),
                        std=np.maximum(np.sqrt(initial_m2/max(initial_count,1)),1e-6).tolist(),source='G_train_episode_starts_only')
                        if stage=='generalist' else regime_calibration),
-                   selected_update=best_update,best_validation_mean=best_score,
+                   selected_update=best_update,best_validation_mean=best_score,validation_evaluation_mode='deterministic',
                    selection_includes_untrained_or_inherited_control=True,
                    selected_sha256=file_hash(selected_path),training_complete=True,
                    budget_note='G/F/A budgets and learning rates are explicit RegimeMoE implementation choices.')
@@ -1096,7 +1102,7 @@ def execute(args,base,torch,np,config,output,runtime):
     def specialization(pool,model,directory,regime_calibration):
         target=directory/'specialization_report.json'
         if target.is_file():return
-        report=dict(purpose='same_market_heldout_specialization',market=args.market,
+        report=dict(purpose='same_market_heldout_specialization',market=args.market,evaluation_mode='deterministic',
                     regime_definition=('strategic forced BUY/SELL' if args.market=='strategic' else 'causal episode-start pressure'),
                     threshold=args.regime_threshold,scenarios={})
         for regime,offset in [('favorable',600000),('adverse',800000)]:
@@ -1105,7 +1111,7 @@ def execute(args,base,torch,np,config,output,runtime):
             report['scenarios'][regime]={}
             seed_set=None
             for mode in ['generalist','favorable','adverse']:
-                rows=evaluate(pool,model_infer(model,mode),jobs)
+                rows=evaluate(pool,model_infer(model,mode,deterministic=True),jobs)
                 seeds=[r['seed'] for r in rows]
                 if seed_set is None:seed_set=seeds
                 if seeds!=seed_set or any(r['market']!=args.market for r in rows):
@@ -1125,7 +1131,7 @@ def execute(args,base,torch,np,config,output,runtime):
         from sklearn.gaussian_process.kernels import ConstantKernel,Matern,WhiteKernel
         frozen={k:v.detach().cpu().clone() for k,v in model.experts.state_dict().items()}
         normalizer_before={k:v.detach().cpu().clone() for k,v in model.normalizer.state_dict().items()}
-        evaluation_mode='stochastic'
+        evaluation_mode='deterministic'
         directory.mkdir(parents=True,exist_ok=True)
         search_path=directory/'router_search.json'
         identity=dict(evaluation_mode=evaluation_mode,experts=state_fingerprint(model.experts),
@@ -1165,7 +1171,7 @@ def execute(args,base,torch,np,config,output,runtime):
                     raise RuntimeError('Router candidate replay changed; check software/source before resuming.')
                 continue
             model.router.set_parameters(parameters)
-            result=summary(evaluate(pool,model_infer(model,'moe',deterministic=False),jobs))
+            result=summary(evaluate(pool,model_infer(model,'moe',deterministic=True),jobs))
             records.append(dict(trial=trial,source=origin,parameters=parameters.tolist(),validation_objective=result['mean_reward'],
                                 validation_std=result['std_reward'],episodes=result['episodes'],evaluation_mode=evaluation_mode))
             json_write(search_path,dict(identity=identity,trials=records))
@@ -1216,13 +1222,13 @@ def execute(args,base,torch,np,config,output,runtime):
                 normalizer=base.SignalNormalizer().to(device);normalizer.load_state_dict(normalizer_state,strict=True)
                 model=base.RegimeMoE(dict(favorable=favorable,generalist=generalist,adverse=adverse),normalizer).to(device)
                 model.freeze_experts()
-                # Legacy checkpoint evaluation_mode describes router calibration, not final inference.
+                # Checkpoint evaluation_mode describes router calibration; final modes are in trainer_config.
                 model_config=dict(protocol='regime_moe_market_v6',regime_protocol='same_market_v6',
                                   regime_calibration=regime_calibration,regime_threshold=args.regime_threshold,
                                   target_market=args.market,num_lots=lots,terminal_time=150,time_delta=15,
                                   drop_feature=None,gamma=1.,seed=args.seed,market_types=list(MARKETS),
                                   specialization='same_market_full_episode_initial_pressure_or_strategic_direction',direction_adapter='native_constructor_parameter',
-                                  deterministic_calibration=False,evaluation_mode='stochastic',smoke_test=args.check_pipeline,
+                                  deterministic_calibration=True,evaluation_mode='deterministic',smoke_test=args.check_pipeline,
                                   normalizer_source='generalist_training_states_only',training_stats=dict(generalist=stats_g,favorable=stats_f,adverse=stats_a),
                                   regime_document=REGIME_DOCUMENT,
                                   training_profiles=dict(generalist=f'{args.market} only',
@@ -1236,7 +1242,7 @@ def execute(args,base,torch,np,config,output,runtime):
                 bo=optimize_router(pool,model,directory)
                 model_config.update(router_best_validation_objective=bo['best_validation_objective'],router_trials=args.bo_trials,
                                     router_validation_episodes=args.bo_validation_episodes,experts_frozen=True,router_frozen_for_test=True,
-                                    router_calibration_mode='stochastic',router_best_parameters=model.router.parameter_vector().tolist(),
+                                    router_calibration_mode=bo['evaluation_mode'],router_best_parameters=model.router.parameter_vector().tolist(),
                                     frozen_experts_sha256=state_fingerprint(model.experts),
                                     frozen_normalizer_sha256=state_fingerprint(model.normalizer),
                                     frozen_router_sha256=state_fingerprint(model.router))
@@ -1267,10 +1273,12 @@ def execute(args,base,torch,np,config,output,runtime):
                 checkpoint_training_config=model_config,run_kind=config['run_kind'],evaluation_modes=modes,policies=list(POLICIES),
                 episodes_per_case_per_policy=args.test_episodes,standard_deviation_ddof=1,
                 policy_rng='fixed batches up to 128; exact results depend on batch configuration',
-                router_calibration_mode='stochastic',router_parameters=model.router.parameter_vector().tolist(),
+                router_calibration_mode=model_config['router_calibration_mode'],
+                deterministic_calibration=model_config.get('deterministic_calibration',False),
+                router_parameters=model.router.parameter_vector().tolist(),
                 frozen_state_sha256=frozen_fingerprints,same_final_checkpoint_for_all_modes=True,
                 same_test_seed_set_for_all_modes=True,test_used_for_selection_or_calibration=False,
-                stochastic_moe='Mix sampled expert actions with the final frozen stochastic-validation router.',
+                stochastic_moe='Mix sampled expert actions with the frozen router; see router_calibration_mode.',
                 deterministic_moe='Mix deterministic expert actions with that same final frozen router.',runtime=runtime))
             for profile in profiles:
                 market,case,seed_start=profile['market'],profile['case'],profile['seed_start']
@@ -1347,7 +1355,7 @@ def execute(args,base,torch,np,config,output,runtime):
     if args.check_pipeline:
         json_write(output/'pipeline_check_results.json',dict(completion,training_and_bo_completed=True,
             stochastic_and_deterministic_completed=set(config['benchmark_modes'])=={'stochastic','deterministic'},
-            actor_initialization=config['actor_initialization'],single_stochastic_router_per_lot=True,
+            actor_initialization=config['actor_initialization'],single_deterministic_router_per_lot=True,
             warning='Small end-to-end functional check only. Not a performance estimate or research benchmark.'))
     print('PIPELINE CHECK COMPLETE:' if args.check_pipeline else 'EVALUATION COMPLETE:' if args.evaluate else 'FULL PIPELINE COMPLETE:',output,flush=True)
 
