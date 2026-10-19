@@ -13,6 +13,7 @@ import math
 import numbers
 from pathlib import Path
 import platform
+import re
 import runpy
 import subprocess
 import sys
@@ -207,10 +208,17 @@ def validate_fill_records(records, row):
     quantity, pnl, reference = 0, 0.0, None
     for index, fill in enumerate(records, 1):
         def integer(key):
-            value = int(fill[key])
-            if isinstance(fill[key], bool) or float(fill[key]) != value:
+            # Do not round-trip nanosecond timestamps through float: ABIDES
+            # timestamps exceed 2**53, where floats lose integer precision.
+            raw = fill[key]
+            if isinstance(raw, bool):
                 raise ValueError('fill ledger noninteger ' + key)
-            return value
+            if isinstance(raw, numbers.Integral):
+                return int(raw)
+            # Permit lossless CSV-decoded integer strings, never decimal floats.
+            if isinstance(raw, str) and re.fullmatch(r'[+-]?[0-9]+', raw):
+                return int(raw)
+            raise ValueError('fill ledger noninteger ' + key)
 
         if integer('seed') != int(row['seed']) or fill['side'] != 'SELL':
             raise ValueError('fill ledger seed/side mismatch')

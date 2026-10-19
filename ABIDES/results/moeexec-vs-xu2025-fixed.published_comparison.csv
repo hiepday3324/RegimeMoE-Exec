@@ -1,0 +1,3 @@
+metric,local_metric,local_mean,local_unit,published_mean,published_se,published_unit,status,numeric_difference,note
+Profit,local_normalized_profit_cents_per_parent_share,-13.20541,cents/parent-order share,67.59,1.31,unverified,FORMULA_ALIGNED_UNITS_UNVERIFIED,,Xu Table 1 Profit column scale/units and entry-price alignment are not verified.
+Execution Cost,,,,1.445,0.006,unverified,N_A_DEFINITION_UNVERIFIED,,"Xu Table 1 Execution Cost equation, normalization and units are not specified."

@@ -100,3 +100,35 @@ def test_exported_fill_quantity_and_reward_cannot_bypass_reconciliation():
                    {'fill_id': 2}, {'side': 'BUY'}, {'pnl_cents': 1}):
         with pytest.raises(ValueError):
             provenance.validate_fill_records([dict(record, **change)], row)
+
+
+def test_large_realistic_nanosecond_timestamps_are_not_rounded_to_float():
+    # The exchange's timestamps are int nanoseconds (~1.6e18). Not all such
+    # integers are exactly representable as Python floats.
+    ns = 1612517430000000123
+    assert int(float(ns)) != ns  # regression reproducer
+    row = dict(seed=200, fill_count=1, fill_quantity=1000, executed=1000,
+               remaining=0, realized_fill_pnl=2000., slippage_reward=2.,
+               terminal_penalty=0., reward=2.)
+    fill = dict(seed=200, fill_id=1, order_id=10, side='SELL',
+                execution_time_ns=ns, receipt_time_ns=ns + 1000,
+                quantity=1000, price_cents=102, entry_price_cents=100,
+                pnl_cents=2000)
+    provenance.validate_fill_records([fill], row)
+    # CSV-decoded decimal strings remain exact, too.
+    provenance.validate_fill_records([dict(fill, execution_time_ns=str(ns),
+                                           receipt_time_ns=str(ns + 1000))], row)
+
+
+@pytest.mark.parametrize('bad_time', [True, 1612517430000000123.0,
+                                      '1612517430000000123.0', 'nan', 'bad'])
+def test_lossy_or_invalid_fill_timestamps_are_rejected(bad_time):
+    row = dict(seed=200, fill_count=1, fill_quantity=1000, executed=1000,
+               remaining=0, realized_fill_pnl=2000., slippage_reward=2.,
+               terminal_penalty=0., reward=2.)
+    record = dict(seed=200, fill_id=1, order_id=10, side='SELL',
+                  execution_time_ns=bad_time, receipt_time_ns=1612517430000002000,
+                  quantity=1000, price_cents=102, entry_price_cents=100,
+                  pnl_cents=2000)
+    with pytest.raises(ValueError, match='noninteger execution_time_ns'):
+        provenance.validate_fill_records([record], row)

@@ -1,0 +1,1270 @@
+{
+  "status": "complete",
+  "market_profile": "xu2025",
+  "policy_mode": "moe",
+  "checkpoint": "/mnt/f/RegimeMoE-Exec/ABIDES/checkpoints/xu2025-fresh-cuda",
+  "provenance": {
+    "schema_version": 1,
+    "captured_at_utc": "2026-10-19T19:21:42.729454+00:00",
+    "arguments": {
+      "checkpoint": "/mnt/f/RegimeMoE-Exec/ABIDES/checkpoints/xu2025-fresh-cuda",
+      "output": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.csv",
+      "trajectories": 100,
+      "seed_start": 200,
+      "progress_every": 5,
+      "heartbeat_seconds": 30.0,
+      "stack_after": 0,
+      "device": "cuda",
+      "mode": "moe"
+    },
+    "command_argv": [
+      "ABIDES/benchmark_xu2025_baseline.py",
+      "--checkpoint",
+      "ABIDES/checkpoints/xu2025-fresh-cuda",
+      "--mode",
+      "moe",
+      "--device",
+      "cuda",
+      "--trajectories",
+      "100",
+      "--seed-start",
+      "200",
+      "--output",
+      "ABIDES/results/moeexec-vs-xu2025-fixed.csv",
+      "--progress-every",
+      "5",
+      "--heartbeat-seconds",
+      "30"
+    ],
+    "environment": {
+      "market_profile": "xu2025",
+      "environment_kwargs": {
+        "background_config": "xu2025",
+        "mkt_close": "16:00:00",
+        "timestep_duration": "00:05:00",
+        "first_interval": "00:00:30",
+        "execution_window": "06:29:30",
+        "parent_order_size": 1000
+      },
+      "declared_background_population": {
+        "num_market_makers": 1,
+        "num_noise_agents": 300,
+        "num_value_agents": 100,
+        "num_momentum_agents": 25
+      },
+      "timing_contract": {
+        "required_decisions": 78,
+        "required_period_seconds": 300,
+        "required_open": "09:30:00",
+        "required_close": "16:00:00",
+        "runtime_verification": "required",
+        "full_period_compliance_established": false
+      },
+      "allocation_rounding": "sequential_rint_last_share_active_majority_v1",
+      "population_note": "Declared profile defaults; runtime population requires separate verification.",
+      "source_sha256": {
+        "abides-gym/abides_gym/execution/config.py": "8cfe18466374c9a4c111679b943bbfb77c01cbf2bc3635cff85ff7ef157aa1e5",
+        "abides-gym/abides_gym/envs/markets_execution_allocation.py": "bb64bf3bc9cb076fb09e8566785109bf24d60e840ea21d7c6e9220a1ba0deccf",
+        "abides-gym/abides_gym/envs/markets_execution_environment_v0.py": "60788768acd993743afad8fc7fd19054e5b2a783168598b447b7692ab7149e53",
+        "abides-markets/abides_markets/configs/rmsc04.py": "a0a972efe6cdba05ea3028813b8834e7983dc9ca92c4f3618db8ef44e34f2f74",
+        "abides-markets/abides_markets/configs/xu2025.py": "34a0752813386988348fa36507f8de21489075e8cb9f8679908955be8b04f404"
+      },
+      "sha256": "8f5f9791d98058e1766285b5c657a305e733204256b0ce146b9242a97e143207"
+    },
+    "seed_partitions": {
+      "training_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "validation_seeds": [
+        19,
+        20
+      ],
+      "test_seeds": [
+        21,
+        22
+      ],
+      "evaluation_seeds": [
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299
+      ]
+    },
+    "inference": {
+      "parameters_frozen": true,
+      "module_mode": "eval",
+      "gradients": false,
+      "policy": "SELL Logistic-Normal allocation",
+      "action_sampling": "fixed diagonal Gaussian latent; logistic transform",
+      "gaussian_std": 0.5,
+      "moe_rng": "NumPy SeedSequence(market_seed).spawn(3)",
+      "generalist_rng": "NumPy default_rng(market_seed)",
+      "router_formula": "RegimeMoE(1):weighted-evidence-v1",
+      "training_at_evaluation": false
+    },
+    "runtime": {
+      "source_sha256": {
+        "abides-core/abides_core/__init__.py": "9206dbc76e3da5b445a141b93cfccac6a038026a79de7965695f15add8fbc4ab",
+        "abides-core/abides_core/abides.py": "826954c620de43cb134a0f3ee3cf552b133ed53c3001d7265e7fe2ebc72069a1",
+        "abides-core/abides_core/agent.py": "13763aaf6f5207314689f98c4e7708dd1e910e2bd20644d0f17cf39df07b74ca",
+        "abides-core/abides_core/generators.py": "01230cbdb95ff596e11a6d2284ae7df41f86d007b4e4972bb9ced96a742803c1",
+        "abides-core/abides_core/kernel.py": "de50e6c2dc659a50f0f6c02c00b437a5378ce8bbb53d3c6d3613db5eac36eb02",
+        "abides-core/abides_core/latency_model.py": "bdc67c0f5d53829d442d8a53980a5e4242cb302bc4c84c98605a944b0d6a2a61",
+        "abides-core/abides_core/message.py": "c1ddc0f0962d68e8d6750fb00210a2676d7bbdd2dd7f3b021e9fa94287901e48",
+        "abides-core/abides_core/utils.py": "4696763ffe0bac0ab2576b9a99332b5288ee7f0c5b9dfa5e75c5110120f86f22",
+        "abides-core/build/lib/abides_core/__init__.py": "a86e1b8fde2ee6f76c01b332ba24c91b6233feb77e484edbb46f0c9cd2ac84fd",
+        "abides-core/build/lib/abides_core/abides.py": "62fb705ffe09fcee49bea12a5453bd8b98c509f6a24c05ab9e64ab98d6d32d3e",
+        "abides-core/build/lib/abides_core/agent.py": "e7782fb4502df6bb6f9fbfe0cba7fe309d1caa70f69ad85d5e843cb9417a8ae7",
+        "abides-core/build/lib/abides_core/generators.py": "e55a4bf6a27af6f9c1e80fa8d4c0743440a5f0df92a8465185d125492e3e2ed1",
+        "abides-core/build/lib/abides_core/kernel.py": "cd15156eebcfacdfddfdd9e8f610cc74ee1ad7eec04bb7db775bdc28f4c0aeca",
+        "abides-core/build/lib/abides_core/latency_model.py": "8fcc2d16b5b103581c9422bb4d744b0c982fa5577628cabb2325bdc8e6ebd6eb",
+        "abides-core/build/lib/abides_core/message.py": "daa51a42b9ed21dc4550b371281f88c486f18de7569dc0a4baf622209910b567",
+        "abides-core/build/lib/abides_core/utils.py": "6e0cadf6b7ae8bee59948061b0202f32c172f4636be80bb67d13ebc607ec4979",
+        "abides-core/setup.py": "8e2ede66e003c09fed616e3eab811b90b55a350dfa33703593d0321e0e642311",
+        "abides-core/tests/test_generators.py": "bb9c34b5f3cabb54ace97afc0919e92ccbeec347c27fb1ee8e3e7924305889f4",
+        "abides-core/tests/test_timestamps.py": "749e73a8bf1fb59633aa030fd9b30742f3369a63478194fc5995470d3afce806",
+        "abides-markets/abides_markets/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "abides-markets/abides_markets/agents/__init__.py": "078f77239c5aa4758258b7bde426661c8b5eed875c38c53a062b45d04923f109",
+        "abides-markets/abides_markets/agents/background_v2/__init__.py": "1e4da1a53fa5c3c8ad72d07bcbd4d64439ffe74eb73219ccfdc23f2df23a0434",
+        "abides-markets/abides_markets/agents/background_v2/core_background_agent.py": "6be05609781aa01d0e01e29138d0aa31290dfcca6c0e3b815456f16c59d76999",
+        "abides-markets/abides_markets/agents/examples/__init__.py": "7f0ce2a47f9305b2d359844616009deb29c3d581bddab2bc720b9f0911821e2a",
+        "abides-markets/abides_markets/agents/examples/momentum_agent.py": "ff2a32749d601b50721aeae92b7a38ab3a10b4f9cab53a40c1a743e21cf82008",
+        "abides-markets/abides_markets/agents/exchange_agent.py": "801584dde6ad945674e174db4b9ddd92f7c15df583cc870be68683e6ad8fffe1",
+        "abides-markets/abides_markets/agents/financial_agent.py": "4333c43a78ceaae40cc33c076b04de7a6ecc927826b49526ae8426f4ebc6ebe6",
+        "abides-markets/abides_markets/agents/market_makers/__init__.py": "a53968350d5e240f538d34f92a61aaaca3cd3440e74fe48c4e49ecd98bb73249",
+        "abides-markets/abides_markets/agents/market_makers/adaptive_market_maker_agent.py": "69f0ac598279440b7a48d6451b4543a75ba7101a1422a69df2f079a8c537d5bd",
+        "abides-markets/abides_markets/agents/noise_agent.py": "f6645136a07b72c94f2fe354facf896abb75088c40836c42ea03af832c47e9d2",
+        "abides-markets/abides_markets/agents/trading_agent.py": "4eaaddf53c4f825fc3137d50ff4f8a096778eec4c19d354a9bf5fa411294a083",
+        "abides-markets/abides_markets/agents/utils.py": "2cf56551df8ae393ddbc628409ea5e0e01a398d55abe01163d3838e3c1802b29",
+        "abides-markets/abides_markets/agents/value_agent.py": "95afcbf63643e1376a58f2bfbc51bab69932b0720032af7fa5090531b945db5c",
+        "abides-markets/abides_markets/configs/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "abides-markets/abides_markets/configs/rmsc03.py": "d7ee646154588f07398ca0f3a3d8e6991df094e800a31925215993407deb89fa",
+        "abides-markets/abides_markets/configs/rmsc04.py": "a0a972efe6cdba05ea3028813b8834e7983dc9ca92c4f3618db8ef44e34f2f74",
+        "abides-markets/abides_markets/configs/xu2025.py": "34a0752813386988348fa36507f8de21489075e8cb9f8679908955be8b04f404",
+        "abides-markets/abides_markets/generators.py": "6d6c3515ef8da970435583b92cc619ca2c1b47e3dfb058fd451eb1977aec202b",
+        "abides-markets/abides_markets/messages/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "abides-markets/abides_markets/messages/market.py": "80ab336bf859d14cd402e54139d431b6fd6eb417ddc88c0cf59e522859aac8b9",
+        "abides-markets/abides_markets/messages/marketdata.py": "a63577a993d602e51f9c2e60c79d5fe685489c6dac287540ead45ac727dc354e",
+        "abides-markets/abides_markets/messages/order.py": "72a688d5fe824ca8a4853d675336e0d31d1258e0f380970442b6111b2ce2af71",
+        "abides-markets/abides_markets/messages/orderbook.py": "de7c869cfa097b5c33291458216bfef972c09a7178625706455816da076925b9",
+        "abides-markets/abides_markets/messages/query.py": "08748ab8a15933aad64f8ec0069125a8bec2fc7e0e8d5540c05a0e85903591ba",
+        "abides-markets/abides_markets/models/__init__.py": "fa77ac1dddda0d29c3ef71fdbbb48ff13d9003c67fbefe112ac821167792b4c7",
+        "abides-markets/abides_markets/models/order_size_model.py": "1bc2c58c0829dd089fed06d5f10cfa844620698c8b8fe1beeb90425de454a3b8",
+        "abides-markets/abides_markets/oracles/__init__.py": "eb093c38b67d8ce9bb68cf58e8deeea80630cb5441eb40f2b16f36a926d611ed",
+        "abides-markets/abides_markets/oracles/mean_reverting_oracle.py": "b0d44de5646932166512351ec2dc9b4c9c19e5c6cfda555553193ee61a3fbf63",
+        "abides-markets/abides_markets/oracles/oracle.py": "5c68ecd5a600a43d0304e4f3c083d0b2ec1b81a00ba837c312b1f1e2758df256",
+        "abides-markets/abides_markets/oracles/sparse_mean_reverting_oracle.py": "5351fbe42f809939dbf81a15ed7aa57e8b76e0b55ed5e0665d65c2a4463a6782",
+        "abides-markets/abides_markets/order_book.py": "b402cf5b4db023755bb59bf700abc995bc135fc9533af369aec00b9e4b837a94",
+        "abides-markets/abides_markets/orders.py": "1508c12c6935f2b5ded9738167a1d8b8c6cdf4e6621148f3acf7c1c32d04ec74",
+        "abides-markets/abides_markets/price_level.py": "d448ccf12f49c8078994c6d1d2ca150bfed169dbfa393fcfd4d8bc7e4eb9c1b1",
+        "abides-markets/abides_markets/utils/__init__.py": "349cbaa5d0db0268dd62982090bd8f11ef59835520df10eae7d0fd6818d635d6",
+        "abides-markets/build/lib/abides_markets/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "abides-markets/build/lib/abides_markets/agents/__init__.py": "ee7207d49d746fdf19324a6a62ebd399ec9f3bdf5da44a6f06017d902fc50622",
+        "abides-markets/build/lib/abides_markets/agents/background_v2/__init__.py": "864eec96b7db3d291ad90c77d90388cee003761a51331415105a69c51b5834fe",
+        "abides-markets/build/lib/abides_markets/agents/background_v2/core_background_agent.py": "17a22c64e47e8e3d4e2f8cdfc251c830727558a1e745b6c47da720cc995c17cb",
+        "abides-markets/build/lib/abides_markets/agents/examples/__init__.py": "058f885fcd7f9f678f4c4fa94d724cd718a38361f1e86a1398fdb064950c90a6",
+        "abides-markets/build/lib/abides_markets/agents/examples/momentum_agent.py": "190b0099434d90fed8197c5160b666ac531eb90e02f3723d431635070832f8dc",
+        "abides-markets/build/lib/abides_markets/agents/exchange_agent.py": "c2746c0e183c1cd3c78a0e526ef4081382fa74e1b371a36f2bba3aa5222fe392",
+        "abides-markets/build/lib/abides_markets/agents/financial_agent.py": "b8aa61b6ac5d9444162ee927d0e5a261a66548efa31f744935806c3dbcdf2693",
+        "abides-markets/build/lib/abides_markets/agents/market_makers/__init__.py": "c738a68c1920df5ce012c450ae50f783d3e281933bf66a94f3a5a97e9149fef7",
+        "abides-markets/build/lib/abides_markets/agents/market_makers/adaptive_market_maker_agent.py": "a54d4e3f9ea87061ac8e0c105f146b6eef15c023d800358a2b4fb2458d15725c",
+        "abides-markets/build/lib/abides_markets/agents/noise_agent.py": "6bbabadc9773a5a360c56a5e5f303eaedb1e988db341e4c39ba3331a65b9663d",
+        "abides-markets/build/lib/abides_markets/agents/trading_agent.py": "250205362b63d284a6bf23d65135b4eb7c4f24a551d7135fa3320c4db2a64e60",
+        "abides-markets/build/lib/abides_markets/agents/utils.py": "5af0b9338e3a27e5b286d60fe3df1db618fa4b249fedfdbe67858abbc3e227a9",
+        "abides-markets/build/lib/abides_markets/agents/value_agent.py": "2415957cbf1a1c59e82329d2399e36c872b91e86f5722f43391a68a81ae90600",
+        "abides-markets/build/lib/abides_markets/configs/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "abides-markets/build/lib/abides_markets/configs/rmsc03.py": "82ed63e5ddf5aacedb4dd8c73afcdb5af4430c23babe14e7633b1349831a60d3",
+        "abides-markets/build/lib/abides_markets/configs/rmsc04.py": "0119b92f50f9cd3fdc2664639333344590ac965f85f73e52841ecdb9fb978fd9",
+        "abides-markets/build/lib/abides_markets/generators.py": "79f705658081a76f20c8a4a25bfaef2931b7d21ff53ba5eda7bbd3b7125a858d",
+        "abides-markets/build/lib/abides_markets/messages/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "abides-markets/build/lib/abides_markets/messages/market.py": "361bbc4d3a430147d78b3a82615f7ee2bda5ba0899f5decc7ae4415c46166789",
+        "abides-markets/build/lib/abides_markets/messages/marketdata.py": "8e284b60e9e4f14d0ba0a784768a52f7138d84617c13441f484c877fccdd0743",
+        "abides-markets/build/lib/abides_markets/messages/order.py": "beaadcb1380fa20857aef7c127fd951bc2308181973f10a3775ba9c6e8005725",
+        "abides-markets/build/lib/abides_markets/messages/orderbook.py": "61a929d8c6cb7c312f07fbc4c4fb90372e9cc76d0ffd918f7ff84d008fc6c612",
+        "abides-markets/build/lib/abides_markets/messages/query.py": "55e61ca7270cbf1cc8ca00d33d1bc6dfed56bd542eaeac06e7243bdd9eb9dc8c",
+        "abides-markets/build/lib/abides_markets/models/__init__.py": "7d78996e5a46e9890e560ea5ce57aec69adaa36e36f8e38c229e1d8a65e8e0f9",
+        "abides-markets/build/lib/abides_markets/models/order_size_model.py": "f15077cdd107d1d0f665cddcf915df02b7b9c890b9b359253eb3646d0c020c98",
+        "abides-markets/build/lib/abides_markets/oracles/__init__.py": "49443f7da853e59e15a2783d89f1fd3818311eff817acab536ea90eb7a94cae5",
+        "abides-markets/build/lib/abides_markets/oracles/mean_reverting_oracle.py": "cdfed0a49f707decf223325072d70241316fbd8047e4f01dd57cb20f170fe2a0",
+        "abides-markets/build/lib/abides_markets/oracles/oracle.py": "4dddcd284ccb798e38822c07d33b1b2e3d69ad475ae5d970afef29e41dc063f2",
+        "abides-markets/build/lib/abides_markets/oracles/sparse_mean_reverting_oracle.py": "78ef30f724657ebd8d128c35ab4dd5bb256d8165f6b0bd24a7da8abdb737ccee",
+        "abides-markets/build/lib/abides_markets/order_book.py": "23864f591ab29099a5fdadd4faf4103233336e950a2faed7300837cd99d75299",
+        "abides-markets/build/lib/abides_markets/orders.py": "e63d58d7e2e342803cb103fd3e3bc631c340f0391a33195e17aabd6f75d28124",
+        "abides-markets/build/lib/abides_markets/price_level.py": "74ac67e9205dcb96185deef0f0cc92ee9ccb63f806ef9af203885dbe4e1c2811",
+        "abides-markets/build/lib/abides_markets/utils/__init__.py": "9f10e1a45ccf054c8a8d63368edc86ab7eddb7b69b62ea692a0d7c9be1d6cfc1",
+        "abides-markets/build/lib/tests/__init__.py": "d16dfa7416647a50325a1ee7d10b339b27e47d8fd2ca578ef4a29b2094ac66e0",
+        "abides-markets/build/lib/tests/agent_utils_test.py": "91c84da5cc6def5b4827ab4ab5f0884e18cc32464127b0166f55b5521d7cbb61",
+        "abides-markets/build/lib/tests/orderbook/__init__.py": "ae2d6658187124f21f6243e87d2769b306080f60094078023d5886cdec5dbe62",
+        "abides-markets/build/lib/tests/orderbook/test_cancel_order.py": "e4d81b742ef30746242ea9e08ce4c2590daf153efe012d4a13ae408ded2d0f82",
+        "abides-markets/build/lib/tests/orderbook/test_data_methods.py": "8e4a23bcbc9081d656f5a6746bb9bb2825f01410ff811f38b79a576a7d2dec78",
+        "abides-markets/build/lib/tests/orderbook/test_limit_orders.py": "94fff7618a7fed61df7d471e5c79bf82aaf03bc71f1bde1f9402c640a680caa1",
+        "abides-markets/build/lib/tests/orderbook/test_market_orders.py": "76e5a1627fbcacc56ac05aa224919f2ddb2bc65e8e63284729eda6157fc5aeff",
+        "abides-markets/build/lib/tests/orderbook/test_modify_order.py": "b8722741b85e390752edea6728f1018d6e2f9fe67c53378af2ef8a4131a58971",
+        "abides-markets/build/lib/tests/orderbook/test_orderbook.py": "ffdd1ee2243700ebd0d5cb5c99cec2ef2e417a87777807a8fd16b9bfd663b80d",
+        "abides-markets/build/lib/tests/orderbook/test_price_level.py": "dea9fb405d535d33ff2f2dca72e3b149e9c9ce598ee1f861cb5db8ceb4199717",
+        "abides-markets/build/lib/tests/orderbook/test_price_to_comply.py": "fe66cf3f06be5f469730f6b594eb40dbbf4117649bdad8447feb04a6781b0f22",
+        "abides-markets/build/lib/tests/orderbook/test_replace_order.py": "e927745c7c5f06640204f062a6e5db80a9fc2c491a7ad6f978758b4f8a799ad7",
+        "abides-markets/build/lib/tests/test_generators.py": "a72736b4d4c1a1acd5ae827bcaf4aaa87c729e7bbe06c515b707ccb7fdd17eb3",
+        "abides-markets/build/lib/tests/test_gym_runner.py": "5291a06765dd8b65946dca8f5a7e452b9cd6a70ebce3993a127306e96ac44346",
+        "abides-markets/build/lib/tests/test_orders.py": "c7afd025fb14a9cfefb34c1afdf2c5bff7c95d67250f2a3cd5100295a1319f94",
+        "abides-markets/build/lib/tests/test_ou_process.py": "fd8cafd236592f6d5551b8fe2268f58b3ae58370aa3de46bd3f1108931bf24b2",
+        "abides-markets/build/lib/tests/test_sim.py": "7588919cb3efa279fd9563abb44db014a2dc8d863c1740dfe0b0126b418cb474",
+        "abides-markets/setup.py": "ef7b23c3468c8130483cd7578c14e977b39b372fd088f0e163b47be196d1291e",
+        "abides-markets/tests/__init__.py": "461dfe012c8c908a1c22732f1a9ff08732d2b036a4f3427f05354338a1ddefec",
+        "abides-markets/tests/agent_utils_test.py": "3b69b244291fa92362004edd3b8685c1413cacd8ad9d0fcb0c30342dafb65742",
+        "abides-markets/tests/orderbook/__init__.py": "e125ac458751417b7bfed56f4111bf5063eeefd36c99a24f61d5ee4d03590aca",
+        "abides-markets/tests/orderbook/test_cancel_order.py": "284894478ed5ae0f858faf3782c0f79c1344d5e38bb75fe8d96f981069a0a22f",
+        "abides-markets/tests/orderbook/test_data_methods.py": "13378aaa3eb37b915b226dbaa9f93642652271f6e2f31fce46c12f818ab4a3bc",
+        "abides-markets/tests/orderbook/test_limit_orders.py": "7d5898d36218403d997605bf5bf9c83820f52f2ab5644e136e6f951d3dcc05cf",
+        "abides-markets/tests/orderbook/test_market_orders.py": "0c528d0721b652de7f05f6451a6b893d2ce77aa4aac767086830de35f3410f5b",
+        "abides-markets/tests/orderbook/test_modify_order.py": "bfd50849cce8b878e22ba75e27f38c6854fdea17906a09dca5034c888c103431",
+        "abides-markets/tests/orderbook/test_orderbook.py": "c26b814141fe52d4daf4c5865d48bb465646579a29e83459a7a50b1fb6d772e5",
+        "abides-markets/tests/orderbook/test_price_level.py": "04ecbcbd0486209bf73c38ea23a48e09c22431094c9608c418494cbe28ead2ba",
+        "abides-markets/tests/orderbook/test_price_to_comply.py": "ffcb0e52adb1f372b3ae4d4f9fefb027ba0e55dbc5e27fa04965119e24b4e71e",
+        "abides-markets/tests/orderbook/test_replace_order.py": "7c5a6530baa12643f671653d09344747e7a15e3c1efa1bfa1764ad8a85f131c6",
+        "abides-markets/tests/orderbook/test_update_timestamp.py": "09904a33ff4720976852d507c5934a2ed9686b042f160e2bfeed673d7f95e3f2",
+        "abides-markets/tests/test_config_profiles.py": "b2f94bff114a729a3ef3368783fcbb7a8cbffe626c9450e2b86b5e5d71c597f3",
+        "abides-markets/tests/test_generators.py": "76bb24d0cf599fea5ebc069f69f7b444cfa649ddee050fdde856f8f440f2610c",
+        "abides-markets/tests/test_gym_runner.py": "643d32b0ac655ac47273f93190146b25657c91adc29a55d658a283a4cb8ff4c4",
+        "abides-markets/tests/test_orders.py": "01a3b84c237120b12c7792fa7dc830dc8f2cd53c9018638615f2c83288a46ec9",
+        "abides-markets/tests/test_ou_process.py": "2184fc8fed3188a1ece1351bce18d7ad7424f82df78ba96d443590046645a2fe",
+        "abides-markets/tests/test_sim.py": "2c8b19ca935edf7729bf045be7ef7d1e520a4980f2f15b4a73efff71e50a72c5",
+        "abides-gym/abides_gym/__init__.py": "0b67008c3f7c6ff0ac35ee810b68c67a68dbae081ab78e43beba24af964fc978",
+        "abides-gym/abides_gym/envs/__init__.py": "200e64a766cddbb27c76c1ba00a49c5d9ddf508c1cfef35752bc82768d14c708",
+        "abides-gym/abides_gym/envs/core_environment.py": "ea6017d7b7ed307f091a276212447aee1eb33118f9466e8d6dea1f7368375071",
+        "abides-gym/abides_gym/envs/markets_daily_investor_environment_v0.py": "4a81f125c0b4dad7c8030bca8c8e1b89dc37289393d0cf87297d85ea8de0ed16",
+        "abides-gym/abides_gym/envs/markets_environment.py": "50a5451abfb658a7bc43802f7e7b8d3ba958ba4991e4645c3702aab90b09c891",
+        "abides-gym/abides_gym/envs/markets_execution_allocation.py": "bb64bf3bc9cb076fb09e8566785109bf24d60e840ea21d7c6e9220a1ba0deccf",
+        "abides-gym/abides_gym/envs/markets_execution_custom_metrics.py": "d43189e4257e7fc5f8691ceb2680aade4780baeff0a87df0efadd5d6e185cbb6",
+        "abides-gym/abides_gym/envs/markets_execution_environment_v0.py": "60788768acd993743afad8fc7fd19054e5b2a783168598b447b7692ab7149e53",
+        "abides-gym/abides_gym/execution/__init__.py": "8d569956345e0187add2a51c6cd14bb735b9de7972ff8a6715860dca60fb4fc5",
+        "abides-gym/abides_gym/execution/actor_critic.py": "defe3ac0520aa03cfe3357a097fd6e750b31c34c8d4a256f81cbf34a69dc5ee9",
+        "abides-gym/abides_gym/execution/allocation.py": "b6eb5ac8e44479d5348dee8cdd08c9ac5740e361ad048ec82cdb5e99e4d9894e",
+        "abides-gym/abides_gym/execution/bridge.py": "6cf9bbd9230cfad91c8b0fd4f85e29145122ae9814d3299f7eba0ef5ce2a8a8e",
+        "abides-gym/abides_gym/execution/config.py": "8cfe18466374c9a4c111679b943bbfb77c01cbf2bc3635cff85ff7ef157aa1e5",
+        "abides-gym/abides_gym/execution/device.py": "40ee3b8c2b7a1677eed2cf11e3c86fbcb55c216060b0bd6200d27ae07ece799a",
+        "abides-gym/abides_gym/execution/distributions.py": "a05f8a89167674efb8abe5135ffad34082906b046ebeb8422fdc6a8c62f394c3",
+        "abides-gym/abides_gym/execution/fills.py": "a1b48575cdb695696768208894f23805dd41c83ad18ea7018d7c8ff22e6f2b32",
+        "abides-gym/abides_gym/execution/fixture.py": "9da3902154d417ec6761e7cc0c32dcdf1ee75dcb1548fe1f43bf1a905415c80e",
+        "abides-gym/abides_gym/execution/learning.py": "4074b9d79bbfbc9ccce8f4da5ebe31ec9a68103dfb0fabfc363c6f779cb31973",
+        "abides-gym/abides_gym/execution/mode_selection.py": "b7bdbe040edb9b5296808d07e4739a3462e6dc9ea2924a81e4e3564fcf7c6658",
+        "abides-gym/abides_gym/execution/moe.py": "4cefe3689b940ed34f23c9f1d6a96553ef4e72bde73833d6acc0c07ef4bd9acd",
+        "abides-gym/abides_gym/execution/provenance.py": "4df2c4fdce22f6911077e4d058778bff14480245c87e31705fb9f605278d6ed5",
+        "abides-gym/abides_gym/execution/seed_screening.py": "5df7ad95f7814f280f4b692538fbe72fba56bddaecc890fcdfb95ad1b56ebaf1",
+        "abides-gym/abides_gym/execution/timing.py": "479d964600f94e37d4b48dde5b2be0a0b8a98f1dd3b4b5ddb8ce12d0d06c96cb",
+        "abides-gym/abides_gym/experimental_agents/__init__.py": "1b456892960fb41b8bd929f362417997b97ba43e36203e4401d3bb576266cded",
+        "abides-gym/abides_gym/experimental_agents/core_gym_agent.py": "c3916a9429aa70ada8aa3efc2400b0b8d3cd352091c6a0271ae63dce1c9f3784",
+        "abides-gym/abides_gym/experimental_agents/financial_gym_agent.py": "40c734cfa442d30d4df21c6220f479f5b2813e4adef4c4b6330341907f53df6e",
+        "abides-gym/build/lib/abides_gym/__init__.py": "128fb609fdcb31ef28ad618431aa6a1f0593cd88710837fc735c43144f352b79",
+        "abides-gym/build/lib/abides_gym/envs/__init__.py": "118779c9b5c0c21bfde0001db89c068b7ddd8562815863cd67484afe0d920f0d",
+        "abides-gym/build/lib/abides_gym/envs/core_environment.py": "7658d2eb148c3bfd6734a09cfee1727497739eacc7458870a3a01ae14b4cd322",
+        "abides-gym/build/lib/abides_gym/envs/markets_daily_investor_environment_v0.py": "bee06ff9bb5275c950e8de5a7135412ed82235434671e8087abf1c5e5136d3eb",
+        "abides-gym/build/lib/abides_gym/envs/markets_environment.py": "7ef180ee50385acb04b6c6718a8411217081ff0a93af5aa980fef646c07781da",
+        "abides-gym/build/lib/abides_gym/envs/markets_execution_custom_metrics.py": "ff83f56c5a867f69382a512328d2322a959c9e9868af914100b5b34e88c6bbe5",
+        "abides-gym/build/lib/abides_gym/envs/markets_execution_environment_v0.py": "51bec7aba1b4a2ba5b837794e03ea1f23920f267590acbd4efcd9a5fdb229d76",
+        "abides-gym/build/lib/abides_gym/experimental_agents/__init__.py": "5ff1dbf7554cb809121ff08786716a718c2e8d676f0977813fb8bef25e93dc9f",
+        "abides-gym/build/lib/abides_gym/experimental_agents/core_gym_agent.py": "127389ee48b84405d19a956ef438cfd220e6cac561e4b2db54f3bc2ef8b7a4c4",
+        "abides-gym/build/lib/abides_gym/experimental_agents/financial_gym_agent.py": "f1d7d0dc9f68f096aa63568573ede62d2683f149fef459640ab15f68c809d788",
+        "abides-gym/scripts/gym_runner.py": "54ce2c1a416780d40df68fc448954f72d3da8ca553062e461dcd4339feca52cc",
+        "abides-gym/scripts/gym_runner_daily_investor.py": "a4535f4e8f26df9b055d868b88684acab04ef908ddb0bda1f1cb123fe2ed49f1",
+        "abides-gym/scripts/rllib_exec_custom_metrics.py": "46fb808facfd4058607c09dfdaacecdd104ca46bc000961684917ae84f7d8635",
+        "abides-gym/scripts/rllib_runner.py": "7cbc681424fb4e444ce2da0cd568b2e05ac51454e0647620af3a8dc450129203",
+        "abides-gym/scripts/simple_rllib_runner.py": "5d048f47a3ed19e42133fe9f7472e9e76594b8358a6e2a57a1ff31a665ca71fb",
+        "abides-gym/setup.py": "ef7b23c3468c8130483cd7578c14e977b39b372fd088f0e163b47be196d1291e",
+        "abides-gym/tests/test_benchmark_progress.py": "85ab5f1cef7fb81faa519d31c8b49f0c86b613c8e8e56ae206e7e40d56f39a57",
+        "abides-gym/tests/test_execution_allocation.py": "8ad3bfcb678cf649f8c8f440548eae6e33f438a807592e7df5474467422421e1",
+        "abides-gym/tests/test_execution_device.py": "9ced5e682464a00d4112bbeb473fef3f8ddb8a8f8d4f813f6ad8e2eadc473083",
+        "abides-gym/tests/test_execution_fills.py": "e45f9f7894051712cf5abad6f5092f58e62b9363d66d8c30e1ea7de9713dfff4",
+        "abides-gym/tests/test_execution_learning.py": "143975d86412856e4778614a4173eb9bf5874a3309a0f3363c4c648a7ada9dd9",
+        "abides-gym/tests/test_execution_moe.py": "35f58944c9efd7cf88694c9aead5bfdfa3f764dbff0ba4bd671c50bfdd2a1351",
+        "abides-gym/tests/test_execution_policy_modes.py": "f602d1ca476a7b17d9a4d91c78c78de537de398242b5e71705673f724de7ea61",
+        "abides-gym/tests/test_execution_provenance.py": "b99111be2f4a6115da1dad5bd6a9fe6a872ae3c8bce96837eaf40b2e92757164",
+        "abides-gym/tests/test_execution_timing.py": "950c331e9f0ddbff85a8a7080d03b25214dd4e632b04b7f4dfa9b4853e01a73b",
+        "abides-gym/tests/test_flow_screening_regression.py": "4dd82bd6433dab0abcb27e5fb151529227bb8729b7bf76f4a2c5e241a9c1b3b1",
+        "abides-gym/tests/test_market_order_lifecycle.py": "4dc8112dd23b2708eca4b80b5fbd73ad770076b15bd1e2d195b63b119c993e02",
+        "abides-gym/tests/test_moe_generalist_comparison.py": "3f7a2af4561981a922abea471dd7ebe854fdd08b7e634f5981ea2d77d103ef61",
+        "abides-gym/tests/test_seed_screening.py": "6824d9a15537644aec33e35d93899f0eb81db4e28458e85465db6e627e7b0521",
+        "abides-gym/tests/test_training_dependencies.py": "f9199a80b9985f926c26f64458331ed598db2ba5946fc612c92649901e97580f",
+        "abides-gym/tests/test_xu_four_policy_comparison.py": "077dd89439e3bc31fbb3b215f097ea4bef4a04c99b344d9fa05986e46910fb9a",
+        "abides-gym/tests/test_xu_four_policy_runner_mock.py": "cb41f36206ddda97a33aeead7cdf60edaa26139cb10f746a90b2c9f3a62ee2eb",
+        "abides-gym/tests/test_xu_metric_report.py": "67b422ae53037878bf6f872a2cc7e9694c46d2d8c00b701e9fcfed58127e43a5",
+        "benchmark_xu2025_baseline.py": "e93cb02de57f7351cf2634337d9f4da196aad71b3350063a912e4217a5176ba5",
+        "calibrate_execution.py": "68115852eb59eaaf063874d9e57ff1fe24b0270bcf43b6fe6db3a4327bb05127",
+        "check_execution_device.py": "99b2d642799c17a341d1b6a73535ae03f731d78497ccb805b2772058d62f71b7",
+        "check_execution_preflight.py": "da46863391ca67de4d150482a07672365d280d937faac8284f6cbb12c88d172c",
+        "compare_moe_generalist.py": "9a1bfd07986231b07f518b46d027dcd27c312f0d746785d06a7596e3d9b43843",
+        "compare_xu2025_policies.py": "2ba51dda8144289fb01817490f3a9ebcc91982bf8ee2c5809191186c8bf5df99",
+        "run_execution.py": "936623f23de1fb079f8986a1d8bf66bb0d84070954691344c7cdba8d5c5ee84b",
+        "train_execution.py": "f41104dbe5f34071391689bbe40d093db6a72f92ffff4f9fe9b89fb001d08cd5",
+        "xu_metric_report.py": "054408cf47b43b52d9af6062c8f69167437aaeb8788cf254d0b49ee818c2e85d"
+      },
+      "source_tree_sha256": "e7ba75d5a2033813ad865dfc9ce8784789fdb95c65894f8d8f66d7608807571f",
+      "versions": {
+        "python": "3.8.19",
+        "numpy": "1.22.0",
+        "scipy": "1.10.0",
+        "pandas": "1.2.4",
+        "torch": "2.4.1",
+        "gym": "0.18.0",
+        "ray": "1.7.0",
+        "scikit-optimize": "0.10.2",
+        "pomegranate": "0.14.5"
+      },
+      "python_executable": "/home/doanduchieu001/miniforge3/envs/abides/bin/python",
+      "platform": "Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.10",
+      "git": {
+        "revision": "12f870349afd3a1238d6d52e2bbe2b0d24a6d02d",
+        "dirty": true,
+        "status": [
+          " M ABIDES/abides-gym/abides_gym/execution/provenance.py",
+          " M ABIDES/abides-gym/tests/test_execution_provenance.py",
+          " M ABIDES/checkpoints/xu2025-fresh-cuda/screening.jsonl",
+          "?? ABIDES/checkpoints/xu2025-fresh-cuda/A.pt",
+          "?? ABIDES/checkpoints/xu2025-fresh-cuda/F.pt",
+          "?? ABIDES/checkpoints/xu2025-fresh-cuda/G.pt",
+          "?? ABIDES/checkpoints/xu2025-fresh-cuda/manifest.json",
+          "?? ABIDES/results/moeexec-timestamp-smoke.csv",
+          "?? ABIDES/results/moeexec-timestamp-smoke.fills/",
+          "?? ABIDES/results/moeexec-timestamp-smoke.metrics.json",
+          "?? ABIDES/results/moeexec-timestamp-smoke.metrics.md",
+          "?? ABIDES/results/moeexec-timestamp-smoke.progress.jsonl",
+          "?? ABIDES/results/moeexec-timestamp-smoke.published_comparison.csv",
+          "?? ABIDES/results/moeexec-timestamp-smoke.summary.json",
+          "?? ABIDES/results/moeexec-vs-xu2025.csv",
+          "?? ABIDES/results/moeexec-vs-xu2025.progress.jsonl",
+          "?? ABIDES/results/moeexec-vs-xu2025.summary.json"
+        ]
+      }
+    },
+    "checkpoint_sha256": {
+      "manifest.json": "b3520773ee41d63b63bff4a3031eae57ed64a8e4bfff59c2c9bde8d3b71c069f",
+      "F.pt": "1e215dda17e9122d12d3bd52145a5dfab5c4e54198a2bc5601d7d664b28db196",
+      "G.pt": "c16bc761c63f471dba4f7753f0bbadd43333271c730b0466659bcaa734e14979",
+      "A.pt": "fbdb9a8ac61b624128ac33312a3bce8afe72b3e90dba18338ae074a11eb7ddc9"
+    },
+    "checkpoint_training_provenance": "recorded",
+    "research_readiness": {
+      "convergence_verified": false,
+      "stopping_criterion": "not established",
+      "checkpoint_status": "short training smoke run; not a validated execution strategy"
+    }
+  },
+  "fill_ledgers": {
+    "200": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_200.csv",
+      "sha256": "5ce457cd7daa83269afe122e785f684744fd8cc0f2ee008b71e7f7296da4f13e",
+      "bytes": 2910
+    },
+    "201": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_201.csv",
+      "sha256": "f168c781ef123ffa02a838b7f6a786442ce1e774d8595579be73633baf3b76d1",
+      "bytes": 2638
+    },
+    "202": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_202.csv",
+      "sha256": "3d446db8cc15b95d622221f08d2b0b4a3c6a7da57740c7f0d7335e728014c6e0",
+      "bytes": 2505
+    },
+    "203": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_203.csv",
+      "sha256": "792b8874481bd08009afe19a40e8a8099143d1a59c31c0aa86e64c02b4249b26",
+      "bytes": 3126
+    },
+    "204": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_204.csv",
+      "sha256": "8b6036ba49cc32872cf1429bd35aa116dcb7711ae17e7210dd4a9140c6b5cdb0",
+      "bytes": 2936
+    },
+    "205": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_205.csv",
+      "sha256": "5aeec7cf8e8fb52e23b11a01ab9efe1753f2c48cad622800518d7efd558d21e5",
+      "bytes": 2497
+    },
+    "206": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_206.csv",
+      "sha256": "ad782c66110b70738229b79d2ab982505cdbf1b97727608f5a18705b608f41e5",
+      "bytes": 3202
+    },
+    "207": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_207.csv",
+      "sha256": "13371f558051013d05e35e8a224356c6cedf072a7c8fd555152e31bf93f2b603",
+      "bytes": 3270
+    },
+    "208": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_208.csv",
+      "sha256": "907d0a06a3f18faaf38c848e250c51c8a7cace851ae89b6774fdc350746f153d",
+      "bytes": 2881
+    },
+    "209": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_209.csv",
+      "sha256": "ae7c6e3ccfe50bd53b627582eca00cef89910127d5f87830a9c74a7384bdd6a7",
+      "bytes": 3298
+    },
+    "210": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_210.csv",
+      "sha256": "b28e74f5caed5c07db132a848b4a6c1fbec1e4105550b5e9028cd7cf004f9b5a",
+      "bytes": 2745
+    },
+    "211": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_211.csv",
+      "sha256": "2977c39fc247ee3fff99225de04ee3f5490c77a53098c623725e79325c8de3ed",
+      "bytes": 3282
+    },
+    "212": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_212.csv",
+      "sha256": "d1133b984e60c80c45de649b13a55efbc438f1dd78ac1a993c4d4b182d5a95cd",
+      "bytes": 3210
+    },
+    "213": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_213.csv",
+      "sha256": "86eba6264be8a0a62d3aa309824ae904d11cac70fa76a3515e9a6b36d791e9fd",
+      "bytes": 2364
+    },
+    "214": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_214.csv",
+      "sha256": "134772f110f814faa70b291c7ec42f5e0ba08dbbe8cf978beda7c33ac9c027cd",
+      "bytes": 3071
+    },
+    "215": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_215.csv",
+      "sha256": "94c3bbd6b249d513b6d617e7b0dbb64777ac3cffd187658f33ae50c16217ee23",
+      "bytes": 2486
+    },
+    "216": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_216.csv",
+      "sha256": "40cfa8c59ead08a976bf0d60e001c324353908a45a3915de61ff111ec3a33061",
+      "bytes": 2820
+    },
+    "217": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_217.csv",
+      "sha256": "84f6a923d590652a10d1fe359a0b28de5a78823c4d3fbbb37fea4a2e9043943e",
+      "bytes": 3085
+    },
+    "218": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_218.csv",
+      "sha256": "d5fd6fb3307f5d497b6cdc633e08454cf9909e220ff87d17512e26838c5e38c8",
+      "bytes": 2531
+    },
+    "219": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_219.csv",
+      "sha256": "dadcc669c4445288c53d9c379f8146f5183444f036af34b856a27b5330151e02",
+      "bytes": 2897
+    },
+    "220": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_220.csv",
+      "sha256": "7a6ee23dd85f9dc19222864fc103d7fa5ecddf25c3fdf53ef39273698315e364",
+      "bytes": 2682
+    },
+    "221": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_221.csv",
+      "sha256": "c8cea3f0d1c2fdfde31f85de5794af26850be09f9bbe6e02516793a507aacd22",
+      "bytes": 3107
+    },
+    "222": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_222.csv",
+      "sha256": "7dbf9091bcd68fb7a365cb88c3ca73cc734cad231336e6bfa56fcf493b89b646",
+      "bytes": 3070
+    },
+    "223": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_223.csv",
+      "sha256": "79680c1e4aab49d7b5b88bd4a8f2a87d7670b2c4a571ca1d4364104cc907b5a1",
+      "bytes": 2856
+    },
+    "224": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_224.csv",
+      "sha256": "6fc50a31fbe959e3bc06e61862a2e3266054efa3aaf7352d2e66818f715d48be",
+      "bytes": 2894
+    },
+    "225": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_225.csv",
+      "sha256": "006def85d9c716ac0053578836f154d2fb910a234d3c83c853c118f409804de5",
+      "bytes": 2777
+    },
+    "226": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_226.csv",
+      "sha256": "7e251e285b0579f7fe9830e1068c90bc32b36135f66380e52b10fb7937702696",
+      "bytes": 2588
+    },
+    "227": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_227.csv",
+      "sha256": "56db6304a2b741a8d2263d640c5c4ec660f148abd49df97234bc9e81d23ee23c",
+      "bytes": 2619
+    },
+    "228": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_228.csv",
+      "sha256": "7f720273fe32172b2d74ba53c8de1ac8f7c186c0821a897cd5a7422a4c0e4dd7",
+      "bytes": 3283
+    },
+    "229": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_229.csv",
+      "sha256": "37640dfcf8fb2aa0f0535be6af0453e0519c4f45c8cb456ca321e977bdac6796",
+      "bytes": 2779
+    },
+    "230": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_230.csv",
+      "sha256": "5768dfd3b5050ea9c313681db37c4d3ae8bda4183e7e4efea8104572a004581e",
+      "bytes": 2774
+    },
+    "231": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_231.csv",
+      "sha256": "d50a79aee926aea846ae07180d0ad7e4b3269e1fc07b8d991067f6eb683fc2f9",
+      "bytes": 3760
+    },
+    "232": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_232.csv",
+      "sha256": "3581a0c9f5cc76b28827d7aba5d29172f1f300f88c3e2b0b21eee951e35d31b7",
+      "bytes": 2488
+    },
+    "233": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_233.csv",
+      "sha256": "c49fe0cd9dfdb802b1c82db69f9471ffaea6b20e2113688cbd0b1f3fb34beac9",
+      "bytes": 2720
+    },
+    "234": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_234.csv",
+      "sha256": "a69f8d5bbb87e333da99ab43277a79f64571e84edffe3f8db3de36ebabe2f7fe",
+      "bytes": 2612
+    },
+    "235": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_235.csv",
+      "sha256": "ab8f8727bd685d886508fe0d9d0642f926fc347ce51293a5a94d4b86c31b8966",
+      "bytes": 2955
+    },
+    "236": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_236.csv",
+      "sha256": "2d567c2d2af47010951d219d2cb566e13b34e4d379f5285852c718fa71c4262a",
+      "bytes": 2443
+    },
+    "237": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_237.csv",
+      "sha256": "b144df6d1b4da0bc7993820a2e8b86d975f16dbf62f325b0f4bf7af46671cffa",
+      "bytes": 3022
+    },
+    "238": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_238.csv",
+      "sha256": "bf501b60d43dba05008ee780156c98f2566b07bc9a1183a058422f84e22e55f4",
+      "bytes": 2611
+    },
+    "239": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_239.csv",
+      "sha256": "169ca23943ea864e99ef0d98d5f2fafde42ff2c6141838e6770f5a52e8dde2a8",
+      "bytes": 2940
+    },
+    "240": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_240.csv",
+      "sha256": "8341d30e36aff5b0baab4795cdb2c27d3b1fb44b57534ea24891f81e8922d332",
+      "bytes": 3208
+    },
+    "241": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_241.csv",
+      "sha256": "1b6d115abed611f3e5ee65f703422efa3a39b63d2c839bdc6001f87031442226",
+      "bytes": 2735
+    },
+    "242": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_242.csv",
+      "sha256": "71703f0b047478138e402f125e8c9bcd35a274d9c8c0c48c8ad8c74c62401522",
+      "bytes": 2652
+    },
+    "243": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_243.csv",
+      "sha256": "ad73ce9bacabec8c2a3155feb90b59adacc94eb4d581bbb7af1f1dcb79ea60da",
+      "bytes": 2899
+    },
+    "244": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_244.csv",
+      "sha256": "af0c1a4e2fa00e8fdbd7826d5ae64e64047cff83b1f4f3f26e86f7e67b63f154",
+      "bytes": 7239
+    },
+    "245": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_245.csv",
+      "sha256": "9c627182f1f000a29f44f676888864abc9d2186032c8df028e5c79dd0523a069",
+      "bytes": 2543
+    },
+    "246": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_246.csv",
+      "sha256": "fe668bc26e51b5b57137cbbd2f38c01611648e7749ff72dc455bf930547a8296",
+      "bytes": 2565
+    },
+    "247": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_247.csv",
+      "sha256": "b100f789604864866e14f5b11c5bf66e2f1bafa3c8c71c878787beebe911c1bb",
+      "bytes": 2903
+    },
+    "248": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_248.csv",
+      "sha256": "afc98f22ca730ef30a83a5d98b8b3e40c2259187e9cdc6c94d0ea066cf5b5964",
+      "bytes": 2575
+    },
+    "249": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_249.csv",
+      "sha256": "695d37e791cc4017a0e39e2e3fc650955cfc43dcd91203ff04af57b515a9a29a",
+      "bytes": 3001
+    },
+    "250": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_250.csv",
+      "sha256": "7e69f44ed20f173ca336f411a1c6c4390e5c05ef7c7cd32ba4aa75b70b011ba1",
+      "bytes": 3069
+    },
+    "251": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_251.csv",
+      "sha256": "14ae9507c677614481aeaa3af3d3bf4108b3c5c9f7966d92480d0219581152c3",
+      "bytes": 2904
+    },
+    "252": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_252.csv",
+      "sha256": "f4a97166c8ee9b11692cbcacd9ec6dbb45b274227e81e7f31eae86c16c88dd39",
+      "bytes": 2891
+    },
+    "253": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_253.csv",
+      "sha256": "9a24cf2ed836f02db757a08e77378600fdcb727d2a9d947f66bf07dde0ce36e1",
+      "bytes": 2542
+    },
+    "254": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_254.csv",
+      "sha256": "fb9e13d3695047949072ed70b6caa7f5ee2611cf233dac95647898fb6e44744e",
+      "bytes": 2730
+    },
+    "255": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_255.csv",
+      "sha256": "7ae7586deb46abc69c4f21421da1e4ea6a828e704c66f48982d689f0ed1a10de",
+      "bytes": 2417
+    },
+    "256": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_256.csv",
+      "sha256": "6fc01cdf302923652d59cc6b2b67ea0d66e9c5103006396643a71bd4c3e0ea38",
+      "bytes": 2357
+    },
+    "257": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_257.csv",
+      "sha256": "31dbd256e2aeb62ac02754fdd471baeb6eea2a2b5d26c074afe6a008562cf6d5",
+      "bytes": 2441
+    },
+    "258": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_258.csv",
+      "sha256": "03ef4f9eac414a26ba250b401aaa96a3047556a8b9e10856e1c8e36c6b96e2af",
+      "bytes": 3014
+    },
+    "259": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_259.csv",
+      "sha256": "ee00d42cf8662e9db24fca7ffc26c34f88c758156ad464680d24c144783daa10",
+      "bytes": 2727
+    },
+    "260": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_260.csv",
+      "sha256": "4db080894b118a06337627d03d5f4f5877e10d378b6705c69c7e7c9668ea4f61",
+      "bytes": 3165
+    },
+    "261": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_261.csv",
+      "sha256": "29f2580279316190d90b3ba122fb472e1edbe41fb87ca38366d78031327e5254",
+      "bytes": 2600
+    },
+    "262": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_262.csv",
+      "sha256": "7853dc72db98c533c7910515b9fb597c00f1bb72360572826d0b00f442a55ea0",
+      "bytes": 2938
+    },
+    "263": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_263.csv",
+      "sha256": "6a37fb6b14eb5855e3f29e3246bcf2bff7e798e5742b658bd9266ee570d17c94",
+      "bytes": 2697
+    },
+    "264": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_264.csv",
+      "sha256": "53971a6490329e3dbeb1d8f0598a66bedd7355c56ede92c604bb5fc84fb8efdd",
+      "bytes": 2931
+    },
+    "265": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_265.csv",
+      "sha256": "3191f7e3fa9bf3fc4d4b91a2cb03652bb6653a98cc5286f3141ddb22201a80e0",
+      "bytes": 2815
+    },
+    "266": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_266.csv",
+      "sha256": "463e42b8f959b220a068cb6d6538566295447186a598a3ef0196ba8d0f743407",
+      "bytes": 3287
+    },
+    "267": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_267.csv",
+      "sha256": "cedc5609a824ce3d7e3e76792c08c771178095076e0db556cc246b63dcf346eb",
+      "bytes": 2926
+    },
+    "268": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_268.csv",
+      "sha256": "786cd74f3f5d256bc6f81ee708823cddba1bebaee99f0c5c56f69e9621fad14a",
+      "bytes": 2815
+    },
+    "269": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_269.csv",
+      "sha256": "0cd28aeacd33c5e7f725bbea24362afc4deee8ce7f7dd6fb417fd6477de50c76",
+      "bytes": 2931
+    },
+    "270": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_270.csv",
+      "sha256": "401fe2e569356cc62a2429eab35e6d0e0871286c4cd0f6dde5361d87498a326a",
+      "bytes": 3094
+    },
+    "271": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_271.csv",
+      "sha256": "e809ce80e5883fd4c7ffe4854ba901bfba9830d0ec8ae589194145dde33cd3db",
+      "bytes": 2600
+    },
+    "272": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_272.csv",
+      "sha256": "daf43a402ad6b01f0a6522aab6640d4741f5e0ef486d0d871e13e53b2ce5754e",
+      "bytes": 3146
+    },
+    "273": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_273.csv",
+      "sha256": "e9fa3f9cb9875984924df5aa21b9748861375591902a6dc07ae8a603ed642570",
+      "bytes": 3040
+    },
+    "274": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_274.csv",
+      "sha256": "11a35c953438d32ffee1cff3ccbfa80f52d69966ee84a96f88ee151a265305ff",
+      "bytes": 2826
+    },
+    "275": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_275.csv",
+      "sha256": "302d2acaad20ac6ba105351e93bc7125ee5ef571ac7e162071d9effa4498dc2b",
+      "bytes": 4217
+    },
+    "276": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_276.csv",
+      "sha256": "735d68a9afdcd7dc94af509951b34ca35050504c3fbf6094269a2a701d73a9a1",
+      "bytes": 3004
+    },
+    "277": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_277.csv",
+      "sha256": "31e0f8653749b2fbf88bd59156adc7a34b283dd66670858732b010685d3a9e21",
+      "bytes": 2986
+    },
+    "278": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_278.csv",
+      "sha256": "d569f317417a9edfbf2e0f36b5065384562ecef3bd617b1d2127ff13424f180d",
+      "bytes": 2911
+    },
+    "279": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_279.csv",
+      "sha256": "2c61567dc116f26378af988c218551f72ac9bbc54712b755cb81d46a25bfab68",
+      "bytes": 2945
+    },
+    "280": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_280.csv",
+      "sha256": "a0db8de63e12bf85be8d0af6f55e5256e40e33ba0cd8be241e8e992a93717c47",
+      "bytes": 3022
+    },
+    "281": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_281.csv",
+      "sha256": "046914ab76df7e1996db37ed75bb16a2d8a9b3ff0c97f352fbd8da68fb57317e",
+      "bytes": 3061
+    },
+    "282": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_282.csv",
+      "sha256": "b9754fef88c64aa4b27d7542bf8fbb690ade744ea9eeb4f623865db2858f38b6",
+      "bytes": 3097
+    },
+    "283": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_283.csv",
+      "sha256": "54010022effe03b723ce28f6a42dd189f34a7373d03b10077026a67ce84e9800",
+      "bytes": 3339
+    },
+    "284": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_284.csv",
+      "sha256": "a4eaa07528120a2a9b43e17c0a0708f33ca05574dfb127981bd511bfc63b9feb",
+      "bytes": 2528
+    },
+    "285": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_285.csv",
+      "sha256": "4391442b3aa95bc401889d2c47d390e935cdb68b57ecd033c592464024a9e3cb",
+      "bytes": 3132
+    },
+    "286": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_286.csv",
+      "sha256": "078859d8ef83bf99b3c6963e38817681b07c6f2c95705750581d857360c83a6f",
+      "bytes": 2691
+    },
+    "287": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_287.csv",
+      "sha256": "8bb69972797686d697398a27d2deaaa569844f7cb51645e6ae9510e9ca6d709c",
+      "bytes": 2992
+    },
+    "288": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_288.csv",
+      "sha256": "7da035552fc3cb5b268a627f12223762be4ad49d94c9a0991ee49be2369e8fa2",
+      "bytes": 2776
+    },
+    "289": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_289.csv",
+      "sha256": "6a6035fce7eebeaf51b9d298c87652e6604fc1353ab8d447992ce45995e091db",
+      "bytes": 2615
+    },
+    "290": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_290.csv",
+      "sha256": "14be47f001fe62694c485d7a2290ed84929aa2f075887ea2563b383f734e68d0",
+      "bytes": 2998
+    },
+    "291": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_291.csv",
+      "sha256": "020fb4b293a147e9ba93bcccf24dbea16a60c239dcc1c4b66d9370f63ae3a001",
+      "bytes": 2606
+    },
+    "292": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_292.csv",
+      "sha256": "8c6a9a4deec0cc944ee2d81efe5b39bb1a58b684400443a0616a723be16ce19a",
+      "bytes": 3169
+    },
+    "293": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_293.csv",
+      "sha256": "4399b4fc42d30dc936b81c0ca048d1002bfb16c3490070fa2127d7064f8b21cb",
+      "bytes": 2516
+    },
+    "294": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_294.csv",
+      "sha256": "becc03f7a1f1815230aeede0a9f9edc6b8a7a79c2b73774c1293cb06285b8a9d",
+      "bytes": 2864
+    },
+    "295": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_295.csv",
+      "sha256": "21696753c32e3600e0e231cc304ef04eb98124e85e451accb31009dbd32b4d78",
+      "bytes": 3843
+    },
+    "296": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_296.csv",
+      "sha256": "4057b0517b10c07690e5fcfa1db5ec44883f137df903895b55cc454ee592affa",
+      "bytes": 2468
+    },
+    "297": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_297.csv",
+      "sha256": "8c8d60556a68629f74c35dee9d22b2105936a48ce7a11869a24ec6e4c2089e6e",
+      "bytes": 2565
+    },
+    "298": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_298.csv",
+      "sha256": "741c351a01bb25fbb7bb652459faeb30e0dd11ddb98adbd02b3aa48a8c53f98c",
+      "bytes": 3308
+    },
+    "299": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.fills/seed_299.csv",
+      "sha256": "c0a5738baffb06b623efc24d72e7c96e6188929d35915560eb5998e0411efacf",
+      "bytes": 3067
+    }
+  },
+  "outputs": {
+    "csv": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.csv",
+      "sha256": "08a0db4442c0d61585e86e88307862bdbf46aac9435feccb51904af3dc1c4438",
+      "bytes": 7490
+    },
+    "progress": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.progress.jsonl",
+      "sha256": "03c912e165e77899071cc58640c34fb6492e5d274c1d8735bce2d5e2d54e66bd",
+      "bytes": 288733
+    },
+    "json": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.metrics.json",
+      "sha256": "9b20334881720430b065aafce6edd186340a0f37aaae904c1304d02cd7527c83",
+      "bytes": 5332
+    },
+    "markdown": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.metrics.md",
+      "sha256": "24f1580bf1894c6523332829969c1ca0d7566e9c708968b9e2aad726e539a22f",
+      "bytes": 3438
+    },
+    "comparison_csv": {
+      "path": "/mnt/f/RegimeMoE-Exec/ABIDES/results/moeexec-vs-xu2025-fixed.published_comparison.csv",
+      "sha256": "fe145f5f3deffd194e5d704cfc3ed99b18341783f3e15b578a7e1d378bf74d53",
+      "bytes": 494
+    }
+  },
+  "compute": {
+    "requested_device": "cuda",
+    "policy_device": "cuda:0",
+    "simulator_device": "cpu",
+    "bo_optimizer_device": "cpu",
+    "torch_version": "2.4.1",
+    "torch_cuda_build": "12.4",
+    "cuda_kernel_verified": true,
+    "gpu_name": "Quadro P3200 with Max-Q Design",
+    "compute_capability": "6.1",
+    "gpu_total_memory_mb": 6143.9,
+    "torch_cuda_arch_list": [
+      "sm_50",
+      "sm_60",
+      "sm_61",
+      "sm_70",
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90"
+    ]
+  },
+  "requested_trajectory_count": 100,
+  "trajectory_count": 100,
+  "requested_seeds": [
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269,
+    270,
+    271,
+    272,
+    273,
+    274,
+    275,
+    276,
+    277,
+    278,
+    279,
+    280,
+    281,
+    282,
+    283,
+    284,
+    285,
+    286,
+    287,
+    288,
+    289,
+    290,
+    291,
+    292,
+    293,
+    294,
+    295,
+    296,
+    297,
+    298,
+    299
+  ],
+  "seeds": [
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269,
+    270,
+    271,
+    272,
+    273,
+    274,
+    275,
+    276,
+    277,
+    278,
+    279,
+    280,
+    281,
+    282,
+    283,
+    284,
+    285,
+    286,
+    287,
+    288,
+    289,
+    290,
+    291,
+    292,
+    293,
+    294,
+    295,
+    296,
+    297,
+    298,
+    299
+  ],
+  "metrics": {
+    "reward": {
+      "mean": -13.205410000000002,
+      "std": 62.83895572274536,
+      "standard_error": 6.283895572274536
+    },
+    "slippage_reward": {
+      "mean": -13.205410000000002,
+      "std": 62.83895572274536,
+      "standard_error": 6.283895572274536
+    },
+    "terminal_penalty": {
+      "mean": 0.0,
+      "std": 0.0,
+      "standard_error": 0.0
+    },
+    "executed": {
+      "mean": 1000.0,
+      "std": 0.0,
+      "standard_error": 0.0
+    },
+    "remaining": {
+      "mean": 0.0,
+      "std": 0.0,
+      "standard_error": 0.0
+    },
+    "fill_count": {
+      "mean": 33.63,
+      "std": 6.251714916240135,
+      "standard_error": 0.6251714916240135
+    },
+    "fill_quantity": {
+      "mean": 1000.0,
+      "std": 0.0,
+      "standard_error": 0.0
+    },
+    "realized_fill_pnl": {
+      "mean": -13205.41,
+      "std": 62838.95572274536,
+      "standard_error": 6283.895572274536
+    },
+    "steps": {
+      "mean": 14.45,
+      "std": 4.26963675033345,
+      "standard_error": 0.426963675033345
+    }
+  },
+  "elapsed_seconds": 602.876,
+  "warning_records_by_seed": {
+    "None": 1
+  },
+  "invalid_limit_price_warning_records_by_seed": {},
+  "warning_count_note": "Counts are emitted warnings under Python warning filters, not all rejected orders.",
+  "comparison_note": "SELL normalized fill PnL reconciles with slippage_reward (cents per original parent-order share); published Xu Table 1 Profit scaling is not verified. Xu-equivalent Execution Cost is N/A (undefined). See .metrics.md and .published_comparison.csv for units and limitations."
+}

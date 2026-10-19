@@ -1,0 +1,6524 @@
+{
+  "trained": true,
+  "status": "short training smoke run; not a validated execution strategy",
+  "training_provenance": {
+    "schema_version": 1,
+    "captured_at_utc": "2026-10-19T18:38:57.797535+00:00",
+    "arguments": {
+      "output": "/mnt/f/RegimeMoE-Exec/ABIDES/checkpoints/xu2025-fresh-cuda",
+      "seed": 7,
+      "train_seeds": 12,
+      "episodes": 32,
+      "bo_calls": 12,
+      "profile": "xu2025",
+      "fa_tail_fraction": 0.25,
+      "min_directional_persistence": 0.6,
+      "screen_only": false,
+      "device": "cuda"
+    },
+    "command_argv": [
+      "ABIDES/train_execution.py",
+      "--profile",
+      "xu2025",
+      "--seed",
+      "7",
+      "--train-seeds",
+      "12",
+      "--episodes",
+      "32",
+      "--bo-calls",
+      "12",
+      "--device",
+      "cuda",
+      "--output",
+      "ABIDES/checkpoints/xu2025-fresh-cuda"
+    ],
+    "environment": {
+      "market_profile": "xu2025",
+      "environment_kwargs": {
+        "background_config": "xu2025",
+        "mkt_close": "16:00:00",
+        "timestep_duration": "00:05:00",
+        "first_interval": "00:00:30",
+        "execution_window": "06:29:30",
+        "parent_order_size": 1000
+      },
+      "declared_background_population": {
+        "num_market_makers": 1,
+        "num_noise_agents": 300,
+        "num_value_agents": 100,
+        "num_momentum_agents": 25
+      },
+      "timing_contract": {
+        "required_decisions": 78,
+        "required_period_seconds": 300,
+        "required_open": "09:30:00",
+        "required_close": "16:00:00",
+        "runtime_verification": "required",
+        "full_period_compliance_established": false
+      },
+      "allocation_rounding": "sequential_rint_last_share_active_majority_v1",
+      "population_note": "Declared profile defaults; runtime population requires separate verification.",
+      "source_sha256": {
+        "abides-gym/abides_gym/execution/config.py": "8cfe18466374c9a4c111679b943bbfb77c01cbf2bc3635cff85ff7ef157aa1e5",
+        "abides-gym/abides_gym/envs/markets_execution_allocation.py": "bb64bf3bc9cb076fb09e8566785109bf24d60e840ea21d7c6e9220a1ba0deccf",
+        "abides-gym/abides_gym/envs/markets_execution_environment_v0.py": "60788768acd993743afad8fc7fd19054e5b2a783168598b447b7692ab7149e53",
+        "abides-markets/abides_markets/configs/rmsc04.py": "a0a972efe6cdba05ea3028813b8834e7983dc9ca92c4f3618db8ef44e34f2f74",
+        "abides-markets/abides_markets/configs/xu2025.py": "34a0752813386988348fa36507f8de21489075e8cb9f8679908955be8b04f404"
+      },
+      "sha256": "8f5f9791d98058e1766285b5c657a305e733204256b0ce146b9242a97e143207"
+    },
+    "seed_partitions": {
+      "training_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "validation_seeds": [
+        19,
+        20
+      ],
+      "test_seeds": [
+        21,
+        22
+      ]
+    },
+    "inference": {
+      "parameters_frozen": true,
+      "module_mode": "eval",
+      "gradients": false,
+      "policy": "SELL Logistic-Normal allocation",
+      "action_sampling": "fixed diagonal Gaussian latent; logistic transform",
+      "gaussian_std": 0.5,
+      "moe_rng": "NumPy SeedSequence(market_seed).spawn(3)",
+      "generalist_rng": "NumPy default_rng(market_seed)",
+      "router_formula": "RegimeMoE(1):weighted-evidence-v1",
+      "training_at_evaluation": false
+    },
+    "runtime": {
+      "source_sha256": {
+        "abides-core/abides_core/__init__.py": "9206dbc76e3da5b445a141b93cfccac6a038026a79de7965695f15add8fbc4ab",
+        "abides-core/abides_core/abides.py": "826954c620de43cb134a0f3ee3cf552b133ed53c3001d7265e7fe2ebc72069a1",
+        "abides-core/abides_core/agent.py": "13763aaf6f5207314689f98c4e7708dd1e910e2bd20644d0f17cf39df07b74ca",
+        "abides-core/abides_core/generators.py": "01230cbdb95ff596e11a6d2284ae7df41f86d007b4e4972bb9ced96a742803c1",
+        "abides-core/abides_core/kernel.py": "de50e6c2dc659a50f0f6c02c00b437a5378ce8bbb53d3c6d3613db5eac36eb02",
+        "abides-core/abides_core/latency_model.py": "bdc67c0f5d53829d442d8a53980a5e4242cb302bc4c84c98605a944b0d6a2a61",
+        "abides-core/abides_core/message.py": "c1ddc0f0962d68e8d6750fb00210a2676d7bbdd2dd7f3b021e9fa94287901e48",
+        "abides-core/abides_core/utils.py": "4696763ffe0bac0ab2576b9a99332b5288ee7f0c5b9dfa5e75c5110120f86f22",
+        "abides-core/build/lib/abides_core/__init__.py": "a86e1b8fde2ee6f76c01b332ba24c91b6233feb77e484edbb46f0c9cd2ac84fd",
+        "abides-core/build/lib/abides_core/abides.py": "62fb705ffe09fcee49bea12a5453bd8b98c509f6a24c05ab9e64ab98d6d32d3e",
+        "abides-core/build/lib/abides_core/agent.py": "e7782fb4502df6bb6f9fbfe0cba7fe309d1caa70f69ad85d5e843cb9417a8ae7",
+        "abides-core/build/lib/abides_core/generators.py": "e55a4bf6a27af6f9c1e80fa8d4c0743440a5f0df92a8465185d125492e3e2ed1",
+        "abides-core/build/lib/abides_core/kernel.py": "cd15156eebcfacdfddfdd9e8f610cc74ee1ad7eec04bb7db775bdc28f4c0aeca",
+        "abides-core/build/lib/abides_core/latency_model.py": "8fcc2d16b5b103581c9422bb4d744b0c982fa5577628cabb2325bdc8e6ebd6eb",
+        "abides-core/build/lib/abides_core/message.py": "daa51a42b9ed21dc4550b371281f88c486f18de7569dc0a4baf622209910b567",
+        "abides-core/build/lib/abides_core/utils.py": "6e0cadf6b7ae8bee59948061b0202f32c172f4636be80bb67d13ebc607ec4979",
+        "abides-core/setup.py": "8e2ede66e003c09fed616e3eab811b90b55a350dfa33703593d0321e0e642311",
+        "abides-core/tests/test_generators.py": "bb9c34b5f3cabb54ace97afc0919e92ccbeec347c27fb1ee8e3e7924305889f4",
+        "abides-core/tests/test_timestamps.py": "749e73a8bf1fb59633aa030fd9b30742f3369a63478194fc5995470d3afce806",
+        "abides-markets/abides_markets/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "abides-markets/abides_markets/agents/__init__.py": "078f77239c5aa4758258b7bde426661c8b5eed875c38c53a062b45d04923f109",
+        "abides-markets/abides_markets/agents/background_v2/__init__.py": "1e4da1a53fa5c3c8ad72d07bcbd4d64439ffe74eb73219ccfdc23f2df23a0434",
+        "abides-markets/abides_markets/agents/background_v2/core_background_agent.py": "6be05609781aa01d0e01e29138d0aa31290dfcca6c0e3b815456f16c59d76999",
+        "abides-markets/abides_markets/agents/examples/__init__.py": "7f0ce2a47f9305b2d359844616009deb29c3d581bddab2bc720b9f0911821e2a",
+        "abides-markets/abides_markets/agents/examples/momentum_agent.py": "ff2a32749d601b50721aeae92b7a38ab3a10b4f9cab53a40c1a743e21cf82008",
+        "abides-markets/abides_markets/agents/exchange_agent.py": "801584dde6ad945674e174db4b9ddd92f7c15df583cc870be68683e6ad8fffe1",
+        "abides-markets/abides_markets/agents/financial_agent.py": "4333c43a78ceaae40cc33c076b04de7a6ecc927826b49526ae8426f4ebc6ebe6",
+        "abides-markets/abides_markets/agents/market_makers/__init__.py": "a53968350d5e240f538d34f92a61aaaca3cd3440e74fe48c4e49ecd98bb73249",
+        "abides-markets/abides_markets/agents/market_makers/adaptive_market_maker_agent.py": "69f0ac598279440b7a48d6451b4543a75ba7101a1422a69df2f079a8c537d5bd",
+        "abides-markets/abides_markets/agents/noise_agent.py": "f6645136a07b72c94f2fe354facf896abb75088c40836c42ea03af832c47e9d2",
+        "abides-markets/abides_markets/agents/trading_agent.py": "4eaaddf53c4f825fc3137d50ff4f8a096778eec4c19d354a9bf5fa411294a083",
+        "abides-markets/abides_markets/agents/utils.py": "2cf56551df8ae393ddbc628409ea5e0e01a398d55abe01163d3838e3c1802b29",
+        "abides-markets/abides_markets/agents/value_agent.py": "95afcbf63643e1376a58f2bfbc51bab69932b0720032af7fa5090531b945db5c",
+        "abides-markets/abides_markets/configs/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "abides-markets/abides_markets/configs/rmsc03.py": "d7ee646154588f07398ca0f3a3d8e6991df094e800a31925215993407deb89fa",
+        "abides-markets/abides_markets/configs/rmsc04.py": "a0a972efe6cdba05ea3028813b8834e7983dc9ca92c4f3618db8ef44e34f2f74",
+        "abides-markets/abides_markets/configs/xu2025.py": "34a0752813386988348fa36507f8de21489075e8cb9f8679908955be8b04f404",
+        "abides-markets/abides_markets/generators.py": "6d6c3515ef8da970435583b92cc619ca2c1b47e3dfb058fd451eb1977aec202b",
+        "abides-markets/abides_markets/messages/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "abides-markets/abides_markets/messages/market.py": "80ab336bf859d14cd402e54139d431b6fd6eb417ddc88c0cf59e522859aac8b9",
+        "abides-markets/abides_markets/messages/marketdata.py": "a63577a993d602e51f9c2e60c79d5fe685489c6dac287540ead45ac727dc354e",
+        "abides-markets/abides_markets/messages/order.py": "72a688d5fe824ca8a4853d675336e0d31d1258e0f380970442b6111b2ce2af71",
+        "abides-markets/abides_markets/messages/orderbook.py": "de7c869cfa097b5c33291458216bfef972c09a7178625706455816da076925b9",
+        "abides-markets/abides_markets/messages/query.py": "08748ab8a15933aad64f8ec0069125a8bec2fc7e0e8d5540c05a0e85903591ba",
+        "abides-markets/abides_markets/models/__init__.py": "fa77ac1dddda0d29c3ef71fdbbb48ff13d9003c67fbefe112ac821167792b4c7",
+        "abides-markets/abides_markets/models/order_size_model.py": "1bc2c58c0829dd089fed06d5f10cfa844620698c8b8fe1beeb90425de454a3b8",
+        "abides-markets/abides_markets/oracles/__init__.py": "eb093c38b67d8ce9bb68cf58e8deeea80630cb5441eb40f2b16f36a926d611ed",
+        "abides-markets/abides_markets/oracles/mean_reverting_oracle.py": "b0d44de5646932166512351ec2dc9b4c9c19e5c6cfda555553193ee61a3fbf63",
+        "abides-markets/abides_markets/oracles/oracle.py": "5c68ecd5a600a43d0304e4f3c083d0b2ec1b81a00ba837c312b1f1e2758df256",
+        "abides-markets/abides_markets/oracles/sparse_mean_reverting_oracle.py": "5351fbe42f809939dbf81a15ed7aa57e8b76e0b55ed5e0665d65c2a4463a6782",
+        "abides-markets/abides_markets/order_book.py": "b402cf5b4db023755bb59bf700abc995bc135fc9533af369aec00b9e4b837a94",
+        "abides-markets/abides_markets/orders.py": "1508c12c6935f2b5ded9738167a1d8b8c6cdf4e6621148f3acf7c1c32d04ec74",
+        "abides-markets/abides_markets/price_level.py": "d448ccf12f49c8078994c6d1d2ca150bfed169dbfa393fcfd4d8bc7e4eb9c1b1",
+        "abides-markets/abides_markets/utils/__init__.py": "349cbaa5d0db0268dd62982090bd8f11ef59835520df10eae7d0fd6818d635d6",
+        "abides-markets/build/lib/abides_markets/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "abides-markets/build/lib/abides_markets/agents/__init__.py": "ee7207d49d746fdf19324a6a62ebd399ec9f3bdf5da44a6f06017d902fc50622",
+        "abides-markets/build/lib/abides_markets/agents/background_v2/__init__.py": "864eec96b7db3d291ad90c77d90388cee003761a51331415105a69c51b5834fe",
+        "abides-markets/build/lib/abides_markets/agents/background_v2/core_background_agent.py": "17a22c64e47e8e3d4e2f8cdfc251c830727558a1e745b6c47da720cc995c17cb",
+        "abides-markets/build/lib/abides_markets/agents/examples/__init__.py": "058f885fcd7f9f678f4c4fa94d724cd718a38361f1e86a1398fdb064950c90a6",
+        "abides-markets/build/lib/abides_markets/agents/examples/momentum_agent.py": "190b0099434d90fed8197c5160b666ac531eb90e02f3723d431635070832f8dc",
+        "abides-markets/build/lib/abides_markets/agents/exchange_agent.py": "c2746c0e183c1cd3c78a0e526ef4081382fa74e1b371a36f2bba3aa5222fe392",
+        "abides-markets/build/lib/abides_markets/agents/financial_agent.py": "b8aa61b6ac5d9444162ee927d0e5a261a66548efa31f744935806c3dbcdf2693",
+        "abides-markets/build/lib/abides_markets/agents/market_makers/__init__.py": "c738a68c1920df5ce012c450ae50f783d3e281933bf66a94f3a5a97e9149fef7",
+        "abides-markets/build/lib/abides_markets/agents/market_makers/adaptive_market_maker_agent.py": "a54d4e3f9ea87061ac8e0c105f146b6eef15c023d800358a2b4fb2458d15725c",
+        "abides-markets/build/lib/abides_markets/agents/noise_agent.py": "6bbabadc9773a5a360c56a5e5f303eaedb1e988db341e4c39ba3331a65b9663d",
+        "abides-markets/build/lib/abides_markets/agents/trading_agent.py": "250205362b63d284a6bf23d65135b4eb7c4f24a551d7135fa3320c4db2a64e60",
+        "abides-markets/build/lib/abides_markets/agents/utils.py": "5af0b9338e3a27e5b286d60fe3df1db618fa4b249fedfdbe67858abbc3e227a9",
+        "abides-markets/build/lib/abides_markets/agents/value_agent.py": "2415957cbf1a1c59e82329d2399e36c872b91e86f5722f43391a68a81ae90600",
+        "abides-markets/build/lib/abides_markets/configs/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "abides-markets/build/lib/abides_markets/configs/rmsc03.py": "82ed63e5ddf5aacedb4dd8c73afcdb5af4430c23babe14e7633b1349831a60d3",
+        "abides-markets/build/lib/abides_markets/configs/rmsc04.py": "0119b92f50f9cd3fdc2664639333344590ac965f85f73e52841ecdb9fb978fd9",
+        "abides-markets/build/lib/abides_markets/generators.py": "79f705658081a76f20c8a4a25bfaef2931b7d21ff53ba5eda7bbd3b7125a858d",
+        "abides-markets/build/lib/abides_markets/messages/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "abides-markets/build/lib/abides_markets/messages/market.py": "361bbc4d3a430147d78b3a82615f7ee2bda5ba0899f5decc7ae4415c46166789",
+        "abides-markets/build/lib/abides_markets/messages/marketdata.py": "8e284b60e9e4f14d0ba0a784768a52f7138d84617c13441f484c877fccdd0743",
+        "abides-markets/build/lib/abides_markets/messages/order.py": "beaadcb1380fa20857aef7c127fd951bc2308181973f10a3775ba9c6e8005725",
+        "abides-markets/build/lib/abides_markets/messages/orderbook.py": "61a929d8c6cb7c312f07fbc4c4fb90372e9cc76d0ffd918f7ff84d008fc6c612",
+        "abides-markets/build/lib/abides_markets/messages/query.py": "55e61ca7270cbf1cc8ca00d33d1bc6dfed56bd542eaeac06e7243bdd9eb9dc8c",
+        "abides-markets/build/lib/abides_markets/models/__init__.py": "7d78996e5a46e9890e560ea5ce57aec69adaa36e36f8e38c229e1d8a65e8e0f9",
+        "abides-markets/build/lib/abides_markets/models/order_size_model.py": "f15077cdd107d1d0f665cddcf915df02b7b9c890b9b359253eb3646d0c020c98",
+        "abides-markets/build/lib/abides_markets/oracles/__init__.py": "49443f7da853e59e15a2783d89f1fd3818311eff817acab536ea90eb7a94cae5",
+        "abides-markets/build/lib/abides_markets/oracles/mean_reverting_oracle.py": "cdfed0a49f707decf223325072d70241316fbd8047e4f01dd57cb20f170fe2a0",
+        "abides-markets/build/lib/abides_markets/oracles/oracle.py": "4dddcd284ccb798e38822c07d33b1b2e3d69ad475ae5d970afef29e41dc063f2",
+        "abides-markets/build/lib/abides_markets/oracles/sparse_mean_reverting_oracle.py": "78ef30f724657ebd8d128c35ab4dd5bb256d8165f6b0bd24a7da8abdb737ccee",
+        "abides-markets/build/lib/abides_markets/order_book.py": "23864f591ab29099a5fdadd4faf4103233336e950a2faed7300837cd99d75299",
+        "abides-markets/build/lib/abides_markets/orders.py": "e63d58d7e2e342803cb103fd3e3bc631c340f0391a33195e17aabd6f75d28124",
+        "abides-markets/build/lib/abides_markets/price_level.py": "74ac67e9205dcb96185deef0f0cc92ee9ccb63f806ef9af203885dbe4e1c2811",
+        "abides-markets/build/lib/abides_markets/utils/__init__.py": "9f10e1a45ccf054c8a8d63368edc86ab7eddb7b69b62ea692a0d7c9be1d6cfc1",
+        "abides-markets/build/lib/tests/__init__.py": "d16dfa7416647a50325a1ee7d10b339b27e47d8fd2ca578ef4a29b2094ac66e0",
+        "abides-markets/build/lib/tests/agent_utils_test.py": "91c84da5cc6def5b4827ab4ab5f0884e18cc32464127b0166f55b5521d7cbb61",
+        "abides-markets/build/lib/tests/orderbook/__init__.py": "ae2d6658187124f21f6243e87d2769b306080f60094078023d5886cdec5dbe62",
+        "abides-markets/build/lib/tests/orderbook/test_cancel_order.py": "e4d81b742ef30746242ea9e08ce4c2590daf153efe012d4a13ae408ded2d0f82",
+        "abides-markets/build/lib/tests/orderbook/test_data_methods.py": "8e4a23bcbc9081d656f5a6746bb9bb2825f01410ff811f38b79a576a7d2dec78",
+        "abides-markets/build/lib/tests/orderbook/test_limit_orders.py": "94fff7618a7fed61df7d471e5c79bf82aaf03bc71f1bde1f9402c640a680caa1",
+        "abides-markets/build/lib/tests/orderbook/test_market_orders.py": "76e5a1627fbcacc56ac05aa224919f2ddb2bc65e8e63284729eda6157fc5aeff",
+        "abides-markets/build/lib/tests/orderbook/test_modify_order.py": "b8722741b85e390752edea6728f1018d6e2f9fe67c53378af2ef8a4131a58971",
+        "abides-markets/build/lib/tests/orderbook/test_orderbook.py": "ffdd1ee2243700ebd0d5cb5c99cec2ef2e417a87777807a8fd16b9bfd663b80d",
+        "abides-markets/build/lib/tests/orderbook/test_price_level.py": "dea9fb405d535d33ff2f2dca72e3b149e9c9ce598ee1f861cb5db8ceb4199717",
+        "abides-markets/build/lib/tests/orderbook/test_price_to_comply.py": "fe66cf3f06be5f469730f6b594eb40dbbf4117649bdad8447feb04a6781b0f22",
+        "abides-markets/build/lib/tests/orderbook/test_replace_order.py": "e927745c7c5f06640204f062a6e5db80a9fc2c491a7ad6f978758b4f8a799ad7",
+        "abides-markets/build/lib/tests/test_generators.py": "a72736b4d4c1a1acd5ae827bcaf4aaa87c729e7bbe06c515b707ccb7fdd17eb3",
+        "abides-markets/build/lib/tests/test_gym_runner.py": "5291a06765dd8b65946dca8f5a7e452b9cd6a70ebce3993a127306e96ac44346",
+        "abides-markets/build/lib/tests/test_orders.py": "c7afd025fb14a9cfefb34c1afdf2c5bff7c95d67250f2a3cd5100295a1319f94",
+        "abides-markets/build/lib/tests/test_ou_process.py": "fd8cafd236592f6d5551b8fe2268f58b3ae58370aa3de46bd3f1108931bf24b2",
+        "abides-markets/build/lib/tests/test_sim.py": "7588919cb3efa279fd9563abb44db014a2dc8d863c1740dfe0b0126b418cb474",
+        "abides-markets/setup.py": "ef7b23c3468c8130483cd7578c14e977b39b372fd088f0e163b47be196d1291e",
+        "abides-markets/tests/__init__.py": "461dfe012c8c908a1c22732f1a9ff08732d2b036a4f3427f05354338a1ddefec",
+        "abides-markets/tests/agent_utils_test.py": "3b69b244291fa92362004edd3b8685c1413cacd8ad9d0fcb0c30342dafb65742",
+        "abides-markets/tests/orderbook/__init__.py": "e125ac458751417b7bfed56f4111bf5063eeefd36c99a24f61d5ee4d03590aca",
+        "abides-markets/tests/orderbook/test_cancel_order.py": "284894478ed5ae0f858faf3782c0f79c1344d5e38bb75fe8d96f981069a0a22f",
+        "abides-markets/tests/orderbook/test_data_methods.py": "13378aaa3eb37b915b226dbaa9f93642652271f6e2f31fce46c12f818ab4a3bc",
+        "abides-markets/tests/orderbook/test_limit_orders.py": "7d5898d36218403d997605bf5bf9c83820f52f2ab5644e136e6f951d3dcc05cf",
+        "abides-markets/tests/orderbook/test_market_orders.py": "0c528d0721b652de7f05f6451a6b893d2ce77aa4aac767086830de35f3410f5b",
+        "abides-markets/tests/orderbook/test_modify_order.py": "bfd50849cce8b878e22ba75e27f38c6854fdea17906a09dca5034c888c103431",
+        "abides-markets/tests/orderbook/test_orderbook.py": "c26b814141fe52d4daf4c5865d48bb465646579a29e83459a7a50b1fb6d772e5",
+        "abides-markets/tests/orderbook/test_price_level.py": "04ecbcbd0486209bf73c38ea23a48e09c22431094c9608c418494cbe28ead2ba",
+        "abides-markets/tests/orderbook/test_price_to_comply.py": "ffcb0e52adb1f372b3ae4d4f9fefb027ba0e55dbc5e27fa04965119e24b4e71e",
+        "abides-markets/tests/orderbook/test_replace_order.py": "7c5a6530baa12643f671653d09344747e7a15e3c1efa1bfa1764ad8a85f131c6",
+        "abides-markets/tests/orderbook/test_update_timestamp.py": "09904a33ff4720976852d507c5934a2ed9686b042f160e2bfeed673d7f95e3f2",
+        "abides-markets/tests/test_config_profiles.py": "b2f94bff114a729a3ef3368783fcbb7a8cbffe626c9450e2b86b5e5d71c597f3",
+        "abides-markets/tests/test_generators.py": "76bb24d0cf599fea5ebc069f69f7b444cfa649ddee050fdde856f8f440f2610c",
+        "abides-markets/tests/test_gym_runner.py": "643d32b0ac655ac47273f93190146b25657c91adc29a55d658a283a4cb8ff4c4",
+        "abides-markets/tests/test_orders.py": "01a3b84c237120b12c7792fa7dc830dc8f2cd53c9018638615f2c83288a46ec9",
+        "abides-markets/tests/test_ou_process.py": "2184fc8fed3188a1ece1351bce18d7ad7424f82df78ba96d443590046645a2fe",
+        "abides-markets/tests/test_sim.py": "2c8b19ca935edf7729bf045be7ef7d1e520a4980f2f15b4a73efff71e50a72c5",
+        "abides-gym/abides_gym/__init__.py": "0b67008c3f7c6ff0ac35ee810b68c67a68dbae081ab78e43beba24af964fc978",
+        "abides-gym/abides_gym/envs/__init__.py": "200e64a766cddbb27c76c1ba00a49c5d9ddf508c1cfef35752bc82768d14c708",
+        "abides-gym/abides_gym/envs/core_environment.py": "ea6017d7b7ed307f091a276212447aee1eb33118f9466e8d6dea1f7368375071",
+        "abides-gym/abides_gym/envs/markets_daily_investor_environment_v0.py": "4a81f125c0b4dad7c8030bca8c8e1b89dc37289393d0cf87297d85ea8de0ed16",
+        "abides-gym/abides_gym/envs/markets_environment.py": "50a5451abfb658a7bc43802f7e7b8d3ba958ba4991e4645c3702aab90b09c891",
+        "abides-gym/abides_gym/envs/markets_execution_allocation.py": "bb64bf3bc9cb076fb09e8566785109bf24d60e840ea21d7c6e9220a1ba0deccf",
+        "abides-gym/abides_gym/envs/markets_execution_custom_metrics.py": "d43189e4257e7fc5f8691ceb2680aade4780baeff0a87df0efadd5d6e185cbb6",
+        "abides-gym/abides_gym/envs/markets_execution_environment_v0.py": "60788768acd993743afad8fc7fd19054e5b2a783168598b447b7692ab7149e53",
+        "abides-gym/abides_gym/execution/__init__.py": "8d569956345e0187add2a51c6cd14bb735b9de7972ff8a6715860dca60fb4fc5",
+        "abides-gym/abides_gym/execution/actor_critic.py": "defe3ac0520aa03cfe3357a097fd6e750b31c34c8d4a256f81cbf34a69dc5ee9",
+        "abides-gym/abides_gym/execution/allocation.py": "b6eb5ac8e44479d5348dee8cdd08c9ac5740e361ad048ec82cdb5e99e4d9894e",
+        "abides-gym/abides_gym/execution/bridge.py": "6cf9bbd9230cfad91c8b0fd4f85e29145122ae9814d3299f7eba0ef5ce2a8a8e",
+        "abides-gym/abides_gym/execution/config.py": "8cfe18466374c9a4c111679b943bbfb77c01cbf2bc3635cff85ff7ef157aa1e5",
+        "abides-gym/abides_gym/execution/device.py": "40ee3b8c2b7a1677eed2cf11e3c86fbcb55c216060b0bd6200d27ae07ece799a",
+        "abides-gym/abides_gym/execution/distributions.py": "a05f8a89167674efb8abe5135ffad34082906b046ebeb8422fdc6a8c62f394c3",
+        "abides-gym/abides_gym/execution/fills.py": "a1b48575cdb695696768208894f23805dd41c83ad18ea7018d7c8ff22e6f2b32",
+        "abides-gym/abides_gym/execution/fixture.py": "9da3902154d417ec6761e7cc0c32dcdf1ee75dcb1548fe1f43bf1a905415c80e",
+        "abides-gym/abides_gym/execution/learning.py": "4074b9d79bbfbc9ccce8f4da5ebe31ec9a68103dfb0fabfc363c6f779cb31973",
+        "abides-gym/abides_gym/execution/mode_selection.py": "b7bdbe040edb9b5296808d07e4739a3462e6dc9ea2924a81e4e3564fcf7c6658",
+        "abides-gym/abides_gym/execution/moe.py": "4cefe3689b940ed34f23c9f1d6a96553ef4e72bde73833d6acc0c07ef4bd9acd",
+        "abides-gym/abides_gym/execution/provenance.py": "c308274efd15714ef67ce0cace9c4666fda4971a717dd471e90a0b959dd946c8",
+        "abides-gym/abides_gym/execution/seed_screening.py": "5df7ad95f7814f280f4b692538fbe72fba56bddaecc890fcdfb95ad1b56ebaf1",
+        "abides-gym/abides_gym/execution/timing.py": "479d964600f94e37d4b48dde5b2be0a0b8a98f1dd3b4b5ddb8ce12d0d06c96cb",
+        "abides-gym/abides_gym/experimental_agents/__init__.py": "1b456892960fb41b8bd929f362417997b97ba43e36203e4401d3bb576266cded",
+        "abides-gym/abides_gym/experimental_agents/core_gym_agent.py": "c3916a9429aa70ada8aa3efc2400b0b8d3cd352091c6a0271ae63dce1c9f3784",
+        "abides-gym/abides_gym/experimental_agents/financial_gym_agent.py": "40c734cfa442d30d4df21c6220f479f5b2813e4adef4c4b6330341907f53df6e",
+        "abides-gym/build/lib/abides_gym/__init__.py": "128fb609fdcb31ef28ad618431aa6a1f0593cd88710837fc735c43144f352b79",
+        "abides-gym/build/lib/abides_gym/envs/__init__.py": "118779c9b5c0c21bfde0001db89c068b7ddd8562815863cd67484afe0d920f0d",
+        "abides-gym/build/lib/abides_gym/envs/core_environment.py": "7658d2eb148c3bfd6734a09cfee1727497739eacc7458870a3a01ae14b4cd322",
+        "abides-gym/build/lib/abides_gym/envs/markets_daily_investor_environment_v0.py": "bee06ff9bb5275c950e8de5a7135412ed82235434671e8087abf1c5e5136d3eb",
+        "abides-gym/build/lib/abides_gym/envs/markets_environment.py": "7ef180ee50385acb04b6c6718a8411217081ff0a93af5aa980fef646c07781da",
+        "abides-gym/build/lib/abides_gym/envs/markets_execution_custom_metrics.py": "ff83f56c5a867f69382a512328d2322a959c9e9868af914100b5b34e88c6bbe5",
+        "abides-gym/build/lib/abides_gym/envs/markets_execution_environment_v0.py": "51bec7aba1b4a2ba5b837794e03ea1f23920f267590acbd4efcd9a5fdb229d76",
+        "abides-gym/build/lib/abides_gym/experimental_agents/__init__.py": "5ff1dbf7554cb809121ff08786716a718c2e8d676f0977813fb8bef25e93dc9f",
+        "abides-gym/build/lib/abides_gym/experimental_agents/core_gym_agent.py": "127389ee48b84405d19a956ef438cfd220e6cac561e4b2db54f3bc2ef8b7a4c4",
+        "abides-gym/build/lib/abides_gym/experimental_agents/financial_gym_agent.py": "f1d7d0dc9f68f096aa63568573ede62d2683f149fef459640ab15f68c809d788",
+        "abides-gym/scripts/gym_runner.py": "54ce2c1a416780d40df68fc448954f72d3da8ca553062e461dcd4339feca52cc",
+        "abides-gym/scripts/gym_runner_daily_investor.py": "a4535f4e8f26df9b055d868b88684acab04ef908ddb0bda1f1cb123fe2ed49f1",
+        "abides-gym/scripts/rllib_exec_custom_metrics.py": "46fb808facfd4058607c09dfdaacecdd104ca46bc000961684917ae84f7d8635",
+        "abides-gym/scripts/rllib_runner.py": "7cbc681424fb4e444ce2da0cd568b2e05ac51454e0647620af3a8dc450129203",
+        "abides-gym/scripts/simple_rllib_runner.py": "5d048f47a3ed19e42133fe9f7472e9e76594b8358a6e2a57a1ff31a665ca71fb",
+        "abides-gym/setup.py": "ef7b23c3468c8130483cd7578c14e977b39b372fd088f0e163b47be196d1291e",
+        "abides-gym/tests/test_benchmark_progress.py": "85ab5f1cef7fb81faa519d31c8b49f0c86b613c8e8e56ae206e7e40d56f39a57",
+        "abides-gym/tests/test_execution_allocation.py": "8ad3bfcb678cf649f8c8f440548eae6e33f438a807592e7df5474467422421e1",
+        "abides-gym/tests/test_execution_device.py": "9ced5e682464a00d4112bbeb473fef3f8ddb8a8f8d4f813f6ad8e2eadc473083",
+        "abides-gym/tests/test_execution_fills.py": "e45f9f7894051712cf5abad6f5092f58e62b9363d66d8c30e1ea7de9713dfff4",
+        "abides-gym/tests/test_execution_learning.py": "143975d86412856e4778614a4173eb9bf5874a3309a0f3363c4c648a7ada9dd9",
+        "abides-gym/tests/test_execution_moe.py": "35f58944c9efd7cf88694c9aead5bfdfa3f764dbff0ba4bd671c50bfdd2a1351",
+        "abides-gym/tests/test_execution_policy_modes.py": "f602d1ca476a7b17d9a4d91c78c78de537de398242b5e71705673f724de7ea61",
+        "abides-gym/tests/test_execution_provenance.py": "a44850b26075239498f8c55ac16774f11b0d390ae3fd10bf5cfa08af962de4a2",
+        "abides-gym/tests/test_execution_timing.py": "950c331e9f0ddbff85a8a7080d03b25214dd4e632b04b7f4dfa9b4853e01a73b",
+        "abides-gym/tests/test_flow_screening_regression.py": "4dd82bd6433dab0abcb27e5fb151529227bb8729b7bf76f4a2c5e241a9c1b3b1",
+        "abides-gym/tests/test_market_order_lifecycle.py": "4dc8112dd23b2708eca4b80b5fbd73ad770076b15bd1e2d195b63b119c993e02",
+        "abides-gym/tests/test_moe_generalist_comparison.py": "3f7a2af4561981a922abea471dd7ebe854fdd08b7e634f5981ea2d77d103ef61",
+        "abides-gym/tests/test_seed_screening.py": "6824d9a15537644aec33e35d93899f0eb81db4e28458e85465db6e627e7b0521",
+        "abides-gym/tests/test_training_dependencies.py": "f9199a80b9985f926c26f64458331ed598db2ba5946fc612c92649901e97580f",
+        "abides-gym/tests/test_xu_four_policy_comparison.py": "077dd89439e3bc31fbb3b215f097ea4bef4a04c99b344d9fa05986e46910fb9a",
+        "abides-gym/tests/test_xu_four_policy_runner_mock.py": "cb41f36206ddda97a33aeead7cdf60edaa26139cb10f746a90b2c9f3a62ee2eb",
+        "abides-gym/tests/test_xu_metric_report.py": "67b422ae53037878bf6f872a2cc7e9694c46d2d8c00b701e9fcfed58127e43a5",
+        "benchmark_xu2025_baseline.py": "e93cb02de57f7351cf2634337d9f4da196aad71b3350063a912e4217a5176ba5",
+        "calibrate_execution.py": "68115852eb59eaaf063874d9e57ff1fe24b0270bcf43b6fe6db3a4327bb05127",
+        "check_execution_device.py": "99b2d642799c17a341d1b6a73535ae03f731d78497ccb805b2772058d62f71b7",
+        "check_execution_preflight.py": "da46863391ca67de4d150482a07672365d280d937faac8284f6cbb12c88d172c",
+        "compare_moe_generalist.py": "9a1bfd07986231b07f518b46d027dcd27c312f0d746785d06a7596e3d9b43843",
+        "compare_xu2025_policies.py": "2ba51dda8144289fb01817490f3a9ebcc91982bf8ee2c5809191186c8bf5df99",
+        "run_execution.py": "936623f23de1fb079f8986a1d8bf66bb0d84070954691344c7cdba8d5c5ee84b",
+        "train_execution.py": "f41104dbe5f34071391689bbe40d093db6a72f92ffff4f9fe9b89fb001d08cd5",
+        "xu_metric_report.py": "054408cf47b43b52d9af6062c8f69167437aaeb8788cf254d0b49ee818c2e85d"
+      },
+      "source_tree_sha256": "6328c25de0f54fe7ef8f5b2f14eaf89de93e109712eb88bb45ec78ef470a4625",
+      "versions": {
+        "python": "3.8.19",
+        "numpy": "1.22.0",
+        "scipy": "1.10.0",
+        "pandas": "1.2.4",
+        "torch": "2.4.1",
+        "gym": "0.18.0",
+        "ray": "1.7.0",
+        "scikit-optimize": "0.10.2",
+        "pomegranate": "0.14.5"
+      },
+      "python_executable": "/home/doanduchieu001/miniforge3/envs/abides/bin/python",
+      "platform": "Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.10",
+      "git": {
+        "revision": "b12489b1d7e46ee2b0894776973e225c9c7cb915",
+        "dirty": true,
+        "status": [
+          " M ABIDES/MOE_QUICKSTART.md",
+          " M ABIDES/abides-gym/abides_gym/envs/markets_execution_allocation.py",
+          " M ABIDES/abides-gym/abides_gym/execution/allocation.py",
+          " M ABIDES/abides-gym/abides_gym/execution/config.py",
+          " M ABIDES/abides-gym/abides_gym/execution/fixture.py",
+          " M ABIDES/abides-gym/abides_gym/execution/learning.py",
+          " M ABIDES/abides-gym/abides_gym/experimental_agents/financial_gym_agent.py",
+          " M ABIDES/abides-gym/tests/test_execution_learning.py",
+          " M ABIDES/abides-gym/tests/test_execution_moe.py",
+          " M ABIDES/abides-gym/tests/test_market_order_lifecycle.py",
+          " M ABIDES/abides-gym/tests/test_moe_generalist_comparison.py",
+          " M ABIDES/abides-markets/abides_markets/agents/background_v2/core_background_agent.py",
+          " M ABIDES/abides-markets/abides_markets/agents/trading_agent.py",
+          " M ABIDES/abides-markets/abides_markets/messages/orderbook.py",
+          " M ABIDES/abides-markets/abides_markets/order_book.py",
+          " M ABIDES/benchmark_xu2025_baseline.py",
+          " M ABIDES/calibrate_execution.py",
+          " M ABIDES/compare_moe_generalist.py",
+          " M ABIDES/run_execution.py",
+          " M ABIDES/train_execution.py",
+          " M ABIDES/usage.ipynb",
+          " M abides-ln-starter/tests/test_original_gym.py",
+          "?? ABIDES/GPU_SUPPORT.md",
+          "?? ABIDES/XU_FOUR_POLICY_AND_PUBLISHED_BENCHMARK.md",
+          "?? ABIDES/XU_METRIC_REPORTING.md",
+          "?? ABIDES/abides-gym/abides_gym/execution/device.py",
+          "?? ABIDES/abides-gym/abides_gym/execution/fills.py",
+          "?? ABIDES/abides-gym/abides_gym/execution/mode_selection.py",
+          "?? ABIDES/abides-gym/abides_gym/execution/provenance.py",
+          "?? ABIDES/abides-gym/abides_gym/execution/timing.py",
+          "?? ABIDES/abides-gym/tests/test_benchmark_progress.py",
+          "?? ABIDES/abides-gym/tests/test_execution_allocation.py",
+          "?? ABIDES/abides-gym/tests/test_execution_device.py",
+          "?? ABIDES/abides-gym/tests/test_execution_fills.py",
+          "?? ABIDES/abides-gym/tests/test_execution_policy_modes.py",
+          "?? ABIDES/abides-gym/tests/test_execution_provenance.py",
+          "?? ABIDES/abides-gym/tests/test_execution_timing.py",
+          "?? ABIDES/abides-gym/tests/test_xu_four_policy_comparison.py",
+          "?? ABIDES/abides-gym/tests/test_xu_four_policy_runner_mock.py",
+          "?? ABIDES/abides-gym/tests/test_xu_metric_report.py",
+          "?? ABIDES/abides-markets/tests/orderbook/test_update_timestamp.py",
+          "?? ABIDES/check_execution_device.py",
+          "?? ABIDES/check_execution_preflight.py",
+          "?? ABIDES/checkpoints/xu2025-cuda/",
+          "?? ABIDES/compare_xu2025_policies.py",
+          "?? ABIDES/results.zip",
+          "?? ABIDES/run_xu2025_fourway.sh",
+          "?? ABIDES/xu_metric_report.py",
+          "?? abides.zip"
+        ]
+      }
+    },
+    "checkpoint_sha256": null,
+    "checkpoint_training_provenance": "new_training_run",
+    "research_readiness": {
+      "convergence_verified": false,
+      "stopping_criterion": "not established",
+      "checkpoint_status": "short training smoke run; not a validated execution strategy"
+    },
+    "optimization": {
+      "learning_rate": 0.0003,
+      "gaussian_std": 0.5,
+      "discount_gamma": 1.0,
+      "training_return_divisor": 1000.0,
+      "gradient_clip_norm": 1.0,
+      "sampler_seeds": {
+        "G": 7,
+        "F": 8,
+        "A": 9
+      },
+      "stopping_rule": "fixed requested episodes per stage; convergence not established",
+      "expert_selection": "final update",
+      "router_selection": "validation mean environment reward",
+      "internal_test_used_for_selection": false
+    }
+  },
+  "compute": {
+    "requested_device": "cuda",
+    "policy_device": "cuda:0",
+    "simulator_device": "cpu",
+    "bo_optimizer_device": "cpu",
+    "torch_version": "2.4.1",
+    "torch_cuda_build": "12.4",
+    "cuda_kernel_verified": true,
+    "gpu_name": "Quadro P3200 with Max-Q Design",
+    "compute_capability": "6.1",
+    "gpu_total_memory_mb": 6143.9,
+    "torch_cuda_arch_list": [
+      "sm_50",
+      "sm_60",
+      "sm_61",
+      "sm_70",
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90"
+    ]
+  },
+  "algorithm": "Monte Carlo actor-critic, fixed diagonal Gaussian std, gamma=1",
+  "label_rule": "train-only inactive baseline; signed aggressive executed-volume tails and directional persistence at the recorded selection thresholds; otherwise G",
+  "market_profile": "xu2025",
+  "seed": 7,
+  "training_seeds": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "validation_seeds": [
+    19,
+    20
+  ],
+  "test_seeds": [
+    21,
+    22
+  ],
+  "training_partition": [
+    {
+      "seed": 7,
+      "flow_bins": [
+        [
+          0.0,
+          200.0
+        ],
+        [
+          2733.0,
+          3800.0
+        ],
+        [
+          4102.0,
+          2784.0
+        ],
+        [
+          2695.0,
+          3803.0
+        ],
+        [
+          3507.0,
+          3437.0
+        ],
+        [
+          3174.0,
+          3732.0
+        ],
+        [
+          2796.0,
+          3874.0
+        ],
+        [
+          3989.0,
+          7841.0
+        ],
+        [
+          5312.0,
+          5885.0
+        ],
+        [
+          5300.0,
+          6196.0
+        ],
+        [
+          5970.0,
+          3394.0
+        ],
+        [
+          3388.0,
+          4387.0
+        ],
+        [
+          6259.0,
+          6376.0
+        ],
+        [
+          5142.0,
+          4182.0
+        ],
+        [
+          5552.0,
+          3427.0
+        ],
+        [
+          6038.0,
+          6875.0
+        ],
+        [
+          5781.0,
+          5114.0
+        ],
+        [
+          5553.0,
+          2160.0
+        ],
+        [
+          4886.0,
+          6154.0
+        ],
+        [
+          5132.0,
+          7119.0
+        ],
+        [
+          7123.0,
+          3607.0
+        ],
+        [
+          5173.0,
+          4618.0
+        ],
+        [
+          5943.0,
+          5801.0
+        ],
+        [
+          6035.0,
+          5623.0
+        ],
+        [
+          6153.0,
+          4183.0
+        ],
+        [
+          5170.0,
+          6775.0
+        ],
+        [
+          6241.0,
+          4669.0
+        ],
+        [
+          6276.0,
+          8337.0
+        ],
+        [
+          6085.0,
+          6271.0
+        ],
+        [
+          7463.0,
+          5288.0
+        ],
+        [
+          10670.0,
+          4688.0
+        ],
+        [
+          11782.0,
+          5100.0
+        ],
+        [
+          4900.0,
+          5813.0
+        ],
+        [
+          5924.0,
+          5273.0
+        ],
+        [
+          4395.0,
+          5470.0
+        ],
+        [
+          3089.0,
+          5978.0
+        ],
+        [
+          8622.0,
+          7249.0
+        ],
+        [
+          10023.0,
+          5702.0
+        ],
+        [
+          8786.0,
+          9143.0
+        ],
+        [
+          5835.0,
+          8747.0
+        ],
+        [
+          4324.0,
+          5816.0
+        ],
+        [
+          6011.0,
+          3111.0
+        ],
+        [
+          5244.0,
+          5453.0
+        ],
+        [
+          4319.0,
+          6210.0
+        ],
+        [
+          5598.0,
+          6589.0
+        ],
+        [
+          6477.0,
+          3457.0
+        ],
+        [
+          5700.0,
+          4416.0
+        ],
+        [
+          6160.0,
+          8825.0
+        ],
+        [
+          6040.0,
+          5978.0
+        ],
+        [
+          6540.0,
+          6087.0
+        ],
+        [
+          8508.0,
+          10208.0
+        ],
+        [
+          7387.0,
+          5642.0
+        ],
+        [
+          12632.0,
+          5626.0
+        ],
+        [
+          6164.0,
+          5439.0
+        ],
+        [
+          9119.0,
+          5613.0
+        ],
+        [
+          4360.0,
+          4552.0
+        ],
+        [
+          11601.0,
+          4525.0
+        ],
+        [
+          5639.0,
+          5437.0
+        ],
+        [
+          6064.0,
+          5265.0
+        ],
+        [
+          3063.0,
+          6585.0
+        ],
+        [
+          11335.0,
+          6890.0
+        ],
+        [
+          8264.0,
+          10047.0
+        ],
+        [
+          5929.0,
+          5432.0
+        ],
+        [
+          6819.0,
+          4404.0
+        ],
+        [
+          5982.0,
+          7683.0
+        ],
+        [
+          5220.0,
+          10044.0
+        ],
+        [
+          5774.0,
+          4789.0
+        ],
+        [
+          5537.0,
+          7341.0
+        ],
+        [
+          5261.0,
+          5165.0
+        ],
+        [
+          5353.0,
+          8017.0
+        ],
+        [
+          4920.0,
+          4553.0
+        ],
+        [
+          5671.0,
+          8073.0
+        ],
+        [
+          4501.0,
+          7421.0
+        ],
+        [
+          6156.0,
+          4675.0
+        ],
+        [
+          4581.0,
+          6867.0
+        ],
+        [
+          6062.0,
+          4694.0
+        ],
+        [
+          4229.0,
+          13928.0
+        ],
+        [
+          6042.0,
+          8368.0
+        ]
+      ],
+      "sampled_bins": 78,
+      "missing_snapshots": 0,
+      "stale_snapshots": 0,
+      "duplicate_snapshots": 0,
+      "buy_volume": 461583.0,
+      "sell_volume": 452300.0,
+      "pressure": 0.010157755423834342,
+      "active_bins": 78,
+      "buy_persistence": 0.5,
+      "sell_persistence": 0.5,
+      "label": "G"
+    },
+    {
+      "seed": 8,
+      "flow_bins": [
+        [
+          283.0,
+          17.0
+        ],
+        [
+          3107.0,
+          3701.0
+        ],
+        [
+          3408.0,
+          1923.0
+        ],
+        [
+          4385.0,
+          3427.0
+        ],
+        [
+          3110.0,
+          3624.0
+        ],
+        [
+          2451.0,
+          2046.0
+        ],
+        [
+          6928.0,
+          3375.0
+        ],
+        [
+          11974.0,
+          2915.0
+        ],
+        [
+          5644.0,
+          4686.0
+        ],
+        [
+          3509.0,
+          5188.0
+        ],
+        [
+          4879.0,
+          5137.0
+        ],
+        [
+          5828.0,
+          4155.0
+        ],
+        [
+          1736.0,
+          6459.0
+        ],
+        [
+          2684.0,
+          6496.0
+        ],
+        [
+          6687.0,
+          5113.0
+        ],
+        [
+          846.0,
+          7149.0
+        ],
+        [
+          4659.0,
+          5129.0
+        ],
+        [
+          3387.0,
+          6130.0
+        ],
+        [
+          2768.0,
+          4498.0
+        ],
+        [
+          10849.0,
+          4876.0
+        ],
+        [
+          4151.0,
+          6404.0
+        ],
+        [
+          6891.0,
+          5906.0
+        ],
+        [
+          9927.0,
+          9928.0
+        ],
+        [
+          4796.0,
+          8832.0
+        ],
+        [
+          6399.0,
+          5843.0
+        ],
+        [
+          4470.0,
+          3510.0
+        ],
+        [
+          4889.0,
+          6252.0
+        ],
+        [
+          4934.0,
+          4617.0
+        ],
+        [
+          5185.0,
+          5217.0
+        ],
+        [
+          4805.0,
+          3279.0
+        ],
+        [
+          5472.0,
+          7479.0
+        ],
+        [
+          4945.0,
+          5583.0
+        ],
+        [
+          5627.0,
+          6454.0
+        ],
+        [
+          3906.0,
+          12164.0
+        ],
+        [
+          5628.0,
+          5498.0
+        ],
+        [
+          5625.0,
+          5695.0
+        ],
+        [
+          5664.0,
+          5627.0
+        ],
+        [
+          4298.0,
+          3433.0
+        ],
+        [
+          6137.0,
+          4930.0
+        ],
+        [
+          5423.0,
+          6493.0
+        ],
+        [
+          6296.0,
+          4295.0
+        ],
+        [
+          4601.0,
+          7573.0
+        ],
+        [
+          5669.0,
+          9732.0
+        ],
+        [
+          4915.0,
+          8426.0
+        ],
+        [
+          5425.0,
+          4245.0
+        ],
+        [
+          3981.0,
+          13247.0
+        ],
+        [
+          5319.0,
+          7258.0
+        ],
+        [
+          6572.0,
+          4263.0
+        ],
+        [
+          6860.0,
+          4253.0
+        ],
+        [
+          7362.0,
+          8817.0
+        ],
+        [
+          11952.0,
+          4545.0
+        ],
+        [
+          5048.0,
+          5966.0
+        ],
+        [
+          4444.0,
+          6510.0
+        ],
+        [
+          5492.0,
+          5137.0
+        ],
+        [
+          5988.0,
+          5161.0
+        ],
+        [
+          3490.0,
+          4746.0
+        ],
+        [
+          6195.0,
+          4572.0
+        ],
+        [
+          6385.0,
+          4841.0
+        ],
+        [
+          5125.0,
+          4836.0
+        ],
+        [
+          3582.0,
+          5376.0
+        ],
+        [
+          4336.0,
+          5213.0
+        ],
+        [
+          8341.0,
+          5899.0
+        ],
+        [
+          3443.0,
+          5381.0
+        ],
+        [
+          4158.0,
+          6902.0
+        ],
+        [
+          6184.0,
+          4987.0
+        ],
+        [
+          3550.0,
+          4351.0
+        ],
+        [
+          5460.0,
+          5800.0
+        ],
+        [
+          6974.0,
+          9381.0
+        ],
+        [
+          6103.0,
+          5170.0
+        ],
+        [
+          5105.0,
+          10104.0
+        ],
+        [
+          5253.0,
+          8582.0
+        ],
+        [
+          6335.0,
+          5853.0
+        ],
+        [
+          5117.0,
+          5006.0
+        ],
+        [
+          5941.0,
+          7907.0
+        ],
+        [
+          5548.0,
+          6736.0
+        ],
+        [
+          6301.0,
+          4279.0
+        ],
+        [
+          5739.0,
+          6299.0
+        ],
+        [
+          5532.0,
+          6524.0
+        ]
+      ],
+      "sampled_bins": 78,
+      "missing_snapshots": 0,
+      "stale_snapshots": 0,
+      "duplicate_snapshots": 0,
+      "buy_volume": 412415.0,
+      "sell_volume": 447361.0,
+      "pressure": -0.04064547044811672,
+      "active_bins": 78,
+      "buy_persistence": 0.44871794871794873,
+      "sell_persistence": 0.5512820512820513,
+      "label": "G"
+    },
+    {
+      "seed": 9,
+      "flow_bins": [
+        [
+          100.0,
+          110.0
+        ],
+        [
+          3680.0,
+          4136.0
+        ],
+        [
+          3586.0,
+          2483.0
+        ],
+        [
+          3914.0,
+          3082.0
+        ],
+        [
+          5234.0,
+          3011.0
+        ],
+        [
+          3932.0,
+          3320.0
+        ],
+        [
+          5134.0,
+          2893.0
+        ],
+        [
+          7695.0,
+          5174.0
+        ],
+        [
+          14176.0,
+          3987.0
+        ],
+        [
+          14501.0,
+          3191.0
+        ],
+        [
+          15908.0,
+          3142.0
+        ],
+        [
+          14740.0,
+          4288.0
+        ],
+        [
+          15263.0,
+          5257.0
+        ],
+        [
+          14269.0,
+          4896.0
+        ],
+        [
+          16956.0,
+          3879.0
+        ],
+        [
+          16501.0,
+          5250.0
+        ],
+        [
+          16021.0,
+          5332.0
+        ],
+        [
+          16418.0,
+          3791.0
+        ],
+        [
+          13730.0,
+          3751.0
+        ],
+        [
+          15046.0,
+          5006.0
+        ],
+        [
+          13734.0,
+          3861.0
+        ],
+        [
+          14520.0,
+          4201.0
+        ],
+        [
+          9190.0,
+          5798.0
+        ],
+        [
+          16304.0,
+          3188.0
+        ],
+        [
+          13800.0,
+          4781.0
+        ],
+        [
+          18316.0,
+          4024.0
+        ],
+        [
+          15727.0,
+          3632.0
+        ],
+        [
+          13234.0,
+          4262.0
+        ],
+        [
+          11584.0,
+          4897.0
+        ],
+        [
+          8724.0,
+          5591.0
+        ],
+        [
+          13845.0,
+          4387.0
+        ],
+        [
+          14508.0,
+          4285.0
+        ],
+        [
+          15182.0,
+          2677.0
+        ],
+        [
+          15133.0,
+          3394.0
+        ],
+        [
+          16668.0,
+          4758.0
+        ],
+        [
+          14597.0,
+          5673.0
+        ],
+        [
+          14896.0,
+          5349.0
+        ],
+        [
+          9565.0,
+          4881.0
+        ],
+        [
+          13658.0,
+          4408.0
+        ],
+        [
+          10209.0,
+          5416.0
+        ],
+        [
+          4400.0,
+          5113.0
+        ],
+        [
+          16009.0,
+          4883.0
+        ],
+        [
+          16638.0,
+          4779.0
+        ],
+        [
+          14137.0,
+          3711.0
+        ],
+        [
+          14619.0,
+          3493.0
+        ],
+        [
+          14753.0,
+          3174.0
+        ],
+        [
+          14489.0,
+          3592.0
+        ],
+        [
+          12481.0,
+          3517.0
+        ],
+        [
+          16417.0,
+          3897.0
+        ],
+        [
+          14695.0,
+          2101.0
+        ],
+        [
+          14423.0,
+          3380.0
+        ],
+        [
+          8786.0,
+          5179.0
+        ],
+        [
+          5782.0,
+          6120.0
+        ],
+        [
+          8259.0,
+          7112.0
+        ],
+        [
+          11481.0,
+          6405.0
+        ],
+        [
+          15605.0,
+          4804.0
+        ],
+        [
+          5815.0,
+          5765.0
+        ],
+        [
+          13280.0,
+          3641.0
+        ],
+        [
+          11649.0,
+          3311.0
+        ],
+        [
+          14547.0,
+          5710.0
+        ],
+        [
+          13723.0,
+          4843.0
+        ],
+        [
+          15548.0,
+          3376.0
+        ],
+        [
+          14621.0,
+          4865.0
+        ],
+        [
+          14986.0,
+          4263.0
+        ],
+        [
+          14940.0,
+          3620.0
+        ],
+        [
+          8063.0,
+          5879.0
+        ],
+        [
+          13487.0,
+          4033.0
+        ],
+        [
+          15410.0,
+          4711.0
+        ],
+        [
+          15351.0,
+          4782.0
+        ],
+        [
+          9494.0,
+          4442.0
+        ],
+        [
+          14647.0,
+          6116.0
+        ],
+        [
+          12026.0,
+          6649.0
+        ],
+        [
+          15619.0,
+          4558.0
+        ],
+        [
+          15781.0,
+          2992.0
+        ],
+        [
+          13132.0,
+          4423.0
+        ],
+        [
+          11670.0,
+          6612.0
+        ],
+        [
+          16230.0,
+          4595.0
+        ],
+        [
+          14347.0,
+          6429.0
+        ]
+      ],
+      "sampled_bins": 78,
+      "missing_snapshots": 0,
+      "stale_snapshots": 0,
+      "duplicate_snapshots": 0,
+      "buy_volume": 987538.0,
+      "sell_volume": 342317.0,
+      "pressure": 0.48518146715243393,
+      "active_bins": 78,
+      "buy_persistence": 0.9487179487179487,
+      "sell_persistence": 0.05128205128205128,
+      "label": "F"
+    },
+    {
+      "seed": 10,
+      "flow_bins": [
+        [
+          200.0,
+          106.0
+        ],
+        [
+          3724.0,
+          4313.0
+        ],
+        [
+          3634.0,
+          5465.0
+        ],
+        [
+          4239.0,
+          4181.0
+        ],
+        [
+          3967.0,
+          3214.0
+        ],
+        [
+          4469.0,
+          3938.0
+        ],
+        [
+          7564.0,
+          4989.0
+        ],
+        [
+          10361.0,
+          4325.0
+        ],
+        [
+          14598.0,
+          5086.0
+        ],
+        [
+          13319.0,
+          4955.0
+        ],
+        [
+          15046.0,
+          3156.0
+        ],
+        [
+          13822.0,
+          6298.0
+        ],
+        [
+          16263.0,
+          5498.0
+        ],
+        [
+          18053.0,
+          4348.0
+        ],
+        [
+          17432.0,
+          5782.0
+        ],
+        [
+          14813.0,
+          6418.0
+        ],
+        [
+          15286.0,
+          5071.0
+        ],
+        [
+          15940.0,
+          5399.0
+        ],
+        [
+          17892.0,
+          4486.0
+        ],
+        [
+          18337.0,
+          5699.0
+        ],
+        [
+          17908.0,
+          6370.0
+        ],
+        [
+          12819.0,
+          5448.0
+        ],
+        [
+          10113.0,
+          4971.0
+        ],
+        [
+          10254.0,
+          5366.0
+        ],
+        [
+          8668.0,
+          6000.0
+        ],
+        [
+          14987.0,
+          4309.0
+        ],
+        [
+          7796.0,
+          8071.0
+        ],
+        [
+          13019.0,
+          3781.0
+        ],
+        [
+          17977.0,
+          2332.0
+        ],
+        [
+          13480.0,
+          3871.0
+        ],
+        [
+          14893.0,
+          5365.0
+        ],
+        [
+          13191.0,
+          4467.0
+        ],
+        [
+          11165.0,
+          4635.0
+        ],
+        [
+          13678.0,
+          3624.0
+        ],
+        [
+          16135.0,
+          3415.0
+        ],
+        [
+          13063.0,
+          4206.0
+        ],
+        [
+          15264.0,
+          4245.0
+        ],
+        [
+          12515.0,
+          3174.0
+        ],
+        [
+          13965.0,
+          4089.0
+        ],
+        [
+          14311.0,
+          4024.0
+        ],
+        [
+          16725.0,
+          4596.0
+        ],
+        [
+          13493.0,
+          3489.0
+        ],
+        [
+          16683.0,
+          3048.0
+        ],
+        [
+          17415.0,
+          4966.0
+        ],
+        [
+          15716.0,
+          3678.0
+        ],
+        [
+          14382.0,
+          3801.0
+        ],
+        [
+          13013.0,
+          2866.0
+        ],
+        [
+          8461.0,
+          4988.0
+        ],
+        [
+          14461.0,
+          3858.0
+        ],
+        [
+          14479.0,
+          4231.0
+        ],
+        [
+          13483.0,
+          4921.0
+        ],
+        [
+          15063.0,
+          2365.0
+        ],
+        [
+          14001.0,
+          4448.0
+        ],
+        [
+          7804.0,
+          5836.0
+        ],
+        [
+          15063.0,
+          4357.0
+        ],
+        [
+          11252.0,
+          3352.0
+        ],
+        [
+          16295.0,
+          3518.0
+        ],
+        [
+          16181.0,
+          2756.0
+        ],
+        [
+          14884.0,
+          3375.0
+        ],
+        [
+          15218.0,
+          3716.0
+        ],
+        [
+          12512.0,
+          4657.0
+        ],
+        [
+          9391.0,
+          4631.0
+        ],
+        [
+          14362.0,
+          3953.0
+        ],
+        [
+          10979.0,
+          4930.0
+        ],
+        [
+          12494.0,
+          4842.0
+        ],
+        [
+          17799.0,
+          3462.0
+        ],
+        [
+          13106.0,
+          3366.0
+        ],
+        [
+          16427.0,
+          3559.0
+        ],
+        [
+          11045.0,
+          5350.0
+        ],
+        [
+          13698.0,
+          3478.0
+        ],
+        [
+          14509.0,
+          2914.0
+        ],
+        [
+          14315.0,
+          3889.0
+        ],
+        [
+          8721.0,
+          5988.0
+        ],
+        [
+          12836.0,
+          3941.0
+        ],
+        [
+          15311.0,
+          4253.0
+        ],
+        [
+          14970.0,
+          5449.0
+        ],
+        [
+          13503.0,
+          4870.0
+        ],
+        [
+          14373.0,
+          4199.0
+        ]
+      ],
+      "sampled_bins": 78,
+      "missing_snapshots": 0,
+      "stale_snapshots": 0,
+      "duplicate_snapshots": 0,
+      "buy_volume": 1018583.0,
+      "sell_volume": 340386.0,
+      "pressure": 0.499052590603612,
+      "active_bins": 78,
+      "buy_persistence": 0.9615384615384616,
+      "sell_persistence": 0.038461538461538464,
+      "label": "F"
+    },
+    {
+      "seed": 11,
+      "flow_bins": [
+        [
+          51.0,
+          0.0
+        ],
+        [
+          3278.0,
+          3364.0
+        ],
+        [
+          3506.0,
+          3597.0
+        ],
+        [
+          4451.0,
+          2662.0
+        ],
+        [
+          4201.0,
+          2986.0
+        ],
+        [
+          4009.0,
+          4151.0
+        ],
+        [
+          7224.0,
+          4400.0
+        ],
+        [
+          11101.0,
+          3296.0
+        ],
+        [
+          15020.0,
+          4253.0
+        ],
+        [
+          14946.0,
+          5730.0
+        ],
+        [
+          14148.0,
+          4326.0
+        ],
+        [
+          15306.0,
+          5117.0
+        ],
+        [
+          17260.0,
+          4218.0
+        ],
+        [
+          12815.0,
+          5932.0
+        ],
+        [
+          17234.0,
+          6433.0
+        ],
+        [
+          14424.0,
+          4474.0
+        ],
+        [
+          13448.0,
+          4595.0
+        ],
+        [
+          15516.0,
+          4931.0
+        ],
+        [
+          16384.0,
+          3964.0
+        ],
+        [
+          16116.0,
+          4775.0
+        ],
+        [
+          16747.0,
+          5390.0
+        ],
+        [
+          16221.0,
+          4416.0
+        ],
+        [
+          16209.0,
+          3598.0
+        ],
+        [
+          14514.0,
+          4146.0
+        ],
+        [
+          15309.0,
+          4691.0
+        ],
+        [
+          14320.0,
+          4445.0
+        ],
+        [
+          14012.0,
+          5551.0
+        ],
+        [
+          17165.0,
+          5358.0
+        ],
+        [
+          14862.0,
+          3564.0
+        ],
+        [
+          16398.0,
+          6133.0
+        ],
+        [
+          14093.0,
+          3933.0
+        ],
+        [
+          14279.0,
+          3643.0
+        ],
+        [
+          15128.0,
+          3821.0
+        ],
+        [
+          17109.0,
+          3630.0
+        ],
+        [
+          10727.0,
+          4922.0
+        ],
+        [
+          13659.0,
+          3991.0
+        ],
+        [
+          11463.0,
+          5029.0
+        ],
+        [
+          10787.0,
+          5580.0
+        ],
+        [
+          3605.0,
+          7899.0
+        ],
+        [
+          6655.0,
+          6147.0
+        ],
+        [
+          14010.0,
+          4880.0
+        ],
+        [
+          16145.0,
+          2783.0
+        ],
+        [
+          15577.0,
+          4116.0
+        ],
+        [
+          12354.0,
+          5382.0
+        ],
+        [
+          14289.0,
+          3160.0
+        ],
+        [
+          16930.0,
+          4647.0
+        ],
+        [
+          14612.0,
+          4310.0
+        ],
+        [
+          13922.0,
+          4836.0
+        ],
+        [
+          11247.0,
+          5111.0
+        ],
+        [
+          15482.0,
+          3756.0
+        ],
+        [
+          6962.0,
+          7636.0
+        ],
+        [
+          14866.0,
+          5465.0
+        ],
+        [
+          15534.0,
+          3502.0
+        ],
+        [
+          14479.0,
+          3157.0
+        ],
+        [
+          12763.0,
+          3685.0
+        ],
+        [
+          14857.0,
+          4742.0
+        ],
+        [
+          14845.0,
+          3264.0
+        ],
+        [
+          7480.0,
+          7895.0
+        ],
+        [
+          15474.0,
+          5500.0
+        ],
+        [
+          13630.0,
+          5288.0
+        ],
+        [
+          15272.0,
+          3240.0
+        ],
+        [
+          13626.0,
+          3688.0
+        ],
+        [
+          5101.0,
+          7085.0
+        ],
+        [
+          9436.0,
+          7121.0
+        ],
+        [
+          15590.0,
+          4594.0
+        ],
+        [
+          14503.0,
+          5698.0
+        ],
+        [
+          11387.0,
+          5588.0
+        ],
+        [
+          15115.0,
+          3863.0
+        ],
+        [
+          14184.0,
+          3711.0
+        ],
+        [
+          14229.0,
+          6367.0
+        ],
+        [
+          12220.0,
+          4918.0
+        ],
+        [
+          14663.0,
+          3698.0
+        ],
+        [
+          17663.0,
+          2986.0
+        ],
+        [
+          12606.0,
+          6189.0
+        ],
+        [
+          13899.0,
+          5604.0
+        ],
+        [
+          11972.0,
+          4362.0
+        ],
+        [
+          7282.0,
+          7808.0
+        ],
+        [
+          14434.0,
+          3753.0
+        ]
+      ],
+      "sampled_bins": 78,
+      "missing_snapshots": 0,
+      "stale_snapshots": 0,
+      "duplicate_snapshots": 0,
+      "buy_volume": 1002340.0,
+      "sell_volume": 362479.0,
+      "pressure": 0.4688248038750926,
+      "active_bins": 78,
+      "buy_persistence": 0.8974358974358975,
+      "sell_persistence": 0.10256410256410256,
+      "label": "G"
+    },
+    {
+      "seed": 12,
+      "flow_bins": [
+        [
+          200.0,
+          0.0
+        ],
+        [
+          3396.0,
+          2145.0
+        ],
+        [
+          3641.0,
+          5911.0
+        ],
+        [
+          1369.0,
+          3318.0
+        ],
+        [
+          3086.0,
+          4314.0
+        ],
+        [
+          3310.0,
+          3465.0
+        ],
+        [
+          4011.0,
+          7782.0
+        ],
+        [
+          5196.0,
+          10776.0
+        ],
+        [
+          4706.0,
+          14421.0
+        ],
+        [
+          6623.0,
+          16420.0
+        ],
+        [
+          5934.0,
+          16287.0
+        ],
+        [
+          6635.0,
+          17537.0
+        ],
+        [
+          5144.0,
+          14797.0
+        ],
+        [
+          7827.0,
+          15904.0
+        ],
+        [
+          7743.0,
+          17777.0
+        ],
+        [
+          5826.0,
+          17241.0
+        ],
+        [
+          5113.0,
+          13263.0
+        ],
+        [
+          4876.0,
+          16025.0
+        ],
+        [
+          4159.0,
+          15535.0
+        ],
+        [
+          3811.0,
+          16895.0
+        ],
+        [
+          5904.0,
+          16843.0
+        ],
+        [
+          6718.0,
+          16269.0
+        ],
+        [
+          6679.0,
+          18390.0
+        ],
+        [
+          5024.0,
+          15385.0
+        ],
+        [
+          5211.0,
+          12725.0
+        ],
+        [
+          5206.0,
+          12349.0
+        ],
+        [
+          5675.0,
+          11018.0
+        ],
+        [
+          14469.0,
+          2779.0
+        ],
+        [
+          16552.0,
+          2777.0
+        ],
+        [
+          15367.0,
+          3751.0
+        ],
+        [
+          15527.0,
+          4315.0
+        ],
+        [
+          15169.0,
+          3440.0
+        ],
+        [
+          17942.0,
+          3419.0
+        ],
+        [
+          15962.0,
+          4560.0
+        ],
+        [
+          15371.0,
+          4166.0
+        ],
+        [
+          13625.0,
+          5443.0
+        ],
+        [
+          14706.0,
+          5462.0
+        ],
+        [
+          14510.0,
+          4301.0
+        ],
+        [
+          9859.0,
+          7216.0
+        ],
+        [
+          14003.0,
+          5355.0
+        ],
+        [
+          11857.0,
+          3901.0
+        ],
+        [
+          9648.0,
+          5351.0
+        ],
+        [
+          16505.0,
+          4195.0
+        ],
+        [
+          11893.0,
+          4528.0
+        ],
+        [
+          14710.0,
+          4311.0
+        ],
+        [
+          15650.0,
+          4354.0
+        ],
+        [
+          16622.0,
+          4279.0
+        ],
+        [
+          10770.0,
+          5653.0
+        ],
+        [
+          15591.0,
+          3129.0
+        ],
+        [
+          11915.0,
+          4534.0
+        ],
+        [
+          9854.0,
+          3677.0
+        ],
+        [
+          14720.0,
+          4867.0
+        ],
+        [
+          13412.0,
+          5094.0
+        ],
+        [
+          13004.0,
+          5531.0
+        ],
+        [
+          16231.0,
+          4267.0
+        ],
+        [
+          13828.0,
+          3717.0
+        ],
+        [
+          14285.0,
+          4387.0
+        ],
+        [
+          13638.0,
+          3275.0
+        ],
+        [
+          7178.0,
+          5279.0
+        ],
+        [
+          10351.0,
+          5004.0
+        ],
+        [
+          4862.0,
+          5630.0
+        ],
+        [
+          14543.0,
+          4942.0
+        ],
+        [
+          14680.0,
+          3155.0
+        ],
+        [
+          11749.0,
+          4595.0
+        ],
+        [
+          10448.0,
+          6190.0
+        ],
+        [
+          9233.0,
+          6556.0
+        ],
+        [
+          10426.0,
+          5179.0
+        ],
+        [
+          14751.0,
+          3910.0
+        ],
+        [
+          15047.0,
+          3797.0
+        ],
+        [
+          13627.0,
+          5292.0
+        ],
+        [
+          13523.0,
+          4247.0
+        ],
+        [
+          14367.0,
+          5570.0
+        ],
+        [
+          15132.0,
+          4446.0
+        ],
+        [
+          14506.0,
+          6312.0
+        ],
+        [
+          7711.0,
+          5919.0
+        ],
+        [
+          10221.0,
+          7414.0
+        ],
+        [
+          16399.0,
+          4603.0
+        ],
+        [
+          11278.0,
+          5318.0
+        ]
+      ],
+      "sampled_bins": 78,
+      "missing_snapshots": 0,
+      "stale_snapshots": 0,
+      "duplicate_snapshots": 0,
+      "buy_volume": 810250.0,
+      "sell_volume": 572184.0,
+      "pressure": 0.17220785947104889,
+      "active_bins": 78,
+      "buy_persistence": 0.6666666666666666,
+      "sell_persistence": 0.3333333333333333,
+      "label": "G"
+    },
+    {
+      "seed": 13,
+      "flow_bins": [
+        [
+          400.0,
+          300.0
+        ],
+        [
+          2537.0,
+          4927.0
+        ],
+        [
+          2980.0,
+          3736.0
+        ],
+        [
+          3607.0,
+          4576.0
+        ],
+        [
+          3365.0,
+          3769.0
+        ],
+        [
+          2524.0,
+          5195.0
+        ],
+        [
+          4216.0,
+          9285.0
+        ],
+        [
+          4457.0,
+          14343.0
+        ],
+        [
+          5796.0,
+          14659.0
+        ],
+        [
+          5639.0,
+          16914.0
+        ],
+        [
+          4257.0,
+          14111.0
+        ],
+        [
+          7816.0,
+          15783.0
+        ],
+        [
+          6781.0,
+          14522.0
+        ],
+        [
+          6394.0,
+          13183.0
+        ],
+        [
+          2634.0,
+          16317.0
+        ],
+        [
+          3843.0,
+          17163.0
+        ],
+        [
+          6920.0,
+          18515.0
+        ],
+        [
+          5448.0,
+          12657.0
+        ],
+        [
+          3840.0,
+          15006.0
+        ],
+        [
+          5365.0,
+          14770.0
+        ],
+        [
+          3310.0,
+          14030.0
+        ],
+        [
+          3562.0,
+          10634.0
+        ],
+        [
+          4130.0,
+          12242.0
+        ],
+        [
+          4395.0,
+          11981.0
+        ],
+        [
+          9521.0,
+          1157.0
+        ],
+        [
+          3682.0,
+          13189.0
+        ],
+        [
+          4288.0,
+          12732.0
+        ],
+        [
+          3625.0,
+          17037.0
+        ],
+        [
+          4151.0,
+          18217.0
+        ],
+        [
+          5245.0,
+          13322.0
+        ],
+        [
+          3619.0,
+          14474.0
+        ],
+        [
+          3199.0,
+          15317.0
+        ],
+        [
+          4778.0,
+          14792.0
+        ],
+        [
+          4596.0,
+          16041.0
+        ],
+        [
+          5417.0,
+          12105.0
+        ],
+        [
+          3761.0,
+          12526.0
+        ],
+        [
+          5315.0,
+          17442.0
+        ],
+        [
+          4637.0,
+          13356.0
+        ],
+        [
+          5233.0,
+          9283.0
+        ],
+        [
+          4099.0,
+          14335.0
+        ],
+        [
+          4207.0,
+          13107.0
+        ],
+        [
+          2514.0,
+          17643.0
+        ],
+        [
+          4049.0,
+          15755.0
+        ],
+        [
+          4188.0,
+          12699.0
+        ],
+        [
+          5758.0,
+          13489.0
+        ],
+        [
+          5687.0,
+          15720.0
+        ],
+        [
+          3937.0,
+          13548.0
+        ],
+        [
+          3345.0,
+          15189.0
+        ],
+        [
+          4791.0,
+          14426.0
+        ],
+        [
+          4304.0,
+          14915.0
+        ],
+        [
+          4523.0,
+          8344.0
+        ],
+        [
+          4444.0,
+          11785.0
+        ],
+        [
+          4906.0,
+          10000.0
+        ],
+        [
+          6979.0,
+          3976.0
+        ],
+        [
+          6520.0,
+          10366.0
+        ],
+        [
+          3206.0,
+          14803.0
+        ],
+        [
+          3490.0,
+          15674.0
+        ],
+        [
+          4514.0,
+          16562.0
+        ],
+        [
+          5660.0,
+          8760.0
+        ],
+        [
+          5545.0,
+          7574.0
+        ],
+        [
+          3191.0,
+          14383.0
+        ],
+        [
+          2429.0,
+          17015.0
+        ],
+        [
+          5166.0,
+          9998.0
+        ],
+        [
+          4909.0,
+          10247.0
+        ],
+        [
+          3141.0,
+          12443.0
+        ],
+        [
+          4435.0,
+          14400.0
+        ],
+        [
+          3900.0,
+          15759.0
+        ],
+        [
+          3785.0,
+          16662.0
+        ],
+        [
+          2839.0,
+          14276.0
+        ],
+        [
+          4285.0,
+          16748.0
+        ],
+        [
+          3483.0,
+          15872.0
+        ],
+        [
+          4129.0,
+          14905.0
+        ],
+        [
+          4797.0,
+          13684.0
+        ],
+        [
+          4729.0,
+          9669.0
+        ],
+        [
+          4983.0,
+          11935.0
+        ],
+        [
+          3668.0,
+          14285.0
+        ],
+        [
+          3764.0,
+          14582.0
+        ],
+        [
+          4097.0,
+          15479.0
+        ]
+      ],
+      "sampled_bins": 78,
+      "missing_snapshots": 0,
+      "stale_snapshots": 0,
+      "duplicate_snapshots": 0,
+      "buy_volume": 343679.0,
+      "sell_volume": 1000620.0,
+      "pressure": -0.48868666866523,
+      "active_bins": 78,
+      "buy_persistence": 0.038461538461538464,
+      "sell_persistence": 0.9615384615384616,
+      "label": "A"
+    },
+    {
+      "seed": 14,
+      "flow_bins": [
+        [
+          586.0,
+          242.0
+        ],
+        [
+          3808.0,
+          2863.0
+        ],
+        [
+          3517.0,
+          3587.0
+        ],
+        [
+          2343.0,
+          4180.0
+        ],
+        [
+          3179.0,
+          3896.0
+        ],
+        [
+          2753.0,
+          4470.0
+        ],
+        [
+          3991.0,
+          7874.0
+        ],
+        [
+          5659.0,
+          12927.0
+        ],
+        [
+          4941.0,
+          16538.0
+        ],
+        [
+          6421.0,
+          15195.0
+        ],
+        [
+          6271.0,
+          16981.0
+        ],
+        [
+          4759.0,
+          14321.0
+        ],
+        [
+          6492.0,
+          14556.0
+        ],
+        [
+          4589.0,
+          16824.0
+        ],
+        [
+          5606.0,
+          15847.0
+        ],
+        [
+          4591.0,
+          13784.0
+        ],
+        [
+          3397.0,
+          13654.0
+        ],
+        [
+          6607.0,
+          16792.0
+        ],
+        [
+          4625.0,
+          14686.0
+        ],
+        [
+          5340.0,
+          14234.0
+        ],
+        [
+          3816.0,
+          14176.0
+        ],
+        [
+          4616.0,
+          13889.0
+        ],
+        [
+          3875.0,
+          16777.0
+        ],
+        [
+          3087.0,
+          12795.0
+        ],
+        [
+          3959.0,
+          16772.0
+        ],
+        [
+          4763.0,
+          9763.0
+        ],
+        [
+          3181.0,
+          12356.0
+        ],
+        [
+          4130.0,
+          12082.0
+        ],
+        [
+          6033.0,
+          11428.0
+        ],
+        [
+          4574.0,
+          11799.0
+        ],
+        [
+          4881.0,
+          9563.0
+        ],
+        [
+          3538.0,
+          13346.0
+        ],
+        [
+          4398.0,
+          13452.0
+        ],
+        [
+          6368.0,
+          10590.0
+        ],
+        [
+          3862.0,
+          14828.0
+        ],
+        [
+          3340.0,
+          13429.0
+        ],
+        [
+          4350.0,
+          14311.0
+        ],
+        [
+          5808.0,
+          9443.0
+        ],
+        [
+          7355.0,
+          8551.0
+        ],
+        [
+          4073.0,
+          13782.0
+        ],
+        [
+          6971.0,
+          7562.0
+        ],
+        [
+          4681.0,
+          13312.0
+        ],
+        [
+          6739.0,
+          5372.0
+        ],
+        [
+          3223.0,
+          13876.0
+        ],
+        [
+          2978.0,
+          16482.0
+        ],
+        [
+          3778.0,
+          14575.0
+        ],
+        [
+          6482.0,
+          7217.0
+        ],
+        [
+          6661.0,
+          11243.0
+        ],
+        [
+          3799.0,
+          9256.0
+        ],
+        [
+          3544.0,
+          13247.0
+        ],
+        [
+          5427.0,
+          14774.0
+        ],
+        [
+          5843.0,
+          14241.0
+        ],
+        [
+          7427.0,
+          13009.0
+        ],
+        [
+          6673.0,
+          8205.0
+        ],
+        [
+          4482.0,
+          13360.0
+        ],
+        [
+          5820.0,
+          12813.0
+        ],
+        [
+          2063.0,
+          15375.0
+        ],
+        [
+          5182.0,
+          10815.0
+        ],
+        [
+          5348.0,
+          12454.0
+        ],
+        [
+          4707.0,
+          14085.0
+        ],
+        [
+          4785.0,
+          8054.0
+        ],
+        [
+          5047.0,
+          15980.0
+        ],
+        [
+          4661.0,
+          14231.0
+        ],
+        [
+          5436.0,
+          13923.0
+        ],
+        [
+          4725.0,
+          14759.0
+        ],
+        [
+          5012.0,
+          15676.0
+        ],
+        [
+          3297.0,
+          14219.0
+        ],
+        [
+          3877.0,
+          12707.0
+        ],
+        [
+          5013.0,
+          12522.0
+        ],
+        [
+          5143.0,
+          15580.0
+        ],
+        [
+          4401.0,
+          14683.0
+        ],
+        [
+          5250.0,
+          15743.0
+        ],
+        [
+          7050.0,
+          6548.0
+        ],
+        [
+          5324.0,
+          10462.0
+        ],
+        [
+          7073.0,
+          7679.0
+        ],
+        [
+          5910.0,
+          9672.0
+        ],
+        [
+          4360.0,
+          17354.0
+        ],
+        [
+          5078.0,
+          9788.0
+        ]
+      ],
+      "sampled_bins": 78,
+      "missing_snapshots": 0,
+      "stale_snapshots": 0,
+      "duplicate_snapshots": 0,
+      "buy_volume": 372752.0,
+      "sell_volume": 947436.0,
+      "pressure": -0.4353046687289992,
+      "active_bins": 78,
+      "buy_persistence": 0.05128205128205128,
+      "sell_persistence": 0.9487179487179487,
+      "label": "G"
+    },
+    {
+      "seed": 15,
+      "flow_bins": [
+        [
+          100.0,
+          100.0
+        ],
+        [
+          3269.0,
+          4833.0
+        ],
+        [
+          3523.0,
+          3121.0
+        ],
+        [
+          3216.0,
+          3211.0
+        ],
+        [
+          3156.0,
+          4375.0
+        ],
+        [
+          3422.0,
+          2967.0
+        ],
+        [
+          5834.0,
+          5820.0
+        ],
+        [
+          2163.0,
+          7721.0
+        ],
+        [
+          3556.0,
+          12077.0
+        ],
+        [
+          4681.0,
+          17584.0
+        ],
+        [
+          4792.0,
+          15515.0
+        ],
+        [
+          3439.0,
+          17344.0
+        ],
+        [
+          3534.0,
+          15255.0
+        ],
+        [
+          4444.0,
+          16851.0
+        ],
+        [
+          5807.0,
+          15197.0
+        ],
+        [
+          3448.0,
+          15639.0
+        ],
+        [
+          6096.0,
+          16079.0
+        ],
+        [
+          5625.0,
+          15446.0
+        ],
+        [
+          4616.0,
+          15646.0
+        ],
+        [
+          5243.0,
+          16490.0
+        ],
+        [
+          4732.0,
+          15654.0
+        ],
+        [
+          7073.0,
+          10001.0
+        ],
+        [
+          5346.0,
+          8239.0
+        ],
+        [
+          4164.0,
+          11616.0
+        ],
+        [
+          5341.0,
+          13771.0
+        ],
+        [
+          4483.0,
+          14749.0
+        ],
+        [
+          5332.0,
+          11385.0
+        ],
+        [
+          3312.0,
+          14420.0
+        ],
+        [
+          6694.0,
+          6976.0
+        ],
+        [
+          4048.0,
+          13041.0
+        ],
+        [
+          2058.0,
+          17341.0
+        ],
+        [
+          7005.0,
+          8788.0
+        ],
+        [
+          3833.0,
+          13833.0
+        ],
+        [
+          5842.0,
+          14969.0
+        ],
+        [
+          2659.0,
+          15774.0
+        ],
+        [
+          4704.0,
+          15216.0
+        ],
+        [
+          3866.0,
+          17358.0
+        ],
+        [
+          3503.0,
+          15018.0
+        ],
+        [
+          3812.0,
+          15544.0
+        ],
+        [
+          4751.0,
+          12619.0
+        ],
+        [
+          4145.0,
+          13458.0
+        ],
+        [
+          5808.0,
+          12881.0
+        ],
+        [
+          4339.0,
+          12188.0
+        ],
+        [
+          4871.0,
+          15179.0
+        ],
+        [
+          4769.0,
+          15211.0
+        ],
+        [
+          3952.0,
+          13840.0
+        ],
+        [
+          5053.0,
+          15076.0
+        ],
+        [
+          4875.0,
+          11916.0
+        ],
+        [
+          6540.0,
+          6476.0
+        ],
+        [
+          3878.0,
+          14387.0
+        ],
+        [
+          3135.0,
+          12947.0
+        ],
+        [
+          4006.0,
+          15244.0
+        ],
+        [
+          5844.0,
+          10631.0
+        ],
+        [
+          4945.0,
+          15673.0
+        ],
+        [
+          4229.0,
+          14831.0
+        ],
+        [
+          7798.0,
+          8179.0
+        ],
+        [
+          5566.0,
+          10750.0
+        ],
+        [
+          4764.0,
+          13102.0
+        ],
+        [
+          3354.0,
+          13820.0
+        ],
+        [
+          4179.0,
+          15044.0
+        ],
+        [
+          7304.0,
+          4721.0
+        ],
+        [
+          4400.0,
+          14093.0
+        ],
+        [
+          3503.0,
+          10905.0
+        ],
+        [
+          3549.0,
+          13964.0
+        ],
+        [
+          6803.0,
+          8658.0
+        ],
+        [
+          3601.0,
+          16639.0
+        ],
+        [
+          4152.0,
+          15809.0
+        ],
+        [
+          5242.0,
+          15333.0
+        ],
+        [
+          3344.0,
+          13961.0
+        ],
+        [
+          3924.0,
+          16009.0
+        ],
+        [
+          4288.0,
+          14795.0
+        ],
+        [
+          3342.0,
+          15811.0
+        ],
+        [
+          2815.0,
+          16361.0
+        ],
+        [
+          5277.0,
+          15268.0
+        ],
+        [
+          5044.0,
+          16385.0
+        ],
+        [
+          3645.0,
+          13964.0
+        ],
+        [
+          4655.0,
+          15009.0
+        ],
+        [
+          6899.0,
+          15006.0
+        ]
+      ],
+      "sampled_bins": 78,
+      "missing_snapshots": 0,
+      "stale_snapshots": 0,
+      "duplicate_snapshots": 0,
+      "buy_volume": 350359.0,
+      "sell_volume": 1001107.0,
+      "pressure": -0.4815126684652074,
+      "active_bins": 78,
+      "buy_persistence": 0.07692307692307693,
+      "sell_persistence": 0.9102564102564102,
+      "label": "A"
+    },
+    {
+      "seed": 16,
+      "flow_bins": [
+        [
+          124.0,
+          6.0
+        ],
+        [
+          3975.0,
+          1625.0
+        ],
+        [
+          4961.0,
+          3903.0
+        ],
+        [
+          6177.0,
+          3605.0
+        ],
+        [
+          2773.0,
+          4193.0
+        ],
+        [
+          2968.0,
+          3700.0
+        ],
+        [
+          6568.0,
+          3592.0
+        ],
+        [
+          7415.0,
+          11169.0
+        ],
+        [
+          6986.0,
+          15208.0
+        ],
+        [
+          7679.0,
+          16167.0
+        ],
+        [
+          5569.0,
+          14606.0
+        ],
+        [
+          5732.0,
+          15346.0
+        ],
+        [
+          6213.0,
+          15877.0
+        ],
+        [
+          6417.0,
+          15357.0
+        ],
+        [
+          5997.0,
+          16430.0
+        ],
+        [
+          6226.0,
+          15815.0
+        ],
+        [
+          6416.0,
+          14156.0
+        ],
+        [
+          5110.0,
+          15150.0
+        ],
+        [
+          6410.0,
+          18337.0
+        ],
+        [
+          5657.0,
+          16336.0
+        ],
+        [
+          7370.0,
+          20259.0
+        ],
+        [
+          6240.0,
+          19113.0
+        ],
+        [
+          5380.0,
+          15495.0
+        ],
+        [
+          5403.0,
+          16490.0
+        ],
+        [
+          6228.0,
+          15986.0
+        ],
+        [
+          4306.0,
+          15688.0
+        ],
+        [
+          3944.0,
+          16403.0
+        ],
+        [
+          2836.0,
+          15906.0
+        ],
+        [
+          3366.0,
+          14080.0
+        ],
+        [
+          6096.0,
+          14597.0
+        ],
+        [
+          6629.0,
+          11383.0
+        ],
+        [
+          6641.0,
+          5264.0
+        ],
+        [
+          4353.0,
+          14160.0
+        ],
+        [
+          3152.0,
+          13278.0
+        ],
+        [
+          4949.0,
+          14386.0
+        ],
+        [
+          3889.0,
+          15928.0
+        ],
+        [
+          4255.0,
+          15137.0
+        ],
+        [
+          4601.0,
+          16559.0
+        ],
+        [
+          4547.0,
+          14496.0
+        ],
+        [
+          3186.0,
+          13224.0
+        ],
+        [
+          4831.0,
+          14264.0
+        ],
+        [
+          4909.0,
+          10611.0
+        ],
+        [
+          3460.0,
+          13422.0
+        ],
+        [
+          4616.0,
+          15682.0
+        ],
+        [
+          3105.0,
+          15974.0
+        ],
+        [
+          4720.0,
+          12932.0
+        ],
+        [
+          4217.0,
+          16010.0
+        ],
+        [
+          6712.0,
+          11388.0
+        ],
+        [
+          3018.0,
+          13275.0
+        ],
+        [
+          3463.0,
+          15623.0
+        ],
+        [
+          4822.0,
+          15404.0
+        ],
+        [
+          4683.0,
+          11544.0
+        ],
+        [
+          4282.0,
+          16541.0
+        ],
+        [
+          9162.0,
+          2436.0
+        ],
+        [
+          4162.0,
+          10296.0
+        ],
+        [
+          3922.0,
+          13039.0
+        ],
+        [
+          4306.0,
+          14682.0
+        ],
+        [
+          7477.0,
+          9892.0
+        ],
+        [
+          3629.0,
+          15165.0
+        ],
+        [
+          7795.0,
+          2552.0
+        ],
+        [
+          3658.0,
+          15157.0
+        ],
+        [
+          4118.0,
+          14245.0
+        ],
+        [
+          4200.0,
+          13882.0
+        ],
+        [
+          4874.0,
+          13448.0
+        ],
+        [
+          7626.0,
+          10545.0
+        ],
+        [
+          4683.0,
+          15166.0
+        ],
+        [
+          5147.0,
+          16372.0
+        ],
+        [
+          3869.0,
+          15280.0
+        ],
+        [
+          4221.0,
+          10523.0
+        ],
+        [
+          5994.0,
+          11240.0
+        ],
+        [
+          4681.0,
+          11952.0
+        ],
+        [
+          4386.0,
+          12624.0
+        ],
+        [
+          5677.0,
+          12796.0
+        ],
+        [
+          3958.0,
+          13788.0
+        ],
+        [
+          4008.0,
+          15150.0
+        ],
+        [
+          4722.0,
+          13624.0
+        ],
+        [
+          4671.0,
+          13873.0
+        ],
+        [
+          4769.0,
+          15595.0
+        ]
+      ],
+      "sampled_bins": 78,
+      "missing_snapshots": 0,
+      "stale_snapshots": 0,
+      "duplicate_snapshots": 0,
+      "buy_volume": 389297.0,
+      "sell_volume": 1014402.0,
+      "pressure": -0.4453269539979725,
+      "active_bins": 78,
+      "buy_persistence": 0.10256410256410256,
+      "sell_persistence": 0.8974358974358975,
+      "label": "A"
+    },
+    {
+      "seed": 17,
+      "flow_bins": [
+        [
+          78.0,
+          65.0
+        ],
+        [
+          3010.0,
+          2974.0
+        ],
+        [
+          4774.0,
+          2810.0
+        ],
+        [
+          3647.0,
+          3862.0
+        ],
+        [
+          4220.0,
+          4050.0
+        ],
+        [
+          5770.0,
+          3547.0
+        ],
+        [
+          9504.0,
+          3782.0
+        ],
+        [
+          11437.0,
+          4900.0
+        ],
+        [
+          14234.0,
+          3291.0
+        ],
+        [
+          17609.0,
+          6288.0
+        ],
+        [
+          15091.0,
+          6127.0
+        ],
+        [
+          16222.0,
+          4911.0
+        ],
+        [
+          16386.0,
+          5001.0
+        ],
+        [
+          14405.0,
+          6270.0
+        ],
+        [
+          16004.0,
+          5643.0
+        ],
+        [
+          16394.0,
+          6165.0
+        ],
+        [
+          16427.0,
+          5388.0
+        ],
+        [
+          13921.0,
+          4699.0
+        ],
+        [
+          11840.0,
+          5657.0
+        ],
+        [
+          11603.0,
+          4577.0
+        ],
+        [
+          11369.0,
+          4349.0
+        ],
+        [
+          13835.0,
+          4004.0
+        ],
+        [
+          14998.0,
+          3212.0
+        ],
+        [
+          13132.0,
+          6053.0
+        ],
+        [
+          15307.0,
+          4455.0
+        ],
+        [
+          15430.0,
+          2702.0
+        ],
+        [
+          16207.0,
+          3678.0
+        ],
+        [
+          16827.0,
+          2970.0
+        ],
+        [
+          16054.0,
+          3300.0
+        ],
+        [
+          13953.0,
+          3966.0
+        ],
+        [
+          14038.0,
+          4133.0
+        ],
+        [
+          15675.0,
+          4189.0
+        ],
+        [
+          14237.0,
+          2843.0
+        ],
+        [
+          14698.0,
+          3861.0
+        ],
+        [
+          11377.0,
+          4279.0
+        ],
+        [
+          15808.0,
+          2680.0
+        ],
+        [
+          14325.0,
+          3988.0
+        ],
+        [
+          10517.0,
+          5178.0
+        ],
+        [
+          16687.0,
+          3720.0
+        ],
+        [
+          11981.0,
+          5496.0
+        ],
+        [
+          15434.0,
+          5683.0
+        ],
+        [
+          13465.0,
+          4324.0
+        ],
+        [
+          7999.0,
+          6171.0
+        ],
+        [
+          11596.0,
+          5080.0
+        ],
+        [
+          9931.0,
+          5365.0
+        ],
+        [
+          8117.0,
+          7481.0
+        ],
+        [
+          13087.0,
+          5608.0
+        ],
+        [
+          12247.0,
+          5409.0
+        ],
+        [
+          14060.0,
+          4055.0
+        ],
+        [
+          12434.0,
+          4637.0
+        ],
+        [
+          9333.0,
+          5269.0
+        ],
+        [
+          16056.0,
+          3756.0
+        ],
+        [
+          14854.0,
+          3230.0
+        ],
+        [
+          15526.0,
+          3591.0
+        ],
+        [
+          13397.0,
+          3835.0
+        ],
+        [
+          15760.0,
+          5119.0
+        ],
+        [
+          14833.0,
+          4976.0
+        ],
+        [
+          17659.0,
+          3611.0
+        ],
+        [
+          11228.0,
+          4829.0
+        ],
+        [
+          10624.0,
+          5912.0
+        ],
+        [
+          10675.0,
+          6251.0
+        ],
+        [
+          10563.0,
+          4476.0
+        ],
+        [
+          11859.0,
+          5339.0
+        ],
+        [
+          16643.0,
+          4732.0
+        ],
+        [
+          14006.0,
+          4270.0
+        ],
+        [
+          11799.0,
+          4601.0
+        ],
+        [
+          15453.0,
+          3439.0
+        ],
+        [
+          12921.0,
+          4407.0
+        ],
+        [
+          12842.0,
+          5333.0
+        ],
+        [
+          17002.0,
+          4953.0
+        ],
+        [
+          15274.0,
+          3501.0
+        ],
+        [
+          11315.0,
+          3879.0
+        ],
+        [
+          14532.0,
+          4297.0
+        ],
+        [
+          15952.0,
+          3532.0
+        ],
+        [
+          14312.0,
+          5193.0
+        ],
+        [
+          16194.0,
+          3959.0
+        ],
+        [
+          18652.0,
+          4259.0
+        ],
+        [
+          15602.0,
+          3583.0
+        ]
+      ],
+      "sampled_bins": 78,
+      "missing_snapshots": 0,
+      "stale_snapshots": 0,
+      "duplicate_snapshots": 0,
+      "buy_volume": 1022267.0,
+      "sell_volume": 347008.0,
+      "pressure": 0.49315075496156724,
+      "active_bins": 78,
+      "buy_persistence": 0.9871794871794872,
+      "sell_persistence": 0.01282051282051282,
+      "label": "F"
+    },
+    {
+      "seed": 18,
+      "flow_bins": [
+        [
+          0.0,
+          206.0
+        ],
+        [
+          2641.0,
+          3941.0
+        ],
+        [
+          3530.0,
+          3689.0
+        ],
+        [
+          2766.0,
+          5569.0
+        ],
+        [
+          4137.0,
+          2134.0
+        ],
+        [
+          3133.0,
+          2422.0
+        ],
+        [
+          4126.0,
+          8522.0
+        ],
+        [
+          3829.0,
+          10231.0
+        ],
+        [
+          5925.0,
+          14064.0
+        ],
+        [
+          5021.0,
+          16882.0
+        ],
+        [
+          5488.0,
+          14693.0
+        ],
+        [
+          5480.0,
+          17739.0
+        ],
+        [
+          6240.0,
+          15974.0
+        ],
+        [
+          5282.0,
+          14496.0
+        ],
+        [
+          7004.0,
+          17351.0
+        ],
+        [
+          5934.0,
+          15769.0
+        ],
+        [
+          5382.0,
+          17586.0
+        ],
+        [
+          5267.0,
+          15502.0
+        ],
+        [
+          7384.0,
+          19423.0
+        ],
+        [
+          5134.0,
+          18000.0
+        ],
+        [
+          4038.0,
+          14282.0
+        ],
+        [
+          6561.0,
+          14939.0
+        ],
+        [
+          4473.0,
+          16122.0
+        ],
+        [
+          4201.0,
+          14709.0
+        ],
+        [
+          6123.0,
+          15118.0
+        ],
+        [
+          4762.0,
+          15930.0
+        ],
+        [
+          3441.0,
+          12973.0
+        ],
+        [
+          7034.0,
+          10263.0
+        ],
+        [
+          3415.0,
+          17637.0
+        ],
+        [
+          5203.0,
+          6278.0
+        ],
+        [
+          5786.0,
+          9246.0
+        ],
+        [
+          4187.0,
+          12717.0
+        ],
+        [
+          7273.0,
+          8310.0
+        ],
+        [
+          6233.0,
+          10319.0
+        ],
+        [
+          3297.0,
+          13726.0
+        ],
+        [
+          3171.0,
+          17495.0
+        ],
+        [
+          3485.0,
+          15802.0
+        ],
+        [
+          4087.0,
+          16723.0
+        ],
+        [
+          4497.0,
+          13829.0
+        ],
+        [
+          4607.0,
+          11175.0
+        ],
+        [
+          7219.0,
+          12372.0
+        ],
+        [
+          5257.0,
+          12445.0
+        ],
+        [
+          3367.0,
+          16405.0
+        ],
+        [
+          9213.0,
+          6239.0
+        ],
+        [
+          5128.0,
+          12218.0
+        ],
+        [
+          3557.0,
+          13583.0
+        ],
+        [
+          3381.0,
+          15904.0
+        ],
+        [
+          5253.0,
+          13589.0
+        ],
+        [
+          5516.0,
+          13753.0
+        ],
+        [
+          6662.0,
+          9718.0
+        ],
+        [
+          3200.0,
+          14197.0
+        ],
+        [
+          4859.0,
+          12491.0
+        ],
+        [
+          8237.0,
+          5271.0
+        ],
+        [
+          4973.0,
+          10533.0
+        ],
+        [
+          7941.0,
+          7186.0
+        ],
+        [
+          5230.0,
+          14262.0
+        ],
+        [
+          7853.0,
+          6333.0
+        ],
+        [
+          3609.0,
+          15302.0
+        ],
+        [
+          2794.0,
+          15743.0
+        ],
+        [
+          4489.0,
+          16014.0
+        ],
+        [
+          4481.0,
+          13713.0
+        ],
+        [
+          5978.0,
+          14105.0
+        ],
+        [
+          2793.0,
+          12857.0
+        ],
+        [
+          5042.0,
+          12597.0
+        ],
+        [
+          4326.0,
+          16684.0
+        ],
+        [
+          5599.0,
+          3871.0
+        ],
+        [
+          5778.0,
+          10882.0
+        ],
+        [
+          3786.0,
+          16946.0
+        ],
+        [
+          5041.0,
+          12398.0
+        ],
+        [
+          5917.0,
+          14774.0
+        ],
+        [
+          4264.0,
+          14548.0
+        ],
+        [
+          4175.0,
+          7927.0
+        ],
+        [
+          4538.0,
+          16237.0
+        ],
+        [
+          5499.0,
+          11951.0
+        ],
+        [
+          4542.0,
+          15980.0
+        ],
+        [
+          4961.0,
+          11445.0
+        ],
+        [
+          3606.0,
+          9927.0
+        ],
+        [
+          2452.0,
+          15770.0
+        ]
+      ],
+      "sampled_bins": 78,
+      "missing_snapshots": 0,
+      "stale_snapshots": 0,
+      "duplicate_snapshots": 0,
+      "buy_volume": 380093.0,
+      "sell_volume": 977956.0,
+      "pressure": -0.44023669249047714,
+      "active_bins": 78,
+      "buy_persistence": 0.08974358974358974,
+      "sell_persistence": 0.9102564102564102,
+      "label": "G"
+    }
+  ],
+  "training_pool_selection": {
+    "favorable_seeds": [
+      9,
+      10,
+      17
+    ],
+    "adverse_seeds": [
+      13,
+      15,
+      16
+    ],
+    "favorable_pressure_cutoff": 0.47291396969442795,
+    "adverse_pressure_cutoff": -0.44150925786735096,
+    "tail_fraction": 0.25,
+    "min_persistence": 0.6
+  },
+  "episodes_per_stage": 32,
+  "actor_parameter_l1_change": {
+    "G": 6.432405360043049,
+    "F": 8.06239166110754,
+    "A": 10.420808389782906
+  },
+  "updates": [
+    {
+      "stage": "G",
+      "episode": 1,
+      "seed": 7,
+      "reward": -43.617000000000004,
+      "remaining": 0,
+      "loss": -0.2682420611381531,
+      "gradient_norm": 0.45977747440338135,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 10.534818482999981,
+      "policy_seconds": 0.05077709999750368,
+      "update_seconds": 0.5710056990028534,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 16.482
+    },
+    {
+      "stage": "G",
+      "episode": 2,
+      "seed": 8,
+      "reward": -2.8360000000000007,
+      "remaining": 0,
+      "loss": -0.18666887283325195,
+      "gradient_norm": 0.36775848269462585,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 4.1054781889979495,
+      "policy_seconds": 0.015845900001295377,
+      "update_seconds": 0.02081700000053388,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.458
+    },
+    {
+      "stage": "G",
+      "episode": 3,
+      "seed": 9,
+      "reward": 3.0829999999999997,
+      "remaining": 0,
+      "loss": -0.18023847043514252,
+      "gradient_norm": 0.26446712017059326,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 5.672998271002143,
+      "policy_seconds": 0.014297000005171867,
+      "update_seconds": 0.007214099998236634,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.458
+    },
+    {
+      "stage": "G",
+      "episode": 4,
+      "seed": 10,
+      "reward": 3.942,
+      "remaining": 0,
+      "loss": -0.14087305963039398,
+      "gradient_norm": 0.2743759751319885,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 5.278425372998754,
+      "policy_seconds": 0.014436800000112271,
+      "update_seconds": 0.006943600001250161,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.458
+    },
+    {
+      "stage": "G",
+      "episode": 5,
+      "seed": 11,
+      "reward": -1.5939999999999996,
+      "remaining": 0,
+      "loss": -0.10004708170890808,
+      "gradient_norm": 0.17543792724609375,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 4.440589382000326,
+      "policy_seconds": 0.011999199999991106,
+      "update_seconds": 0.008981599999970058,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.458
+    },
+    {
+      "stage": "G",
+      "episode": 6,
+      "seed": 12,
+      "reward": 4.802999999999998,
+      "remaining": 0,
+      "loss": -0.07966772466897964,
+      "gradient_norm": 0.14319579303264618,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 5.764932177000446,
+      "policy_seconds": 0.013726199998927768,
+      "update_seconds": 0.006598700001632096,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.458
+    },
+    {
+      "stage": "G",
+      "episode": 7,
+      "seed": 13,
+      "reward": -86.92700000000002,
+      "remaining": 0,
+      "loss": -0.2107376754283905,
+      "gradient_norm": 0.3727576732635498,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 8.34909296999831,
+      "policy_seconds": 0.01716459999443032,
+      "update_seconds": 0.0064521999993303325,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.462
+    },
+    {
+      "stage": "G",
+      "episode": 8,
+      "seed": 14,
+      "reward": -75.828,
+      "remaining": 0,
+      "loss": -0.08357840031385422,
+      "gradient_norm": 0.27689409255981445,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 8.195129866999196,
+      "policy_seconds": 0.015559900009975536,
+      "update_seconds": 0.006976000000577187,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.462
+    },
+    {
+      "stage": "G",
+      "episode": 9,
+      "seed": 15,
+      "reward": -47.197,
+      "remaining": 0,
+      "loss": 0.018924888223409653,
+      "gradient_norm": 0.05071613937616348,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 15.977632607999112,
+      "policy_seconds": 0.025167200008581858,
+      "update_seconds": 0.00795300000027055,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.471
+    },
+    {
+      "stage": "G",
+      "episode": 10,
+      "seed": 16,
+      "reward": 8.343999999999996,
+      "remaining": 0,
+      "loss": 0.08583772927522659,
+      "gradient_norm": 0.15046800673007965,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 12.920536166999227,
+      "policy_seconds": 0.023542800008726772,
+      "update_seconds": 0.006611299999349285,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.471
+    },
+    {
+      "stage": "G",
+      "episode": 11,
+      "seed": 17,
+      "reward": 48.045,
+      "remaining": 0,
+      "loss": 0.09941359609365463,
+      "gradient_norm": 0.15149888396263123,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 15.08059005999894,
+      "policy_seconds": 0.02636369998435839,
+      "update_seconds": 0.007232899999507936,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.471
+    },
+    {
+      "stage": "G",
+      "episode": 12,
+      "seed": 18,
+      "reward": 24.442999999999994,
+      "remaining": 0,
+      "loss": 0.1001390665769577,
+      "gradient_norm": 0.14781427383422852,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 8.788419177999458,
+      "policy_seconds": 0.01670449999437551,
+      "update_seconds": 0.005970099999103695,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.471
+    },
+    {
+      "stage": "G",
+      "episode": 13,
+      "seed": 7,
+      "reward": -84.929,
+      "remaining": 0,
+      "loss": 0.006877410691231489,
+      "gradient_norm": 0.099300816655159,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 7.508863080001902,
+      "policy_seconds": 0.015059600009408314,
+      "update_seconds": 0.006976999997277744,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.471
+    },
+    {
+      "stage": "G",
+      "episode": 14,
+      "seed": 8,
+      "reward": -4.0120000000000005,
+      "remaining": 0,
+      "loss": 0.1410340517759323,
+      "gradient_norm": 0.2618749737739563,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 2.7045531939984357,
+      "policy_seconds": 0.013750500002061017,
+      "update_seconds": 0.005834299998241477,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.471
+    },
+    {
+      "stage": "G",
+      "episode": 15,
+      "seed": 9,
+      "reward": 1.799,
+      "remaining": 0,
+      "loss": 0.1454719752073288,
+      "gradient_norm": 0.2315879613161087,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 3.9050976920007088,
+      "policy_seconds": 0.011468299995613052,
+      "update_seconds": 0.008427699998719618,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.471
+    },
+    {
+      "stage": "G",
+      "episode": 16,
+      "seed": 10,
+      "reward": 10.741,
+      "remaining": 0,
+      "loss": 0.0999787449836731,
+      "gradient_norm": 0.17159231007099152,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 4.996115589998226,
+      "policy_seconds": 0.013419999999314314,
+      "update_seconds": 0.008686499997565988,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.471
+    },
+    {
+      "stage": "G",
+      "episode": 17,
+      "seed": 11,
+      "reward": 12.622,
+      "remaining": 0,
+      "loss": 0.09668327122926712,
+      "gradient_norm": 0.12800204753875732,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 5.024322090001078,
+      "policy_seconds": 0.013610700010758592,
+      "update_seconds": 0.007729400000243913,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.471
+    },
+    {
+      "stage": "G",
+      "episode": 18,
+      "seed": 12,
+      "reward": -25.618,
+      "remaining": 0,
+      "loss": 0.047010526061058044,
+      "gradient_norm": 0.10398108512163162,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 7.765837680999539,
+      "policy_seconds": 0.01828709998881095,
+      "update_seconds": 0.006687099998089252,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.471
+    },
+    {
+      "stage": "G",
+      "episode": 19,
+      "seed": 13,
+      "reward": -13.952999999999998,
+      "remaining": 0,
+      "loss": 0.00027800071984529495,
+      "gradient_norm": 0.21563772857189178,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 3.4664183979984955,
+      "policy_seconds": 0.010646299997461028,
+      "update_seconds": 0.007006200001342222,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.471
+    },
+    {
+      "stage": "G",
+      "episode": 20,
+      "seed": 14,
+      "reward": -81.75000000000001,
+      "remaining": 0,
+      "loss": -0.0791943371295929,
+      "gradient_norm": 0.19510884582996368,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 6.790832170001522,
+      "policy_seconds": 0.015901499999017688,
+      "update_seconds": 0.00886979999995674,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.471
+    },
+    {
+      "stage": "G",
+      "episode": 21,
+      "seed": 15,
+      "reward": 18.694,
+      "remaining": 0,
+      "loss": 0.05464614927768707,
+      "gradient_norm": 0.08515593409538269,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 4.8158198579985765,
+      "policy_seconds": 0.012828700000682147,
+      "update_seconds": 0.005703899998479756,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.471
+    },
+    {
+      "stage": "G",
+      "episode": 22,
+      "seed": 16,
+      "reward": 38.151,
+      "remaining": 0,
+      "loss": 0.04242156445980072,
+      "gradient_norm": 0.06686326116323471,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 5.706084710000141,
+      "policy_seconds": 0.01332009999168804,
+      "update_seconds": 0.005769299998064525,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.471
+    },
+    {
+      "stage": "G",
+      "episode": 23,
+      "seed": 17,
+      "reward": 23.11,
+      "remaining": 0,
+      "loss": 0.0653974637389183,
+      "gradient_norm": 0.12089447677135468,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 4.003516757999023,
+      "policy_seconds": 0.011812500004452886,
+      "update_seconds": 0.008347799997864058,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.471
+    },
+    {
+      "stage": "G",
+      "episode": 24,
+      "seed": 18,
+      "reward": -2.6219999999999968,
+      "remaining": 0,
+      "loss": 0.01717323251068592,
+      "gradient_norm": 0.02401585876941681,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 6.252932077000878,
+      "policy_seconds": 0.013958199993794551,
+      "update_seconds": 0.006336999998893589,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.471
+    },
+    {
+      "stage": "G",
+      "episode": 25,
+      "seed": 7,
+      "reward": -133.95000000000002,
+      "remaining": 0,
+      "loss": -0.13398416340351105,
+      "gradient_norm": 0.20956948399543762,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 10.200788317997649,
+      "policy_seconds": 0.02148190000661998,
+      "update_seconds": 0.006031000000803033,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.471
+    },
+    {
+      "stage": "G",
+      "episode": 26,
+      "seed": 8,
+      "reward": -4.61,
+      "remaining": 0,
+      "loss": -0.0006505204946734011,
+      "gradient_norm": 0.09288942068815231,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 4.528479000000516,
+      "policy_seconds": 0.018093700004101265,
+      "update_seconds": 0.0064382000018667895,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.471
+    },
+    {
+      "stage": "G",
+      "episode": 27,
+      "seed": 9,
+      "reward": 1.3210000000000008,
+      "remaining": 0,
+      "loss": -0.010661919601261616,
+      "gradient_norm": 0.026201263070106506,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 3.3216279139996914,
+      "policy_seconds": 0.010593700000754325,
+      "update_seconds": 0.0060398999994504265,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.471
+    },
+    {
+      "stage": "G",
+      "episode": 28,
+      "seed": 10,
+      "reward": 3.0679999999999996,
+      "remaining": 0,
+      "loss": -0.026205390691757202,
+      "gradient_norm": 0.04187791049480438,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 3.9528173269973195,
+      "policy_seconds": 0.010689599999750499,
+      "update_seconds": 0.007985800002643373,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.471
+    },
+    {
+      "stage": "G",
+      "episode": 29,
+      "seed": 11,
+      "reward": -4.9190000000000005,
+      "remaining": 0,
+      "loss": -0.006673980038613081,
+      "gradient_norm": 0.042259808629751205,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 3.4942748349967587,
+      "policy_seconds": 0.010161399994103704,
+      "update_seconds": 0.006114799998613307,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.471
+    },
+    {
+      "stage": "G",
+      "episode": 30,
+      "seed": 12,
+      "reward": 9.354000000000003,
+      "remaining": 0,
+      "loss": -0.036188896745443344,
+      "gradient_norm": 0.03897951543331146,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 4.213743558000715,
+      "policy_seconds": 0.011316200001601828,
+      "update_seconds": 0.008126299999275943,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.471
+    },
+    {
+      "stage": "G",
+      "episode": 31,
+      "seed": 13,
+      "reward": -19.107000000000006,
+      "remaining": 0,
+      "loss": -0.07939609885215759,
+      "gradient_norm": 0.11829866468906403,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 4.835274625002057,
+      "policy_seconds": 0.012004000007436844,
+      "update_seconds": 0.00743499999953201,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.471
+    },
+    {
+      "stage": "G",
+      "episode": 32,
+      "seed": 14,
+      "reward": -61.76899999999999,
+      "remaining": 0,
+      "loss": -0.11654496192932129,
+      "gradient_norm": 0.10608029365539551,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 11.024307917999977,
+      "policy_seconds": 0.02102289999675122,
+      "update_seconds": 0.006103899999288842,
+      "cuda_allocated_mb": 16.441,
+      "cuda_peak_allocated_mb": 17.471
+    },
+    {
+      "stage": "F",
+      "episode": 1,
+      "seed": 9,
+      "reward": -5.308999999999999,
+      "remaining": 0,
+      "loss": -0.013977400958538055,
+      "gradient_norm": 0.023522434756159782,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 2.073420510998403,
+      "policy_seconds": 0.009236700007022591,
+      "update_seconds": 0.006219700000656303,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.471
+    },
+    {
+      "stage": "F",
+      "episode": 2,
+      "seed": 10,
+      "reward": 2.482,
+      "remaining": 0,
+      "loss": -0.026059936732053757,
+      "gradient_norm": 0.03495651111006737,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 3.875837794999825,
+      "policy_seconds": 0.01250110000546556,
+      "update_seconds": 0.007045700000162469,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.581
+    },
+    {
+      "stage": "F",
+      "episode": 3,
+      "seed": 17,
+      "reward": 22.986,
+      "remaining": 0,
+      "loss": 0.017184676602482796,
+      "gradient_norm": 0.05543781444430351,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 6.26494409100269,
+      "policy_seconds": 0.014263499997468898,
+      "update_seconds": 0.007177199997386197,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.583
+    },
+    {
+      "stage": "F",
+      "episode": 4,
+      "seed": 9,
+      "reward": -1.6240000000000008,
+      "remaining": 0,
+      "loss": 0.027353588491678238,
+      "gradient_norm": 0.03570428490638733,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 2.948220799997216,
+      "policy_seconds": 0.009790099997189827,
+      "update_seconds": 0.0072436999980709516,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.583
+    },
+    {
+      "stage": "F",
+      "episode": 5,
+      "seed": 10,
+      "reward": -17.461000000000002,
+      "remaining": 0,
+      "loss": -0.014026612974703312,
+      "gradient_norm": 0.03438426926732063,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 11.220803283998976,
+      "policy_seconds": 0.022753700006433064,
+      "update_seconds": 0.009463499998673797,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "F",
+      "episode": 6,
+      "seed": 17,
+      "reward": 23.725,
+      "remaining": 0,
+      "loss": 0.03532455116510391,
+      "gradient_norm": 0.05916496738791466,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 5.692693585999223,
+      "policy_seconds": 0.012398400001984555,
+      "update_seconds": 0.007409900001221104,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "F",
+      "episode": 7,
+      "seed": 9,
+      "reward": -0.7740000000000002,
+      "remaining": 0,
+      "loss": -0.0014743057545274496,
+      "gradient_norm": 0.005823798943310976,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 3.216607591999491,
+      "policy_seconds": 0.011370699998224154,
+      "update_seconds": 0.009063500001502689,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "F",
+      "episode": 8,
+      "seed": 10,
+      "reward": 3.3409999999999997,
+      "remaining": 0,
+      "loss": -0.01772109791636467,
+      "gradient_norm": 0.02249247394502163,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 3.404285393000464,
+      "policy_seconds": 0.0100194999940868,
+      "update_seconds": 0.008117700002912898,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "F",
+      "episode": 9,
+      "seed": 17,
+      "reward": 45.721999999999994,
+      "remaining": 0,
+      "loss": 0.020590651780366898,
+      "gradient_norm": 0.0715177059173584,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 5.519767179997871,
+      "policy_seconds": 0.013781099987681955,
+      "update_seconds": 0.00708170000143582,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "F",
+      "episode": 10,
+      "seed": 9,
+      "reward": -4.737,
+      "remaining": 0,
+      "loss": -0.016657434403896332,
+      "gradient_norm": 0.03911616653203964,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 2.3465538839991495,
+      "policy_seconds": 0.011184599999978673,
+      "update_seconds": 0.0056618000016896985,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "F",
+      "episode": 11,
+      "seed": 10,
+      "reward": 3.175,
+      "remaining": 0,
+      "loss": -0.021819092333316803,
+      "gradient_norm": 0.037596769630908966,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 2.9473013800015906,
+      "policy_seconds": 0.009047099003510084,
+      "update_seconds": 0.00712709900108166,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "F",
+      "episode": 12,
+      "seed": 17,
+      "reward": 19.505000000000003,
+      "remaining": 0,
+      "loss": -0.010863915085792542,
+      "gradient_norm": 0.036848828196525574,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 3.8809775769987027,
+      "policy_seconds": 0.010161300000618212,
+      "update_seconds": 0.006053900000551948,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "F",
+      "episode": 13,
+      "seed": 9,
+      "reward": 5.228,
+      "remaining": 0,
+      "loss": 0.0016254133079200983,
+      "gradient_norm": 0.06442422419786453,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 4.605633972998476,
+      "policy_seconds": 0.012459999001293909,
+      "update_seconds": 0.008164599999872735,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "F",
+      "episode": 14,
+      "seed": 10,
+      "reward": 2.5869999999999997,
+      "remaining": 0,
+      "loss": 0.0012159981997683644,
+      "gradient_norm": 0.023872217163443565,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 3.7266380849978304,
+      "policy_seconds": 0.01028059999953257,
+      "update_seconds": 0.007735200000752229,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "F",
+      "episode": 15,
+      "seed": 17,
+      "reward": 15.169,
+      "remaining": 0,
+      "loss": 0.01168475579470396,
+      "gradient_norm": 0.023426590487360954,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 4.685845980999147,
+      "policy_seconds": 0.011394900007871911,
+      "update_seconds": 0.008347499999217689,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "F",
+      "episode": 16,
+      "seed": 9,
+      "reward": -4.814000000000001,
+      "remaining": 0,
+      "loss": 0.0004262884904164821,
+      "gradient_norm": 0.014369364827871323,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 2.6367492850004055,
+      "policy_seconds": 0.008227898997574812,
+      "update_seconds": 0.0068107000006421,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "F",
+      "episode": 17,
+      "seed": 10,
+      "reward": 5.746,
+      "remaining": 0,
+      "loss": 0.010716672986745834,
+      "gradient_norm": 0.01277151145040989,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 6.488968965000822,
+      "policy_seconds": 0.014846199999738019,
+      "update_seconds": 0.007651399999303976,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "F",
+      "episode": 18,
+      "seed": 17,
+      "reward": 25.070999999999998,
+      "remaining": 0,
+      "loss": 0.030862297862768173,
+      "gradient_norm": 0.05281377583742142,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 5.614616576000117,
+      "policy_seconds": 0.012669000003370456,
+      "update_seconds": 0.006531999999424443,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "F",
+      "episode": 19,
+      "seed": 9,
+      "reward": 3.0220000000000007,
+      "remaining": 0,
+      "loss": -0.007445866242051125,
+      "gradient_norm": 0.012792910449206829,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 3.3580506899998,
+      "policy_seconds": 0.009733199996844633,
+      "update_seconds": 0.006385399999999208,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "F",
+      "episode": 20,
+      "seed": 10,
+      "reward": 6.072,
+      "remaining": 0,
+      "loss": -0.02048829384148121,
+      "gradient_norm": 0.02345476858317852,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 4.195774487998278,
+      "policy_seconds": 0.011828099999547703,
+      "update_seconds": 0.007347099999606144,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "F",
+      "episode": 21,
+      "seed": 17,
+      "reward": 36.992000000000004,
+      "remaining": 0,
+      "loss": 0.005201590247452259,
+      "gradient_norm": 0.04745643958449364,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 4.888113696000801,
+      "policy_seconds": 0.01221899999291054,
+      "update_seconds": 0.0068465000003925525,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "F",
+      "episode": 22,
+      "seed": 9,
+      "reward": -2.369999999999999,
+      "remaining": 0,
+      "loss": -0.029789132997393608,
+      "gradient_norm": 0.050689514726400375,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 2.9088199010002427,
+      "policy_seconds": 0.012374000001727836,
+      "update_seconds": 0.007289500001206761,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "F",
+      "episode": 23,
+      "seed": 10,
+      "reward": 2.055,
+      "remaining": 0,
+      "loss": -0.03467915207147598,
+      "gradient_norm": 0.06671079248189926,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 2.6894979030003014,
+      "policy_seconds": 0.007867500000429573,
+      "update_seconds": 0.006787401001929538,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "F",
+      "episode": 24,
+      "seed": 17,
+      "reward": 56.357,
+      "remaining": 0,
+      "loss": 0.04526222497224808,
+      "gradient_norm": 0.07736717909574509,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 5.172440018999623,
+      "policy_seconds": 0.012513999990915181,
+      "update_seconds": 0.007967000001372071,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "F",
+      "episode": 25,
+      "seed": 9,
+      "reward": 10.908000000000001,
+      "remaining": 0,
+      "loss": 0.02122645452618599,
+      "gradient_norm": 0.062280502170324326,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 2.5485192160012957,
+      "policy_seconds": 0.011194000006071292,
+      "update_seconds": 0.008660600000439445,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "F",
+      "episode": 26,
+      "seed": 10,
+      "reward": 3.787,
+      "remaining": 0,
+      "loss": -0.0005772652802988887,
+      "gradient_norm": 0.007556512951850891,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 6.667944896998961,
+      "policy_seconds": 0.016428800983703695,
+      "update_seconds": 0.006439000000682427,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "F",
+      "episode": 27,
+      "seed": 17,
+      "reward": 17.128999999999998,
+      "remaining": 0,
+      "loss": 0.009104455821216106,
+      "gradient_norm": 0.013896927237510681,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 7.96856790899983,
+      "policy_seconds": 0.012746399996103719,
+      "update_seconds": 0.006940999999642372,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "F",
+      "episode": 28,
+      "seed": 9,
+      "reward": -7.172000000000001,
+      "remaining": 0,
+      "loss": -0.004284739028662443,
+      "gradient_norm": 0.018011771142482758,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 6.918201835000218,
+      "policy_seconds": 0.016927499997109408,
+      "update_seconds": 0.007207800998003222,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "F",
+      "episode": 29,
+      "seed": 10,
+      "reward": 2.829,
+      "remaining": 0,
+      "loss": -0.016378313302993774,
+      "gradient_norm": 0.020888954401016235,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 3.2002377870012424,
+      "policy_seconds": 0.009217401006026193,
+      "update_seconds": 0.005525800999748753,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "F",
+      "episode": 30,
+      "seed": 17,
+      "reward": 14.635,
+      "remaining": 0,
+      "loss": 0.0004014934238512069,
+      "gradient_norm": 0.0067189899273216724,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 4.51109911200183,
+      "policy_seconds": 0.011402700009057298,
+      "update_seconds": 0.007581399997434346,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "F",
+      "episode": 31,
+      "seed": 9,
+      "reward": 9.684,
+      "remaining": 0,
+      "loss": 0.0011909325839951634,
+      "gradient_norm": 0.007312773261219263,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 4.2345798579990515,
+      "policy_seconds": 0.011689100014336873,
+      "update_seconds": 0.00799370000095223,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "F",
+      "episode": 32,
+      "seed": 10,
+      "reward": 2.63,
+      "remaining": 0,
+      "loss": -0.01060126256197691,
+      "gradient_norm": 0.018346644937992096,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 3.3383547119992727,
+      "policy_seconds": 0.010404299999208888,
+      "update_seconds": 0.0066242000029888,
+      "cuda_allocated_mb": 16.565,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "A",
+      "episode": 1,
+      "seed": 13,
+      "reward": -90.36899999999999,
+      "remaining": 0,
+      "loss": -0.12838518619537354,
+      "gradient_norm": 0.12834495306015015,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 11.548140204999072,
+      "policy_seconds": 0.021552200003498,
+      "update_seconds": 0.009435601001314353,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.589
+    },
+    {
+      "stage": "A",
+      "episode": 2,
+      "seed": 15,
+      "reward": -17.498,
+      "remaining": 0,
+      "loss": -0.02257944829761982,
+      "gradient_norm": 0.06102745607495308,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 7.183136135998211,
+      "policy_seconds": 0.015653501002816483,
+      "update_seconds": 0.007002999998803716,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.626
+    },
+    {
+      "stage": "A",
+      "episode": 3,
+      "seed": 16,
+      "reward": 34.836000000000006,
+      "remaining": 0,
+      "loss": 0.0964338481426239,
+      "gradient_norm": 0.12285720556974411,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 5.88348200800101,
+      "policy_seconds": 0.013910599998780526,
+      "update_seconds": 0.0070373000016843434,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.626
+    },
+    {
+      "stage": "A",
+      "episode": 4,
+      "seed": 13,
+      "reward": -29.559,
+      "remaining": 0,
+      "loss": 0.03874598443508148,
+      "gradient_norm": 0.06361410766839981,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 6.683205511999404,
+      "policy_seconds": 0.016751200004364364,
+      "update_seconds": 0.006547400000272319,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.626
+    },
+    {
+      "stage": "A",
+      "episode": 5,
+      "seed": 15,
+      "reward": -16.848,
+      "remaining": 0,
+      "loss": 0.05793646350502968,
+      "gradient_norm": 0.07514961063861847,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 12.736225324999396,
+      "policy_seconds": 0.024670299993886147,
+      "update_seconds": 0.007915400001365924,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.634
+    },
+    {
+      "stage": "A",
+      "episode": 6,
+      "seed": 16,
+      "reward": 31.074000000000005,
+      "remaining": 0,
+      "loss": 0.08247159421443939,
+      "gradient_norm": 0.11201021820306778,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 4.880890664997423,
+      "policy_seconds": 0.012326000000030035,
+      "update_seconds": 0.008562999999412568,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.634
+    },
+    {
+      "stage": "A",
+      "episode": 7,
+      "seed": 13,
+      "reward": -26.251,
+      "remaining": 0,
+      "loss": 0.015663715079426765,
+      "gradient_norm": 0.03935478627681732,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 4.7265078210002685,
+      "policy_seconds": 0.013231299999461044,
+      "update_seconds": 0.007995399999344954,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.634
+    },
+    {
+      "stage": "A",
+      "episode": 8,
+      "seed": 15,
+      "reward": 1.4299999999999995,
+      "remaining": 0,
+      "loss": 0.018862035125494003,
+      "gradient_norm": 0.032914187759160995,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 7.031093894998776,
+      "policy_seconds": 0.015350099994975608,
+      "update_seconds": 0.00781009999991511,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.634
+    },
+    {
+      "stage": "A",
+      "episode": 9,
+      "seed": 16,
+      "reward": 34.705999999999996,
+      "remaining": 0,
+      "loss": 0.018128948286175728,
+      "gradient_norm": 0.08181650191545486,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 4.72297319000063,
+      "policy_seconds": 0.010759700002381578,
+      "update_seconds": 0.006666999997833045,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.634
+    },
+    {
+      "stage": "A",
+      "episode": 10,
+      "seed": 13,
+      "reward": -21.830000000000002,
+      "remaining": 0,
+      "loss": -0.05187269300222397,
+      "gradient_norm": 0.08573077619075775,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 5.295278587000212,
+      "policy_seconds": 0.013165799999114824,
+      "update_seconds": 0.007150299999921117,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.634
+    },
+    {
+      "stage": "A",
+      "episode": 11,
+      "seed": 15,
+      "reward": -9.758000000000001,
+      "remaining": 0,
+      "loss": -0.0504247210919857,
+      "gradient_norm": 0.04483978450298309,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 10.68171640500077,
+      "policy_seconds": 0.021715000006224727,
+      "update_seconds": 0.00713990000076592,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.634
+    },
+    {
+      "stage": "A",
+      "episode": 12,
+      "seed": 16,
+      "reward": -10.645999999999999,
+      "remaining": 0,
+      "loss": -0.10402655601501465,
+      "gradient_norm": 0.11677557975053787,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 8.184869111999433,
+      "policy_seconds": 0.017901399984111777,
+      "update_seconds": 0.00799649999680696,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.634
+    },
+    {
+      "stage": "A",
+      "episode": 13,
+      "seed": 13,
+      "reward": -20.918999999999997,
+      "remaining": 0,
+      "loss": -0.04318015277385712,
+      "gradient_norm": 0.08263430744409561,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 9.09511701199881,
+      "policy_seconds": 0.0189712999999756,
+      "update_seconds": 0.007966799999849172,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.634
+    },
+    {
+      "stage": "A",
+      "episode": 14,
+      "seed": 15,
+      "reward": -37.968,
+      "remaining": 0,
+      "loss": -0.05573117733001709,
+      "gradient_norm": 0.07368046790361404,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 9.598248816000705,
+      "policy_seconds": 0.020484199998463737,
+      "update_seconds": 0.007629200001247227,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.634
+    },
+    {
+      "stage": "A",
+      "episode": 15,
+      "seed": 16,
+      "reward": 9.855999999999996,
+      "remaining": 0,
+      "loss": 0.0008039706153795123,
+      "gradient_norm": 0.01913919486105442,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 6.13743401100146,
+      "policy_seconds": 0.014359700002387399,
+      "update_seconds": 0.006556501000886783,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.634
+    },
+    {
+      "stage": "A",
+      "episode": 16,
+      "seed": 13,
+      "reward": -21.762000000000004,
+      "remaining": 0,
+      "loss": -0.0015418634284287691,
+      "gradient_norm": 0.022715402767062187,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 6.745794315000239,
+      "policy_seconds": 0.015350599987868918,
+      "update_seconds": 0.006050399999367073,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.634
+    },
+    {
+      "stage": "A",
+      "episode": 17,
+      "seed": 15,
+      "reward": -47.507,
+      "remaining": 0,
+      "loss": -0.02120799385011196,
+      "gradient_norm": 0.03256450966000557,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 14.775304111997684,
+      "policy_seconds": 0.026714899999205954,
+      "update_seconds": 0.00765539999702014,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.637
+    },
+    {
+      "stage": "A",
+      "episode": 18,
+      "seed": 16,
+      "reward": 27.288,
+      "remaining": 0,
+      "loss": 0.05998022109270096,
+      "gradient_norm": 0.07929633557796478,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 5.494576739001786,
+      "policy_seconds": 0.013703799995710142,
+      "update_seconds": 0.006173199999466306,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.637
+    },
+    {
+      "stage": "A",
+      "episode": 19,
+      "seed": 13,
+      "reward": -33.129,
+      "remaining": 0,
+      "loss": 0.013437709771096706,
+      "gradient_norm": 0.0322093665599823,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 5.394612332001998,
+      "policy_seconds": 0.014297099998657359,
+      "update_seconds": 0.006661100000201259,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.637
+    },
+    {
+      "stage": "A",
+      "episode": 20,
+      "seed": 15,
+      "reward": 11.75,
+      "remaining": 0,
+      "loss": 0.09407870471477509,
+      "gradient_norm": 0.0679299533367157,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 7.388346633000765,
+      "policy_seconds": 0.01543130000209203,
+      "update_seconds": 0.005781199997727526,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.637
+    },
+    {
+      "stage": "A",
+      "episode": 21,
+      "seed": 16,
+      "reward": 27.092000000000006,
+      "remaining": 0,
+      "loss": 0.06785421073436737,
+      "gradient_norm": 0.07306801527738571,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 9.424982445998467,
+      "policy_seconds": 0.01859850000255392,
+      "update_seconds": 0.007565899999462999,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.637
+    },
+    {
+      "stage": "A",
+      "episode": 22,
+      "seed": 13,
+      "reward": -22.647000000000002,
+      "remaining": 0,
+      "loss": 0.03031633421778679,
+      "gradient_norm": 0.03851115703582764,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 6.507638440998562,
+      "policy_seconds": 0.015919100020255428,
+      "update_seconds": 0.00682539999979781,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.637
+    },
+    {
+      "stage": "A",
+      "episode": 23,
+      "seed": 15,
+      "reward": -7.817,
+      "remaining": 0,
+      "loss": 0.027947749942541122,
+      "gradient_norm": 0.03626392409205437,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 8.172674959998403,
+      "policy_seconds": 0.01737719999800902,
+      "update_seconds": 0.008499001000018325,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.637
+    },
+    {
+      "stage": "A",
+      "episode": 24,
+      "seed": 16,
+      "reward": 39.714,
+      "remaining": 0,
+      "loss": 0.049920905381441116,
+      "gradient_norm": 0.08140356838703156,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 4.243001969000034,
+      "policy_seconds": 0.011659400013741106,
+      "update_seconds": 0.0074873000048683025,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.637
+    },
+    {
+      "stage": "A",
+      "episode": 25,
+      "seed": 13,
+      "reward": -16.745,
+      "remaining": 0,
+      "loss": 0.00044491374865174294,
+      "gradient_norm": 0.006940277758985758,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 8.344191978001618,
+      "policy_seconds": 0.017280800013395492,
+      "update_seconds": 0.007850800000596792,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.637
+    },
+    {
+      "stage": "A",
+      "episode": 26,
+      "seed": 15,
+      "reward": -59.57599999999999,
+      "remaining": 0,
+      "loss": -0.05987250804901123,
+      "gradient_norm": 0.07310421764850616,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 13.3015744430013,
+      "policy_seconds": 0.025297599990153685,
+      "update_seconds": 0.007261899998411536,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.637
+    },
+    {
+      "stage": "A",
+      "episode": 27,
+      "seed": 16,
+      "reward": 22.79,
+      "remaining": 0,
+      "loss": -1.7998470866587013e-05,
+      "gradient_norm": 0.028417298570275307,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 5.404402917003608,
+      "policy_seconds": 0.013918000011472031,
+      "update_seconds": 0.006419600002118386,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.637
+    },
+    {
+      "stage": "A",
+      "episode": 28,
+      "seed": 13,
+      "reward": -23.844999999999995,
+      "remaining": 0,
+      "loss": -0.025092119351029396,
+      "gradient_norm": 0.044513676315546036,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 4.6835339140016,
+      "policy_seconds": 0.012025100993923843,
+      "update_seconds": 0.007664299999305513,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.637
+    },
+    {
+      "stage": "A",
+      "episode": 29,
+      "seed": 15,
+      "reward": -20.477999999999998,
+      "remaining": 0,
+      "loss": -0.05181746929883957,
+      "gradient_norm": 0.08037827163934708,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 8.245313432998955,
+      "policy_seconds": 0.017961899997317232,
+      "update_seconds": 0.0057411999951000325,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.637
+    },
+    {
+      "stage": "A",
+      "episode": 30,
+      "seed": 16,
+      "reward": 43.00799999999999,
+      "remaining": 0,
+      "loss": 0.014948328025639057,
+      "gradient_norm": 0.026920927688479424,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 5.426519928005291,
+      "policy_seconds": 0.012905399984447286,
+      "update_seconds": 0.007324999998672865,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.637
+    },
+    {
+      "stage": "A",
+      "episode": 31,
+      "seed": 13,
+      "reward": -18.615000000000002,
+      "remaining": 0,
+      "loss": -0.02668643556535244,
+      "gradient_norm": 0.02294929139316082,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 4.018965319002746,
+      "policy_seconds": 0.011774200000218116,
+      "update_seconds": 0.008559901005355641,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.637
+    },
+    {
+      "stage": "A",
+      "episode": 32,
+      "seed": 15,
+      "reward": -32.083,
+      "remaining": 0,
+      "loss": -0.046055931597948074,
+      "gradient_norm": 0.041820183396339417,
+      "policy_device": "cuda:0",
+      "rollout_seconds": 17.392559810999956,
+      "policy_seconds": 0.030592800008889753,
+      "update_seconds": 0.006507099998998456,
+      "cuda_allocated_mb": 16.607,
+      "cuda_peak_allocated_mb": 17.639
+    }
+  ],
+  "router_trials": [
+    {
+      "parameters": [
+        -1.6359655210412085,
+        -1.0861666453595804,
+        2.869337382471496,
+        1.3721988908513538,
+        0.9309581679113409,
+        0.7989738087233172,
+        0.06885542809801007,
+        0.23487102555550446,
+        0.05302239699426347
+      ],
+      "mean_reward": -28.4365,
+      "episodes": [
+        {
+          "seed": 19,
+          "mode": "moe",
+          "market_profile": "xu2025",
+          "reward": -13.915999999999999,
+          "slippage_reward": -13.915999999999999,
+          "terminal_penalty": 0.0,
+          "executed": 1000,
+          "remaining": 0,
+          "fill_count": 31,
+          "fill_quantity": 1000,
+          "realized_fill_pnl": -13916.0,
+          "steps": 10
+        },
+        {
+          "seed": 20,
+          "mode": "moe",
+          "market_profile": "xu2025",
+          "reward": -42.957,
+          "slippage_reward": -42.957,
+          "terminal_penalty": 0.0,
+          "executed": 1000,
+          "remaining": 0,
+          "fill_count": 32,
+          "fill_quantity": 1000,
+          "realized_fill_pnl": -42957.0,
+          "steps": 14
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.16658876892462393,
+        2.212808749246853,
+        -1.0149645039018482,
+        1.184897506513817,
+        2.026247964587475,
+        2.0202286469912876,
+        0.6469194729264583,
+        0.17915931924311038,
+        1.5421617608038698
+      ],
+      "mean_reward": -29.677500000000002,
+      "episodes": [
+        {
+          "seed": 19,
+          "mode": "moe",
+          "market_profile": "xu2025",
+          "reward": -13.786,
+          "slippage_reward": -13.786,
+          "terminal_penalty": 0.0,
+          "executed": 1000,
+          "remaining": 0,
+          "fill_count": 31,
+          "fill_quantity": 1000,
+          "realized_fill_pnl": -13786.0,
+          "steps": 10
+        },
+        {
+          "seed": 20,
+          "mode": "moe",
+          "market_profile": "xu2025",
+          "reward": -45.569,
+          "slippage_reward": -45.569,
+          "terminal_penalty": 0.0,
+          "executed": 1000,
+          "remaining": 0,
+          "fill_count": 33,
+          "fill_quantity": 1000,
+          "realized_fill_pnl": -45569.0,
+          "steps": 12
+        }
+      ]
+    },
+    {
+      "parameters": [
+        -1.0190799389510297,
+        -2.164945054390345,
+        2.7245196777271135,
+        1.3241336322691488,
+        0.9080753828607002,
+        0.8769671204534135,
+        0.38922795785726116,
+        0.14230825237455563,
+        0.054678059139588786
+      ],
+      "mean_reward": -29.5885,
+      "episodes": [
+        {
+          "seed": 19,
+          "mode": "moe",
+          "market_profile": "xu2025",
+          "reward": -13.717999999999998,
+          "slippage_reward": -13.717999999999998,
+          "terminal_penalty": 0.0,
+          "executed": 1000,
+          "remaining": 0,
+          "fill_count": 32,
+          "fill_quantity": 1000,
+          "realized_fill_pnl": -13718.0,
+          "steps": 10
+        },
+        {
+          "seed": 20,
+          "mode": "moe",
+          "market_profile": "xu2025",
+          "reward": -45.459,
+          "slippage_reward": -45.459,
+          "terminal_penalty": 0.0,
+          "executed": 1000,
+          "remaining": 0,
+          "fill_count": 34,
+          "fill_quantity": 1000,
+          "realized_fill_pnl": -45459.0,
+          "steps": 12
+        }
+      ]
+    },
+    {
+      "parameters": [
+        3.0,
+        -3.0,
+        -3.0,
+        3.0,
+        3.0,
+        0.01,
+        0.05,
+        2.0,
+        2.0
+      ],
+      "mean_reward": -28.314,
+      "episodes": [
+        {
+          "seed": 19,
+          "mode": "moe",
+          "market_profile": "xu2025",
+          "reward": -13.941999999999998,
+          "slippage_reward": -13.941999999999998,
+          "terminal_penalty": 0.0,
+          "executed": 1000,
+          "remaining": 0,
+          "fill_count": 30,
+          "fill_quantity": 1000,
+          "realized_fill_pnl": -13942.0,
+          "steps": 10
+        },
+        {
+          "seed": 20,
+          "mode": "moe",
+          "market_profile": "xu2025",
+          "reward": -42.686,
+          "slippage_reward": -42.686,
+          "terminal_penalty": 0.0,
+          "executed": 1000,
+          "remaining": 0,
+          "fill_count": 33,
+          "fill_quantity": 1000,
+          "realized_fill_pnl": -42686.0,
+          "steps": 12
+        }
+      ]
+    },
+    {
+      "parameters": [
+        -3.0,
+        3.0,
+        3.0,
+        0.01,
+        0.01,
+        3.0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "mean_reward": -30.465000000000003,
+      "episodes": [
+        {
+          "seed": 19,
+          "mode": "moe",
+          "market_profile": "xu2025",
+          "reward": -12.843,
+          "slippage_reward": -12.843,
+          "terminal_penalty": 0.0,
+          "executed": 1000,
+          "remaining": 0,
+          "fill_count": 33,
+          "fill_quantity": 1000,
+          "realized_fill_pnl": -12843.0,
+          "steps": 10
+        },
+        {
+          "seed": 20,
+          "mode": "moe",
+          "market_profile": "xu2025",
+          "reward": -48.08700000000001,
+          "slippage_reward": -48.08700000000001,
+          "terminal_penalty": 0.0,
+          "executed": 1000,
+          "remaining": 0,
+          "fill_count": 33,
+          "fill_quantity": 1000,
+          "realized_fill_pnl": -48087.0,
+          "steps": 11
+        }
+      ]
+    },
+    {
+      "parameters": [
+        1.8312403952543868,
+        -1.2912196743778765,
+        3.0,
+        0.6597016589914094,
+        0.01,
+        0.01,
+        0.08719825326868266,
+        0.717411816973627,
+        1.034883005125599
+      ],
+      "mean_reward": -36.2755,
+      "episodes": [
+        {
+          "seed": 19,
+          "mode": "moe",
+          "market_profile": "xu2025",
+          "reward": -13.166,
+          "slippage_reward": -13.166,
+          "terminal_penalty": 0.0,
+          "executed": 1000,
+          "remaining": 0,
+          "fill_count": 31,
+          "fill_quantity": 1000,
+          "realized_fill_pnl": -13166.0,
+          "steps": 10
+        },
+        {
+          "seed": 20,
+          "mode": "moe",
+          "market_profile": "xu2025",
+          "reward": -59.385000000000005,
+          "slippage_reward": -59.385000000000005,
+          "terminal_penalty": 0.0,
+          "executed": 1000,
+          "remaining": 0,
+          "fill_count": 35,
+          "fill_quantity": 1000,
+          "realized_fill_pnl": -59385.0,
+          "steps": 18
+        }
+      ]
+    },
+    {
+      "parameters": [
+        -2.3250060204828134,
+        -0.17097114375859634,
+        3.0,
+        1.6603659747471415,
+        1.1140463384927324,
+        0.34065191031485303,
+        0.05,
+        0.615638197036957,
+        0.050640354796711765
+      ],
+      "mean_reward": -29.948500000000006,
+      "episodes": [
+        {
+          "seed": 19,
+          "mode": "moe",
+          "market_profile": "xu2025",
+          "reward": -13.06,
+          "slippage_reward": -13.06,
+          "terminal_penalty": 0.0,
+          "executed": 1000,
+          "remaining": 0,
+          "fill_count": 33,
+          "fill_quantity": 1000,
+          "realized_fill_pnl": -13060.0,
+          "steps": 11
+        },
+        {
+          "seed": 20,
+          "mode": "moe",
+          "market_profile": "xu2025",
+          "reward": -46.83700000000001,
+          "slippage_reward": -46.83700000000001,
+          "terminal_penalty": 0.0,
+          "executed": 1000,
+          "remaining": 0,
+          "fill_count": 32,
+          "fill_quantity": 1000,
+          "realized_fill_pnl": -46837.0,
+          "steps": 16
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.7337397124207392,
+        1.365694458737936,
+        -3.0,
+        2.2529147603412834,
+        3.0,
+        1.9798141535483746,
+        0.48527526029518236,
+        0.2913390327936666,
+        2.0
+      ],
+      "mean_reward": -29.77,
+      "episodes": [
+        {
+          "seed": 19,
+          "mode": "moe",
+          "market_profile": "xu2025",
+          "reward": -13.956999999999999,
+          "slippage_reward": -13.956999999999999,
+          "terminal_penalty": 0.0,
+          "executed": 1000,
+          "remaining": 0,
+          "fill_count": 30,
+          "fill_quantity": 1000,
+          "realized_fill_pnl": -13957.0,
+          "steps": 10
+        },
+        {
+          "seed": 20,
+          "mode": "moe",
+          "market_profile": "xu2025",
+          "reward": -45.583,
+          "slippage_reward": -45.583,
+          "terminal_penalty": 0.0,
+          "executed": 1000,
+          "remaining": 0,
+          "fill_count": 33,
+          "fill_quantity": 1000,
+          "realized_fill_pnl": -45583.0,
+          "steps": 12
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.2574461306739426,
+        -3.0,
+        -1.4346873812687098,
+        2.192663920382691,
+        2.12721514752418,
+        0.01,
+        0.1583205421917759,
+        2.0,
+        0.07616114076143274
+      ],
+      "mean_reward": -29.802499999999995,
+      "episodes": [
+        {
+          "seed": 19,
+          "mode": "moe",
+          "market_profile": "xu2025",
+          "reward": -13.373999999999999,
+          "slippage_reward": -13.373999999999999,
+          "terminal_penalty": 0.0,
+          "executed": 1000,
+          "remaining": 0,
+          "fill_count": 32,
+          "fill_quantity": 1000,
+          "realized_fill_pnl": -13374.0,
+          "steps": 10
+        },
+        {
+          "seed": 20,
+          "mode": "moe",
+          "market_profile": "xu2025",
+          "reward": -46.230999999999995,
+          "slippage_reward": -46.230999999999995,
+          "terminal_penalty": 0.0,
+          "executed": 1000,
+          "remaining": 0,
+          "fill_count": 33,
+          "fill_quantity": 1000,
+          "realized_fill_pnl": -46231.0,
+          "steps": 13
+        }
+      ]
+    },
+    {
+      "parameters": [
+        -1.6099463486877432,
+        3.0,
+        1.9954669059104626,
+        0.01,
+        0.9290322953153252,
+        3.0,
+        0.05,
+        0.05,
+        2.0
+      ],
+      "mean_reward": -28.914999999999996,
+      "episodes": [
+        {
+          "seed": 19,
+          "mode": "moe",
+          "market_profile": "xu2025",
+          "reward": -13.243,
+          "slippage_reward": -13.243,
+          "terminal_penalty": 0.0,
+          "executed": 1000,
+          "remaining": 0,
+          "fill_count": 31,
+          "fill_quantity": 1000,
+          "realized_fill_pnl": -13243.0,
+          "steps": 11
+        },
+        {
+          "seed": 20,
+          "mode": "moe",
+          "market_profile": "xu2025",
+          "reward": -44.58699999999999,
+          "slippage_reward": -44.58699999999999,
+          "terminal_penalty": 0.0,
+          "executed": 1000,
+          "remaining": 0,
+          "fill_count": 32,
+          "fill_quantity": 1000,
+          "realized_fill_pnl": -44587.0,
+          "steps": 20
+        }
+      ]
+    },
+    {
+      "parameters": [
+        -1.6641906770274701,
+        -3.0,
+        3.0,
+        3.0,
+        0.5678483744634272,
+        0.01,
+        0.8492913683362504,
+        2.0,
+        0.05
+      ],
+      "mean_reward": -30.796000000000003,
+      "episodes": [
+        {
+          "seed": 19,
+          "mode": "moe",
+          "market_profile": "xu2025",
+          "reward": -12.450000000000001,
+          "slippage_reward": -12.450000000000001,
+          "terminal_penalty": 0.0,
+          "executed": 1000,
+          "remaining": 0,
+          "fill_count": 34,
+          "fill_quantity": 1000,
+          "realized_fill_pnl": -12450.0,
+          "steps": 11
+        },
+        {
+          "seed": 20,
+          "mode": "moe",
+          "market_profile": "xu2025",
+          "reward": -49.142,
+          "slippage_reward": -49.142,
+          "terminal_penalty": 0.0,
+          "executed": 1000,
+          "remaining": 0,
+          "fill_count": 31,
+          "fill_quantity": 1000,
+          "realized_fill_pnl": -49142.0,
+          "steps": 11
+        }
+      ]
+    },
+    {
+      "parameters": [
+        3.0,
+        0.5129302940166927,
+        2.4802571877997366,
+        2.3684417927132153,
+        2.955535964664963,
+        1.1205017475781056,
+        0.050847713607415836,
+        0.25725477826862736,
+        0.6869712338816095
+      ],
+      "mean_reward": -29.490500000000004,
+      "episodes": [
+        {
+          "seed": 19,
+          "mode": "moe",
+          "market_profile": "xu2025",
+          "reward": -13.267,
+          "slippage_reward": -13.267,
+          "terminal_penalty": 0.0,
+          "executed": 1000,
+          "remaining": 0,
+          "fill_count": 31,
+          "fill_quantity": 1000,
+          "realized_fill_pnl": -13267.0,
+          "steps": 10
+        },
+        {
+          "seed": 20,
+          "mode": "moe",
+          "market_profile": "xu2025",
+          "reward": -45.714000000000006,
+          "slippage_reward": -45.714000000000006,
+          "terminal_penalty": 0.0,
+          "executed": 1000,
+          "remaining": 0,
+          "fill_count": 33,
+          "fill_quantity": 1000,
+          "realized_fill_pnl": -45714.0,
+          "steps": 12
+        }
+      ]
+    }
+  ],
+  "test_results": [
+    {
+      "seed": 21,
+      "mode": "moe",
+      "market_profile": "xu2025",
+      "reward": 27.301,
+      "slippage_reward": 27.301,
+      "terminal_penalty": 0.0,
+      "executed": 1000,
+      "remaining": 0,
+      "fill_count": 33,
+      "fill_quantity": 1000,
+      "realized_fill_pnl": 27301.0,
+      "steps": 9
+    },
+    {
+      "seed": 22,
+      "mode": "moe",
+      "market_profile": "xu2025",
+      "reward": -27.342,
+      "slippage_reward": -27.342,
+      "terminal_penalty": 0.0,
+      "executed": 1000,
+      "remaining": 0,
+      "fill_count": 36,
+      "fill_quantity": 1000,
+      "realized_fill_pnl": -27342.0,
+      "steps": 13
+    },
+    {
+      "seed": 21,
+      "mode": "single",
+      "market_profile": "xu2025",
+      "reward": 37.839,
+      "slippage_reward": 37.839,
+      "terminal_penalty": 0.0,
+      "executed": 1000,
+      "remaining": 0,
+      "fill_count": 36,
+      "fill_quantity": 1000,
+      "realized_fill_pnl": 37839.0,
+      "steps": 12
+    },
+    {
+      "seed": 22,
+      "mode": "single",
+      "market_profile": "xu2025",
+      "reward": -12.950000000000003,
+      "slippage_reward": -12.950000000000003,
+      "terminal_penalty": 0.0,
+      "executed": 1000,
+      "remaining": 0,
+      "fill_count": 33,
+      "fill_quantity": 1000,
+      "realized_fill_pnl": -12950.0,
+      "steps": 12
+    }
+  ],
+  "market": "Xu 2025 population on local RMSC-4 behavior",
+  "router_label_access": false,
+  "flow_definition": "aggressive_executed_volume_excluding_agent",
+  "router_flow_source": "aggressive_executed_volume_excluding_agent",
+  "seed_screening_flow_excludes_execution_agent": true,
+  "format_version": 2,
+  "router_formula": "RegimeMoE(1):weighted-evidence-v1",
+  "action_dim": 4,
+  "hidden_size": 64,
+  "observation_mean": [
+    0.0,
+    0.4942232370376587,
+    -0.4942232370376587,
+    0.482740581035614,
+    0.4822064936161041,
+    0.019146589562296867,
+    4.411324977874756,
+    -0.24091880023479462,
+    -52.21367645263672,
+    -53.31944274902344,
+    -52.55876159667969
+  ],
+  "observation_scale": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    17.01105308532715,
+    10.548138618469238,
+    1658.7994384765625,
+    1659.254638671875,
+    1659.4290771484375
+  ],
+  "gaussian_std": 0.5,
+  "router": {
+    "thresholds": [
+      3.0,
+      3.0,
+      0.01
+    ],
+    "temperatures": [
+      0.05,
+      2.0,
+      2.0
+    ],
+    "betas": [
+      3.0,
+      -3.0,
+      -3.0
+    ],
+    "normalizer": {
+      "mean": [
+        0.05242725565728602,
+        -0.07225464697407415,
+        -34.46527777777778
+      ],
+      "scale": [
+        0.37926206996015527,
+        0.37565996107193605,
+        136.3735506692741
+      ],
+      "sample_count": 144,
+      "source": "training_only"
+    }
+  },
+  "inference": {
+    "parameters_frozen": true,
+    "module_mode": "eval",
+    "gradients": false,
+    "policy": "SELL Logistic-Normal allocation",
+    "action_sampling": "fixed diagonal Gaussian latent; logistic transform",
+    "gaussian_std": 0.5,
+    "moe_rng": "NumPy SeedSequence(market_seed).spawn(3)",
+    "generalist_rng": "NumPy default_rng(market_seed)",
+    "router_formula": "RegimeMoE(1):weighted-evidence-v1",
+    "training_at_evaluation": false
+  },
+  "checkpoint_weights_sha256": {
+    "F.pt": "1e215dda17e9122d12d3bd52145a5dfab5c4e54198a2bc5601d7d664b28db196",
+    "G.pt": "c16bc761c63f471dba4f7753f0bbadd43333271c730b0466659bcaa734e14979",
+    "A.pt": "fbdb9a8ac61b624128ac33312a3bce8afe72b3e90dba18338ae074a11eb7ddc9"
+  },
+  "research_readiness": {
+    "convergence_verified": false,
+    "stopping_criterion": "not established",
+    "model_selection": "final update per stage; validation router calibration"
+  }
+}
