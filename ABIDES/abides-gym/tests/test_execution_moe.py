@@ -101,20 +101,30 @@ def test_original_environment_episode(mode):
         env.close()
 
 
-def test_xu_profile_returns_78_five_minute_decisions():
+def test_xu_profile_caps_final_period_at_close_but_is_not_78_full_periods():
     env = OriginalGymAllocationEnv(**market_environment_kwargs('xu2025'))
     config = ExecutionConfig(
         initial_inventory=1000, limit_levels=2, step_seconds=300, horizon_steps=78
     )
-    env.background_config_pair = (lambda seed, **kw: fixture_config(seed, config, 30), {})
+    env.background_config_pair = (lambda seed, **kw: fixture_config(
+        seed, config, 30, market_close_ns=str_to_ns('16:00:00')
+    ), {})
     env.seed(17)
     obs = env.reset()
     first_offset = env.gym_agent.current_time - env.gym_agent.mkt_open
     assert str_to_ns('00:00:30') <= first_offset < str_to_ns('00:00:31')
+    boundaries = [int(env.gym_agent.current_time)]
     try:
         for index in range(78):
-            obs, _, done, _ = env.step([0., 0., 0., 1.])
+            obs, _, done, info = env.step([0., 0., 0., 1.])
+            boundaries.append(int(env.gym_agent.current_time))
+            assert info['timing']['decision_time_ns'] == boundaries[-2]
+            assert info['timing']['transition_time_ns'] == boundaries[-1]
             assert done is (index == 77)
+        assert boundaries[-1] == str_to_ns('16:00:00')
+        assert np.diff(boundaries).tolist() == [str_to_ns('00:05:00')] * 77 + [str_to_ns('00:04:30')]
+        assert info['timing']['termination_reason'] == 'deadline'
+        assert info['remaining_quantity'] == 1000
     finally:
         env.close()
 

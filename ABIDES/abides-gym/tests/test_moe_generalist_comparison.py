@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 
@@ -32,6 +33,10 @@ class ComparisonTests(unittest.TestCase):
         self.checkpoint.mkdir()
         self.metadata = dict(trained=True, market_profile='xu2025', training_seeds=[7, 8],
                              validation_seeds=[19, 20], test_seeds=[21, 22],
+                             format_version=2, router_formula=comparison.provenance.ROUTER_FORMULA,
+                             action_dim=4, hidden_size=8, gaussian_std=.5,
+                             observation_mean=[0.] * 11, observation_scale=[1.] * 11,
+                             router=dict(normalizer=dict(source='training_only', sample_count=2)),
                              updates=[dict(stage='G'), dict(stage='F'), dict(stage='A')],
                              router_trials=[{}, {}], test_results=[{}, {}])
         comparison.write_json(self.checkpoint / 'manifest.json', self.metadata)
@@ -56,7 +61,8 @@ class ComparisonTests(unittest.TestCase):
 
     def run_comparison(self, evaluate=None, resume=False):
         with patch.object(comparison, '_load_execution', return_value=(
-                evaluate or self.legacy_evaluate, lambda path: ([], None, self.metadata))):
+                evaluate or self.legacy_evaluate, lambda path, **kwargs: (
+                    [SimpleNamespace(compute={'policy_device': 'cpu'})], None, self.metadata))):
             with contextlib.redirect_stdout(io.StringIO()):
                 return comparison.run_comparison(self.checkpoint, self.moe_csv, self.output,
                                                  expected_trajectories=2, resume=resume,
@@ -67,6 +73,11 @@ class ComparisonTests(unittest.TestCase):
         result = self.run_comparison()
         self.assertEqual(self.seen, [23, 31])
         self.assertEqual(result['status'], 'complete')
+        self.assertEqual(result['inputs']['source_generation_provenance'], 'legacy_unverified')
+        self.assertEqual(result['fill_ledger_status'], 'legacy_evaluator_unavailable')
+        self.assertIn('LEGACY UNVERIFIED', result['provenance_note'])
+        for identity in result['outputs'].values():
+            self.assertEqual(identity, comparison.provenance.output_identity(identity['path']))
         reward = next(r for r in result['metrics'] if r['metric'] == 'reward')
         self.assertEqual(reward['paired_delta_moe_minus_g_mean'], 1)
         self.assertEqual(reward['paired_delta_moe_minus_g_standard_error'], 0)
@@ -102,6 +113,8 @@ class ComparisonTests(unittest.TestCase):
         self.interrupt_second()
         state = comparison.read_json(self.output / 'summary.json')
         self.assertEqual((state['status'], state['trajectory_count']), ('interrupted', 1))
+        for identity in state['outputs'].values():
+            self.assertEqual(identity, comparison.provenance.output_identity(identity['path']))
         self.assertEqual([r['seed'] for r in comparison.read_rows(self.output / 'generalist.csv', 'single')], [23])
         self.seen.clear()
         result = self.run_comparison(resume=True)
@@ -165,6 +178,81 @@ class ComparisonTests(unittest.TestCase):
         comparison.write_json(self.moe_csv.with_suffix('.summary.json'), self.summary)
         with self.assertRaisesRegex(ValueError, 'checkpoint path differs'):
             self.run_comparison()
+
+    def test_cpu_and_cuda_results_are_not_silently_paired(self):
+        self.summary['compute'] = {'policy_device': 'cuda:0'}
+        comparison.write_json(self.moe_csv.with_suffix('.summary.json'), self.summary)
+        with self.assertRaisesRegex(ValueError, 'MoE used cuda:0 but G selected cpu'):
+            self.run_comparison()
+        self.assertEqual(self.seen, [])
+
+    def records_for(self, aggregate):
+        quantity = aggregate['executed']
+        records = []
+        for index in range(1, 21):
+            size = 50 if index < 20 else quantity - 950
+            price = 100 + aggregate['realized_fill_pnl'] / quantity
+            records.append(dict(seed=aggregate['seed'], fill_id=index, order_id=index,
+                                side='SELL', execution_time_ns=index * 100,
+                                receipt_time_ns=index * 100 + 1, quantity=size,
+                                price_cents=price, entry_price_cents=100,
+                                pnl_cents=size * (price - 100)))
+        return records
+
+    def add_generation_provenance(self):
+        ledgers = {}
+        fill_dir = self.root / 'moe.fills'
+        fill_dir.mkdir()
+        for aggregate in self.moe_rows:
+            path = fill_dir / ('seed_{}.csv'.format(aggregate['seed']))
+            with path.open('x', newline='') as stream:
+                writer = csv.DictWriter(stream, fieldnames=comparison.provenance.FILL_COLUMNS)
+                writer.writeheader()
+                writer.writerows(self.records_for(aggregate))
+            ledgers[str(aggregate['seed'])] = comparison.provenance.output_identity(path)
+        generation = comparison.provenance.generation_provenance(
+            self.metadata, dict(test_fixture=True), checkpoint=self.checkpoint)
+        generation['seed_partitions'] = comparison.provenance.seed_partitions(self.metadata, [23, 31])
+        self.summary.update(status='complete', provenance=generation, fill_ledgers=ledgers,
+                            outputs=dict(csv=comparison.provenance.output_identity(self.moe_csv)))
+        comparison.write_json(self.moe_csv.with_suffix('.summary.json'), self.summary)
+
+    def test_generation_provenance_and_both_policy_ledgers_are_verified(self):
+        self.add_generation_provenance()
+
+        def evaluate(experts, seeds, router, mode, profile, fill_callback):
+            rows = self.legacy_evaluate(experts, seeds, router, mode, profile)
+            fill_callback(seeds[0], self.records_for(rows[0]), rows[0])
+            return rows
+
+        result = self.run_comparison(evaluate)
+        self.assertEqual(result['inputs']['source_generation_provenance'], 'verified')
+        self.assertEqual(result['fill_ledger_status'], 'recorded')
+        self.assertEqual(set(result['fill_ledgers']), {'23', '31'})
+        for aggregate in comparison.read_rows(self.output / 'generalist.csv', 'single'):
+            comparison.validate_fill_ledger(result['fill_ledgers'][str(aggregate['seed'])]['path'], aggregate)
+
+    def test_new_moe_source_or_fill_tampering_rejected_before_output(self):
+        self.add_generation_provenance()
+        original = json.loads(json.dumps(self.summary))
+        self.summary['provenance']['runtime']['source_tree_sha256'] = 'changed'
+        comparison.write_json(self.moe_csv.with_suffix('.summary.json'), self.summary)
+        with self.assertRaisesRegex(ValueError, 'source_tree_sha256 differs'):
+            self.run_comparison()
+        self.summary = original
+        comparison.write_json(self.moe_csv.with_suffix('.summary.json'), self.summary)
+        path = Path(self.summary['fill_ledgers']['23']['path'])
+        path.write_text(path.read_text().replace('SELL', 'BUY'))
+        with self.assertRaisesRegex(ValueError, 'fill ledger changed'):
+            self.run_comparison()
+        self.assertFalse(self.output.exists())
+
+    def test_ledger_with_inconsistent_reference_rejected(self):
+        aggregate = self.moe_rows[0]
+        records = self.records_for(aggregate)
+        records[-1]['entry_price_cents'] = 101
+        with self.assertRaisesRegex(ValueError, 'reference changed'):
+            comparison.provenance.validate_fill_records(records, aggregate)
 
 
 if __name__ == '__main__':

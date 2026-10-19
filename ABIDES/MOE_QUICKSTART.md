@@ -159,7 +159,11 @@ leave residual shares. These are not exact RLTE environment semantics.
 Run `python ABIDES/benchmark_xu2025_baseline.py --checkpoint ABIDES/checkpoints/my-run`
 to evaluate 100 fresh seeds by default. It writes per-trajectory CSV plus a JSON
 mean/std/standard-error summary for ABIDES reward, fills, completion and residual
-inventory. These are not labeled as Xu et al.'s Profit or Execution Cost.
+inventory. It also writes `.metrics.json`, `.metrics.md`, and `.published_comparison.csv`
+with locally verified SELL normalized Profit **and its units**. Published Xu Table 1
+Profit numeric scaling is unverified and Xu-equivalent Execution Cost is explicitly N/A,
+not inferred from reward or negative PnL. See [XU_METRIC_REPORTING.md](XU_METRIC_REPORTING.md)
+for commands, evidence and the accepted 09:30:30 timing deviation.
 
 ## Recalibrate existing experts without changing their weights
 
@@ -185,3 +189,14 @@ Focused regression checks for the flow-screening fix:
 ```bash
 python -m unittest discover -s ABIDES/abides-gym/tests -p test_flow_screening_regression.py -v
 ```
+
+## Fresh four-policy Xu-profile comparison (current workflow)
+
+See **`ABIDES/XU_FOUR_POLICY_AND_PUBLISHED_BENCHMARK.md`** for complete commands and limits. Briefly, after training a new G/F/A/router checkpoint and passing tests:
+
+```bash
+bash ABIDES/run_xu2025_fourway.sh \
+  ABIDES/checkpoints/xu2025-fresh-v1 ABIDES/results/xu2025-final-v1 200 100 cpu
+```
+
+This evaluates **local** MoE/G/F/A on identical seeds and includes published Xu MoE-DPO Table 1 results as a qualified external reference (without reimplementing Xu MoE-DPO). The accepted 09:30:30 timing deviation is documented; published Execution Cost remains N/A for local equivalence. Previous smoke checkpoints are not proof of convergence.

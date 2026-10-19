@@ -1,14 +1,14 @@
 """Static liquidity integration fixture using the real ABIDES exchange."""
 import numpy as np
 
-def fixture_config(seed, config, warmup_seconds):
+def fixture_config(seed, config, warmup_seconds, market_close_ns=None):
     """Real exchange/kernel with static liquidity; NOT a reference market model."""
     from abides_core.utils import str_to_ns
     from abides_markets.agents import ExchangeAgent, TradingAgent
     from abides_markets.orders import Side
 
     market_open = str_to_ns("09:30:00")
-    market_close = market_open + int(
+    market_close = market_close_ns if market_close_ns is not None else market_open + int(
         (warmup_seconds + config.step_seconds * (config.horizon_steps + 2))
         * 1_000_000_000
     )

@@ -24,6 +24,12 @@ def test_checkpoint_roundtrip_frozen_and_repeatable(tmp_path):
     assert router.normalizer.source == 'training_only'
     assert metadata['format_version'] == 2
     assert metadata['router_formula'] == SymbolicRouter.FORMULA
+    assert metadata['inference']['parameters_frozen']
+    assert metadata['inference']['module_mode'] == 'eval'
+    assert not metadata['research_readiness']['convergence_verified']
+    from abides_gym.execution import provenance
+    assert metadata['checkpoint_weights_sha256'] == {
+        name + '.pt': provenance.digest(tmp_path / (name + '.pt')) for name in ('F', 'G', 'A')}
     for expert, original in zip(experts, expected):
         assert not any(p.requires_grad for p in expert.model.parameters())
         np.testing.assert_array_equal(expert.act(np.zeros((11, 1)), np.random.default_rng(3)),
@@ -34,6 +40,10 @@ def test_checkpoint_roundtrip_frozen_and_repeatable(tmp_path):
     assert np.isclose(action.sum(), 1)
     for e, saved in zip(experts, before):
         assert all(torch.equal(p, old) for p, old in zip(e.model.parameters(), saved))
+    hashes = {path.name: provenance.digest(path) for path in tmp_path.iterdir()}
+    with pytest.raises(FileExistsError, match='checkpoint output already exists'):
+        save_bundle(tmp_path, models, mean, scale, .5, {'trained': True}, router)
+    assert hashes == {path.name: provenance.digest(path) for path in tmp_path.iterdir()}
 
 
 def test_actor_gradient_reaches_gaussian_mean():

@@ -12,6 +12,7 @@ if __name__ == '__main__':
     parser.add_argument('--output', default=str(root / 'checkpoints' / 'xu2025-draft-trained'))
     parser.add_argument('--profile', choices=('xu2025', 'rmsc04'), default='xu2025')
     parser.add_argument('--seed', type=int, default=7)
+    parser.add_argument('--device', default='cpu', help='policy device: cpu, cuda, cuda:N, or auto')
     parser.add_argument('--train-seeds', type=int, default=12)
     parser.add_argument('--episodes', type=int, default=8, help='episodes per G/F/A stage; increase for research runs')
     parser.add_argument('--bo-calls', type=int, default=4, help='validation BO budget; increase for research runs')
@@ -30,5 +31,5 @@ if __name__ == '__main__':
     run_training(
         args.output, args.seed, args.train_seeds, args.episodes, args.bo_calls,
         args.profile, args.fa_tail_fraction, args.min_directional_persistence,
-        screen_only=args.screen_only,
+        screen_only=args.screen_only, device=args.device,
     )

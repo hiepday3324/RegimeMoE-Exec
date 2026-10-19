@@ -10,22 +10,25 @@ for package in ('abides-core', 'abides-markets', 'abides-gym'):
 
 
 def main():
-    import numpy as np
-    from abides_gym.envs.markets_execution_allocation import OriginalGymAllocationEnv
-    from abides_gym.execution.moe import ObservableSignals, RegimeMoEPolicy, demo_experts
-    from abides_gym.execution.config import market_environment_kwargs
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--policy', choices=('moe', 'logistic-normal'), default='moe')
     parser.add_argument('--market', choices=('auto', 'fixture', 'rmsc04', 'xu2025'), default='auto')
     parser.add_argument('--seed', type=int, default=7)
     parser.add_argument('--checkpoint', help='directory containing manifest.json and F/G/A.pt')
     parser.add_argument('--limit-levels', type=int, default=2)
+    parser.add_argument('--device', default='cpu', help='trained policy device: cpu, cuda, cuda:N, or auto')
     args = parser.parse_args()
+    if not args.checkpoint and args.device not in ('cpu', 'auto'):
+        parser.error('CUDA requires --checkpoint; the untrained demo uses NumPy on CPU')
+    import numpy as np
+    from abides_gym.envs.markets_execution_allocation import OriginalGymAllocationEnv
+    from abides_gym.execution.moe import ObservableSignals, RegimeMoEPolicy, demo_experts
+    from abides_gym.execution.config import market_environment_kwargs
     metadata = {'trained': False, 'status': 'untrained demo'}
     router = None
     if args.checkpoint:
         from abides_gym.execution.learning import load_bundle
-        experts, router, metadata = load_bundle(args.checkpoint)
+        experts, router, metadata = load_bundle(args.checkpoint, device=args.device)
         if experts[0].action_dim != args.limit_levels + 2:
             parser.error('checkpoint action dimension disagrees with --limit-levels')
     else:
@@ -50,7 +53,8 @@ def main():
     rng = np.random.default_rng(args.seed)
     env.seed(args.seed)
     total = 0.
-    print(json.dumps({'policy': args.policy, 'market': market, 'trained': bool(metadata.get('trained', False)), 'seed': args.seed}), flush=True)
+    print(json.dumps({'policy': args.policy, 'market': market, 'trained': bool(metadata.get('trained', False)),
+                      'seed': args.seed, 'policy_device': str(getattr(experts[0], 'device', 'cpu'))}), flush=True)
     try:
         observation = env.reset()
         for step in range(100):

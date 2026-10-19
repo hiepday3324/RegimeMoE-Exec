@@ -5,9 +5,10 @@ from dataclasses import dataclass
 def market_environment_kwargs(profile):
     """Return an ABIDES-Gym execution setup for a named market profile.
 
-    The Xu profile preserves the 09:30–16:00 session while giving the Gym
-    agent 78 five-minute action opportunities. The 30-second initial delay is
-    balanced by a 6:29:30 execution window, so the deadline remains 16:00.
+    The Xu profile currently starts decisions at 09:30:30. Allocation-agent
+    wakeups are capped at the 16:00 deadline, yielding 77 full five-minute
+    periods and one 270-second period. This is NOT the confirmed benchmark's
+    78 full periods; a causal valid 09:30 opening state remains to be proven.
     """
     if profile == "rmsc04":
         return {}

@@ -26,13 +26,35 @@ def original(abides_repo):
 
 def test_inherits_original_mdp(original):
     from abides_gym.envs.markets_execution_environment_v0 import SubGymMarketsExecutionEnv_v0 as Base
-    for method in ("raw_state_to_state", "raw_state_to_reward", "raw_state_to_done",
+    for method in ("raw_state_to_state", "raw_state_to_reward",
                    "raw_state_to_update_reward"):
         assert getattr(type(original), method) is getattr(Base, method)
     assert original.parent_order_size == 1000
     assert original.timestep_duration == 60_000_000_000
     assert original.execution_window == 600_000_000_000
     assert original.direction == "SELL"
+
+
+@pytest.mark.parametrize("parent_done,at_close,expected", [
+    (False, False, False), (True, False, True),
+    (False, True, True), (True, True, True),
+])
+def test_done_preserves_parent_result_and_enforces_market_close(
+        original, monkeypatch, parent_done, at_close, expected):
+    from abides_gym.envs.markets_execution_environment_v0 import SubGymMarketsExecutionEnv_v0 as Base
+    original.reset()
+    raw = object()
+    delegated = []
+
+    def parent_check(env, value):
+        assert env is original
+        delegated.append(value)
+        return parent_done
+
+    monkeypatch.setattr(Base, "raw_state_to_done", parent_check)
+    original.gym_agent.current_time = original.gym_agent.mkt_close - (0 if at_close else 1)
+    assert original.raw_state_to_done(raw) is expected
+    assert delegated == [raw]
 
 
 def test_market_completion_and_episode_reset(original):

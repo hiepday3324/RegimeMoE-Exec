@@ -8,6 +8,7 @@ from collections import Counter
 import csv
 import hashlib
 import importlib.metadata
+import importlib.util
 import inspect
 import json
 import math
@@ -23,6 +24,11 @@ from time import monotonic
 ROOT = Path(__file__).resolve().parent
 for package in ('abides-core', 'abides-markets', 'abides-gym'):
     sys.path.insert(0, str(ROOT / package))
+
+_spec = importlib.util.spec_from_file_location(
+    'execution_provenance', ROOT / 'abides-gym/abides_gym/execution/provenance.py')
+provenance = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(provenance)
 
 NUMERIC = ('reward', 'slippage_reward', 'terminal_penalty', 'executed',
            'remaining', 'fill_count', 'fill_quantity', 'realized_fill_pnl', 'steps')
@@ -88,27 +94,12 @@ def read_rows(path, mode, allow_empty=False):
 
 
 def runtime_fingerprint():
-    code = hashlib.sha256()
-    for package in ('abides-core', 'abides-markets', 'abides-gym'):
-        for path in sorted((ROOT / package).rglob('*.py')):
-            code.update(path.relative_to(ROOT).as_posix().encode('utf-8'))
-            code.update(b'\0')
-            code.update(path.read_bytes())
-    versions = {'python': platform.python_version()}
-    for name in ('numpy', 'scipy', 'pandas', 'torch', 'gym', 'pomegranate'):
-        try:
-            versions[name] = importlib.metadata.version(name)
-        except importlib.metadata.PackageNotFoundError:
-            versions[name] = None
-    return dict(abides_python_source_sha256=code.hexdigest(),
-                comparison_script_sha256=digest(__file__), versions=versions)
+    return provenance.runtime_fingerprint()
 
 
 def preflight(checkpoint, moe_csv, expected_trajectories):
     checkpoint, moe_csv = Path(checkpoint).resolve(), Path(moe_csv).resolve()
-    metadata = read_json(checkpoint / 'manifest.json')
-    if metadata.get('market_profile') != 'xu2025' or metadata.get('trained') is not True:
-        raise ValueError('checkpoint must be a trained xu2025 bundle')
+    metadata = provenance.validate_checkpoint(checkpoint)
     moe_rows = read_rows(moe_csv, 'moe')
     if len(moe_rows) != expected_trajectories:
         raise ValueError('expected {} MoE rows; found {}'.format(expected_trajectories, len(moe_rows)))
@@ -123,28 +114,64 @@ def preflight(checkpoint, moe_csv, expected_trajectories):
         raise ValueError('MoE summary profile/count does not match its CSV')
     if summary.get('seeds') != seeds:
         raise ValueError('MoE summary seeds do not match its CSV')
-    used = set()
-    for key in ('training_seeds', 'validation_seeds', 'test_seeds'):
-        part = metadata.get(key)
-        if not isinstance(part, list) or not part:
-            raise ValueError('checkpoint missing seed partition: ' + key)
-        part_set = set(part)
-        if len(part) != len(part_set) or used & part_set:
-            raise ValueError('checkpoint train/validation/test partitions overlap or contain duplicates')
-        used.update(part_set)
-    if used & set(seeds):
-        raise ValueError('benchmark seeds overlap checkpoint train/validation/test seeds')
+    partitions = provenance.seed_partitions(metadata, seeds)
+    runtime = runtime_fingerprint()
+    checkpoint_hashes = {name: digest(checkpoint / name) for name in provenance.CHECKPOINT_FILES}
+    source_provenance = summary.get('provenance')
+    source_ledgers = {}
+    if source_provenance is not None:
+        if summary.get('status') != 'complete':
+            raise ValueError('source MoE benchmark has no explicit complete status')
+        if source_provenance.get('schema_version') != provenance.SCHEMA_VERSION:
+            raise ValueError('unsupported MoE generation provenance schema')
+        if source_provenance.get('checkpoint_sha256') != checkpoint_hashes:
+            raise ValueError('MoE generation checkpoint hashes differ from current checkpoint')
+        if source_provenance.get('seed_partitions') != partitions:
+            raise ValueError('MoE generation seed partitions differ from current checkpoint/results')
+        if source_provenance.get('environment') != provenance.effective_environment('xu2025'):
+            raise ValueError('MoE generation environment/config differs from current environment')
+        source_runtime = source_provenance.get('runtime', {})
+        for key in ('source_tree_sha256', 'versions'):
+            if source_runtime.get(key) != runtime.get(key):
+                raise ValueError('MoE generation {} differs from current runtime'.format(key))
+        if source_provenance.get('inference') != provenance.inference_metadata(metadata):
+            raise ValueError('MoE generation inference configuration differs')
+        if summary.get('outputs', {}).get('csv') != provenance.output_identity(moe_csv):
+            raise ValueError('MoE generation CSV hash/path differs from supplied CSV')
+        source_ledgers = summary.get('fill_ledgers', {})
+        if set(source_ledgers) != {str(seed) for seed in seeds}:
+            raise ValueError('MoE generation lacks complete per-seed fill ledgers')
+        for row in moe_rows:
+            identity = source_ledgers[str(row['seed'])]
+            path = Path(identity['path'])
+            if identity != provenance.output_identity(path):
+                raise ValueError('MoE fill ledger changed for seed {}'.format(row['seed']))
+            validate_fill_ledger(path, row)
     signature = dict(
         checkpoint=str(checkpoint), moe_csv=str(moe_csv),
         moe_csv_sha256=digest(moe_csv), moe_summary_sha256=digest(source_summary),
-        checkpoint_sha256={name: digest(checkpoint / name)
-                           for name in ('manifest.json', 'F.pt', 'G.pt', 'A.pt')},
-        runtime=runtime_fingerprint(), seeds=seeds,
+        checkpoint_sha256=checkpoint_hashes,
+        # New result files can themselves change Git status. Source hashes and
+        # HEAD protect resume; full dirty/status information stays in provenance.
+        runtime=dict(runtime, git=dict(revision=runtime['git']['revision'])),
+        seeds=seeds, seed_partitions=partitions,
+        source_generation_provenance=('verified' if source_provenance is not None else 'legacy_unverified'),
+        source_fill_ledgers=source_ledgers,
+        source_policy_device=summary.get('compute', {}).get('policy_device', 'cpu'),
     )
     audit = dict(updates_by_stage=dict(Counter(row.get('stage', '?') for row in metadata.get('updates', []))),
                  router_trial_count=len(metadata.get('router_trials', [])),
                  test_result_count=len(metadata.get('test_results', [])))
     return checkpoint, moe_rows, signature, audit
+
+
+def validate_fill_ledger(path, row):
+    """Independently reconcile exported fills without importing the simulator."""
+    with Path(path).open(newline='', encoding='utf-8') as stream:
+        reader = csv.DictReader(stream)
+        if tuple(reader.fieldnames or ()) != provenance.FILL_COLUMNS:
+            raise ValueError('fill ledger columns differ from required schema')
+        provenance.validate_fill_records(list(reader), row)
 
 
 class Reporter:
@@ -184,10 +211,13 @@ class Reporter:
             with self.lock:
                 self._write(dict(event='heartbeat', seconds_since_progress=round(monotonic()-self.last_progress, 2)))
 
-    def __exit__(self, *args):
+    def finish(self):
         self.stop.set()
         if self.thread is not None:
             self.thread.join()
+
+    def __exit__(self, *args):
+        self.finish()
         self.stream.close()
 
 
@@ -238,11 +268,14 @@ def _load_execution():
 
 
 def run_comparison(checkpoint, moe_csv, output_dir, expected_trajectories=100,
-                   resume=False, heartbeat_seconds=30, progress_every=10):
+                   resume=False, heartbeat_seconds=30, progress_every=10, device='cpu'):
     checkpoint, moe_rows, signature, audit = preflight(checkpoint, moe_csv, expected_trajectories)
+    signature['requested_device'] = str(device)
     output_dir = Path(output_dir)
     summary_path, g_path = output_dir / 'summary.json', output_dir / 'generalist.csv'
+    fill_dir = output_dir / 'generalist.fills'
     seeds = signature['seeds']
+    previous = {}
     if resume:
         previous = read_json(summary_path)
         if previous.get('inputs') != signature:
@@ -250,20 +283,45 @@ def run_comparison(checkpoint, moe_csv, output_dir, expected_trajectories=100,
         g_rows = read_rows(g_path, 'single', allow_empty=True) if g_path.exists() else []
         if [r['seed'] for r in g_rows] != seeds[:len(g_rows)]:
             raise ValueError('saved G seeds are not a prefix of requested seeds; cannot resume')
+        for row in g_rows:
+            identity = previous.get('fill_ledgers', {}).get(str(row['seed']))
+            if identity is not None:
+                if identity != provenance.output_identity(identity['path']):
+                    raise ValueError('saved G fill ledger changed; cannot resume')
+                validate_fill_ledger(identity['path'], row)
     else:
         output_dir.mkdir(parents=True, exist_ok=False)
+        fill_dir.mkdir(exist_ok=False)
         g_rows = []
+    generation = previous.get('provenance') or provenance.generation_provenance(
+        provenance.validate_checkpoint(checkpoint),
+        dict(checkpoint=str(checkpoint), moe_csv=str(Path(moe_csv).resolve()),
+             output_dir=str(output_dir.resolve()), expected_trajectories=expected_trajectories,
+             progress_every=progress_every, heartbeat_seconds=heartbeat_seconds, device=str(device)),
+        checkpoint=checkpoint)
+    generation['seed_partitions'] = signature['seed_partitions']
     state = dict(inputs=signature, checkpoint_audit=audit,
+                 provenance=generation,
+                 fill_ledgers=previous.get('fill_ledgers', {}),
+                 fill_ledger_status=previous.get('fill_ledger_status', 'pending'),
+                 compute=previous.get('compute'),
                  requested_trajectory_count=len(seeds),
-                 provenance_note=('The original MoE export has no checkpoint/source hashes. '
-                                  'Its path and seed metadata are checked, but unchanged weights and environment '
-                                  'since that run are an assumption. Current hashes protect resume.'),
+                 provenance_note=(
+                     'MoE generation hashes, configuration and per-seed fill ledgers verified against current inputs.'
+                     if signature['source_generation_provenance'] == 'verified' else
+                     'LEGACY UNVERIFIED: original MoE export has no generation-time checkpoint/source hashes '
+                     'or fill ledger guarantee. Current hashes protect this G run/resume only; '
+                     'historical provenance is not reconstructed.'),
                  comparison_note=('Frozen MoE versus its frozen generalist G, using local ABIDES rewards. '
                                   'Not Xu Profit/Execution Cost; not a separately tuned generalist baseline. '
                                   'Same seeds couple scenarios, but different policies can change the market path.'))
 
     def save(status, **extra):
         state.update(status=status, trajectory_count=len(g_rows), **extra)
+        state['outputs'] = {path.name: provenance.output_identity(path)
+                            for path in (g_path, output_dir / 'progress.jsonl',
+                                         output_dir / 'comparison.csv', output_dir / 'paired.csv')
+                            if path.is_file()}
         write_json(summary_path, state)
 
     with Reporter(output_dir / 'progress.jsonl', heartbeat_seconds, resume) as report:
@@ -274,13 +332,27 @@ def run_comparison(checkpoint, moe_csv, output_dir, expected_trajectories=100,
             if len(g_rows) < len(seeds):
                 report(dict(event='checkpoint_loading'))
                 evaluate, load_bundle = _load_execution()
-                experts, router, _ = load_bundle(checkpoint)
+                experts, router, _ = load_bundle(checkpoint, device=device, report=report)
+                compute = dict(experts[0].compute)
+                if compute['policy_device'] != signature['source_policy_device']:
+                    raise ValueError('MoE used {} but G selected {}. Run MoE with the same --device '
+                                     'into a new CSV before this comparison; legacy MoE exports are treated as CPU.'
+                                     .format(signature['source_policy_device'], compute['policy_device']))
+                if previous.get('compute') and previous['compute'] != compute:
+                    raise ValueError('resolved compute device or GPU properties changed since the saved G run')
+                state['compute'] = compute
                 parameters = inspect.signature(evaluate).parameters
                 extra = {}
                 if 'progress' in parameters:
                     extra['progress'] = report
                 if 'progress_every' in parameters:
                     extra['progress_every'] = progress_every
+                ledger_supported = 'fill_callback' in parameters
+                state['fill_ledger_status'] = 'recorded' if ledger_supported else 'legacy_evaluator_unavailable'
+                if ledger_supported:
+                    from abides_gym.execution.fills import write_fill_ledger
+                    if not fill_dir.exists():
+                        fill_dir.mkdir(exist_ok=False)
                 report(dict(event='checkpoint_loaded', per_step_progress='progress' in parameters))
                 with g_path.open('a' if resume else 'x', newline='', encoding='utf-8') as stream:
                     writer = csv.DictWriter(stream, fieldnames=FIELDS)
@@ -291,12 +363,26 @@ def run_comparison(checkpoint, moe_csv, output_dir, expected_trajectories=100,
                         seed = seeds[index]
                         report(dict(event='trajectory_start', seed=seed, step=0,
                                     simulation_time=None, trajectory_index=index+1))
+                        captured = []
+                        if ledger_supported:
+                            def export_fills(episode_seed, records, result):
+                                if episode_seed != seed or captured:
+                                    raise RuntimeError('unexpected/duplicate fill ledger callback')
+                                path = fill_dir / ('seed_{}.csv'.format(seed))
+                                write_fill_ledger(path, records)
+                                state['fill_ledgers'][str(seed)] = provenance.output_identity(path)
+                                captured.append(dict(result))
+                            extra['fill_callback'] = export_fills
                         result = evaluate(experts, [seed], router, mode='single', profile='xu2025', **extra)
                         if len(result) != 1:
                             raise ValueError('evaluation did not return exactly one trajectory')
+                        if ledger_supported and captured != result:
+                            raise ValueError('evaluation did not export its reconciled fill ledger')
                         row = validate_row(result[0], 'single')
                         if row['seed'] != seed:
                             raise ValueError('evaluation returned the wrong seed')
+                        if ledger_supported:
+                            validate_fill_ledger(state['fill_ledgers'][str(seed)]['path'], row)
                         writer.writerow(row)
                         stream.flush()
                         os.fsync(stream.fileno())
@@ -315,6 +401,8 @@ def run_comparison(checkpoint, moe_csv, output_dir, expected_trajectories=100,
                                   ties=sum(abs(v) <= 1e-9 for v in deltas)))
             report(dict(event='comparison_complete', completed_trajectories=len(g_rows),
                         output_dir=str(output_dir.resolve())))
+            report.finish()
+            save('complete')
             print('\nMetric | MoE mean +/- SE | G mean +/- SE | paired MoE-G mean +/- SE', flush=True)
             for row in comparisons:
                 print('{metric} | {moe_mean:.6g} +/- {moe_standard_error:.6g} | '
@@ -324,14 +412,16 @@ def run_comparison(checkpoint, moe_csv, output_dir, expected_trajectories=100,
             return state
         except BaseException as error:
             status = 'interrupted' if isinstance(error, KeyboardInterrupt) else 'error'
-            save(status, error=dict(type=type(error).__name__, message=str(error)))
             report(dict(event='comparison_' + status, completed_trajectories=len(g_rows), message=str(error)))
+            report.finish()
+            save(status, error=dict(type=type(error).__name__, message=str(error)))
             raise
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--checkpoint', required=True)
+    parser.add_argument('--device', default='cpu', help='policy device: cpu, cuda, cuda:N, or auto; must match MoE')
     parser.add_argument('--moe-csv', required=True,
                         help='completed MoE CSV; adjacent .summary.json is required')
     parser.add_argument('--output-dir', required=True, help='new directory, or existing directory with --resume')

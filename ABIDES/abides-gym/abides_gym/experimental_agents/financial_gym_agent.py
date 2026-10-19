@@ -11,6 +11,7 @@ from abides_markets.agents.background_v2.core_background_agent import (
     CoreBackgroundAgent,
 )
 from abides_markets.orders import Order
+from abides_gym.execution.fills import ExecutionFill
 
 from .core_gym_agent import CoreGymAgent
 
@@ -90,6 +91,8 @@ class FinancialGymAgent(CoreBackgroundAgent, CoreGymAgent):
         self.episode_executed_orders: List[
             Order
         ] = []  # list of executed orders during full episode
+        # Immutable snapshots: subsequent order/cancellation mutations cannot edit fills.
+        self.execution_fills: List[ExecutionFill] = []
 
         # list of executed orders between steps - is reset at every step
         self.inter_wakeup_executed_orders: List[Order] = []
@@ -106,6 +109,21 @@ class FinancialGymAgent(CoreBackgroundAgent, CoreGymAgent):
         # - keys = order_id
         # - value = dictionary {'active'|'cancelled'|'executed', Order, 'active_qty','executed_qty', 'cancelled_qty }
         self.order_status: Dict[int, Dict[str, Any]] = {}
+
+    def order_execution_received(
+        self, order: Order, execution_time: Optional[NanosecondTime]
+    ) -> None:
+        fill = ExecutionFill(
+            fill_id=len(self.execution_fills) + 1,
+            order_id=int(order.order_id),
+            side="BUY" if order.side.is_bid() else "SELL",
+            quantity=int(order.quantity),
+            price_cents=None if order.fill_price is None else int(order.fill_price),
+            execution_time_ns=None if execution_time is None else int(execution_time),
+            receipt_time_ns=int(self.current_time),
+        )
+        super().order_execution_received(order, execution_time)
+        self.execution_fills.append(fill)
 
     def act_on_wakeup(self) -> Dict:
         """

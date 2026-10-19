@@ -200,6 +200,63 @@ class MarketOrderLifecycleTests(unittest.TestCase):
         self.assertEqual(f.book.get_l2_ask_data(), [])
         self.assertEqual(f.agent.get_holdings('X'), 0)
 
+    def test_partial_limit_cancel_reserves_unacknowledged_fills(self):
+        for agent_class in (TradingAgent, CoreBackgroundAgent):
+            for sequence in permutations(range(2)):
+                with self.subTest(agent=agent_class.__name__, sequence=sequence):
+                    f = MarketFixture(agent_class)
+                    f.agent.place_limit_order('X', 181, Side.ASK, 100)
+                    f.pump()
+                    original = next(iter(f.agent.orders.values()))
+                    order_id = original.order_id
+                    events = []
+
+                    def collect_notifications():
+                        while not f.kernel.messages.empty():
+                            event = f.kernel.messages.get_nowait()
+                            if event[1][1] == f.agent.id:
+                                events.append(event)
+                            else:
+                                f.deliver(event)
+
+                    f.maker.place_market_order('X', 34, Side.BID)
+                    collect_notifications()
+                    self.assertEqual(len(events), 1)
+                    self.assertIsInstance(events[0][1][2], OrderExecutedMsg)
+                    f.agent.cancel_order(original)
+                    collect_notifications()
+                    self.assertEqual(len(events), 2)
+                    self.assertIsInstance(events[1][1][2], OrderCancelledMsg)
+                    self.assertEqual(events[1][1][2].order.quantity, 147)
+
+                    filled = cancelled = 0
+                    pending = {order_id}
+                    with warnings.catch_warnings():
+                        warnings.simplefilter('error')
+                        for index in sequence:
+                            message = events[index][1][2]
+                            if isinstance(message, OrderExecutedMsg):
+                                filled += message.order.quantity
+                            else:
+                                cancelled += message.order.quantity
+                            f.deliver(events[index])
+                            unresolved = sum(o.quantity for o in f.agent.orders.values())
+                            self.assertEqual(unresolved + filled + cancelled, 181)
+                            self.assertEqual(f.agent.get_holdings('X'), -filled)
+                            self.assertEqual(f.agent.holdings['CASH'], 100000 + 100*filled)
+                            if agent_class is CoreBackgroundAgent:
+                                status = f.agent.order_status[order_id]
+                                self.assertEqual((status['active_qty'], status['executed_qty'],
+                                                  status['cancelled_qty']),
+                                                 (unresolved, filled, cancelled))
+                            if filled + cancelled < 181:
+                                plan = dispatch_sell_allocation(
+                                    f.agent, [1., 0., 0., 0.], ExecutionConfig(),
+                                    pending, Side.ASK)
+                                self.assertEqual(plan.phase, 'wait')
+                                self.assertFalse(plan.submissions)
+                    self.assertEqual(f.agent.orders, {})
+
 
 if __name__ == '__main__':
     unittest.main()

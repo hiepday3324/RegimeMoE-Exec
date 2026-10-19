@@ -15,23 +15,27 @@ def main():
     parser.add_argument('--checkpoint', default=str(root / 'checkpoints' / 'rmsc04-smoke'))
     parser.add_argument('--output', default=str(root / 'checkpoints' / 'rmsc04-draft-formulas'))
     parser.add_argument('--bo-calls', type=int, default=4)
+    parser.add_argument('--device', default='cpu', help='expert inference device: cpu, cuda, cuda:N, or auto; skopt stays on CPU')
     args = parser.parse_args()
     source, output = Path(args.checkpoint), Path(args.output)
     if output.exists():
         parser.error('choose a new output directory')
     from abides_gym.execution.learning import load_experts, calibrate_router, evaluate
     from abides_gym.execution.moe import SymbolicRouter
-    experts, manifest = load_experts(source)
+    experts, manifest = load_experts(source, device=args.device)
+    profile = manifest.get('market_profile', 'rmsc04')
     train, val, test = (manifest[k] for k in ('training_seeds', 'validation_seeds', 'test_seeds'))
     if set(train) & set(test) or set(val) & set(test):
         parser.error('train/validation/test seeds overlap')
-    router, trials = calibrate_router(experts, train, val, args.bo_calls, manifest['seed'])
-    results = evaluate(experts, test, router) + evaluate(experts, test, router, mode='single')
+    router, trials = calibrate_router(experts, train, val, args.bo_calls, manifest['seed'], profile=profile)
+    results = (evaluate(experts, test, router, profile=profile)
+               + evaluate(experts, test, router, mode='single', profile=profile))
     old_formula = manifest.get('router_formula', 'Report2:product-evidence')
     old_router = manifest['router']
     manifest.update(format_version=2, router_formula=SymbolicRouter.FORMULA,
                     router=router.as_dict(), router_trials=trials, test_results=results,
                     recalibration={'previous_formula': old_formula, 'previous_router': old_router,
+                                   'compute': experts[0].compute, 'market_profile': profile,
                                    'expert_weights_unchanged': True,
                                    'normalization_trajectories': 'frozen generalist on training seeds only',
                                    'test_note': 'reused smoke seeds, not a fresh research benchmark'})

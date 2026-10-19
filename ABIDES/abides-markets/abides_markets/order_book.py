@@ -25,6 +25,18 @@ from .price_level import PriceLevel
 logger = logging.getLogger(__name__)
 
 
+class InvalidLimitPriceWarning(UserWarning):
+    """Rejection context without changing warning-text deduplication by price."""
+    def __init__(self, order: LimitOrder, simulation_time):
+        super().__init__(
+            f"{order.symbol} order discarded. Limit price ({order.limit_price}) must be a positive integer."
+        )
+        self.order_context = {
+            "agent_id": int(order.agent_id), "order_id": int(order.order_id),
+            "side": order.side.name, "simulation_time": int(simulation_time),
+        }
+
+
 class OrderBook:
     """Basic class for an order book for one symbol, in the style of the major US Stock Exchanges.
 
@@ -105,9 +117,7 @@ class OrderBook:
             return
 
         if (order.limit_price < 0) or (int(order.limit_price) != order.limit_price):
-            warnings.warn(
-                f"{order.symbol} order discarded. Limit price ({order.limit_price}) must be a positive integer."
-            )
+            warnings.warn(InvalidLimitPriceWarning(order, self.owner.current_time))
             return
 
         executed: List[Tuple[int, int]] = []
@@ -328,6 +338,9 @@ class OrderBook:
             filled_order.fill_price = matched_order.fill_price
 
             order.quantity -= filled_order.quantity
+            # Frequency subscriptions depend on every successful book mutation,
+            # including executions which do not subsequently rest a limit order.
+            self.last_update_ts = self.owner.current_time
 
             logger.debug(
                 "MATCHED: new order {} vs old order {}", filled_order, matched_order
@@ -341,9 +354,13 @@ class OrderBook:
             )
 
             self.owner.send_message(
-                matched_order.agent_id, OrderExecutedMsg(matched_order)
+                matched_order.agent_id,
+                OrderExecutedMsg(matched_order, execution_time=self.owner.current_time),
             )
-            self.owner.send_message(order.agent_id, OrderExecutedMsg(filled_order))
+            self.owner.send_message(
+                order.agent_id,
+                OrderExecutedMsg(filled_order, execution_time=self.owner.current_time),
+            )
 
             if self.owner.book_logging == True:
                 # append current OB state to book_log2
@@ -413,6 +430,8 @@ class OrderBook:
                 elif price_level.order_has_equal_price(order):
                     book[i].add_order(order, metadata or {})
                     break
+
+        self.last_update_ts = self.owner.current_time
 
         if quiet == False:
             self.history.append(

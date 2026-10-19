@@ -287,73 +287,37 @@ class CoreBackgroundAgent(TradingAgent):
         executed_qty = order.quantity
         executed_price = order.fill_price
         assert executed_price is not None
-        order_id = order.order_id
         # step lists
         self.inter_wakeup_executed_orders.append(order)
         self.parsed_inter_wakeup_executed_orders.append((executed_qty, executed_price))
         # episode lists
         self.episode_executed_orders.append(order)
         self.parsed_episode_executed_orders.append((executed_qty, executed_price))
-        if isinstance(order, MarketOrder):
-            self._record_market_order_status(order, executed_qty=executed_qty)
-            return
-        # update order status dictionnary
-        # test if it was mkt order and first execution received from it
-        try:
-            self.order_status[order_id]
-            flag = True
-        except KeyError:
-            flag = False
-
-        if flag:
-            self.order_status[order_id]["executed_qty"] += executed_qty
-            self.order_status[order_id]["active_qty"] -= executed_qty
-            if self.order_status[order_id]["active_qty"] <= 0:
-                self.order_status[order_id]["status"] = "executed"
-        else:
-            self.order_status[order_id] = {
-                "status": "mkt_immediately_filled",
-                "order": order,
-                "active_qty": 0,
-                "executed_qty": executed_qty,
-                "cancelled_qty": 0,
-            }
+        self._record_order_status(order, executed_qty=executed_qty)
 
     def order_accepted(self, order: Order) -> None:
         super().order_accepted(order)
-        # update order status dictionnary
-        self.order_status[order.order_id] = {
-            "status": "active",
-            "order": order,
-            "active_qty": order.quantity,
-            "executed_qty": 0,
-            "cancelled_qty": 0,
-        }
+        # A delayed acceptance must not reset fills/cancellations already seen.
+        self._record_order_status(order)
 
     def order_cancelled(self, order: Order) -> None:
         super().order_cancelled(order)
-        if isinstance(order, MarketOrder):
-            self._record_market_order_status(order, cancelled_qty=order.quantity)
-            return
-        order_id = order.order_id
-        quantity = order.quantity
-        self.order_status[order_id] = {
-            "status": "cancelled",
-            "order": order,
-            "cancelled_qty": quantity,
-        }
+        self._record_order_status(order, cancelled_qty=order.quantity)
 
-    def _record_market_order_status(
-        self, order: MarketOrder, executed_qty: int = 0, cancelled_qty: int = 0
+    def _record_order_status(
+        self, order: Order, executed_qty: int = 0, cancelled_qty: int = 0
     ) -> None:
         """Keep fill/expiry totals regardless of their message delivery order."""
         previous = self.order_status.get(order.order_id, {})
         executed_qty += previous.get("executed_qty", 0)
         cancelled_qty += previous.get("cancelled_qty", 0)
         outstanding = self.orders.get(order.order_id)
-        # These shares are awaiting acknowledgements, not resting on the book.
+        # Outstanding shares can be resting or awaiting fill acknowledgements.
         active_qty = outstanding.quantity if outstanding is not None else 0
-        status = "pending" if active_qty else ("cancelled" if cancelled_qty else "executed")
+        if active_qty:
+            status = "pending" if cancelled_qty or isinstance(order, MarketOrder) else "active"
+        else:
+            status = "cancelled" if cancelled_qty else "executed"
         self.order_status[order.order_id] = {
             "status": status,
             "order": order,

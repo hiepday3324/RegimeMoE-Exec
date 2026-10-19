@@ -1,7 +1,8 @@
 from abc import ABC
 from dataclasses import dataclass
+from typing import Optional
 
-from abides_core import Message
+from abides_core import Message, NanosecondTime
 
 from ..orders import LimitOrder, Order
 
@@ -19,6 +20,9 @@ class OrderAcceptedMsg(OrderBookMsg):
 @dataclass
 class OrderExecutedMsg(OrderBookMsg):
     order: Order
+    # The exchange match time, independent of order placement and delivery time.
+    # None preserves compatibility with callers constructing historic messages.
+    execution_time: Optional[NanosecondTime] = None
 
 
 @dataclass

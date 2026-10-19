@@ -302,10 +302,7 @@ class TradingAgent(FinancialAgent):
             self.market_closed()
 
         elif isinstance(message, OrderExecutedMsg):
-            # Call the order_executed method, which subclasses should extend.  This parent
-            # class could implement default "portfolio tracking" or "returns tracking"
-            # behavior.
-            self.order_executed(message.order)
+            self.order_execution_received(message.order, message.execution_time)
 
         elif isinstance(message, OrderAcceptedMsg):
             # Call the order_accepted method, which subclasses should extend.
@@ -743,6 +740,12 @@ class TradingAgent(FinancialAgent):
         if self.log_orders:
             self.logEvent("REPLACE_ORDER", order.to_dict(), deepcopy_event=False)
 
+    def order_execution_received(
+        self, order: Order, execution_time: Optional[NanosecondTime]
+    ) -> None:
+        """Dispatch a fill with exchange time while preserving subclass callbacks."""
+        self.order_executed(order)
+
     def order_executed(self, order: Order) -> None:
         """
         Handles OrderExecuted messages from an exchange agent.
@@ -831,8 +834,8 @@ class TradingAgent(FinancialAgent):
         # course they can just override this method.
         if order.order_id in self.orders:
             outstanding = self.orders[order.order_id]
-            if isinstance(order, MarketOrder) and order.quantity < outstanding.quantity:
-                # IOC expiry can arrive before some execution messages. Release
+            if order.quantity < outstanding.quantity:
+                # Cancellation can arrive before some execution messages. Release
                 # only the cancelled quantity; reserve unacknowledged fills until
                 # order_executed updates holdings and consumes that commitment.
                 outstanding.quantity -= order.quantity

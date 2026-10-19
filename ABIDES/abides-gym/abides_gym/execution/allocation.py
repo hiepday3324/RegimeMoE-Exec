@@ -19,7 +19,14 @@ def validate_simplex(action, size: int) -> np.ndarray:
 
 
 def integer_targets(action, remaining: int, limit_levels: int) -> np.ndarray:
-    """Sequential ties-to-even rounding, with residual assigned to inactive."""
+    """Sequential rounding, preserving majority active intent for the last share.
+
+    At quantity one, independently rounding several active weights can turn a
+    majority active allocation entirely inactive. In that case give the share
+    to the largest active weight (first index breaks ties). Majority inactive
+    allocations and exact active/inactive ties retain the original rounding.
+    This is action conversion, not a deadline-dependent liquidation rule.
+    """
     if (
         isinstance(remaining, bool)
         or not isinstance(remaining, (int, np.integer))
@@ -33,6 +40,9 @@ def integer_targets(action, remaining: int, limit_levels: int) -> np.ndarray:
         result[index] = min(int(np.rint(weights[index] * remaining)), available)
         available -= int(result[index])
     result[-1] = available
+    if remaining == 1 and not result[:-1].any() and weights[:-1].sum() > weights[-1]:
+        result[int(np.argmax(weights[:-1]))] = 1
+        result[-1] = 0
     return result
 
 
