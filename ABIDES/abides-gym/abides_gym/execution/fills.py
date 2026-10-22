@@ -13,6 +13,7 @@ from typing import Optional
 FILL_COLUMNS = (
     'seed', 'fill_id', 'order_id', 'side', 'execution_time_ns', 'receipt_time_ns',
     'quantity', 'price_cents', 'entry_price_cents', 'pnl_cents',
+    'decision_step',
 )
 
 
@@ -29,7 +30,7 @@ class ExecutionFill:
 
 def reconcile_fills(fills, seed, entry_price_cents, parent_order_size, executed,
                     remaining, slippage_reward, terminal_penalty, reward,
-                    direction='SELL'):
+                    direction='SELL', decision_steps=None):
     """Return enriched ledger rows and PnL after inventory/reward reconciliation.
 
 Legacy messages without exchange time remain usable by agents, but cannot pass
@@ -44,6 +45,8 @@ this benchmark audit. The reference is fixed once for the completed episode.
     if executed + remaining != parent_order_size:
         raise ValueError('executed plus remaining does not equal parent inventory')
     rows = []
+    if decision_steps is not None and len(decision_steps) != len(fills):
+        raise ValueError('fill decision-step membership length mismatch')
     for index, fill in enumerate(fills, 1):
         if fill.fill_id != index:
             raise ValueError('fill identifiers must be consecutive within the episode')
@@ -63,6 +66,8 @@ this benchmark audit. The reference is fixed once for the completed episode.
             price_cents=fill.price_cents, entry_price_cents=float(entry_price_cents),
             pnl_cents=sign * (fill.price_cents - entry_price_cents) * fill.quantity,
         ))
+        if decision_steps is not None:
+            rows[-1]['decision_step'] = decision_steps[index - 1]
     if sum(row['quantity'] for row in rows) != executed:
         raise ValueError('fill ledger quantity does not equal executed inventory')
     pnl_cents = sum(row['pnl_cents'] for row in rows)

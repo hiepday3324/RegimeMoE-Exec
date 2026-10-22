@@ -4,6 +4,7 @@ F/A pools are selected using signed aggressive order flow from inactive
 TRAIN-only baseline rollouts; the router never receives those seed labels.
 """
 import copy
+import math
 import json
 from pathlib import Path
 from time import monotonic
@@ -22,6 +23,7 @@ from .moe import (
 )
 from .config import market_environment_kwargs
 from .fills import reconcile_fills
+from .execution_cost import DEFINITION as COST_DEFINITION, cost_from_ledger, step_cost
 from .mode_selection import select_expert_index
 from .seed_screening import select_fa_pools, summarize_flow_bins
 from . import provenance
@@ -288,6 +290,7 @@ def evaluate(experts, seeds, router=None, mode='moe', profile='xu2025',
         total = 0.
         slippage_reward = 0.
         terminal_penalty = 0.
+        step_costs, decision_steps = [], []
         try:
             report('evaluation_start', step=0)
             env = make_env(experts[0].action_dim - 2, profile)
@@ -305,6 +308,12 @@ def evaluate(experts, seeds, router=None, mode='moe', profile='xu2025',
                 total += float(reward)
                 slippage_reward += float(info.get('slippage_reward', 0.))
                 terminal_penalty += float(info.get('late_penalty_reward', 0.))
+                step_costs.append(step_cost(float(info['slippage_reward']) * env.parent_order_size,
+                                            env.parent_order_size))
+                # Capture which env.step actually consumed each fill. Do not
+                # guess this later from exchange/receipt timestamps.
+                decision_steps.extend([step + 1] *
+                                      (len(env.gym_agent.execution_fills) - len(decision_steps)))
                 if progress is not None and (step == 0 or (step + 1) % progress_every == 0 or done):
                     allocation = info.get('allocation') or {}
                     report('evaluation_step', step=step+1, simulation_time=clock(),
@@ -325,8 +334,15 @@ def evaluate(experts, seeds, router=None, mode='moe', profile='xu2025',
                 parent_order_size=env.parent_order_size,
                 executed=info['executed_quantity'], remaining=info['remaining_quantity'],
                 slippage_reward=slippage_reward, terminal_penalty=terminal_penalty,
-                reward=total, direction=env.direction,
+                reward=total, direction=env.direction, decision_steps=decision_steps,
             )
+            execution_cost = math.fsum(step_costs)
+            audited_cost = cost_from_ledger(records, env.parent_order_size, step + 1)
+            if not math.isclose(execution_cost, audited_cost, rel_tol=1e-9, abs_tol=1e-8):
+                raise ValueError('step execution cost does not reconcile with fill ledger')
+            if 'execution_cost' in info and not math.isclose(
+                    execution_cost, float(info['execution_cost']), rel_tol=1e-9, abs_tol=1e-8):
+                raise ValueError('environment execution cost does not reconcile')
             result = dict(
                 seed=int(seed), mode=mode, market_profile=profile,
                 reward=total, slippage_reward=slippage_reward,
@@ -334,6 +350,7 @@ def evaluate(experts, seeds, router=None, mode='moe', profile='xu2025',
                 executed=info['executed_quantity'], remaining=info['remaining_quantity'],
                 fill_count=len(fills), fill_quantity=sum(fill.quantity for fill in fills),
                 realized_fill_pnl=fill_pnl, steps=step+1,
+                execution_cost=execution_cost, execution_cost_definition=COST_DEFINITION,
             )
             if fill_callback is not None:
                 fill_callback(int(seed), records, result)

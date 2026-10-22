@@ -48,10 +48,11 @@ def test_four_runners_reconcile_and_produce_qualified_comparison(tmp_path, monke
         row=dict(seed=seeds[0],mode=mode,market_profile=profile,reward=pnl/1000,
                  slippage_reward=pnl/1000,terminal_penalty=0.,executed=1000,
                  remaining=0,fill_count=1,fill_quantity=1000,realized_fill_pnl=pnl,
-                 steps=78)
+                 steps=78, execution_cost=abs(pnl)/1000,
+                 execution_cost_definition=runner.metric_report.COST['DEFINITION'])
         fill=dict(seed=seeds[0],fill_id=1,order_id=1,side='SELL',
                   execution_time_ns=100,receipt_time_ns=101,quantity=1000,
-                  price_cents=prices[mode],entry_price_cents=100,pnl_cents=pnl)
+                  price_cents=prices[mode],entry_price_cents=100,pnl_cents=pnl,decision_step=1)
         fill_callback(seeds[0],[fill],row)
         return [row]
     # Mock only the writer imported lazily by the runner; preserve the real
@@ -74,6 +75,7 @@ def test_four_runners_reconcile_and_produce_qualified_comparison(tmp_path, monke
         result=runner.run_benchmark(cp,csv_file,trajectories=1,seed_start=200,
                                      mode=mode,heartbeat_seconds=0)
         assert result['status']=='complete'
+        assert result['metrics']['execution_cost']['mean'] == abs(1000*(prices[mode]-100))/1000
         assert result['policy_mode']==mode
         assert result['provenance']['arguments']['mode']==mode
         assert csv_file.with_suffix('.metrics.md').exists()
@@ -89,6 +91,12 @@ def test_four_runners_reconcile_and_produce_qualified_comparison(tmp_path, monke
     by_policy={x['policy']:x['mean'] for x in result['local_results']
                if x['metric']=='profit_cents_per_parent_share'}
     assert by_policy=={'moe':4.,'g':2.,'f':3.,'a':1.}
+    costs = {x['policy']: x['mean'] for x in result['local_results']
+             if x['metric'] == 'execution_cost_cents_per_parent_share'}
+    assert costs == by_policy
+    pairs = {x['comparison']: x['mean'] for x in result['paired_local_differences']
+             if x['metric'] == 'execution_cost_cents_per_parent_share'}
+    assert pairs == {'moe_minus_g': 2., 'moe_minus_f': 1., 'moe_minus_a': 3.}
     outputs=comparison.export(result,tmp_path/'results'/'fourway')
     assert 'Published Xu' in outputs['markdown'].read_text()
 

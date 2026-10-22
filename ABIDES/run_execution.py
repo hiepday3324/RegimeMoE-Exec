@@ -87,6 +87,8 @@ def main():
                 print(json.dumps({'completed': True, 'parent_completed': info['remaining_quantity'] == 0,
                                   'executed': info['executed_quantity'], 'remaining': info['remaining_quantity'],
                                   'steps': step+1, 'total_reward': total,
+                                  'execution_cost': info['execution_cost'],
+                                  'execution_cost_unit': 'cents/parent-order share',
                                   'trained': bool(metadata.get('trained', False))}), flush=True)
                 return
         raise RuntimeError('safety limit reached before termination')

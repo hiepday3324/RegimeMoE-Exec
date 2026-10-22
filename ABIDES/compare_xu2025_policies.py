@@ -29,6 +29,7 @@ provenance = load_script('xu_provenance_for_comparison',
 MODES = ('moe', 'g', 'f', 'a')
 METRICS = (
     ('profit_cents_per_parent_share', 'local_normalized_profit_cents_per_parent_share', 'cents/share'),
+    ('execution_cost_cents_per_parent_share', 'local_execution_cost_cents_per_parent_share', 'cents/share'),
     ('fill_pnl_usd', 'local_fill_pnl_usd', 'USD'),
     ('reward', 'local_reward', 'local reward units'),
     ('fill_rate', 'local_fill_rate', 'fraction'),
@@ -96,11 +97,13 @@ def read_benchmark(csv_file, mode, checkpoint, checkpoint_hashes, expected_count
 
 def stats(values):
     values = list(values)
+    missing = sum(value is None for value in values)
+    values = [value for value in values if value is not None]
     deviation = statistics.stdev(values) if len(values) > 1 else None
-    return dict(mean=statistics.mean(values),
+    return dict(mean=statistics.mean(values) if values else None,
                 std=deviation,
                 standard_error=(deviation / math.sqrt(len(values)) if deviation is not None else None),
-                count=len(values))
+                count=len(values), missing_count=missing)
 
 
 def build_comparison(sources):
@@ -125,11 +128,12 @@ def build_comparison(sources):
             summary_rows.append(dict(metric=metric, policy=mode, unit=unit,
                                      **stats(values)))
         for mode in ('g', 'f', 'a'):
-            delta = [a-b for a, b in zip(moe, (item[column] for item in by_mode[mode]))]
+            delta = [a-b if a is not None and b is not None else None
+                     for a, b in zip(moe, (item[column] for item in by_mode[mode]))]
             paired_rows.append(dict(metric=metric, comparison='moe_minus_' + mode,
                                     unit=unit, **stats(delta)))
     return dict(
-        schema_version=1, comparison_type='local_MoE_vs_G_F_A_with_published_Xu_reference',
+        schema_version=2, comparison_type='local_MoE_vs_G_F_A_with_published_Xu_reference',
         trajectory_count=len(first['metrics']['seeds']),
         seeds=first['metrics']['seeds'],
         local_results=summary_rows, paired_local_differences=paired_rows,
@@ -142,7 +146,9 @@ def build_comparison(sources):
         known_limitations=[
             'Xu MoE-DPO was NOT rerun. The published Table 1 numbers are external literature references, not results on the same seeds, implementation or market paths.',
             'Local Profit is cents per original parent-order share. Published Xu Table 1 Profit scaling/units and entry-price alignment remain unverified.',
-            'Xu Table 1 Execution Cost formula and units remain unverified, so local Xu-equivalent Execution Cost and numerical differences are N/A.',
+            'Local Execution Cost = sum(abs(step PnL))/parent size, from the author public code. Table 1 experiment/scaling equivalence and numerical differences remain N/A.',
+            'Execution Cost is an absolute deviation measure, not signed shortfall or fees; lower alone need not mean better execution. Check fill rate and Profit. Historical missing costs stay N/A.',
+            'For local paired Execution Cost differences (MoE minus expert), a negative value means lower measured cost. Pairs with missing cost are excluded and counted.',
             'Xu Table 1 MoE-DPO Execution Quality can buy and sell, but local policies use SELL-only Logistic-Normal allocation.',
             'Accepted timing deviation: decision at 09:30:30; 77 x 300s + 1 x 270s (not 78 full 300s periods).',
             'Paired evaluation seeds couple random initialization, not necessarily realized market paths: policy actions can change the ABIDES market.',
@@ -161,7 +167,9 @@ def markdown(comp):
         '| Metric (unit) | MoE | G | F | A |', '|---|---:|---:|---:|---:|',
     ]
     def cell(v):
-        return '{:.6g} ± {}'.format(v['mean'], ('N/A' if v['standard_error'] is None else '{:.6g}'.format(v['standard_error'])))
+        if v['mean'] is None:
+            return 'N/A (n=0)'
+        return '{:.6g} ± {} (n={})'.format(v['mean'], ('N/A' if v['standard_error'] is None else '{:.6g}'.format(v['standard_error'])), v['count'])
     for metric, _col, unit in METRICS:
         values = {row['policy']: row for row in comp['local_results'] if row['metric'] == metric}
         lines.append('| {} ({}) | {} | {} | {} | {} |'.format(metric, unit, *(cell(values[x]) for x in MODES)))
@@ -175,7 +183,7 @@ def markdown(comp):
               '| Published metric | Mean ± SE | Equivalent local measurement |', '|---|---:|---|',
               '| Profit | {} ± {} | SELL normalized Profit formula available; numeric published unit/scale not established |'.format(
                   p['profit']['mean'], p['profit']['standard_error']),
-              '| Execution Cost | {} ± {} | **N/A** — equivalent formula/units unverified |'.format(
+              '| Execution Cost | {} ± {} | Public-code formula implemented; Table 1 equivalence **N/A** |'.format(
                   p['execution_cost']['mean'], p['execution_cost']['standard_error']),
               '', '**No direct numerical performance delta against Xu MoE-DPO is calculated.**', '',
               '## Interpretation and limitations', '']

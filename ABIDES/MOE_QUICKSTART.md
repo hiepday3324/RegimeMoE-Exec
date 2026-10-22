@@ -161,7 +161,8 @@ to evaluate 100 fresh seeds by default. It writes per-trajectory CSV plus a JSON
 mean/std/standard-error summary for ABIDES reward, fills, completion and residual
 inventory. It also writes `.metrics.json`, `.metrics.md`, and `.published_comparison.csv`
 with locally verified SELL normalized Profit **and its units**. Published Xu Table 1
-Profit numeric scaling is unverified and Xu-equivalent Execution Cost is explicitly N/A,
+Local Execution Cost is implemented from the author public code; see `EXECUTION_COST.md`.
+Published Profit scaling is unverified and numerical Xu Table 1 cost equivalence remains N/A,
 not inferred from reward or negative PnL. See [XU_METRIC_REPORTING.md](XU_METRIC_REPORTING.md)
 for commands, evidence and the accepted 09:30:30 timing deviation.
 

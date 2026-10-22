@@ -10,6 +10,7 @@ import abides_markets.agents.utils as markets_agent_utils
 from abides_core import NanosecondTime
 from abides_core.utils import str_to_ns
 from abides_core.generators import ConstantTimeGenerator
+from abides_gym.execution.execution_cost import step_cost
 
 from .markets_environment import AbidesGymMarketsEnv
 
@@ -70,6 +71,8 @@ class SubGymMarketsExecutionEnv_v0(AbidesGymMarketsEnv):
         """
 
         slippage_reward: float = 0
+        step_execution_cost: float = 0
+        execution_cost: float = 0  # cumulative; cents per parent-order share
         late_penalty_reward: float = 0  # at the end of the episode
 
         executed_quantity: int = 0  # at the end of the episode
@@ -519,6 +522,10 @@ class SubGymMarketsExecutionEnv_v0(AbidesGymMarketsEnv):
         reward = pnl / self.parent_order_size
         # log custom metrics to tracker
         self.custom_metrics_tracker.slippage_reward = reward
+        # Xu public code: absolute NET PnL for this wakeup interval, then sum.
+        # This diagnostic does not enter the training reward or terminal penalty.
+        self.custom_metrics_tracker.step_execution_cost = step_cost(pnl, self.parent_order_size)
+        self.custom_metrics_tracker.execution_cost += self.custom_metrics_tracker.step_execution_cost
         return reward
 
     @raw_state_pre_process
@@ -644,6 +651,10 @@ class SubGymMarketsExecutionEnv_v0(AbidesGymMarketsEnv):
                 "parent_size": self.parent_order_size,
                 "pnl": self.pnl,
                 "reward": self.pnl / self.parent_order_size,
+                "slippage_reward": self.custom_metrics_tracker.slippage_reward,
+                "late_penalty_reward": self.custom_metrics_tracker.late_penalty_reward,
+                "step_execution_cost": self.custom_metrics_tracker.step_execution_cost,
+                "execution_cost": self.custom_metrics_tracker.execution_cost,
             }
         else:
             return asdict(self.custom_metrics_tracker)

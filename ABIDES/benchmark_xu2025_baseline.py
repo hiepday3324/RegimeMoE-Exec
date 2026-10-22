@@ -48,6 +48,9 @@ def summarize(rows):
             'std': float(values.std(ddof=1)) if len(values) > 1 else 0.0,
             'standard_error': float(values.std(ddof=1) / np.sqrt(len(values))) if len(values) > 1 else 0.0,
         }
+    costs = [metric_report.COST['validated_cost'](row) for row in rows]
+    result['execution_cost'] = metric_report._stats(
+        costs, metric_report.COST['UNIT'], metric_report.COST['DEFINITION'])
     return result
 
 
@@ -193,7 +196,8 @@ def run_benchmark(checkpoint, output, trajectories=100, seed_start=None,
             'comparison_note': (
                 'SELL normalized fill PnL reconciles with slippage_reward (cents per '
                 'original parent-order share); published Xu Table 1 Profit scaling is '
-                'not verified. Xu-equivalent Execution Cost is N/A (undefined). '
+                'not verified. Execution Cost implements the author public-code '
+                'sum(abs(step PnL))/parent size in local cents/share; Table 1 equivalence is N/A. '
                 'See .metrics.md and .published_comparison.csv for units and limitations.'
             ),
         }
@@ -266,6 +270,7 @@ def run_benchmark(checkpoint, output, trajectories=100, seed_start=None,
                         progress(dict(event='trajectory_complete', seed=seed,
                                       completed_trajectories=len(rows), reward=float(row['reward']),
                                       executed=int(row['executed']), remaining=int(row['remaining']),
+                                      execution_cost=row.get('execution_cost'),
                                       eta_seconds=round(elapsed / len(rows) * (trajectories-len(rows)), 1)))
                 metric_report.export_metric_report(
                     rows, output,

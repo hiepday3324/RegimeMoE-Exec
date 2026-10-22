@@ -18,6 +18,14 @@ identical realized market paths.
 
 The uploaded benchmark plan instead requires comparison to published Xu et al.
 MoE-DPO results after verifying Profit and Execution Cost definitions and units.
+
+The 22 October 2026 amendment adds `execution_cost` (cents per parent-order
+share), defined as the sum of absolute step PnL divided by parent size from the
+author's public code. New comparison outputs include its mean/SE and paired
+MoE-minus-G difference. Historical rows without cost stay N/A, with sample and
+missing counts. See `EXECUTION_COST.md`; numerical Table 1 equivalence remains
+unverified. Use fresh output directories when adding these columns; do not append
+new rows to an old CSV header.
 This script does not establish that equivalence or reproduce MoE-DPO. Do not
 compare the local environment reward numerically to published Profit.
 

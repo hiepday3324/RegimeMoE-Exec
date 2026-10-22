@@ -26,8 +26,10 @@ CHECKPOINT_FILES = ('manifest.json', 'F.pt', 'G.pt', 'A.pt')
 FILL_COLUMNS = (
     'seed', 'fill_id', 'order_id', 'side', 'execution_time_ns', 'receipt_time_ns',
     'quantity', 'price_cents', 'entry_price_cents', 'pnl_cents',
+    'decision_step',
 )
 ROOT = Path(__file__).resolve().parents[3]
+_cost = runpy.run_path(str(Path(__file__).with_name('execution_cost.py')))
 
 
 def digest(path):
@@ -245,3 +247,8 @@ def validate_fill_records(records, row):
             or not math.isclose(pnl / 1000, float(row['slippage_reward']), rel_tol=1e-9, abs_tol=1e-6)
             or not math.isclose(float(row['reward']), float(row['slippage_reward']) + float(row['terminal_penalty']), rel_tol=1e-9, abs_tol=1e-6)):
         raise ValueError('fill ledger totals differ from aggregate row')
+    cost = _cost['validated_cost'](row)
+    if cost is not None:
+        audited = _cost['cost_from_ledger'](records, 1000, row['steps'])
+        if not math.isclose(cost, audited, rel_tol=1e-9, abs_tol=1e-8):
+            raise ValueError('fill ledger execution_cost differs from aggregate row')

@@ -22,6 +22,7 @@ from abides_gym.execution.fills import (
 )
 from abides_gym.execution.fixture import fixture_config
 from abides_gym.envs.markets_execution_allocation import OriginalGymAllocationEnv
+from abides_gym.envs.markets_execution_environment_v0 import SubGymMarketsExecutionEnv_v0
 from abides_gym.experimental_agents.financial_gym_agent import FinancialGymAgent
 from abides_markets.messages.orderbook import OrderExecutedMsg
 from abides_markets.order_book import OrderBook
@@ -60,6 +61,21 @@ class MarketExpert:
 
 
 class ExecutionFillTests(unittest.TestCase):
+    def test_environment_cost_nets_fills_per_step_and_keeps_reward_sign(self):
+        for direction in ('SELL', 'BUY'):
+            env = object.__new__(SubGymMarketsExecutionEnv_v0)
+            env.entry_price, env.parent_order_size, env.direction = 100, 1000, direction
+            env.custom_metrics_tracker = env.CustomMetricsTracker()
+            rewards = []
+            for prices in ((102, 98), (104,), (96,), ()):
+                orders = [SimpleNamespace(quantity=250, fill_price=p) for p in prices]
+                raw = [dict(parsed_mkt_data=[], internal_data=dict(inter_wakeup_executed_orders=orders))]
+                rewards.append(env.raw_state_to_reward(raw))
+            sign = 1 if direction == 'SELL' else -1
+            self.assertEqual(rewards, [0, sign, -sign, 0])
+            self.assertEqual(env.custom_metrics_tracker.execution_cost, 2.)
+            self.assertEqual(env.custom_metrics_tracker.step_execution_cost, 0.)
+
     def fixture_env(self):
         env = OriginalGymAllocationEnv()
         config = ExecutionConfig(initial_inventory=1000, horizon_steps=10)
@@ -156,10 +172,16 @@ class ExecutionFillTests(unittest.TestCase):
         self.assertEqual(sum(row['pnl_cents'] for row in records), result['realized_fill_pnl'])
         self.assertTrue(all(row['execution_time_ns'] < row['receipt_time_ns'] for row in records))
         self.assertEqual(result['reward'], result['slippage_reward'] + result['terminal_penalty'])
+        from abides_gym.execution.execution_cost import cost_from_ledger
+        self.assertAlmostEqual(result['execution_cost'], cost_from_ledger(records, 1000, result['steps']))
+        self.assertAlmostEqual(result['execution_cost'], env.custom_metrics_tracker.execution_cost)
+        self.assertTrue(all(1 <= row['decision_step'] <= result['steps'] for row in records))
         try:
             env.seed(23)
             env.reset()
             self.assertEqual(env.gym_agent.execution_fills, [])
+            self.assertEqual(env.custom_metrics_tracker.execution_cost, 0.)
+            self.assertEqual(env.custom_metrics_tracker.step_execution_cost, 0.)
         finally:
             env.close()
 

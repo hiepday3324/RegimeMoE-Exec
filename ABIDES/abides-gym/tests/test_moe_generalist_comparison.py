@@ -25,6 +25,21 @@ def row(seed, mode='moe', reward=2, remaining=1):
 
 
 class ComparisonTests(unittest.TestCase):
+    def test_execution_cost_is_retained_and_compared_with_paired_seeds(self):
+        definition = comparison.provenance._cost['DEFINITION']
+        moe = [comparison.validate_row(dict(row(seed, remaining=0), execution_cost=cost,
+                    execution_cost_definition=definition), 'moe')
+               for seed, cost in ((23, 3.), (31, 5.))]
+        generalist = [comparison.validate_row(dict(row(seed, mode='single', remaining=0),
+                    execution_cost=cost, execution_cost_definition=definition), 'single')
+                      for seed, cost in ((23, 4.), (31, 7.))]
+        metrics, pairs = comparison.compare(moe, generalist)
+        measured = next(item for item in metrics if item['metric'] == 'execution_cost')
+        self.assertEqual(measured['moe_mean'], 4.)
+        self.assertEqual(measured['g_mean'], 5.5)
+        self.assertEqual(measured['paired_delta_moe_minus_g_mean'], -1.5)
+        self.assertEqual([p['execution_cost_delta_moe_minus_g'] for p in pairs], [-1., -2.])
+
     def setUp(self):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)

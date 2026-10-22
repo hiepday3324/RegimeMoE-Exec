@@ -1,7 +1,7 @@
 """Auditable Xu-reference reporting for local SELL ABIDES-Gym evaluations.
 
 Pure-stdlib postprocessing: does not initialize ABIDES, alter the policy, or
-claim that Xu's Table 1 Profit scale/Execution Cost formula is reproducible.
+claim that Xu's Table 1 numerical scale or experiment is reproduced.
 Xu et al. (ICAIF 2025), pp. 765, 767, 769.
 """
 import argparse
@@ -9,10 +9,13 @@ import csv
 import json
 import math
 from pathlib import Path
+import runpy
 import statistics
 
 
 PARENT_SHARES = 1000
+COST = runpy.run_path(str(Path(__file__).resolve().parent /
+                        'abides-gym/abides_gym/execution/execution_cost.py'))
 XU_REFERENCE = {
     'source': 'Xu et al. (2025), Table 1, Baseline, MoE-DPO Execution Quality, p. 769',
     'trajectories': 100,
@@ -70,18 +73,26 @@ def local_values(row):
         raise MetricReportError('fill PnL does not match slippage_reward for seed {}'.format(seed))
     if not math.isclose(slippage + penalty, reward, rel_tol=1e-9, abs_tol=1e-6):
         raise MetricReportError('reward components do not reconcile for seed {}'.format(seed))
+    try:
+        cost = COST['validated_cost'](row)
+    except (ValueError, TypeError, KeyError) as exc:
+        raise MetricReportError(str(exc)) from exc
     return dict(seed=seed, local_normalized_profit_cents_per_parent_share=normalized_cents,
                 local_normalized_profit_usd_per_parent_share=normalized_cents / 100.0,
                 local_fill_pnl_usd=raw_pnl_cents / 100.0,
                 local_reward=reward, local_terminal_penalty=penalty,
-                local_remaining_shares=remaining, local_fill_rate=executed / PARENT_SHARES)
+                local_remaining_shares=remaining, local_fill_rate=executed / PARENT_SHARES,
+                local_execution_cost_cents_per_parent_share=cost,
+                local_execution_cost_usd_per_parent_share=(cost / 100 if cost is not None else None))
 
 
 def _stats(values, unit, definition):
+    missing = sum(value is None for value in values)
+    values = [value for value in values if value is not None]
     std = statistics.stdev(values) if len(values) > 1 else None
-    return dict(mean=statistics.mean(values), std=std,
+    return dict(mean=statistics.mean(values) if values else None, std=std,
                 standard_error=std / math.sqrt(len(values)) if std is not None else None,
-                count=len(values), unit=unit, definition=definition)
+                count=len(values), missing_count=missing, unit=unit, definition=definition)
 
 
 def build_metric_report(rows, source_summary=None):
@@ -113,11 +124,15 @@ def build_metric_report(rows, source_summary=None):
         'local_terminal_penalty': ('local reward unit', 'penalty for unsold inventory'),
         'local_remaining_shares': ('shares', '1000 - executed shares at episode termination'),
         'local_fill_rate': ('fraction', 'executed shares / 1000'),
+        'local_execution_cost_cents_per_parent_share': (COST['UNIT'],
+            'SUM_over_steps(ABS(SUM_within_step(q * (fill_price_cents - entry_price_cents)))) / 1000'),
+        'local_execution_cost_usd_per_parent_share': ('USD/parent-order share',
+            'Local execution cost cents per parent share / 100'),
     }
     metrics = {name: _stats([value[name] for value in local], *spec)
                for name, spec in specs.items()}
     return {
-        'schema_version': 1,
+        'schema_version': 2,
         'scope': 'Local ABIDES-Gym Xu-profile SELL evaluation; reporting only',
         'policy_mode': next(iter(modes)),
         'trajectory_count': len(rows),
@@ -127,6 +142,8 @@ def build_metric_report(rows, source_summary=None):
             if summary.get('provenance') else 'not_provided'),
         'published_reference': XU_REFERENCE,
         'local_metrics': metrics,
+        'execution_cost_definition': COST['DEFINITION'],
+        'execution_cost_source': COST['SOURCE'],
         'published_comparison': {
             'Profit': {
                 'local_metric': 'local_normalized_profit_cents_per_parent_share',
@@ -135,17 +152,19 @@ def build_metric_report(rows, source_summary=None):
                 'difference': None,
                 'reason': 'Xu Table 1 Profit column scale/units and entry-price alignment are not verified.'},
             'Execution Cost': {
-                'local_metric': None,
-                'status': 'N_A_PUBLISHED_DEFINITION_UNVERIFIED',
+                'local_metric': 'local_execution_cost_cents_per_parent_share',
+                'status': 'PUBLIC_CODE_FORMULA_VERIFIED_TABLE1_MAPPING_UNVERIFIED',
                 'local_equivalent_value': None, 'difference': None,
-                'reason': 'Xu Table 1 Execution Cost equation, normalization and units are not specified.'},
+                'reason': 'Author public code accumulates abs(step PnL)/parent size; its mapping to Table 1 experiment and units remains unverified.'},
         },
         'limitations': [
             'Configured Xu-profile timing begins at 09:30:30: 77 full 300-second periods and one 270-second period ending 16:00, not 78 full periods. Seed-123 preflight confirmed the deviation; this report does not independently replay timing for every seed.',
             'At 09:30:00 on seed 123 the exchange book and agent market-data buffers were empty; the zero-delay reset raised IndexError. This is accepted as a documented deviation, not repaired by reporting.',
             'Simulator inherits local RMSC-4 behavior; exact equivalence to Xu market dynamics is not established.',
             'Xu Table 1 Profit numeric scale/units and entry reference are unverified: do not calculate a published-minus-local gap or rank absolute values.',
-            'Xu Execution Cost formula/units are unverified; do not substitute negative PnL, reward or a guessed cost.',
+            'Execution Cost follows the author public-code absolute step-PnL formula, with local cents/share units. Table 1 experiment/version/scaling equivalence remains unverified.',
+            'Cost excludes terminal penalties and fees and counts favorable as well as adverse deviations. Always inspect fill rate and remaining inventory: no fills means zero measured cost, not successful execution.',
+            'Historical rows without execution_cost and its definition are N/A. Aggregate PnL and old fill ledgers without decision_step cannot reconstruct this metric; missing_count is shown.',
             'Profit excludes unsold inventory penalty; local reward includes it. PnL omits explicit fees.',
             'The 100 trajectory count is a recommended test size; fewer runs are diagnostics, not a final benchmark.',
             'A saved checkpoint may be a short smoke-trained model; this report does not establish convergence.',
@@ -177,25 +196,27 @@ def render_markdown(report):
     lines = [
         '# Xu-profile execution benchmark: metric audit', '',
         '**Status:** local SELL Profit formula reconciles across recorded trajectory-level fill totals; '
-        'published Xu Profit scale and Execution Cost formula **not verified**.', '',
+        'Execution Cost follows the author public code; numerical equivalence to published Table 1 **not verified**.', '',
         'Policy mode: `{}`. Trajectories: **{}**. Seeds: `{}`.'.format(
             report['policy_mode'], report['trajectory_count'], _seed_description(report['seeds'])), '',
         '## Locally defined metrics (mean ± standard error)', '',
-        '| Metric | Mean ± SE | Unit |', '|---|---:|---|',
+        '| Metric | Mean ± SE | Unit | n / missing |', '|---|---:|---|---:|',
     ]
     for key in ('local_normalized_profit_cents_per_parent_share',
                 'local_normalized_profit_usd_per_parent_share', 'local_fill_pnl_usd',
-                'local_reward', 'local_terminal_penalty', 'local_remaining_shares', 'local_fill_rate'):
+                'local_reward', 'local_terminal_penalty', 'local_remaining_shares', 'local_fill_rate',
+                'local_execution_cost_cents_per_parent_share', 'local_execution_cost_usd_per_parent_share'):
         item = metrics[key]
-        lines.append('| `{}` | {} ± {} | {} |'.format(
-            key, _display(item['mean']), _display(item['standard_error']), item['unit']))
+        lines.append('| `{}` | {} ± {} | {} | {} / {} |'.format(
+            key, _display(item['mean']), _display(item['standard_error']), item['unit'],
+            item['count'], item['missing_count']))
     lines += [
         '', 'A single trajectory has **N/A** standard error (not zero uncertainty).', '',
         '## Xu et al. (2025) Baseline, MoE-DPO Execution Quality (Table 1)', '',
         '| Published metric | Xu mean ± SE | Local comparison |', '|---|---:|---|',
         '| Profit | {} ± {} | Same SELL normalized fill-PnL construction, but published scale/units and entry reference unverified; **do not subtract** |'.format(
             published['profit']['mean'], published['profit']['standard_error']),
-        '| Execution Cost | {} ± {} | **N/A**: paper does not define reproducible formula/units |'.format(
+        '| Execution Cost | {} ± {} | Public-code formula implemented locally; Table 1 equivalence **N/A** |'.format(
             published['execution_cost']['mean'], published['execution_cost']['standard_error']),
         '', '## Profit computation', '',
         'For SELL: `SUM(quantity * (fill_price_cents - entry_price_cents)) / 1000` '
@@ -203,7 +224,13 @@ def render_markdown(report):
         'multiply by 1000 and divide by 100 for the total PnL in USD. '
         'Reconciliation checks assert `local_normalized_profit == slippage_reward` '
         'and `reward == slippage_reward + terminal_penalty` for every row.', '',
-        'No Xu-equivalent Execution Cost value or Profit difference is calculated.', '',
+        '## Execution Cost computation', '',
+        '`execution_cost = SUM_t ABS(pnl_t) / parent_order_size = SUM_t ABS(slippage_reward_t)`.',
+        'Each `pnl_t` nets all fills consumed in one decision step BEFORE taking the absolute value. '
+        'This differs from `ABS(total PnL)` and from summing absolute individual-fill PnL. '
+        'Terminal penalties and explicit fees are excluded. Local prices are cents, so cost is cents per parent-order share. '
+        'New fill ledgers record `decision_step` for independent reconstruction.', '',
+        'No numerical difference against Xu Table 1 is calculated.', '',
         '## Known limitations', '',
     ]
     lines += ['- ' + item for item in report['limitations']]
@@ -212,12 +239,13 @@ def render_markdown(report):
               '- Benchmark-Setup-ABIDES proposal, pp. 3–4 (unit verification and N/A requirement).',
               '- Training-phase ABIDES proposal, p. 5 (100 held-out, unfiltered trajectories).',
               '- Local `abides_gym/execution/fills.py`, `learning.py` and `provenance.py`.', '']
+    lines.append('- Author public-code definition: ' + COST['SOURCE'])
     return '\n'.join(lines)
 
 
-def export_metric_report(rows, source_csv, source_summary=None):
+def export_metric_report(rows, source_csv, source_summary=None, output_prefix=None):
     """Write new audit artifacts; refuse overwriting existing artifacts."""
-    paths = report_paths(source_csv)
+    paths = report_paths(output_prefix or source_csv)
     if any(path.exists() for path in paths.values()):
         raise FileExistsError('metric report output exists; use a fresh CSV/output name')
     report = build_metric_report(rows, source_summary=source_summary)
@@ -228,11 +256,14 @@ def export_metric_report(rows, source_csv, source_summary=None):
              local_unit='cents/parent-order share', published_mean=67.59, published_se=1.31,
              published_unit='unverified', status='FORMULA_ALIGNED_UNITS_UNVERIFIED',
              numeric_difference='', note=report['published_comparison']['Profit']['reason']),
-        dict(metric='Execution Cost', local_metric='', local_mean='', local_unit='',
+        dict(metric='Execution Cost', local_metric='local_execution_cost_cents_per_parent_share',
+             local_mean=report['local_metrics']['local_execution_cost_cents_per_parent_share']['mean'],
+             local_unit=COST['UNIT'],
              published_mean=1.445, published_se=0.006, published_unit='unverified',
-             status='N_A_DEFINITION_UNVERIFIED', numeric_difference='',
+             status='PUBLIC_CODE_FORMULA_VERIFIED_TABLE1_EQUIVALENCE_N_A', numeric_difference='',
              note=report['published_comparison']['Execution Cost']['reason']),
     ]
+    paths['json'].parent.mkdir(parents=True, exist_ok=True)
     paths['json'].write_text(json.dumps(report, indent=2, allow_nan=False) + '\n', encoding='utf-8')
     paths['markdown'].write_text(render_markdown(report), encoding='utf-8')
     with paths['comparison_csv'].open('x', newline='', encoding='utf-8') as stream:
@@ -245,13 +276,14 @@ def export_metric_report(rows, source_csv, source_summary=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--csv', required=True, help='existing xu2025 benchmark trajectory CSV')
+    parser.add_argument('--output-prefix', help='fresh output stem; source CSV and old reports are preserved')
     args = parser.parse_args(argv)
     source = Path(args.csv)
     with source.open(newline='', encoding='utf-8-sig') as stream:
         rows = list(csv.DictReader(stream))
     summary_path = source.with_suffix('.summary.json')
     summary = json.loads(summary_path.read_text(encoding='utf-8')) if summary_path.is_file() else None
-    paths = export_metric_report(rows, source, summary)
+    paths = export_metric_report(rows, source, summary, output_prefix=args.output_prefix)
     for name, path in paths.items():
         print('{}: {}'.format(name, path))
 

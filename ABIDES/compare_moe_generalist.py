@@ -33,7 +33,9 @@ _spec.loader.exec_module(provenance)
 NUMERIC = ('reward', 'slippage_reward', 'terminal_penalty', 'executed',
            'remaining', 'fill_count', 'fill_quantity', 'realized_fill_pnl', 'steps')
 FIELDS = ('seed', 'mode', 'market_profile') + NUMERIC
-METRICS = NUMERIC + ('fill_rate', 'completion_rate')
+COST_FIELDS = ('execution_cost', 'execution_cost_definition')
+EXPORT_FIELDS = FIELDS + COST_FIELDS
+METRICS = NUMERIC + ('fill_rate', 'completion_rate', 'execution_cost')
 
 
 def read_json(path):
@@ -79,6 +81,9 @@ def validate_row(row, mode):
     if not math.isclose(result['reward'], result['slippage_reward'] + result['terminal_penalty'],
                         rel_tol=1e-9, abs_tol=1e-6):
         raise ValueError('reward components do not sum to reward')
+    cost = provenance._cost['validated_cost'](row)
+    result.update(execution_cost=cost,
+                  execution_cost_definition=provenance._cost['DEFINITION'] if cost is not None else '')
     return result
 
 
@@ -222,8 +227,12 @@ class Reporter:
 
 
 def stats(values):
-    std = statistics.stdev(values) if len(values) > 1 else 0.0
-    return dict(mean=statistics.mean(values), std=std, standard_error=std/math.sqrt(len(values)))
+    missing = sum(value is None for value in values)
+    values = [value for value in values if value is not None]
+    std = statistics.stdev(values) if len(values) > 1 else None
+    return dict(mean=statistics.mean(values) if values else None, std=std,
+                standard_error=std/math.sqrt(len(values)) if std is not None else None,
+                count=len(values), missing_count=missing)
 
 
 def metric_value(row, metric):
@@ -231,6 +240,8 @@ def metric_value(row, metric):
         return row['executed'] / 1000.0
     if metric == 'completion_rate':
         return float(row['remaining'] == 0)
+    if metric == 'execution_cost':
+        return provenance._cost['validated_cost'](row)
     return float(row[metric])
 
 
@@ -243,12 +254,17 @@ def compare(moe_rows, g_rows):
         generalist = [metric_value(row, metric) for row in g_rows]
         record = dict(metric=metric)
         for label, values in (('moe', moe), ('g', generalist),
-                              ('paired_delta_moe_minus_g', [a-b for a, b in zip(moe, generalist)])):
+                              ('paired_delta_moe_minus_g', [a-b if a is not None and b is not None else None
+                                                           for a, b in zip(moe, generalist)])):
             record.update({label + '_' + name: value for name, value in stats(values).items()})
         comparisons.append(record)
     pairs = [dict(seed=a['seed'], moe_reward=a['reward'], g_reward=b['reward'],
                   reward_delta_moe_minus_g=a['reward']-b['reward'],
-                  moe_remaining=a['remaining'], g_remaining=b['remaining'])
+                  moe_remaining=a['remaining'], g_remaining=b['remaining'],
+                  moe_execution_cost=metric_value(a, 'execution_cost'),
+                  g_execution_cost=metric_value(b, 'execution_cost'),
+                  execution_cost_delta_moe_minus_g=(metric_value(a, 'execution_cost') - metric_value(b, 'execution_cost')
+                      if metric_value(a, 'execution_cost') is not None and metric_value(b, 'execution_cost') is not None else None))
              for a, b in zip(moe_rows, g_rows)]
     return comparisons, pairs
 
@@ -312,8 +328,11 @@ def run_comparison(checkpoint, moe_csv, output_dir, expected_trajectories=100,
                      'LEGACY UNVERIFIED: original MoE export has no generation-time checkpoint/source hashes '
                      'or fill ledger guarantee. Current hashes protect this G run/resume only; '
                      'historical provenance is not reconstructed.'),
-                 comparison_note=('Frozen MoE versus its frozen generalist G, using local ABIDES rewards. '
-                                  'Not Xu Profit/Execution Cost; not a separately tuned generalist baseline. '
+                 comparison_note=('Frozen MoE versus its frozen generalist G, using local ABIDES metrics. '
+                                  'Execution Cost uses sum(abs(step PnL))/parent size in cents/share, '
+                                  'excluding terminal penalties. Lower cost alone need not imply better execution. '
+                                  'Xu Table 1 numerical equivalence remains unverified. '
+                                  'This is not a separately tuned generalist baseline. '
                                   'Same seeds couple scenarios, but different policies can change the market path.'))
 
     def save(status, **extra):
@@ -355,7 +374,11 @@ def run_comparison(checkpoint, moe_csv, output_dir, expected_trajectories=100,
                         fill_dir.mkdir(exist_ok=False)
                 report(dict(event='checkpoint_loaded', per_step_progress='progress' in parameters))
                 with g_path.open('a' if resume else 'x', newline='', encoding='utf-8') as stream:
-                    writer = csv.DictWriter(stream, fieldnames=FIELDS)
+                    if stream.tell() and len(g_rows) < len(seeds):
+                        with g_path.open(newline='', encoding='utf-8') as existing:
+                            if tuple(next(csv.reader(existing))) != EXPORT_FIELDS:
+                                raise ValueError('legacy CSV header lacks execution cost; use a fresh output directory')
+                    writer = csv.DictWriter(stream, fieldnames=EXPORT_FIELDS)
                     if stream.tell() == 0:
                         writer.writeheader()
                         stream.flush()
@@ -405,10 +428,11 @@ def run_comparison(checkpoint, moe_csv, output_dir, expected_trajectories=100,
             save('complete')
             print('\nMetric | MoE mean +/- SE | G mean +/- SE | paired MoE-G mean +/- SE', flush=True)
             for row in comparisons:
-                print('{metric} | {moe_mean:.6g} +/- {moe_standard_error:.6g} | '
-                      '{g_mean:.6g} +/- {g_standard_error:.6g} | '
-                      '{paired_delta_moe_minus_g_mean:.6g} +/- '
-                      '{paired_delta_moe_minus_g_standard_error:.6g}'.format(**row), flush=True)
+                def display(value):
+                    return 'N/A' if value is None else '{:.6g}'.format(value)
+                print(row['metric'] + ' | ' + ' | '.join(
+                    display(row[label + '_mean']) + ' +/- ' + display(row[label + '_standard_error'])
+                    for label in ('moe', 'g', 'paired_delta_moe_minus_g')), flush=True)
             return state
         except BaseException as error:
             status = 'interrupted' if isinstance(error, KeyboardInterrupt) else 'error'
