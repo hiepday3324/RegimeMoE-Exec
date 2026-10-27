@@ -44,6 +44,16 @@ including stochastic-validation calibration in older V6 checkpoints; no BO rerun
 --policies moe reduces benchmark to MoE but removes expert comparison.
 --check-pipeline is a tiny FUNCTIONAL check, not research performance evidence.
 --evaluate only finalized V6 checkpoints; it never trains or calibrates router.
+
+Training ablations (opt-in): --generalist-network-init rlte-gains preserves the
+native AgentLogisticNormal gains and keeps --actor-initialization's bias choice.
+--training-diagnostics adds deterministic, detached probes without sampling.
+--training-scope generalist saves a standalone selected G; no F/A, BO or final
+benchmark is run. --stop-at-generalist-update 40 stops at an update boundary,
+keeping --generalist-updates 400 as the exploration horizon. Resume the same
+configuration with --resume and omit the stop flag to continue to update 400.
+The independent --generalist-std-schedule currently permits only legacy-variance;
+exploration, losses, optimizers, clipping and checkpoint selection are unchanged.
 """
 from __future__ import annotations
 
@@ -117,11 +127,75 @@ def variance_at(index, count):
     return 1 - .9 * index/(count-1)
 
 
+def configuration_fingerprint(config):
+    """Bind artifacts to scientific settings AND the actual runner/native sources."""
+    encoded=json.dumps(config,sort_keys=True,separators=(',',':'),allow_nan=False).encode('utf-8')
+    return hashlib.sha256(encoded).hexdigest()
+
+
+class GeneralistTrainingStopped(Exception):
+    """A completed update was checkpointed; this is not a completed stage."""
+    def __init__(self, progress):
+        super().__init__('Generalist stopped at the requested update boundary.')
+        self.progress=progress
+
+
+def initialize_generalist(base,torch,lots,device,network_init='legacy',actor_initialization='repository'):
+    if network_init not in ('legacy','rlte-gains') or actor_initialization not in ('repository','paper'):
+        raise ValueError('Unknown Generalist initialization or actor bias mode.')
+    expert=base.LogisticNormalExpert(27+2*lots,7).to(device)
+    for network in [expert.actor_mean,expert.critic]:
+        layers=[layer for layer in network if isinstance(layer,torch.nn.Linear)]
+        if len(layers)!=3:raise AssertionError('Native architecture is not the expected 2x128 network.')
+        if network_init=='legacy':
+            for layer in layers:
+                torch.nn.init.orthogonal_(layer.weight,gain=.01);torch.nn.init.zeros_(layer.bias)
+    if network_init=='legacy':
+        torch.nn.init.orthogonal_(expert.actor_mean[-1].weight,gain=1e-5)
+    # The gains treatment must not also change the baseline allocation prior.
+    with torch.no_grad():
+        bias=torch.full_like(expert.actor_mean[-1].bias,-1.0)
+        if actor_initialization=='repository':bias[-1]=1.0
+        expert.actor_mean[-1].bias.copy_(bias)
+    expert.set_std(1.)
+    return expert
+
+
+def layer_gradient_norms(expert,torch):
+    result={}
+    for name,layer in expert.named_modules():
+        if isinstance(layer,torch.nn.Linear):
+            terms={key:float(value.grad.detach().double().square().sum().cpu())
+                   if value.grad is not None else 0. for key,value in layer.named_parameters(recurse=False)}
+            result[name]=dict(norm=math.sqrt(sum(terms.values())),
+                              **{key+'_norm':math.sqrt(value) for key,value in terms.items()})
+    return result
+
+
+def activation_diagnostics(expert,probe,torch):
+    result={}
+    with torch.no_grad():
+        for name,network in [('actor',expert.actor_mean),('critic',expert.critic)]:
+            value=probe
+            for index,layer in enumerate(network):
+                value=layer(value)
+                detail=dict(rms=float(value.double().square().mean().sqrt().cpu()),
+                            state_std=float(value.std(dim=0,unbiased=False).mean().cpu()))
+                if isinstance(layer,torch.nn.Tanh):
+                    detail['saturation_fraction_abs_gt_0_95']=float((value.abs()>.95).float().mean().cpu())
+                result[f'{name}.{index}']=detail
+    return result
+
+
 def state_fingerprint(module):
     """Stable hash of actual tensors, used to bind calibration to frozen experts."""
+    return tensor_state_fingerprint(module.state_dict())
+
+
+def tensor_state_fingerprint(state):
     import numpy as np
     digest=hashlib.sha256()
-    for name,value in sorted(module.state_dict().items()):
+    for name,value in sorted(state.items()):
         array=np.ascontiguousarray(value.detach().cpu().numpy())
         digest.update(name.encode());digest.update(str(array.shape).encode())
         digest.update(str(array.dtype).encode());digest.update(array.tobytes())
@@ -576,7 +650,7 @@ def parse_args():
     p.add_argument('--market',choices=MARKETS,required=True,help='All training/validation/router/test stay in this target market.')
     p.add_argument('--regime-threshold',type=float,default=0.,help='Noise/Flow F/A causal start-pressure threshold in z-score units.')
     p.add_argument('--regime-max-batches',type=int,default=100,help='Bound rejection-sampling batches per specialist collection round.')
-    p.add_argument('--policies',nargs='+',choices=POLICIES,default=list(POLICIES))
+    p.add_argument('--policies',nargs='+',choices=POLICIES)
     p.add_argument('--project-root',type=Path,default=Path(__file__).resolve().parent)
     p.add_argument('--output-dir',type=Path)
     p.add_argument('--lots',type=int,nargs='+',choices=[20,60])
@@ -585,6 +659,16 @@ def parse_args():
                    help='Final expert action inference (default: deterministic); new runs share one frozen deterministic-validation router. --evaluate preserves the saved calibration mode.')
     p.add_argument('--actor-initialization',choices=['repository','paper'],default='repository',
                    help='repository: final latent bias +1, as requested in review. paper: all latent biases -1.')
+    p.add_argument('--generalist-network-init',choices=['legacy','rlte-gains'],default='legacy',
+                   help='Generalist gains only. rlte-gains keeps the native constructor gains; actor bias still follows --actor-initialization. F/A inherit selected G.')
+    p.add_argument('--generalist-std-schedule',choices=['legacy-variance'],default='legacy-variance',
+                   help='Independent exploration setting, reserved for later ablations. Only the unchanged V6 schedule is enabled in this phase.')
+    p.add_argument('--training-diagnostics',action='store_true',
+                   help='Record detached activation/layer-gradient/clip/critic/policy diagnostics without consuming RNG.')
+    p.add_argument('--training-scope',choices=['full','generalist'],default='full',
+                   help='generalist trains/saves G only; it never enters F/A, router BO or final benchmark branches.')
+    p.add_argument('--stop-at-generalist-update',type=int,
+                   help='Absolute G update at which to checkpoint and stop. Does not change the schedule horizon or scientific configuration; omit on resume to continue.')
     p.add_argument('--check-pipeline',action='store_true',help='Optional small end-to-end execution check; never a research benchmark.')
     p.add_argument('--device',choices=['cuda','cpu'],default='cuda')
     p.add_argument('--workers',type=int,default=4)
@@ -604,6 +688,12 @@ def parse_args():
     p.add_argument('--seed',type=int,default=0)
     p.add_argument('--resume',action='store_true')
     a=p.parse_args()
+    a.policies=a.policies or (['generalist'] if a.training_scope=='generalist' else list(POLICIES))
+    if a.training_scope=='generalist' and a.policies!=['generalist']:
+        p.error('--training-scope generalist supports only --policies generalist.')
+    if a.evaluate and (a.training_scope!='full' or a.generalist_network_init!='legacy'
+                       or a.training_diagnostics or a.stop_at_generalist_update is not None):
+        p.error('Training ablation/scope/stop flags cannot be combined with --evaluate; saved checkpoint weights are evaluated unchanged.')
     if len(set(a.policies))!=len(a.policies):p.error('Duplicate policies.')
     if not math.isfinite(a.regime_threshold) or a.regime_threshold<0 or a.regime_max_batches<1:
         p.error('Regime threshold must be finite/nonnegative and max-batches positive.')
@@ -626,6 +716,8 @@ def parse_args():
         p.error('Duplicate lot sizes.')
     if min(a.generalist_updates,a.specialist_updates)<2:
         p.error('At least two updates per training stage.')
+    if a.stop_at_generalist_update is not None and not 1<=a.stop_at_generalist_update<=a.generalist_updates:
+        p.error('--stop-at-generalist-update must be between 1 and --generalist-updates (after pipeline-check overrides).')
     if max(a.generalist_updates,a.specialist_updates)*1280>=900000:
         p.error('Training budget exceeds allocated seed block.')
     counts=[a.workers,a.validation_episodes,a.validate_every,a.bo_trials,a.bo_validation_episodes,
@@ -737,11 +829,31 @@ def main():
     runtime=base.runtime_metadata()
     runner_hash=file_hash(Path(__file__))
     config=dict(version=VERSION,target_market=args.market,policies=list(POLICIES),
+                training_artifact_schema=1,training_scope=args.training_scope,
+                generalist_network_init='from_checkpoint_unchanged' if args.evaluate else args.generalist_network_init,
+                generalist_std_schedule=args.generalist_std_schedule,training_diagnostics=args.training_diagnostics,
+                initialization_gains=(None if args.evaluate else dict(
+                    actor_hidden=math.sqrt(2) if args.generalist_network_init=='rlte-gains' else .01,
+                    critic_hidden=math.sqrt(2) if args.generalist_network_init=='rlte-gains' else .01,
+                    actor_output=1e-5,critic_output=1. if args.generalist_network_init=='rlte-gains' else .01)),
+                actor_latent_bias=(None if args.evaluate else [-1.]*5+[1. if args.actor_initialization=='repository' else -1.]),
+                initialization_implementation=('from_checkpoint_unchanged' if args.evaluate else
+                    'native AgentLogisticNormal constructor gains; baseline actor bias retained' if args.generalist_network_init=='rlte-gains'
+                    else 'V6 legacy reinitialization; original RNG call order'),
+                gamma=1.,return_estimator='full_episode_undiscounted_return_to_go',
+                advantage_std_unbiased=False,actor_loss='negative_mean_detached_normalized_advantage_times_latent_log_prob',
+                critic_loss_coefficient=1.,entropy_loss_coefficient=0.,optimizer_steps_per_network_per_update=1,
+                architecture=dict(hidden_sizes=[128,128],activation='Tanh',action_dim=7),
+                generalist_exploration=dict(parameter='variance',formula='1 - 0.9*k/(K-1)',
+                    normal_scale='sqrt(variance)',horizon=args.generalist_updates,index_base=0),
+                specialist_action_std=math.sqrt(.1),validation_and_selected_action_std=math.sqrt(.1),
                 generalist_markets=list(MARKETS),specialist_markets=args.market,regime_protocol='same_market_v6',
                 regime_threshold=args.regime_threshold,regime_max_batches=args.regime_max_batches,
                 noise_flow_regime='equal-weight standardized episode-start signals; statistics from G train starts only',
                 strategic_regime='same strategic market, forced BUY for F and SELL for A',
                 runner_sha256=runner_hash,lots=args.lots,device=args.device,
+                workers=args.workers,effective_workers=min(args.workers,args.num_envs),
+                terminal_time=150,time_delta=15,drop_feature=None,forced_liquidation=True,
                 num_envs=args.num_envs,trajectories_per_env=args.trajectories_per_env,
                 batch_trajectories=args.num_envs*args.trajectories_per_env,
                 generalist_updates=args.generalist_updates,specialist_updates=args.specialist_updates,
@@ -751,7 +863,8 @@ def main():
                 bo_trials=args.bo_trials,bo_initial_points=args.bo_initial_points,bo_candidates=args.bo_candidates,
                 bo_validation_episodes=args.bo_validation_episodes,specialization_episodes=args.specialization_episodes,
                 test_episodes=args.test_episodes,test_batch=args.test_batch,seed=args.seed,
-                run_kind='pipeline_check_not_research' if args.check_pipeline else 'evaluation_only' if args.evaluate else 'full_training',
+                run_kind='pipeline_check_not_research' if args.check_pipeline else 'evaluation_only' if args.evaluate else
+                         'generalist_training' if args.training_scope=='generalist' else 'full_training',
                 benchmark_modes=['stochastic','deterministic'] if args.evaluation_mode=='both' else [args.evaluation_mode],
                 evaluation_checkpoint=({str(args.evaluate.resolve()):file_hash(args.evaluate)} if args.evaluate else {}),
                 actor_initialization='from_checkpoint_unchanged' if args.evaluate else args.actor_initialization,
@@ -759,6 +872,7 @@ def main():
                     'repository latent bias [-1,...,-1,+1]' if args.actor_initialization=='repository'
                     else 'paper initialization: all-negative latent bias'),
                 router_calibration=(f'reuse finalized {info["router_calibration_mode"]}-validation router; no BO' if args.evaluate else
+                                    'not run; Generalist-only training' if args.training_scope=='generalist' else
                                     'one deterministic validation Bayesian optimization per lot size before final testing'),
                 source_sha256=runtime['source_sha256'],torch_version=str(torch.__version__),software_versions=runtime['versions'],
                 advantage_normalization='whole_batch',evaluation_mode=args.evaluation_mode,
@@ -777,13 +891,19 @@ def main():
                                   specialization_buy=600000,specialization_sell=800000,router_validation=1000000,
                                   test_noise=2000000,test_flow=3000000,test_strategic=4000000))
     output=args.output_dir.resolve()
+    config_sha=configuration_fingerprint(config)
+    run_controls=dict(stop_at_generalist_update=args.stop_at_generalist_update,
+                      note='Operational stop only; Generalist schedule horizon and target budget are unchanged.')
     if args.resume:
         if not (output/'run_config.json').is_file():
             raise SystemExit('No run_config.json in --output-dir to resume.')
-        previous=json.loads((output/'run_config.json').read_text(encoding='utf-8'))['config']
+        previous_run=json.loads((output/'run_config.json').read_text(encoding='utf-8'))
+        previous=previous_run['config']
         if previous!=config:
             differences=[k for k in set(previous)|set(config) if previous.get(k)!=config.get(k)]
             raise SystemExit('Resume source/settings differ: '+', '.join(sorted(differences)))
+        if previous_run.get('config_sha256')!=config_sha:
+            raise SystemExit('Resume run configuration fingerprint is missing or inconsistent.')
     elif output.exists() and any(output.iterdir()):
         raise SystemExit('Output is not empty. Add --resume for the same run, or choose another directory.')
     output.mkdir(parents=True,exist_ok=True)
@@ -804,12 +924,18 @@ def main():
         raise SystemExit('Another process holds this output directory.')
     try:
         if not args.resume:
-            json_write(output/'run_config.json',dict(config=config,runtime=runtime))
+            json_write(output/'run_config.json',dict(config=config,config_sha256=config_sha,runtime=runtime,run_controls=run_controls))
+        invocation_dir=output/'invocations';invocation_dir.mkdir(exist_ok=True)
+        json_write(invocation_dir/f'{time.time_ns()}.json',dict(config_sha256=config_sha,resume=args.resume,
+                   run_controls=run_controls,runtime=runtime))
         print('[run] RegimeMoE v6; target market='+args.market+'; independent G/F/A/router; evaluation=',args.evaluation_mode,'; actor init=',config['actor_initialization'],'; kind=',config['run_kind'],'; device=',args.device,
               '; GPU=',torch.cuda.get_device_name(0) if args.device=='cuda' else 'CPU',flush=True)
+        print('[training] scope=',args.training_scope,'; G gains=',config['generalist_network_init'],
+              '; G std schedule=',args.generalist_std_schedule,'; diagnostics=',args.training_diagnostics,flush=True)
         print('[budget]',args.num_envs,'environments x',args.trajectories_per_env,'trajectories =',
               config['batch_trajectories'],'/update; G=',args.generalist_updates,
-              '; F/A each=',args.specialist_updates,'; test=',args.test_episodes,'episodes/case/policy',flush=True)
+              '; F/A each=',args.specialist_updates if args.training_scope=='full' else 'not run',
+              '; test=',args.test_episodes if args.training_scope=='full' else 'not run','episodes/case/policy',flush=True)
         execute(args,base,torch,np,config,output,runtime)
     finally:
         lock_stream.close()
@@ -817,6 +943,7 @@ def main():
 
 def execute(args,base,torch,np,config,output,runtime):
     device=args.device
+    config_sha=configuration_fingerprint(config)
     def save(path,value):
         temporary=Path(path).with_suffix(Path(path).suffix+'.tmp')
         torch.save(value,str(temporary));temporary.replace(path)
@@ -871,20 +998,10 @@ def execute(args,base,torch,np,config,output,runtime):
     def source_unchanged():
         if any(file_hash(base.PROJECT_ROOT/relative)!=digest for relative,digest in config['source_sha256'].items()):
             raise RuntimeError('Source changed during run. Restore source before resuming.')
+        if file_hash(Path(__file__))!=config['runner_sha256']:
+            raise RuntimeError('Trainer source changed during run. Restore source before resuming.')
     def initialize(lots):
-        expert=base.LogisticNormalExpert(27+2*lots,7).to(device)
-        for network in [expert.actor_mean,expert.critic]:
-            layers=[layer for layer in network if isinstance(layer,torch.nn.Linear)]
-            if len(layers)!=3:raise AssertionError('Native architecture is not the expected 2x128 network.')
-            for layer in layers:
-                torch.nn.init.orthogonal_(layer.weight,gain=.01);torch.nn.init.zeros_(layer.bias)
-        torch.nn.init.orthogonal_(expert.actor_mean[-1].weight,gain=1e-5)
-        with torch.no_grad():
-            bias=torch.full_like(expert.actor_mean[-1].bias,-1.0)
-            if args.actor_initialization=='repository':bias[-1]=1.0
-            expert.actor_mean[-1].bias.copy_(bias)
-        expert.set_std(1.)
-        return expert
+        return initialize_generalist(base,torch,lots,device,args.generalist_network_init,args.actor_initialization)
     def norm(parameters):
         terms=[p.grad.detach().double().square().sum() for p in parameters if p.grad is not None]
         return float(torch.stack(terms).sum().sqrt().cpu()) if terms else 0.
@@ -911,8 +1028,24 @@ def execute(args,base,torch,np,config,output,runtime):
         if not math.isfinite(ag+cg):raise FloatingPointError('Non-finite gradient.')
         pa=[p.detach().clone() for p in expert.actor_mean.parameters()]
         pc=[p.detach().clone() for p in expert.critic.parameters()]
-        torch.nn.utils.clip_grad_norm_(expert.actor_mean.parameters(),args.max_grad_norm,error_if_nonfinite=True)
-        torch.nn.utils.clip_grad_norm_(expert.critic.parameters(),args.max_grad_norm,error_if_nonfinite=True)
+        extra={}
+        if args.training_diagnostics:
+            extra=dict(activation_before=activation_diagnostics(expert,probe,torch),
+                       layer_gradient_norms_pre_clip=layer_gradient_norms(expert,torch),
+                       raw_advantage_mean=float(raw.mean().cpu()),raw_advantage_std=float(raw.std(unbiased=False).cpu()),
+                       critic_prediction_bias_before=float((values.detach()-target).mean().cpu()),
+                       critic_prediction_mean_before=float(values.detach().mean().cpu()),
+                       target_return_mean=float(target.mean().cpu()),
+                       latent_state_std_before=float(mean_before.std(dim=0,unbiased=False).mean().cpu()))
+        actor_clip_total=torch.nn.utils.clip_grad_norm_(expert.actor_mean.parameters(),args.max_grad_norm,error_if_nonfinite=True)
+        critic_clip_total=torch.nn.utils.clip_grad_norm_(expert.critic.parameters(),args.max_grad_norm,error_if_nonfinite=True)
+        if args.training_diagnostics:
+            extra.update(layer_gradient_norms_post_clip=layer_gradient_norms(expert,torch),
+                actor_gradient_norm_pre_clip=ag,critic_gradient_norm_pre_clip=cg,
+                actor_gradient_norm_post_clip=norm(expert.actor_mean.parameters()),
+                critic_gradient_norm_post_clip=norm(expert.critic.parameters()),
+                actor_clipping_coefficient=float((args.max_grad_norm/(actor_clip_total+1e-6)).clamp(max=1.).cpu()),
+                critic_clipping_coefficient=float((args.max_grad_norm/(critic_clip_total+1e-6)).clamp(max=1.).cpu()))
         actor_optimizer.step();critic_optimizer.step()
         if not all(torch.isfinite(p).all() for p in expert.parameters()):raise FloatingPointError('Non-finite parameter.')
         tv=float(target.var(unbiased=False).cpu())
@@ -920,7 +1053,7 @@ def execute(args,base,torch,np,config,output,runtime):
             mean_after=expert.actor_mean(probe)
             action_after=expert.deterministic_action(probe)
             critic_after=expert.critic(x).squeeze(-1)
-        return dict(actor_loss=float(actor_loss.detach().cpu()),critic_mse=float(critic_loss.detach().cpu()),
+        metrics=dict(actor_loss=float(actor_loss.detach().cpu()),critic_mse=float(critic_loss.detach().cpu()),
                     actor_gradient_norm=ag,critic_gradient_norm=cg,
                     actor_parameter_change=norm_change(pa,expert.actor_mean.parameters()),
                     critic_parameter_change=norm_change(pc,expert.critic.parameters()),
@@ -931,14 +1064,47 @@ def execute(args,base,torch,np,config,output,runtime):
                     latent_state_std=float(mean_after.std(dim=0,unbiased=False).mean().cpu()),
                     critic_prediction_std=float(critic_after.std(unbiased=False).cpu()),
                     target_return_std=math.sqrt(tv))
+        if args.training_diagnostics:
+            with torch.no_grad():
+                action_mean=a.mean(dim=0)
+                extra.update(activation_after=activation_diagnostics(expert,probe,torch),
+                    critic_mse_after=float((critic_after-target).square().mean().cpu()),
+                    critic_prediction_bias_after=float((critic_after-target).mean().cpu()),
+                    critic_explained_variance_after=None if tv<1e-12 else
+                        1-float((target-critic_after).var(unbiased=False).cpu())/tv,
+                    latent_policy_kl_on_probe=float((.5*((mean_after-mean_before)/expert.variance).square().sum(-1)).mean().cpu()),
+                    action_allocations=dict(order=['market','L1','L2','L3','L4','L5','inactive'],
+                        training_mean=action_mean.cpu().tolist(),training_std=a.std(dim=0,unbiased=False).cpu().tolist(),
+                        training_market=float(action_mean[0].cpu()),training_limit=float(action_mean[1:-1].sum().cpu()),
+                        training_inactive=float(action_mean[-1].cpu()),
+                        deterministic_probe_before=action_before.mean(dim=0).cpu().tolist(),
+                        deterministic_probe_after=action_after.mean(dim=0).cpu().tolist()),
+                    parameter_updates_by_layer={})
+                for name,network,before in [('actor',expert.actor_mean,pa),('critic',expert.critic,pc)]:
+                    for (parameter_name,parameter),previous in zip(network.named_parameters(),before):
+                        change=float((parameter.detach().double()-previous.double()).square().sum().sqrt().cpu())
+                        previous_norm=float(previous.double().square().sum().sqrt().cpu())
+                        extra['parameter_updates_by_layer'][name+'.'+parameter_name]=dict(
+                            norm=change,relative_to_previous_norm=change/(previous_norm+1e-12))
+            metrics.update(extra)
+        return metrics
 
-    def train_stage(pool,lots,stage,expert,directory,regime_calibration=None):
+    def train_stage(pool,lots,stage,expert,directory,regime_calibration=None,parent_generalist_sha256=None):
         stage_dir=directory/stage;stage_dir.mkdir(exist_ok=True)
         last_path=stage_dir/'training_resume.pt';selected_path=stage_dir/'selected.pt'
         done_path=stage_dir/'stage_complete.json'
+        identity=dict(schema=1,config_sha256=config_sha,stage=stage,num_lots=lots,
+                      parent_generalist_sha256=parent_generalist_sha256)
         if done_path.is_file():
             completed=json.loads(done_path.read_text(encoding='utf-8'))
+            if completed.get('provenance')!=identity:
+                raise RuntimeError('Completed stage configuration/provenance mismatch.')
+            expected_updates=args.generalist_updates if stage=='generalist' else args.specialist_updates
+            if completed.get('optimizer_updates')!=expected_updates:
+                raise RuntimeError('Completed stage training budget mismatch.')
             if file_hash(selected_path)!=completed['selected_sha256']:raise RuntimeError('Selected expert checksum mismatch.')
+            if stage=='generalist' and file_hash(stage_dir/'normalizer.pt')!=completed.get('normalizer_sha256'):
+                raise RuntimeError('Generalist normalizer checksum mismatch.')
             expert.load_state_dict(torch.load(str(selected_path),map_location=device,weights_only=True),strict=True)
             normalizer_state=torch.load(str(stage_dir/'normalizer.pt'),map_location=device,weights_only=True) if stage=='generalist' else None
             print('[resume] completed stage',lots,stage,flush=True)
@@ -961,7 +1127,11 @@ def execute(args,base,torch,np,config,output,runtime):
         market_episodes={market:0 for market in ('noise','flow','strategic')}
         if last_path.is_file():
             cp=torch.load(str(last_path),map_location='cpu',weights_only=False)
+            if cp.get('provenance')!=identity or cp.get('training_config')!=config:
+                raise RuntimeError('Resume checkpoint configuration/provenance mismatch; do not mix experiments.')
             if cp['stage']!=stage or cp['num_lots']!=lots:raise RuntimeError('Wrong stage resume checkpoint.')
+            if not 0<=cp['updates']<=update_budget or cp['episodes']!=cp['updates']*config['batch_trajectories']:
+                raise RuntimeError('Resume checkpoint update/episode budget mismatch.')
             expert.load_state_dict(cp['expert'],strict=True);ao.load_state_dict(cp['actor_optimizer']);co.load_state_dict(cp['critic_optimizer'])
             updates,episodes,steps=cp['updates'],cp['episodes'],cp['steps']
             signal_count,signal_mean,signal_m2=cp['signal_count'],cp['signal_mean'],cp['signal_m2']
@@ -973,7 +1143,8 @@ def execute(args,base,torch,np,config,output,runtime):
             restore(cp['rng'])
             print(f'[resume] {lots} {stage}: update={updates}/{update_budget}; steps={steps}',flush=True)
         def checkpoint():
-            save(last_path,dict(stage=stage,num_lots=lots,expert=expert.state_dict(),
+            save(last_path,dict(provenance=identity,training_config=config,
+                 stage=stage,num_lots=lots,expert=expert.state_dict(),
                  actor_optimizer=ao.state_dict(),critic_optimizer=co.state_dict(),updates=updates,episodes=episodes,steps=steps,
                  signal_count=signal_count,signal_mean=signal_mean,signal_m2=signal_m2,
                  initial_count=initial_count,initial_mean=initial_mean,initial_m2=initial_m2,regime_cursor=regime_cursor,
@@ -1008,11 +1179,24 @@ def execute(args,base,torch,np,config,output,runtime):
                 csv_write(stage_dir/'validation_curve.csv',validation)
                 print(f'[validation] market={args.market} lots={lots} {stage} update={updates} mean={score:.6f}; best={best_score:.6f}',flush=True)
 
-        if last_validation!=updates:
+        # Resume a pending scheduled/final validation after a crash, but never
+        # add a candidate at an ordinary non-validation update boundary.
+        if last_validation!=updates and (updates==0 or updates%args.validate_every==0 or updates==update_budget):
             validate();checkpoint()
         # Rebuild logs from authoritative checkpoint when resuming after an interrupted write.
         csv_write(stage_dir/'gradient_diagnostics.csv',history)
         csv_write(stage_dir/'validation_curve.csv',validation)
+        def stop_if_requested():
+            limit=args.stop_at_generalist_update
+            if stage=='generalist' and limit is not None and limit<=updates<update_budget:
+                raise GeneralistTrainingStopped(dict(status='stopped_at_update',training_complete=False,
+                    market=args.market,num_lots=lots,updates=updates,target_updates=update_budget,
+                    schedule_horizon=update_budget,next_schedule_index=updates,
+                    next_action_std=math.sqrt(variance_at(updates,update_budget)),
+                    episodes=episodes,actual_steps=steps,last_validation_update=last_validation,
+                    checkpoint=str(last_path.resolve()),checkpoint_sha256=file_hash(last_path),
+                    config_sha256=config_sha,provenance=identity))
+        stop_if_requested()
         while updates<update_budget:
             source_unchanged()
             variance=variance_at(updates,update_budget) if stage=='generalist' else .1
@@ -1068,6 +1252,7 @@ def execute(args,base,torch,np,config,output,runtime):
                   f'remaining_stage~{(update_budget-updates)*seconds/3600:.2f}h excluding validation',flush=True)
             if updates%args.validate_every==0:
                 validate();checkpoint()
+            stop_if_requested()
         if last_validation!=updates:
             validate();checkpoint()
         if best_state is None:raise RuntimeError('No validated expert checkpoint.')
@@ -1087,6 +1272,7 @@ def execute(args,base,torch,np,config,output,runtime):
             normalizer.count.fill_(signal_count)
             normalizer_state=normalizer.state_dict();save(stage_dir/'normalizer.pt',normalizer_state)
         stats=dict(stage=stage,num_lots=lots,optimizer_updates=updates,episodes=episodes,actual_steps=steps,
+                   provenance=identity,normalizer_sha256=file_hash(stage_dir/'normalizer.pt') if stage=='generalist' else None,
                    episodes_per_market=market_episodes,target_market=args.market,regime_candidate_cursor=regime_cursor,
                    start_signal_calibration=(dict(count=initial_count,mean=initial_mean.tolist(),
                        std=np.maximum(np.sqrt(initial_m2/max(initial_count,1)),1e-6).tolist(),source='G_train_episode_starts_only')
@@ -1188,7 +1374,7 @@ def execute(args,base,torch,np,config,output,runtime):
         json_write(search_path,result)
         return result
 
-    all_summaries=[];all_profiles=[]
+    all_summaries=[];all_profiles=[];generalist_results=[]
     for lots in args.lots:
         directory=output/f'{args.market}_lots_{lots}';directory.mkdir(exist_ok=True)
         torch.manual_seed(args.seed);np.random.seed(args.seed);random.seed(args.seed)
@@ -1213,12 +1399,44 @@ def execute(args,base,torch,np,config,output,runtime):
             else:
                 generalist=initialize(lots)
                 generalist,stats_g,normalizer_state=train_stage(pool,lots,'generalist',generalist,directory)
+                if args.training_scope=='generalist':
+                    source_unchanged()
+                    generalist_path=directory/'generalist_checkpoint.pt'
+                    expert_sha=state_fingerprint(generalist)
+                    if generalist_path.is_file():
+                        saved=torch.load(str(generalist_path),map_location='cpu',weights_only=True)
+                        if (saved.get('checkpoint_kind')!='generalist' or saved.get('config_sha256')!=config_sha
+                                or saved.get('training_config')!=config or saved.get('training_stats')!=stats_g
+                                or saved.get('expert_sha256')!=expert_sha
+                                or tensor_state_fingerprint(saved['model_state_dict'])!=expert_sha
+                                or tensor_state_fingerprint(saved['normalizer_state_dict'])!=tensor_state_fingerprint(normalizer_state)):
+                            raise RuntimeError('Standalone Generalist checkpoint configuration/state mismatch.')
+                    else:
+                        save(generalist_path,dict(checkpoint_kind='generalist',format_version=1,
+                            architecture=dict(observation_dim=27+2*lots,action_dim=7,hidden_dim=128),
+                            model_state_dict=generalist.state_dict(),normalizer_state_dict=normalizer_state,
+                            training_config=config,config_sha256=config_sha,training_stats=stats_g,
+                            expert_sha256=expert_sha,source_sha256=config['source_sha256'],
+                            runner_sha256=config['runner_sha256'],
+                            checkpoint_selection='unchanged deterministic validation best; includes update 0',
+                            resume_checkpoint=str((directory/'generalist'/'training_resume.pt').resolve()),
+                            runtime=runtime))
+                    result=dict(status='complete',training_scope='generalist',num_lots=lots,
+                        config_sha256=config_sha,checkpoint=str(generalist_path.resolve()),
+                        checkpoint_sha256=file_hash(generalist_path),selected_update=stats_g['selected_update'],
+                        optimizer_updates=stats_g['optimizer_updates'],episodes=stats_g['episodes'],
+                        actual_steps=stats_g['actual_steps'],specialists_trained=False,router_optimized=False,
+                        final_benchmark_run=False)
+                    json_write(directory/'complete.json',result);generalist_results.append(result)
+                    print('[Generalist complete]',generalist_path,'; no F/A, BO or final benchmark',flush=True)
+                    continue
                 regime_calibration=stats_g['start_signal_calibration']
                 json_write(directory/'regime_calibration.json',regime_calibration)
                 # Copies are made BEFORE either specialist is fine-tuned.
                 favorable=copy.deepcopy(generalist);adverse=copy.deepcopy(generalist)
-                favorable,stats_f,_=train_stage(pool,lots,'favorable',favorable,directory,regime_calibration)
-                adverse,stats_a,_=train_stage(pool,lots,'adverse',adverse,directory,regime_calibration)
+                parent_sha=state_fingerprint(generalist)
+                favorable,stats_f,_=train_stage(pool,lots,'favorable',favorable,directory,regime_calibration,parent_sha)
+                adverse,stats_a,_=train_stage(pool,lots,'adverse',adverse,directory,regime_calibration,parent_sha)
                 normalizer=base.SignalNormalizer().to(device);normalizer.load_state_dict(normalizer_state,strict=True)
                 model=base.RegimeMoE(dict(favorable=favorable,generalist=generalist,adverse=adverse),normalizer).to(device)
                 model.freeze_experts()
@@ -1341,9 +1559,26 @@ def execute(args,base,torch,np,config,output,runtime):
                 run_kind=config['run_kind'],model_unchanged_during_test=True,checkpoint_sha256=checkpoint_sha,
                 router_unchanged_during_test=True,same_final_checkpoint_for_all_modes=True,
                 test_policy_cases=sum(r['num_lots']==lots for r in all_summaries),episodes_per_policy_case=args.test_episodes))
+        except GeneralistTrainingStopped as stopped:
+            json_write(directory/'generalist_progress.json',stopped.progress)
+            json_write(output/'run_status.json',stopped.progress)
+            print('[stopped] G update=',stopped.progress['updates'],'; horizon=',args.generalist_updates,
+                  '; repeat with --resume and omit --stop-at-generalist-update to continue.',flush=True)
+            return
         finally:
             pool.close()
     source_unchanged()
+    if args.training_scope=='generalist':
+        if len(generalist_results)!=len(args.lots):raise AssertionError('Missing Generalist training result.')
+        completion=dict(status='complete',training_scope='generalist',config_sha256=config_sha,
+            run_kind=config['run_kind'],results=generalist_results,specialists_trained=False,
+            router_optimized=False,final_benchmark_run=False)
+        json_write(output/'complete.json',completion);json_write(output/'run_status.json',completion)
+        if args.check_pipeline:
+            json_write(output/'pipeline_check_results.json',dict(completion,
+                warning='Generalist-only functional check; no specialization, BO or final benchmark.'))
+        print('GENERALIST TRAINING COMPLETE:',output,flush=True)
+        return
     if len(all_summaries)!=len(args.lots)*len(MARKETS)*len(config['benchmark_modes'])*len(POLICIES):
         raise AssertionError('Missing MoE evaluation market/mode cases.')
     completion=dict(status='complete',run_kind=config['run_kind'],lot_sizes=args.lots,
@@ -1352,6 +1587,7 @@ def execute(args,base,torch,np,config,output,runtime):
         model_unchanged_during_test=True,router_unchanged_during_test=True,same_final_checkpoint_for_all_modes=True,
         summary='benchmark_summary.csv')
     json_write(output/'complete.json',completion)
+    json_write(output/'run_status.json',completion)
     if args.check_pipeline:
         json_write(output/'pipeline_check_results.json',dict(completion,training_and_bo_completed=True,
             stochastic_and_deterministic_completed=set(config['benchmark_modes'])=={'stochastic','deterministic'},

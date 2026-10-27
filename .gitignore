@@ -1,0 +1,8 @@
+*.csv
+*.json
+*.npz
+*.pt
+*.lock
+*.zip
+*.log
+*.txt
