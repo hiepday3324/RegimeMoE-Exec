@@ -1,0 +1,56 @@
+{
+  "config": {
+    "algorithm": "ln_full_episode_v1",
+    "config": {
+      "batch_episodes": 1,
+      "device": "cpu",
+      "normalizer_seeds": 1,
+      "profile": "xu2025",
+      "seed": 7,
+      "test_seeds": 1,
+      "test_start": 2000000,
+      "train_seeds": 4,
+      "train_start": 7,
+      "updates": 2,
+      "validation_every": 2,
+      "validation_seeds": 1,
+      "validation_start": 1000000
+    },
+    "normalizer": "training-only inactive rollouts",
+    "partitions": {
+      "test_seeds": [
+        2000000
+      ],
+      "training_seeds": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "validation_seeds": [
+        1000000
+      ]
+    },
+    "selected_device": "cpu"
+  },
+  "schema": "abides-generalist-run-v1",
+  "source_fingerprint": {
+    "executable": "/home/doanduchieu001/miniforge3/envs/abides/bin/python",
+    "numpy_runtime": "1.24.4",
+    "python": "3.8.19",
+    "source_tree_sha256": "43b0445f6b126a3a17f2d4c2c8c34287816cc3c673b8a9b5dcfe694ee1374a01",
+    "torch_cuda_build": "12.4",
+    "torch_runtime": "2.4.1",
+    "versions": {
+      "gym": "0.18.0",
+      "numpy": "1.22.0",
+      "pandas": "1.2.4",
+      "pomegranate": "0.14.5",
+      "python": "3.8.19",
+      "ray": "1.7.0",
+      "scikit-optimize": "0.10.2",
+      "scipy": "1.10.0",
+      "torch": "2.4.1"
+    }
+  }
+}

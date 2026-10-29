@@ -1,0 +1,126 @@
+{
+  "config": {
+    "algorithm": "ln_full_episode_v1",
+    "batch_contract": {
+      "minimum_transitions": 1,
+      "optimizer_steps_per_batch": 1,
+      "parallel_environments": 1,
+      "requested_episodes": 1,
+      "transition_count": "determined by episode termination",
+      "unit": "complete_episodes"
+    },
+    "config": {
+      "batch_episodes": 1,
+      "device": "cpu",
+      "limit_levels": 5,
+      "normalizer_seeds": 0,
+      "observation_normalization": "fixed-units",
+      "profile": "xu2025",
+      "seed": 7,
+      "seed_strategy": "fresh",
+      "test_seeds": 1,
+      "test_start": 2000000,
+      "train_seeds": 2,
+      "train_start": 7,
+      "training_setup": "paper",
+      "updates": 2,
+      "validation_every": 2,
+      "validation_seeds": 1,
+      "validation_start": 1000000
+    },
+    "limit_levels": 5,
+    "normalizer": {
+      "feature_names": [
+        "holdings_fraction",
+        "time_fraction",
+        "holdings_minus_time",
+        "book_imbalance",
+        "five_level_imbalance",
+        "log_price_impact",
+        "spread",
+        "midprice_minus_last_trade",
+        "midprice_change_1",
+        "midprice_change_2",
+        "midprice_change_3"
+      ],
+      "fit_episodes": 0,
+      "frozen_for_training_and_evaluation": true,
+      "mean": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mode": "fixed-units",
+      "note": "ABIDES feature-unit adaptation; not the RLTE feature vector or tuned scales",
+      "scale": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0001,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "schema": "abides-execution-fixed-units-v1",
+      "transformed_units": [
+        "fraction",
+        "fraction",
+        "fraction",
+        "fraction",
+        "fraction",
+        "basis_points",
+        "ten_cents",
+        "ten_cents",
+        "ten_cents",
+        "ten_cents",
+        "ten_cents"
+      ]
+    },
+    "partitions": {
+      "test_seeds": [
+        2000000
+      ],
+      "training_seeds": {
+        "count": 2,
+        "start": 7
+      },
+      "validation_seeds": [
+        1000000
+      ]
+    },
+    "selected_device": "cpu",
+    "training_setup": "paper"
+  },
+  "schema": "abides-generalist-run-v1",
+  "source_fingerprint": {
+    "executable": "/home/doanduchieu001/miniforge3/envs/abides/bin/python",
+    "numpy_runtime": "1.24.4",
+    "python": "3.8.19",
+    "source_tree_sha256": "f49703bcf780fb4e2fd10b2d42756820bc066ef5440244aa73704bc16760fdfd",
+    "torch_cuda_build": "12.4",
+    "torch_runtime": "2.4.1",
+    "versions": {
+      "gym": "0.18.0",
+      "numpy": "1.22.0",
+      "pandas": "1.2.4",
+      "pomegranate": "0.14.5",
+      "python": "3.8.19",
+      "ray": "1.7.0",
+      "scikit-optimize": "0.10.2",
+      "scipy": "1.10.0",
+      "torch": "2.4.1"
+    }
+  }
+}

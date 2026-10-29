@@ -1,0 +1,91 @@
+{
+  "client_date": "2026-10-30",
+  "client_timezone": "Asia/Saigon",
+  "verified_checkout": "/tmp/g-ln-fix-20261030-xlbkubo8/repo",
+  "target_checkout": "/mnt/f/RegimeMoE-Exec",
+  "tests": {
+    "passed": 101,
+    "failed": 0,
+    "warnings": 4,
+    "seconds": 6.35,
+    "scope": "15 focused G and legacy regression test files",
+    "log": "pytest.log"
+  },
+  "paper_smoke": {
+    "training_setup": "paper",
+    "action_dim": 7,
+    "updates": 2,
+    "episodes": 2,
+    "transitions": 18,
+    "selection": "final update",
+    "best_update": 2,
+    "partitions": {
+      "test_seeds": [
+        2000000
+      ],
+      "training_seeds": {
+        "count": 2,
+        "start": 7
+      },
+      "validation_seeds": [
+        1000000
+      ]
+    },
+    "compute": {
+      "bo_optimizer_device": "cpu",
+      "cuda_kernel_verified": false,
+      "policy_device": "cpu",
+      "requested_device": "cpu",
+      "simulator_device": "cpu",
+      "torch_cuda_build": "12.4",
+      "torch_version": "2.4.1"
+    },
+    "source_fingerprint": {
+      "executable": "/home/doanduchieu001/miniforge3/envs/abides/bin/python",
+      "numpy_runtime": "1.24.4",
+      "python": "3.8.19",
+      "source_tree_sha256": "f49703bcf780fb4e2fd10b2d42756820bc066ef5440244aa73704bc16760fdfd",
+      "torch_cuda_build": "12.4",
+      "torch_runtime": "2.4.1",
+      "versions": {
+        "gym": "0.18.0",
+        "numpy": "1.22.0",
+        "pandas": "1.2.4",
+        "pomegranate": "0.14.5",
+        "python": "3.8.19",
+        "ray": "1.7.0",
+        "scikit-optimize": "0.10.2",
+        "scipy": "1.10.0",
+        "torch": "2.4.1"
+      }
+    }
+  },
+  "resume": {
+    "passed": true,
+    "event": "publication_recovered",
+    "additional_training": false
+  },
+  "paper_holdout": {
+    "status": "complete",
+    "action_dim": 7,
+    "trajectories": 1,
+    "steps": 15,
+    "remaining": 0
+  },
+  "legacy_holdout": {
+    "status": "complete",
+    "action_dim": 4,
+    "trajectories": 1
+  },
+  "documentation": {
+    "shell_blocks_syntax_checked": 16,
+    "training_commands_parsed": 9
+  },
+  "limitations": [
+    "CPU workflow validation; CUDA not tested",
+    "400 x 1280 training budget not executed",
+    "Fixed-units preprocessing is an ABIDES adaptation",
+    "Sequential full-episode collection retained",
+    "ABIDES timing and terminal fill behavior not changed; internal test seed 2000000 ended with 2 shares remaining"
+  ]
+}

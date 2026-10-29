@@ -1,0 +1,245 @@
+{
+  "metadata": {
+    "action_dim": 4,
+    "best_update": 2,
+    "best_validation": [
+      {
+        "action_selection": "deterministic_transform_of_latent_mean",
+        "executed": 1000,
+        "execution_cost": 14.197,
+        "execution_cost_definition": "xu_public_code_sum_abs_step_pnl_v1",
+        "fill_count": 25,
+        "fill_quantity": 1000,
+        "market_profile": "xu2025",
+        "mode": "g",
+        "realized_fill_pnl": -14071.0,
+        "remaining": 0,
+        "reward": -14.071000000000002,
+        "seed": 1000000,
+        "slippage_reward": -14.071000000000002,
+        "steps": 11,
+        "terminal_penalty": 0.0
+      }
+    ],
+    "caveats": [
+      "full-episode batches differ from RLTE fixed-length rollouts",
+      "ABIDES observation and environment differ from RLTE",
+      "execution timing and terminal receipt compliance unverified"
+    ],
+    "compute": {
+      "bo_optimizer_device": "cpu",
+      "cuda_kernel_verified": false,
+      "policy_device": "cpu",
+      "requested_device": "cpu",
+      "simulator_device": "cpu",
+      "torch_cuda_build": "12.4",
+      "torch_version": "2.4.1"
+    },
+    "configuration": {
+      "batch_episodes": 1,
+      "device": "cpu",
+      "normalizer_seeds": 1,
+      "profile": "xu2025",
+      "seed": 7,
+      "test_seeds": 1,
+      "test_start": 2000000,
+      "train_seeds": 4,
+      "train_start": 7,
+      "updates": 2,
+      "validation_every": 2,
+      "validation_seeds": 1,
+      "validation_start": 1000000
+    },
+    "episodes": 2,
+    "hidden_size": 128,
+    "inference": "deterministic Gaussian mean",
+    "market_profile": "xu2025",
+    "metrics": [
+      {
+        "actor_loss": -0.2984754741191864,
+        "advantage_mean": -0.48982012271881104,
+        "advantage_std": 1.5229979753494263,
+        "episode_results": [
+          {
+            "remaining": 0,
+            "reward": -2.6050000000000004,
+            "seed": 10,
+            "transitions": 4
+          }
+        ],
+        "episodes": 1,
+        "gradient_norm": 2.447514832731992,
+        "loss": 0.1964159905910492,
+        "seconds": 1.3090312709999807,
+        "std": 1.0,
+        "transitions": 4,
+        "update": 1,
+        "value_loss": 0.9897829294204712
+      },
+      {
+        "actor_loss": 0.14321772754192352,
+        "advantage_mean": -1.0396298170089722,
+        "advantage_std": 3.0857996940612793,
+        "episode_results": [
+          {
+            "remaining": 0,
+            "reward": -6.130999999999999,
+            "seed": 9,
+            "transitions": 8
+          }
+        ],
+        "episodes": 2,
+        "gradient_norm": 6.310901800440068,
+        "loss": 2.4963979721069336,
+        "seconds": 1.7039380630000096,
+        "std": 0.32000000000000006,
+        "transitions": 12,
+        "update": 2,
+        "validation_mean_reward": -14.071000000000002,
+        "value_loss": 4.706360340118408
+      }
+    ],
+    "observation_dim": 11,
+    "observation_mean": [
+      0.0,
+      0.49422338604927063,
+      -0.49422338604927063,
+      0.34676557779312134,
+      0.36153432726860046,
+      0.0014449047157540917,
+      3.1794872283935547,
+      2.3333332538604736,
+      -4.0,
+      -4.711538314819336,
+      -3.9743590354919434
+    ],
+    "observation_scale": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      8.48942756652832,
+      14.56234359741211,
+      36.750892639160156,
+      37.201072692871094,
+      37.851165771484375
+    ],
+    "partitions": {
+      "test_seeds": [
+        2000000
+      ],
+      "training_seeds": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "validation_seeds": [
+        1000000
+      ]
+    },
+    "selection": "maximum validation mean reward",
+    "source_fingerprint": {
+      "executable": "/home/doanduchieu001/miniforge3/envs/abides/bin/python",
+      "numpy_runtime": "1.24.4",
+      "python": "3.8.19",
+      "source_tree_sha256": "623731c561e1d9b6fd56ea3c60df2c2e69063d6cdc9a965e3e3aff3f2e2b885a",
+      "torch_cuda_build": "12.4",
+      "torch_runtime": "2.4.1",
+      "versions": {
+        "gym": "0.18.0",
+        "numpy": "1.22.0",
+        "pandas": "1.2.4",
+        "pomegranate": "0.14.5",
+        "python": "3.8.19",
+        "ray": "1.7.0",
+        "scikit-optimize": "0.10.2",
+        "scipy": "1.10.0",
+        "torch": "2.4.1"
+      }
+    },
+    "status": "training completed; convergence not established",
+    "test_results": [
+      {
+        "action_selection": "deterministic_transform_of_latent_mean",
+        "executed": 1000,
+        "execution_cost": 15.909,
+        "execution_cost_definition": "xu_public_code_sum_abs_step_pnl_v1",
+        "fill_count": 22,
+        "fill_quantity": 1000,
+        "market_profile": "xu2025",
+        "mode": "g",
+        "realized_fill_pnl": 15909.0,
+        "remaining": 0,
+        "reward": 15.909000000000002,
+        "seed": 2000000,
+        "slippage_reward": 15.909000000000002,
+        "steps": 8,
+        "terminal_penalty": 0.0
+      }
+    ],
+    "trained": true,
+    "transitions": 12,
+    "updates": 2
+  },
+  "run_identity": {
+    "config": {
+      "algorithm": "ln_full_episode_v1",
+      "config": {
+        "batch_episodes": 1,
+        "device": "cpu",
+        "normalizer_seeds": 1,
+        "profile": "xu2025",
+        "seed": 7,
+        "test_seeds": 1,
+        "test_start": 2000000,
+        "train_seeds": 4,
+        "train_start": 7,
+        "updates": 2,
+        "validation_every": 2,
+        "validation_seeds": 1,
+        "validation_start": 1000000
+      },
+      "normalizer": "training-only inactive rollouts",
+      "partitions": {
+        "test_seeds": [
+          2000000
+        ],
+        "training_seeds": [
+          7,
+          8,
+          9,
+          10
+        ],
+        "validation_seeds": [
+          1000000
+        ]
+      },
+      "selected_device": "cpu"
+    },
+    "schema": "abides-generalist-run-v1",
+    "source_fingerprint": {
+      "executable": "/home/doanduchieu001/miniforge3/envs/abides/bin/python",
+      "numpy_runtime": "1.24.4",
+      "python": "3.8.19",
+      "source_tree_sha256": "623731c561e1d9b6fd56ea3c60df2c2e69063d6cdc9a965e3e3aff3f2e2b885a",
+      "torch_cuda_build": "12.4",
+      "torch_runtime": "2.4.1",
+      "versions": {
+        "gym": "0.18.0",
+        "numpy": "1.22.0",
+        "pandas": "1.2.4",
+        "pomegranate": "0.14.5",
+        "python": "3.8.19",
+        "ray": "1.7.0",
+        "scikit-optimize": "0.10.2",
+        "scipy": "1.10.0",
+        "torch": "2.4.1"
+      }
+    }
+  },
+  "schema": "abides-generalist-artifact-v1",
+  "weights_sha256": "5ab159c18866f1592b2209a89067f52ccbdccf81e8babb88a7200831b010abb6"
+}
