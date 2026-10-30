@@ -1,0 +1,10 @@
+{
+  "checkpoint_available": true,
+  "committed_episodes": 0,
+  "committed_transitions": 0,
+  "committed_updates": 0,
+  "run_identity_sha256": "f45be44bd42f6eb7bc9bfd1c6f52f154da0d0e880f1b5dd6343d14c7e168d843",
+  "schema": "generalist-status-v1",
+  "status": "running",
+  "updated_at_utc": "2026-10-30T07:14:55.711070+00:00"
+}

@@ -35,6 +35,10 @@ python ABIDES/check_execution_device.py --device cuda
 
 ## Train the generalist G
 
+Project directory: `/home/doanduchieu001/RegimeMoE-Exec`. See [G training commands](G_TRAINING_COMMANDS.md) for smoke/full runs from this location.
+
+See the [G/LN configuration audit](G_LN_CONFIGURATION_AUDIT.md) for paper-to-code comparisons, exact source locations, saved-run settings, and training/profit/timing commands.
+
 `ABIDES/train_generalist.py` trains G independently using the **LN setup in the
 RLTE paper**. The CLI and Python API default to `paper`; examples below state
 that mode explicitly. This is separate from `train_execution.py`, whose staged

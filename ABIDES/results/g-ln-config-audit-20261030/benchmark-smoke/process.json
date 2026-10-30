@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/home/doanduchieu001/miniforge3/envs/abides/bin/python",
+    "-u",
+    "/mnt/f/RegimeMoE-Exec/ABIDES/evaluate_generalist.py",
+    "--checkpoint",
+    "/mnt/f/RegimeMoE-Exec/ABIDES/checkpoints/generalist-ln-paper-smoke-20261030",
+    "--output",
+    "/tmp/g-ln-config-audit/benchmark-smoke/evaluation.json",
+    "--seed-start",
+    "3000000",
+    "--trajectories",
+    "1",
+    "--device",
+    "cpu"
+  ],
+  "return_code": 0,
+  "evaluation_process_wall_seconds": 27.166403815999956
+}

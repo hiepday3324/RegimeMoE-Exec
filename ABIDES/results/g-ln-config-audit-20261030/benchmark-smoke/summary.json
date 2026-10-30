@@ -1,0 +1,82 @@
+{
+  "status": "complete",
+  "trajectories": 1,
+  "seed_start": 3000000,
+  "checkpoint": "/mnt/f/RegimeMoE-Exec/ABIDES/checkpoints/generalist-ln-paper-smoke-20261030",
+  "checkpoint_weights_sha256": "dc744347520943c8193a025d9657ec990bd1d988fb594eb1992de4a0c4bf6a3d",
+  "training_setup": "paper",
+  "compute": {
+    "requested_device": "cpu",
+    "policy_device": "cpu",
+    "simulator_device": "cpu",
+    "bo_optimizer_device": "cpu",
+    "torch_version": "2.4.1",
+    "torch_cuda_build": "12.4",
+    "cuda_kernel_verified": false
+  },
+  "evaluation_process_wall_seconds": 27.166403815999956,
+  "amortized_process_wall_seconds_per_episode": 27.166403815999956,
+  "completion_rate": 1.0,
+  "metrics": {
+    "slippage_reward": {
+      "n": 1,
+      "mean": 1.6010000000000004,
+      "sample_std": null
+    },
+    "reward": {
+      "n": 1,
+      "mean": 1.6010000000000004,
+      "sample_std": null
+    },
+    "terminal_penalty": {
+      "n": 1,
+      "mean": 0.0,
+      "sample_std": null
+    },
+    "realized_fill_pnl": {
+      "n": 1,
+      "mean": 1601.0,
+      "sample_std": null
+    },
+    "execution_cost": {
+      "n": 1,
+      "mean": 23.986,
+      "sample_std": null
+    },
+    "rollout_wall_seconds": {
+      "n": 1,
+      "mean": 15.151,
+      "sample_std": null
+    },
+    "simulated_episode_seconds": {
+      "n": 1,
+      "mean": 4500.0,
+      "sample_std": null
+    },
+    "simulated_full_fill_seconds": {
+      "n": 1,
+      "mean": 4226.231716572,
+      "sample_std": null
+    },
+    "simulated_quantity_weighted_fill_seconds": {
+      "n": 1,
+      "mean": 309.631365836635,
+      "sample_std": null
+    }
+  },
+  "units": {
+    "slippage_reward": "cents per parent-order share",
+    "reward": "cents per parent-order share, including terminal penalty",
+    "terminal_penalty": "cents per parent-order share",
+    "realized_fill_pnl": "total simulator cents",
+    "execution_cost": "cents per parent-order share; sum of absolute step PnL",
+    "wall_times": "real seconds",
+    "simulated_times": "simulated seconds from first decision"
+  },
+  "caveats": [
+    "full-fill time includes completed orders only; inspect n and completion_rate",
+    "quantity-weighted fill time uses executed shares only",
+    "rollout wall time includes reset and simulation, excludes later ledger export",
+    "these times do not isolate policy inference latency"
+  ]
+}

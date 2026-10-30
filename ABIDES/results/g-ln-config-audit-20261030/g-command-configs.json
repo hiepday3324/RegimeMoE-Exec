@@ -1,0 +1,40 @@
+[
+  {
+    "profile": "xu2025",
+    "device": "cpu",
+    "training_setup": "paper",
+    "limit_levels": 5,
+    "seed": 7,
+    "train_start": 7,
+    "train_seeds": 2,
+    "seed_strategy": "fresh",
+    "validation_start": 1000000,
+    "validation_seeds": 1,
+    "test_start": 2000000,
+    "test_seeds": 1,
+    "observation_normalization": "fixed-units",
+    "normalizer_seeds": 0,
+    "updates": 2,
+    "batch_episodes": 1,
+    "validation_every": 2
+  },
+  {
+    "profile": "xu2025",
+    "device": "cpu",
+    "training_setup": "paper",
+    "limit_levels": 5,
+    "seed": 7,
+    "train_start": 7,
+    "train_seeds": 512000,
+    "seed_strategy": "fresh",
+    "validation_start": 1000000,
+    "validation_seeds": 2,
+    "test_start": 2000000,
+    "test_seeds": 10000,
+    "observation_normalization": "fixed-units",
+    "normalizer_seeds": 0,
+    "updates": 400,
+    "batch_episodes": 1280,
+    "validation_every": 400
+  }
+]
