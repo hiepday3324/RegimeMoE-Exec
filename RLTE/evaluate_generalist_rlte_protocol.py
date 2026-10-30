@@ -1,6 +1,6 @@
 """A3: reproduce the pinned RLTE continuous-stream evaluation, without training.
 
-One persistent Market per AsyncVectorEnv slot, constructor seeds 100..227,
+One persistent Market per Sync/AsyncVectorEnv slot, constructor seeds 100..227,
 reset() WITHOUT episode reseeding, same-step autoreset, terminal info['reward'],
 and append the ENTIRE final completion batch (possibly >10000 episodes).
 This is protocol reproduction, NOT a new confirmatory held-out test. Policies
@@ -22,12 +22,46 @@ import json
 import multiprocessing as mp
 import os
 import pickle
+import sys
+import tempfile
+import time
 import unittest
 import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
+
+
+def initial_runtime_logs():
+    """Capture empty/new stdout/stderr or explicitly declared logs before imports."""
+    paths={}
+    for name,stream in (('stdout',sys.stdout),('stderr',sys.stderr)):
+        try:
+            fd=stream.fileno()
+            if os.name=='nt':
+                import ctypes,msvcrt
+                kernel=ctypes.WinDLL('kernel32',use_last_error=True)
+                function=kernel.GetFinalPathNameByHandleW
+                function.argtypes=[ctypes.c_void_p,ctypes.c_wchar_p,ctypes.c_uint,ctypes.c_uint]
+                buffer=ctypes.create_unicode_buffer(32768)
+                length=function(msvcrt.get_osfhandle(fd),buffer,len(buffer),0)
+                path=Path(buffer.value.removeprefix('\\\\?\\')) if length else None
+            else:path=Path(os.readlink('/proc/self/fd/'+str(fd)))
+            if path is not None and path.is_absolute() and path.is_file():
+                paths.setdefault(str(path.resolve()),[]).append(name)
+        except (OSError,ValueError,AttributeError):pass
+    for index,arg in enumerate(sys.argv[1:],1):
+        if arg=='--runtime-log' and index+1<len(sys.argv):
+            paths.setdefault(str(Path(sys.argv[index+1]).resolve()),[]).append('explicit')
+        elif arg.startswith('--runtime-log='):
+            paths.setdefault(str(Path(arg.split('=',1)[1]).resolve()),[]).append('explicit')
+    return {name:dict(origins=origins,existed=Path(name).exists(),
+                     initial_bytes=Path(name).stat().st_size if Path(name).is_file() else None)
+            for name,origins in paths.items()}
+
+
+INITIAL_RUNTIME_LOGS=initial_runtime_logs()
 
 import gymnasium as gym
 import numpy as np
@@ -122,9 +156,14 @@ def runtime_info():
     for source in worker_sources.values():
         require('observation, info = env.reset()' in source and 'info["final_info"] = old_info' in source,
                 'Unexpected Gymnasium autoreset implementation.')
+    sync_source=inspect.getsource(gym.vector.SyncVectorEnv.step_wait)
+    require('observation, info = env.reset()' in sync_source and 'info["final_info"] = old_info' in sync_source,
+            'Unexpected SyncVectorEnv autoreset implementation.')
     info = previous.a2.load_backend(ROOT).runtime_metadata()
     return dict(info, gymnasium=gym.__version__, autoreset='same-step; reset() without seed',
         async_vector_worker_sha256={name:hashlib.sha256(s.encode()).hexdigest() for name,s in worker_sources.items()},
+        sync_vector_step_sha256=hashlib.sha256(sync_source.encode()).hexdigest(),
+        thread_environment={key:os.environ.get(key) for key in ('OMP_NUM_THREADS','MKL_NUM_THREADS','OPENBLAS_NUM_THREADS')},
         torch_threads=torch.get_num_threads(), platform_default_start_method=mp.get_context().get_start_method())
 
 
@@ -186,13 +225,25 @@ class MarketFactory:
         return StreamAudit(env,self.seed) if self.audit else env
 
 
-def vector_env(count=128,context=None,*,audit=True,original=None):
-    return gym.vector.AsyncVectorEnv([MarketFactory(100+s,audit,original) for s in range(count)],context=context)
+def vector_env(count=128,context=None,*,audit=True,original=None,backend='async'):
+    require(count>0 and backend in ('sync','async'),'Invalid vector backend/environment count.')
+    factories=[MarketFactory(100+s,audit,original) for s in range(count)]
+    if backend=='sync':
+        require(context is None,'--context applies only to the async backend.')
+        envs=gym.vector.SyncVectorEnv(factories)
+    else:envs=gym.vector.AsyncVectorEnv(factories,context=context)
+    envs.a3_vector_backend=backend
+    return envs
 
 
-def collect(envs,model,target,device):
+def collect(envs,model,target,device,*,policy_label='test',progress_every=500,trace=None):
     """Same stopping/append order as both original evaluation loops; NO slicing."""
-    obs,_=envs.reset()  # one initial reset; subsequent resets belong to Gym worker
+    require(progress_every>0,'Progress interval must be positive.')
+    backend=getattr(envs,'a3_vector_backend',type(envs).__name__)
+    started=time.monotonic();next_progress=progress_every
+    print(f'[A3:init] policy={policy_label} backend={backend} resetting {envs.num_envs} environments',flush=True)
+    obs,_=envs.reset()  # one initial reset; subsequent resets belong to Gym vector implementation
+    print(f'[A3:init] policy={policy_label} backend={backend} reset complete; observation_shape={obs.shape}',flush=True)
     count=envs.num_envs;steps=np.zeros(count,dtype=int);reward_sums=np.zeros(count)
     totals=np.zeros((count,8));squares=np.zeros((count,8));rows=[];vector_steps=0
     while len(rows)<target:
@@ -204,6 +255,11 @@ def collect(envs,model,target,device):
         extended=np.column_stack((data.astype(float),data[:,1:6].astype(float).sum(1)))
         totals+=extended;squares+=extended**2;steps+=1
         next_obs,rewards,terminated,truncated,infos=envs.step(data)
+        if trace is not None:
+            trace.append(json.loads(json.dumps(dict(actions=data.tolist(),rewards=np.asarray(rewards).tolist(),
+                terminated=np.asarray(terminated).tolist(),truncated=np.asarray(truncated).tolist(),
+                final_info=list(infos.get('final_info',[None]*count))),
+                default=lambda value:value.item() if isinstance(value,np.generic) else value.tolist())))
         vector_steps+=1;reward_sums+=rewards
         done=np.logical_or(terminated,truncated)
         final=infos.get('final_info',[None]*count)
@@ -222,6 +278,10 @@ def collect(envs,model,target,device):
                 action_square_sum=squares[slot].tolist()))
             steps[slot]=0;reward_sums[slot]=0;totals[slot]=0;squares[slot]=0
         obs=next_obs
+        while len(rows)>=next_progress:
+            print(f'[A3:progress] policy={policy_label} backend={backend} episodes={len(rows)}/{target} '
+                  f'threshold={next_progress} vector_steps={vector_steps} elapsed_s={time.monotonic()-started:.1f}',flush=True)
+            next_progress+=progress_every
     require(target<=len(rows)<=target+count-1,'Incorrect final-batch episode count.')
     return rows,dict(vector_steps=vector_steps,target_episodes=target,collected_episodes=len(rows),
         overshoot=len(rows)-target,unfinished_episode_decisions=int(steps.sum()),
@@ -325,38 +385,149 @@ def original_agent(directory):
     return scope['AgentLogisticNormal'](spaces).eval().requires_grad_(False)
 
 
-def snapshot():
-    return {str(p.relative_to(ROOT)):file_hash(p) for p in sorted(ROOT.rglob('*'))
-            if p.is_file() and not any(part in ('.git','__pycache__') for part in p.parts)}
+def integrity_exclusions(output,runtime_logs=(),*,root=ROOT,initial_logs=None):
+    """Never exclude old nonempty artifacts or an entire log directory."""
+    root=Path(root).resolve();output=Path(output).resolve()
+    initial_logs=INITIAL_RUNTIME_LOGS if initial_logs is None else initial_logs
+    requested={str(Path(p).resolve()) for p in runtime_logs}
+    records=[]
+    for name,record in initial_logs.items():
+        path=Path(name).resolve()
+        if not path.is_relative_to(root):
+            require(name not in requested,'Runtime log must be inside the project.')
+            continue
+        require(path.suffix.lower()=='.log','Only an active .log file may be excluded: '+str(path))
+        require(not path.is_relative_to(root/'regime_market_runs'),
+                'Runtime log cannot be an existing experiment artifact; use logs/ with a new filename.')
+        require(not record['existed'] or record['initial_bytes']==0,
+                'Refusing to exclude a pre-existing nonempty runtime log; choose a NEW log: '+str(path))
+        records.append(dict(path=str(path),initial_state=record,
+                            reason='current invocation runtime log, absent/empty before heavy imports'))
+        requested.discard(name)
+    require(not requested,'Runtime log was not declared/captured at process startup: '+str(sorted(requested)))
+    return [output]+[Path(r['path']) for r in records],records
 
 
-def verify_snapshot(before):
-    after={name:file_hash(ROOT/name) if (ROOT/name).is_file() else None for name in before}
+def snapshot(exclude=(),*,root=ROOT):
+    root=Path(root).resolve();exclude=[Path(p).resolve() for p in exclude]
+    return {str(p.relative_to(root)):file_hash(p) for p in sorted(root.rglob('*'))
+            if p.is_file() and not any(part in ('.git','__pycache__') for part in p.parts)
+            and not any(p.resolve().is_relative_to(skip) for skip in exclude)}
+
+
+def verify_snapshot(before,*,root=ROOT):
+    root=Path(root)
+    after={name:file_hash(root/name) if (root/name).is_file() else None for name in before}
     changed=[name for name in before if before[name]!=after[name]]
     require(not changed,'Existing files changed: '+str(changed))
     return dict(protected_files=len(before),changed_files=changed,all_unchanged=True,
                 files={name:dict(before_sha256=digest,after_sha256=after[name]) for name,digest in before.items()})
 
 
-def policy_entry(label,output,device,context,target,num_envs,include_final):
+def process_memory(pid=None):
+    """Standard-library RSS/HWM/PSS measurements; no psutil dependency."""
+    pid=os.getpid() if pid is None else pid
+    if os.name!='nt':
+        fields={}
+        for line in Path(f'/proc/{pid}/status').read_text().splitlines():
+            parts=line.split()
+            if parts and parts[0] in ('VmRSS:','VmHWM:','VmSwap:'):fields[parts[0]]=int(parts[1])*1024
+        result=dict(pid=pid,rss_bytes=fields.get('VmRSS:',0),peak_rss_bytes=fields.get('VmHWM:',0),swap_bytes=fields.get('VmSwap:',0))
+        try:
+            rollup={line.split(':',1)[0]:int(line.split()[1])*1024
+                    for line in Path(f'/proc/{pid}/smaps_rollup').read_text().splitlines()[1:] if ':' in line}
+            result['pss_bytes']=rollup.get('Pss',0)
+        except (OSError,ValueError):result['pss_bytes']=None
+        return result
+    import ctypes
+    from ctypes import wintypes
+    class Counters(ctypes.Structure):
+        _fields_=[('cb',wintypes.DWORD),('PageFaultCount',wintypes.DWORD)]+[
+            (name,ctypes.c_size_t) for name in ('PeakWorkingSetSize','WorkingSetSize','QuotaPeakPagedPoolUsage',
+                'QuotaPagedPoolUsage','QuotaPeakNonPagedPoolUsage','QuotaNonPagedPoolUsage','PagefileUsage','PeakPagefileUsage')]
+    kernel=ctypes.WinDLL('kernel32',use_last_error=True);psapi=ctypes.WinDLL('psapi',use_last_error=True)
+    kernel.OpenProcess.argtypes=[wintypes.DWORD,wintypes.BOOL,wintypes.DWORD];kernel.OpenProcess.restype=wintypes.HANDLE
+    kernel.CloseHandle.argtypes=[wintypes.HANDLE]
+    psapi.GetProcessMemoryInfo.argtypes=[wintypes.HANDLE,ctypes.POINTER(Counters),wintypes.DWORD]
+    handle=kernel.OpenProcess(0x0410,False,pid)
+    if not handle:raise OSError('Cannot query process memory.')
+    try:
+        counters=Counters();counters.cb=ctypes.sizeof(counters)
+        if not psapi.GetProcessMemoryInfo(handle,ctypes.byref(counters),counters.cb):raise OSError('Memory query failed.')
+        return dict(pid=pid,rss_bytes=int(counters.WorkingSetSize),peak_rss_bytes=int(counters.PeakWorkingSetSize),
+                    pss_bytes=None,swap_bytes=None)
+    finally:kernel.CloseHandle(handle)
+
+
+class MemorySampler:
+    def __init__(self):
+        self.samples=0;self.peak_rss=0;self.peak_pss=0;self.peak_processes=0;self.min_available=None
+    def sample(self,child_pid):
+        pids={os.getpid(),child_pid}
+        if os.name!='nt':
+            parents={}
+            for p in Path('/proc').iterdir():
+                if p.name.isdigit():
+                    try:parents[int(p.name)]=int((p/'stat').read_text().rpartition(')')[2].split()[1])
+                    except (OSError,IndexError,ValueError):pass
+            while True:
+                added={pid for pid,parent in parents.items() if parent in pids}-pids
+                if not added:break
+                pids.update(added)
+            try:
+                available=next(int(line.split()[1])*1024 for line in Path('/proc/meminfo').read_text().splitlines()
+                               if line.startswith('MemAvailable:'))
+                self.min_available=available if self.min_available is None else min(self.min_available,available)
+            except (OSError,StopIteration):pass
+        values=[]
+        for pid in pids:
+            try:values.append(process_memory(pid))
+            except (OSError,ProcessLookupError):pass
+        self.samples+=1;self.peak_processes=max(self.peak_processes,len(values))
+        self.peak_rss=max(self.peak_rss,sum(v['rss_bytes'] for v in values))
+        if values and all(v['pss_bytes'] is not None for v in values):
+            self.peak_pss=max(self.peak_pss,sum(v['pss_bytes'] for v in values))
+    def summary(self):
+        return dict(samples=self.samples,sample_interval_seconds=.25,peak_job_rss_sum_bytes=self.peak_rss,
+            peak_job_pss_sum_bytes=self.peak_pss or None,peak_process_count=self.peak_processes,
+            minimum_system_memavailable_bytes=self.min_available,
+            scope='orchestrator + policy worker + descendants on Linux; orchestrator + policy worker on Windows',
+            note='RSS sum can double-count shared pages; Linux PSS sum is preferred. Sampling may miss brief peaks; policy VmHWM is also saved.')
+
+
+def policy_entry(label,output,device,context,target,num_envs,include_final,backend='async'):
     """Fresh parent per policy: create CPU environments BEFORE initializing CUDA."""
     torch.set_num_threads(1)
+    started=time.monotonic()
+    print(f'[A3:init] policy={label} backend={backend} loading frozen checkpoint; pid={os.getpid()}',flush=True)
     model,info=load_policies(include_final)[label]
-    envs=vector_env(num_envs,context)
+    before_memory=process_memory()
+    print(f'[A3:init] policy={label} backend={backend} creating {num_envs} independent environments; '
+          f'constructor_seeds=100..{99+num_envs}; target={target}; device={device}',flush=True)
+    envs=vector_env(num_envs,context,backend=backend)
+    initialized_memory=process_memory()
+    env_processes=len(envs.processes) if backend=='async' else 0
+    print(f'[A3:init] policy={label} backend={backend} ready; env_subprocesses={env_processes}; '
+          f'init_s={time.monotonic()-started:.1f}; rss_mib={initialized_memory["rss_bytes"]/1024**2:.1f}',flush=True)
     try:
         model.to(device).eval().requires_grad_(False)
         previous.a1.freeze_check(model,info['expert_sha256'])
-        rows,stream=collect(envs,model,target,device)
+        rows,stream=collect(envs,model,target,device,policy_label=label)
+        collected_memory=process_memory()
         previous.a1.freeze_check(model,info['expert_sha256'])
     finally:envs.close()
     previous.a1.check_unchanged(info['checked_artifacts'])
     directory=Path(output)/label;directory.mkdir()
     summary,allocations=summaries(rows)
+    stream.update(vector_backend=backend,num_envs=num_envs,environment_subprocesses=env_processes)
     write_csv(directory/'episodes.csv',rows)
     with (directory/'rewards.npz').open('xb') as file:np.savez(file,rewards=np.array([r['reward'] for r in rows]))
     write_json(directory/'summary.json',summary);write_json(directory/'stream_protocol.json',stream)
     write_json(directory/'action_allocations.json',allocations);write_json(directory/'checkpoint_provenance.json',info)
-    print(f"{label}: Expected Reward {summary['expected_reward']:.6f} +/- {summary['std_reward']:.6f}; "
+    write_json(directory/'memory_usage.json',dict(before_env_init=before_memory,after_env_init=initialized_memory,
+        after_collection=collected_memory,peak_policy_rss_bytes=collected_memory['peak_rss_bytes'],
+        environment_subprocesses=env_processes,vector_backend=backend))
+    print(f"{label} backend={backend}: Expected Reward {summary['expected_reward']:.6f} +/- {summary['std_reward']:.6f}; "
           f"collected={len(rows)}, target={target}, overshoot={stream['overshoot']}",flush=True)
 
 
@@ -486,6 +657,84 @@ def self_tests(directory,reference_directory):
                 sequence=[r for r in rows if r['environment_slot']==slot]
                 for a,b in zip(sequence,sequence[1:]):self.assertEqual(a['rng_terminal'],b['rng_episode_start'])
             self.assertGreaterEqual(len(rows),5)
+        def test_sync_async_frozen_checkpoint_parity_8_environments(self):
+            reports={}
+            for label in ('A1_I','A2_selected320'):
+                model,info=policies[label];observed={}
+                for backend in ('sync','async'):
+                    trace=[]
+                    envs=vector_env(8,'spawn' if backend=='async' else None,backend=backend)
+                    try:rows,stream=collect(envs,model,33,'cpu',policy_label=label,trace=trace)
+                    finally:envs.close()
+                    observed[backend]=(rows,stream,trace)
+                    previous.a1.freeze_check(model,info['expert_sha256'])
+                self.assertEqual(observed['sync'],observed['async'])
+                rows,stream,trace=observed['sync']
+                self.assertGreaterEqual(min(stream['per_stream_completed']),2)
+                for slot in range(8):
+                    sequence=[r for r in rows if r['environment_slot']==slot]
+                    for a,b in zip(sequence,sequence[1:]):self.assertEqual(a['rng_terminal'],b['rng_episode_start'])
+                reports[label]=dict(passed=True,num_envs=8,target=33,collected=len(rows),
+                    vector_steps=stream['vector_steps'],per_stream_completed=stream['per_stream_completed'],
+                    per_slot_rewards_exact=True,terminal_info_exact=True,per_step_actions_exact=True,
+                    rng_hashes_and_continuity_exact=True,collection_order_exact=True,checkpoint_unchanged=True)
+            write_json(Path(directory)/'sync_async_parity.json',dict(device='cpu',policies=reports))
+        def test_sync_rng_objects_are_independent(self):
+            envs=vector_env(8,backend='sync')
+            try:
+                self.assertEqual([env.constructor_seed for env in envs.envs],list(range(100,108)))
+                self.assertEqual(len({id(env.generator) for env in envs.envs}),8)
+                before=[rng_hash(env.env) for env in envs.envs]
+                envs.envs[0].reset()
+                after=[rng_hash(env.env) for env in envs.envs]
+                self.assertNotEqual(before[0],after[0]);self.assertEqual(before[1:],after[1:])
+            finally:envs.close()
+        def test_runtime_log_exclusion_preserves_old_files(self):
+            with tempfile.TemporaryDirectory(prefix='a3_integrity_') as temp:
+                root=Path(temp);(root/'logs').mkdir();current=root/'logs/current.log'
+                current.write_text('',encoding='utf-8')
+                for name in ('source.py','checkpoint.pt','logs/old.log'):
+                    (root/name).write_text('old immutable bytes',encoding='utf-8')
+                initial={str(current):dict(existed=True,initial_bytes=0,origins=['explicit'])}
+                exclude,records=integrity_exclusions(root/'new_output',[current],root=root,initial_logs=initial)
+                before=snapshot(exclude,root=root)
+                current.write_text('new runtime output\n',encoding='utf-8')
+                self.assertTrue(verify_snapshot(before,root=root)['all_unchanged'])
+                self.assertEqual(len(records),1);self.assertNotIn('logs/current.log',before)
+                for name in ('source.py','checkpoint.pt','logs/old.log'):
+                    original=(root/name).read_bytes();(root/name).write_text('changed',encoding='utf-8')
+                    with self.assertRaises(ValueError):verify_snapshot(before,root=root)
+                    (root/name).write_bytes(original)
+                old=root/'logs/old.log'
+                with self.assertRaisesRegex(ValueError,'pre-existing nonempty'):
+                    integrity_exclusions(root/'new_output',[old],root=root,initial_logs={str(old):dict(existed=True,initial_bytes=19)})
+        def test_runtime_log_cannot_exclude_source_or_old_experiment(self):
+            with tempfile.TemporaryDirectory(prefix='a3_exclusion_') as temp:
+                root=Path(temp)
+                for name in ('source.py','checkpoint.pt','regime_market_runs/old/log.log'):
+                    path=root/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(b'')
+                    with self.assertRaises(ValueError):
+                        integrity_exclusions(root/'new',[path],root=root,initial_logs={str(path):dict(existed=True,initial_bytes=0)})
+        def test_progress_is_flushed_at_500_episode_thresholds(self):
+            class Toy:
+                num_envs=3;a3_vector_backend='sync'
+                def reset(self):return np.zeros((3,67),dtype=np.float32),{}
+                def step(self,actions):
+                    infos=[dict(reward=1.,volume=0,time=15,a3_episode_start_rng='x',a3_episode_warm_rng='y',
+                           a3_terminal_rng='z',a3_stream_episode=1) for _ in range(3)]
+                    return np.zeros((3,67)),np.ones(3),np.ones(3,dtype=bool),np.zeros(3,dtype=bool),dict(final_info=infos,a3_reset_before_rng=['z']*3)
+            class Policy:
+                def deterministic_action(self,obs):return torch.tensor([[1.,0,0,0,0,0,0]]).expand(3,-1)
+            with patch('builtins.print') as printed:rows,_=collect(Toy(),Policy(),1001,'cpu',policy_label='A2_selected320')
+            progress=[call for call in printed.call_args_list if '[A3:progress]' in str(call.args[0])]
+            self.assertEqual(len(progress),2)
+            self.assertIn('threshold=500',progress[0].args[0]);self.assertIn('threshold=1000',progress[1].args[0])
+            self.assertTrue(all(call.kwargs.get('flush') is True for call in progress))
+            self.assertTrue(all('policy=A2_selected320 backend=sync' in call.args[0] for call in progress))
+            self.assertEqual(len(rows),1002)
+        def test_memory_measurement_available(self):
+            measured=process_memory();self.assertGreater(measured['rss_bytes'],0)
+            self.assertGreaterEqual(measured['peak_rss_bytes'],measured['rss_bytes'])
     result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Tests))
     report=dict(tests_run=result.testsRun,passed=result.wasSuccessful(),
                 failures=[dict(test=str(t),detail=m) for t,m in result.errors+result.failures],
@@ -501,8 +750,14 @@ def parse_args():
     parser.add_argument('--output-dir',type=Path,required=True)
     parser.add_argument('--reference-dir',type=Path,default=DEFAULT_REFERENCE)
     parser.add_argument('--device',default='cuda',help='Torch device, e.g. cpu, cuda, cuda:0.')
+    parser.add_argument('--vector-backend',choices=('sync','async'),default='async',
+                        help='async preserves original subprocesses; sync keeps the same independent streams in one policy process.')
     parser.add_argument('--context',choices=('spawn','fork','forkserver'),default=None,
-                        help='Default is Gym/platform default, matching original AsyncVectorEnv.')
+                        help='Async only. Default is Gym/platform default, matching original AsyncVectorEnv.')
+    parser.add_argument('--smoke-num-envs',type=int,choices=(4,8,128),default=4,
+                        help='Smoke only: 128 validates full environment count without running 10000 episodes.')
+    parser.add_argument('--runtime-log',type=Path,action='append',default=[],
+                        help='Current new/empty .log file (e.g. tee output). Never an old nonempty log or experiment artifact.')
     parser.add_argument('--include-a2-final400',action='store_true')
     return parser.parse_args()
 
@@ -513,34 +768,52 @@ def main():
     for name in ('flow20_I_seed0','flow20_L_seed0','flow20_A2_linear_seed0'):
         require(not output.is_relative_to(ROOT/'regime_market_runs'/name),'Output must be outside checkpoint runs.')
     require(args.context is None or args.context in mp.get_all_start_methods(),'Unsupported process start method.')
+    require(args.vector_backend!='sync' or args.context is None,'--context applies only to --vector-backend async.')
+    require(args.smoke_test or args.smoke_num_envs==4,'--smoke-num-envs is only for --smoke-test; full evaluation always has 128 envs.')
     device=torch.device(args.device)
     require(device.type in ('cpu','cuda'),'Only CPU/CUDA inference is supported.')
     require(args.self_test or device.type!='cuda' or torch.cuda.is_available(),'CUDA unavailable; no silent fallback.')
     torch.set_num_threads(1)
     runtime=runtime_info();audit=source_audit(args.reference_dir)
     policies=load_policies(args.include_a2_final400)
-    before=snapshot();output.mkdir(parents=True,exist_ok=False)
+    excludes,log_records=integrity_exclusions(output,args.runtime_log)
+    before=snapshot(excludes);output.mkdir(parents=True,exist_ok=False)
+    count=128 if args.run_evaluation else args.smoke_num_envs
+    target=10000 if args.run_evaluation else max(9,count*3)
     write_json(output/'immutable_before.json',before)
+    write_json(output/'integrity_policy.json',dict(excluded_current_output=str(output),runtime_logs=log_records,
+        all_other_preexisting_files_protected=True,old_nonempty_logs_may_not_be_excluded=True))
     write_json(output/'evaluation_config.json',dict(protocol='RLTE_continuous_stream_reproduction',confirmatory_heldout=False,
         reference_commit=COMMIT,reference_source_audit=audit,runtime=runtime,device=str(device),
         market='flow',lots=20,terminal_time=150,time_delta=15,drop_feature=None,deterministic=True,
-        num_envs=128 if args.run_evaluation else 4,constructor_seeds=list(range(100,228)) if args.run_evaluation else list(range(100,104)),
-        target_episodes=10000 if args.run_evaluation else 9,same_step_autoreset=True,
+        vector_backend=args.vector_backend,original_vector_backend='async',
+        backend_parity_requires_tests=True,num_envs=count,constructor_seeds=list(range(100,100+count)),
+        target_episodes=target,same_step_autoreset=True,progress_interval_episodes=500,
         retain_final_completion_batch=True,per_episode_reseeding=False,
-        context=args.context or mp.get_context().get_start_method(),
+        context=(args.context or mp.get_context().get_start_method()) if args.vector_backend=='async' else None,
         policies={label:info for label,(_,info) in policies.items()},
         evaluator_sha256=file_hash(__file__),checkpoint_selection_note='A1-I and A2 selected by unchanged deterministic validation; optional A2 final400 is separate.'))
     if args.self_test:
         self_tests(output,args.reference_dir)
     else:
-        target,count=(10000,128) if args.run_evaluation else (9,4)
         # Sequential fresh parents prevent CUDA-initialized parent state leaking
         # into later policies' forked environment workers.
         context=mp.get_context('spawn')
+        resource_usage={}
         for label in policies:
-            process=context.Process(target=policy_entry,args=(label,str(output),str(device),args.context,target,count,args.include_a2_final400))
-            process.start();process.join()
+            print(f'[A3:launch] policy={label} backend={args.vector_backend} num_envs={count} target={target}',flush=True)
+            process=context.Process(target=policy_entry,args=(label,str(output),str(device),args.context,target,count,
+                                                            args.include_a2_final400,args.vector_backend))
+            monitor=MemorySampler();process.start()
+            while process.is_alive():
+                monitor.sample(process.pid);process.join(timeout=.25)
+            process.join();monitor.sample(process.pid)
             require(process.exitcode==0,'Policy evaluation failed: '+label)
+            resource_usage[label]=monitor.summary()
+            print(f'[A3:memory] policy={label} backend={args.vector_backend} '
+                  f'peak_job_rss_sum_mib={monitor.peak_rss/1024**2:.1f} '
+                  f'peak_job_pss_sum_mib={monitor.peak_pss/1024**2:.1f}',flush=True)
+        write_json(output/'resource_usage.json',resource_usage)
         summaries_by_policy={label:read_json(output/label/'summary.json') for label in policies}
         write_json(output/'comparison.json',dict(paired_evaluation=False,
             reason='Policy-dependent order-book state, early termination and random draw counts change subsequent stream episodes; matching slot/index is not a verified one-to-one coupling.',
