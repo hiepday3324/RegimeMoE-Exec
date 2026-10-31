@@ -17,6 +17,7 @@ from .generalist_evaluation import evaluate_generalist
 from .generalist_config import (config_partitions, fixed_observation_normalizer,
                                 normalization_metadata, resolve_config, training_seed)
 from .generalist_math import LNGeneralist, episode_returns, generalist_loss, ln_std
+from .generalist_rollout import require_complete_episode
 from .generalist_storage import GeneralistStorage, load_artifact, _write_json
 from .learning import finite_observation, make_env
 
@@ -38,8 +39,9 @@ def fit_observation_normalizer(seeds, profile, env_factory=make_env, limit_level
                 observations.append(finite_observation(obs))
                 inactive = np.zeros(limit_levels + 2)
                 inactive[-1] = 1.
-                obs, _, done, _ = env.step(inactive)
+                obs, _, done, info = env.step(inactive)
                 if done:
+                    require_complete_episode(info)
                     break
             else:
                 raise RuntimeError('normalizer episode failed to terminate')
@@ -65,6 +67,8 @@ def collect_episode(model, seed, mean, scale, std, profile, env_factory=make_env
             observations.append(x.copy())
             latents.append(latent.squeeze(0).cpu().numpy())
             obs, reward, done, info = env.step(action.squeeze(0).cpu().numpy())
+            if done:
+                require_complete_episode(info)
             rewards.append(float(reward))
             if done:
                 break

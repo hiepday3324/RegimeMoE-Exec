@@ -1,2 +1,0 @@
-seed,slippage_reward,reward,terminal_penalty,realized_fill_pnl,execution_cost,executed,remaining,steps,complete,rollout_wall_seconds,simulated_episode_seconds,simulated_full_fill_seconds,simulated_quantity_weighted_fill_seconds
-3000000,1.6010000000000004,1.6010000000000004,0.0,1601.0,23.986,1000,0,15,True,15.151,4500.0,4226.231716572,309.631365836635

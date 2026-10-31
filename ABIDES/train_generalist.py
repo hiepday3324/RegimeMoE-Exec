@@ -30,7 +30,8 @@ def parse_config(argv=None):
     parser.add_argument('--validation-start', type=int, default=None, help='default 1000000')
     parser.add_argument('--validation-seeds', type=int, default=None, help='default 2')
     parser.add_argument('--test-start', type=int, default=None, help='default 2000000')
-    parser.add_argument('--test-seeds', type=int, default=None, help='default 2')
+    parser.add_argument('--test-seeds', type=int, default=None,
+                        help='test episodes (paper default 10000, rlte-code 2; override for smoke runs)')
     parser.add_argument('--observation-normalization',
                         choices=('fixed-units', 'training-inactive'), default=None,
                         help='paper: fixed ABIDES feature units; legacy: train-only inactive calibration')

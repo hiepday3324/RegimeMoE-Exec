@@ -104,7 +104,7 @@ def resolve_config(config):
     paper = c['training_setup'] == 'paper'
     defaults = dict(profile='xu2025', device='cpu', seed=7, train_start=7,
                     validation_start=1000000, validation_seeds=2,
-                    test_start=2000000, test_seeds=2,
+                    test_start=2000000, test_seeds=10000 if paper else 2,
                     limit_levels=5 if paper else 2,
                     updates=400 if paper else 2, batch_episodes=1280 if paper else 2,
                     seed_strategy='fresh' if paper else 'replay',

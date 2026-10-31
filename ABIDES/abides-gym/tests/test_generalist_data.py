@@ -36,7 +36,7 @@ def test_api_default_paper_skips_calibration_and_uses_unique_seeds(tmp_path, mon
         return [dict(seed=s, reward=0.) for s in holdout]
 
     monkeypatch.setattr(training, 'fit_observation_normalizer', forbidden)
-    result = training.run_generalist(tmp_path / 'run', dict(updates=2, batch_episodes=2),
+    result = training.run_generalist(tmp_path / 'run', dict(updates=2, batch_episodes=2, test_seeds=2),
                                      env_factory=lambda levels, profile: Market(seeds),
                                      evaluator=evaluate, fingerprint={'fixture': 'data-protocol'})
     assert seeds == [7, 8, 9, 10]

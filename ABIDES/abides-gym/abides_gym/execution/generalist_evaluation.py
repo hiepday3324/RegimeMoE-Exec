@@ -13,6 +13,7 @@ import torch
 from .distributions import logistic_transform
 from .execution_cost import DEFINITION as COST_DEFINITION, cost_from_ledger, step_cost
 from .fills import reconcile_fills
+from .generalist_rollout import require_complete_episode
 
 
 def evaluate_generalist(model, seeds, mean, scale, profile='xu2025',
@@ -76,6 +77,8 @@ def evaluate_generalist(model, seeds, mean, scale, profile='xu2025',
                     if action.shape != (model.action_dim,):
                         raise ValueError('actor output dimension does not match action dimension')
                     obs, reward, done, info = env.step(action)
+                    if done:
+                        require_complete_episode(info)
                     total += float(reward)
                     slippage_reward += float(info.get('slippage_reward', 0.))
                     terminal_penalty += float(info.get('late_penalty_reward', 0.))

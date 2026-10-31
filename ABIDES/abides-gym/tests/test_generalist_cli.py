@@ -16,6 +16,7 @@ spec.loader.exec_module(cli)
 def test_cli_and_api_defaults_match(mode):
     args, config = cli.parse_config(['--output', '/tmp/unused-g-output', '--training-setup', mode])
     assert config == resolve_config({'training_setup': mode})
+    assert config['test_seeds'] == (10000 if mode == 'paper' else 2)
     assert args.output == '/tmp/unused-g-output' and not args.resume
 
 
@@ -25,6 +26,13 @@ def test_omitted_mode_is_paper_for_cli_and_api():
     assert config['training_setup'] == 'paper'
     assert config['seed_strategy'] == 'fresh'
     assert config['observation_normalization'] == 'fixed-units'
+
+
+@pytest.mark.parametrize('mode', ['paper', 'rlte-code'])
+def test_explicit_test_episode_override_is_preserved(mode):
+    _, config = cli.parse_config(['--output', '/tmp/unused-g-output',
+                                  '--training-setup', mode, '--test-seeds', '1'])
+    assert config['test_seeds'] == 1
 
 
 def test_invalid_fresh_budget_fails_during_argument_processing():

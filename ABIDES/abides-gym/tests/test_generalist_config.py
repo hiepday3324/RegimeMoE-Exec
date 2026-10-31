@@ -15,7 +15,9 @@ def test_paper_budget_uses_compact_unique_training_range():
     assert (config['updates'], config['batch_episodes'], config['train_seeds']) == (400, 1280, 512000)
     parts = config_partitions(config)
     assert parts['training_seeds'] == {'start': 7, 'count': 512000}
-    assert len(json.dumps(parts)) < 200
+    assert len(json.dumps(parts['training_seeds'])) < 100
+    assert len(parts['test_seeds']) == 10000
+    assert (parts['test_seeds'][0], parts['test_seeds'][-1]) == (2000000, 2009999)
     assert training_seed(config, 0, 0) == 7
     assert training_seed(config, 511999, 0) == 512006
     with pytest.raises(ValueError, match='exhausted'):
@@ -28,6 +30,13 @@ def test_fresh_legacy_reserves_padding_and_separate_calibration_seeds():
     assert config['train_seeds'] == 8  # 2 calibration + at most 2 episodes/update.
     assert [training_seed(config, 0, i) for i in range(6)] == list(range(9, 15))
     assert normalization_metadata(config)['mode'] == 'training-inactive'
+
+
+def test_test_episode_defaults_and_explicit_smoke_override():
+    assert resolve_config({})['test_seeds'] == 10000
+    assert resolve_config({'training_setup': 'rlte-code'})['test_seeds'] == 2
+    for mode in ('paper', 'rlte-code'):
+        assert resolve_config({'training_setup': mode, 'test_seeds': 1})['test_seeds'] == 1
 
 
 @pytest.mark.parametrize('changes', [
