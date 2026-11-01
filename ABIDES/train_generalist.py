@@ -41,6 +41,10 @@ def parse_config(argv=None):
                         help='gradient updates (default 400 for paper, 2 for rlte-code)')
     parser.add_argument('--batch-episodes', type=int, default=None,
                         help='complete episodes per update (default 1280 for paper, 2 for rlte-code)')
+    parser.add_argument('--collection', choices=('sequential', 'parallel'), default=None,
+                        help='parallel uses spawned CPU simulators and central batched inference')
+    parser.add_argument('--workers', type=int, default=None,
+                        help='simulator processes for parallel collection (default 1)')
     parser.add_argument('--validation-every', type=int, default=None,
                         help='validation interval (default final update for paper, 1 for rlte-code)')
     args = parser.parse_args(argv)

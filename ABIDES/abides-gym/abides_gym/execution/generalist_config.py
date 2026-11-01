@@ -93,7 +93,8 @@ def resolve_config(config):
     allowed = {'training_setup', 'profile', 'device', 'seed', 'train_start', 'train_seeds',
                'validation_start', 'validation_seeds', 'test_start', 'test_seeds',
                'limit_levels', 'updates', 'batch_episodes', 'validation_every',
-               'seed_strategy', 'observation_normalization', 'normalizer_seeds'}
+               'seed_strategy', 'observation_normalization', 'normalizer_seeds',
+               'collection', 'workers'}
     unknown = set(c) - allowed
     if unknown:
         raise ValueError('unknown generalist settings: ' + ', '.join(sorted(unknown)))
@@ -103,6 +104,7 @@ def resolve_config(config):
         raise ValueError('training setup must be paper or rlte-code')
     paper = c['training_setup'] == 'paper'
     defaults = dict(profile='xu2025', device='cpu', seed=7, train_start=7,
+                    collection='sequential', workers=1,
                     validation_start=1000000, validation_seeds=2,
                     test_start=2000000, test_seeds=10000 if paper else 2,
                     limit_levels=5 if paper else 2,
@@ -118,6 +120,13 @@ def resolve_config(config):
         c['normalizer_seeds'] = 0 if c['observation_normalization'] == 'fixed-units' else 1
     if c['profile'] not in ('xu2025', 'rmsc04'):
         raise ValueError('unsupported market profile')
+    c['workers'] = _integer(c['workers'], 'workers', 1)
+    if c['collection'] not in ('sequential', 'parallel'):
+        raise ValueError('collection must be sequential or parallel')
+    if c['collection'] == 'sequential' and c['workers'] != 1:
+        raise ValueError('workers > 1 requires parallel collection')
+    if c['collection'] == 'parallel' and not paper:
+        raise ValueError('parallel collection currently requires paper training setup')
     if c['seed_strategy'] not in ('fresh', 'replay'):
         raise ValueError('seed_strategy must be fresh or replay')
     if c['observation_normalization'] not in ('fixed-units', 'training-inactive'):
@@ -127,6 +136,8 @@ def resolve_config(config):
     for name in ('limit_levels', 'updates', 'batch_episodes', 'validation_every',
                  'validation_seeds', 'test_seeds'):
         c[name] = _integer(c[name], name, 2 if name == 'updates' else 1)
+    if c['workers'] > c['batch_episodes']:
+        raise ValueError('workers must not exceed batch_episodes')
     if c['seed'] > UINT32_MAX:
         raise ValueError('seed must be uint32')
     if c['observation_normalization'] == 'fixed-units' and c['normalizer_seeds'] != 0:

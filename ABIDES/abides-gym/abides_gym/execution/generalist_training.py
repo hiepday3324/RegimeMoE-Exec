@@ -1,6 +1,6 @@
 """G-only full-episode actor-critic training, independent of MoE calibration."""
 import copy
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from datetime import datetime, timezone
 import json
 import platform
@@ -18,6 +18,7 @@ from .generalist_config import (config_partitions, fixed_observation_normalizer,
                                 normalization_metadata, resolve_config, training_seed)
 from .generalist_math import LNGeneralist, episode_returns, generalist_loss, ln_std
 from .generalist_rollout import require_complete_episode
+from .generalist_parallel import ParallelCollector
 from .generalist_storage import GeneralistStorage, load_artifact, _write_json
 from .learning import finite_observation, make_env
 
@@ -140,8 +141,12 @@ def run_generalist(output, config, resume=False, env_factory=make_env,
     normalization = normalization_metadata(config)
     batch_contract = dict(unit='complete_episodes', requested_episodes=config['batch_episodes'],
                           minimum_transitions=1 if setup == 'paper' else 2,
-                          optimizer_steps_per_batch=1, parallel_environments=1,
+                          optimizer_steps_per_batch=1, parallel_environments=config['workers'],
                           transition_count='determined by episode termination')
+    if config['collection'] == 'parallel':
+        batch_contract.update(policy_rng='episode-seedsequence-cpu-v1',
+                              policy_version='frozen for entire update',
+                              inference='central batched', start_method='spawn')
     selected, compute = prepare_device(config['device'])
     torch.set_num_threads(1)
     fingerprint = fingerprint if fingerprint is not None else _source_fingerprint()
@@ -149,7 +154,13 @@ def run_generalist(output, config, resume=False, env_factory=make_env,
     identity = dict(config=config, selected_device=str(selected), partitions=partitions,
                     normalizer=normalization, algorithm='ln_full_episode_v1',
                     training_setup=setup, limit_levels=limit_levels, batch_contract=batch_contract)
-    with GeneralistStorage(output, identity, fingerprint, resume=resume) as store, _track_status(store):
+    collector_context = (ParallelCollector(config['workers'], env_factory, limit_levels, config['profile'])
+                         if config['collection'] == 'parallel' else nullcontext(None))
+    with GeneralistStorage(output, identity, fingerprint, resume=resume) as store, _track_status(store), collector_context as collector:
+        if collector is not None:
+            compute['collector'] = collector.runtime()
+            print(json.dumps(dict(event='collector_ready', policy_device=str(selected),
+                                  **compute['collector'])), flush=True)
         torch.manual_seed(config['seed'])
         model = LNGeneralist(observation_dim=11, action_dim=limit_levels+2,
                              initialization=setup).to(selected)
@@ -216,6 +227,28 @@ def run_generalist(output, config, resume=False, env_factory=make_env,
             # batch. Collect another complete episode rather than drop data or
             # change the normalization estimator; count all actual episodes.
             episode = 0
+            if collector is not None:
+                print(json.dumps(dict(event='batch_start', update=index+1, std=std,
+                                      episodes=config['batch_episodes'], workers=config['workers'])),
+                      flush=True)
+                seeds = [(training_seed(config, state['episodes'], i)
+                          if config['seed_strategy'] == 'fresh'
+                          else int(sampler.choice(partitions['training_seeds'])))
+                         for i in range(config['batch_episodes'])]
+
+                def completed(i, seed, transitions):
+                    print(json.dumps(dict(event='episode_complete', update=index+1,
+                                          episode=i+1, seed=seed, transitions=transitions)), flush=True)
+
+                collected = collector.collect(model, seeds, mean, scale, std, config['seed'],
+                                              state['episodes'], progress=completed)
+                for seed, (obs, latent, rewards, remaining) in zip(seeds, collected):
+                    all_obs.extend(obs)
+                    all_latents.extend(latent)
+                    all_returns.extend(episode_returns(rewards).tolist())
+                    episode_rows.append(dict(seed=seed, transitions=len(rewards),
+                                             reward=sum(rewards), remaining=remaining))
+                episode = len(collected)
             while episode < config['batch_episodes'] or (setup == 'rlte-code' and len(all_returns) < 2):
                 seed = (training_seed(config, state['episodes'], episode)
                         if config['seed_strategy'] == 'fresh'
@@ -284,7 +317,7 @@ def run_generalist(output, config, resume=False, env_factory=make_env,
                         training_setup=setup, limit_levels=limit_levels,
                         observation_normalization=normalization,
                         seed_strategy=config['seed_strategy'], batch_contract=batch_contract,
-                        collection='sequential complete episodes in ABIDES',
+                        collection=config['collection'] + ' complete episodes in ABIDES',
                         selection=('final update' if setup == 'paper' else 'maximum validation mean reward'),
                         best_update=state['best_update'],
                         best_validation=state['best_validation'], test_results=test,
