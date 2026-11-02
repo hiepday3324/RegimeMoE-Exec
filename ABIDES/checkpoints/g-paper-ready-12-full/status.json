@@ -3,8 +3,12 @@
   "committed_episodes": 16640,
   "committed_transitions": 213520,
   "committed_updates": 13,
+  "error": {
+    "message": "15",
+    "type": "SystemExit"
+  },
   "run_identity_sha256": "5d5cf8222800c48e75c55691b33e6b677aa9c47e16f03d1b84a918cbb884098a",
   "schema": "generalist-status-v1",
-  "status": "running",
-  "updated_at_utc": "2026-11-02T02:36:32.786571+00:00"
+  "status": "failed",
+  "updated_at_utc": "2026-11-02T03:50:36.354280+00:00"
 }
