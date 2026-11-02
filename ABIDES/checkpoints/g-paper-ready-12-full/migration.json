@@ -1,0 +1,25 @@
+{
+  "changed_identity_fields": [
+    "config.config.workers",
+    "config.batch_contract.parallel_environments"
+  ],
+  "committed_episodes": 5120,
+  "committed_transitions": 66269,
+  "committed_updates": 4,
+  "created_at_utc": "2026-11-01T21:03:01.556799+00:00",
+  "destination": "/home/doanduchieu001/RegimeMoE-Exec/ABIDES/checkpoints/g-paper-ready-12-full",
+  "initial_migrated_checkpoint_sha256": "5480121ed3087c9c99881b2518fe44e2ee23151dd8f469851b42de298b4d5f4c",
+  "new_workers": 12,
+  "old_workers": 6,
+  "parent": "/home/doanduchieu001/RegimeMoE-Exec/ABIDES/checkpoints/g-paper-ready-full",
+  "parent_file_sha256": {
+    "run.json": "aa2e6b545c0ed7c29217b95364d9da5c5ddde4605cf243d38c32e21fda3edace",
+    "run.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status.json": "da2eab3e4b9ce18d72c509aef8646cf82ef77d2ed7067dc59dcd6702e216fb58",
+    "training_resume.pt": "102760a56035fe929bb156ea9d78953e20d3aa6946e5b8e7ad4236df598200c0"
+  },
+  "rng_exactly_preserved": true,
+  "schema": "worker-count-migration-v1",
+  "source_fingerprint_unchanged": true,
+  "state_exactly_preserved": true
+}

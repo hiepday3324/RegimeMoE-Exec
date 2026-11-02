@@ -1,5 +1,7 @@
 """Spawned CPU simulators with central, frozen-policy batched inference."""
 import multiprocessing as mp
+from multiprocessing.connection import wait
+from time import monotonic
 import os
 import traceback
 
@@ -47,9 +49,10 @@ def _worker(connection, factory, levels, profile):
 class ParallelCollector:
     """One CPU environment per process; the caller owns the only policy.
 
-    Every batch uses deterministic episode-local CPU noise streams. Changing
-    process count changes batching, not the episode seed/noise assignment.
-    Numerical matrix-kernel differences can still depend on batch size.
+    Every batch uses deterministic episode-local CPU noise streams. Worker
+    count and readiness affect batching, not episode seed/noise assignment.
+    Numerical matrix-kernel differences can still depend on batch size;
+    bitwise replay across different scheduling orders is not guaranteed.
     """
 
     def __init__(self, workers, factory, levels, profile, timeout=600.):
@@ -114,55 +117,84 @@ class ParallelCollector:
                 progress=None):
         records = [None] * len(seeds)
         device = next(model.parameters()).device
-        # Waves keep scheduling simple, bounded, and independent of completion
-        # order. Fast slots wait for the current wave's longest episode.
-        for start in range(0, len(seeds), self.count):
-            indices = list(range(start, min(start + self.count, len(seeds))))
-            active, streams = {}, {}
-            for slot, index in enumerate(indices):
-                noise_seed = int(np.random.SeedSequence(
-                    [int(run_seed), int(episode_offset + index)]).generate_state(1)[0])
-                streams[slot] = torch.Generator(device='cpu').manual_seed(noise_seed)
-                records[index] = ([], [], [], None)
-                self.connections[slot].send(('reset', int(seeds[index])))
-            for slot, index in enumerate(indices):
-                active[slot] = (index, self._receive(slot))
-            while active:
-                slots = sorted(active)
-                inputs = np.stack([(finite_observation(active[s][1]) - mean) / scale for s in slots])
-                with torch.no_grad():
-                    x = torch.as_tensor(inputs, dtype=torch.float32, device=device)
-                    mu = model.actor(x)
-                    noise = torch.stack([torch.randn(model.action_dim - 1, generator=streams[s])
-                                         for s in slots]).to(device)
-                    latents = mu + float(std) * noise
-                    actions = to_simplex(latents).cpu().numpy()
-                    latents = latents.cpu().numpy()
-                for pos, slot in enumerate(slots):
-                    index, _ = active[slot]
-                    obs_rows, latent_rows, rewards, _ = records[index]
-                    obs_rows.append(inputs[pos].copy())
-                    latent_rows.append(latents[pos].copy())
-                    self.connections[slot].send(('step', actions[pos]))
-                for slot in slots:
-                    index, _ = active[slot]
-                    observation, reward, done, info = self._receive(slot)
-                    obs_rows, latent_rows, rewards, _ = records[index]
-                    rewards.append(float(reward))
-                    if done:
-                        require_complete_episode(info)
-                        records[index] = (obs_rows, latent_rows, rewards, int(info['remaining_quantity']))
-                        del active[slot]
-                        if progress is not None:
-                            progress(index, int(seeds[index]), len(rewards))
-                    else:
-                        if len(rewards) >= 100:
-                            raise RuntimeError('training episode failed to terminate')
-                        active[slot] = (index, observation)
+        # Each slot has at most one outstanding request. Episode-local noise
+        # and indexed records keep scheduling independent of seed assignment.
+        pending, streams = {}, {}
+        next_index = 0
+
+        def dispatch(slot, index, command, payload):
+            self.connections[slot].send((command, payload))
+            pending[slot] = (index, command, monotonic() + self.timeout)
+
+        def start_episode(slot):
+            nonlocal next_index
+            if next_index >= len(seeds):
+                return
+            index = next_index
+            next_index += 1
+            noise_seed = int(np.random.SeedSequence(
+                [int(run_seed), int(episode_offset + index)]).generate_state(1)[0])
+            streams[slot] = torch.Generator(device='cpu').manual_seed(noise_seed)
+            records[index] = ([], [], [], None)
+            dispatch(slot, index, 'reset', int(seeds[index]))
+
+        for slot in range(min(self.count, len(seeds))):
+            start_episode(slot)
+        while pending:
+            deadline = min(item[2] for item in pending.values())
+            ready = wait([self.connections[s] for s in pending],
+                         timeout=max(0., deadline - monotonic()))
+            observations = {}
+            for slot in sorted(list(pending)):
+                index, command, expires = pending[slot]
+                if self.connections[slot] not in ready:
+                    if monotonic() >= expires:
+                        raise TimeoutError('simulator worker {} exceeded {} seconds'.format(
+                            slot, self.timeout))
+                    continue
+                del pending[slot]
+                result = self._receive(slot)
+                if command == 'reset':
+                    observations[slot] = (index, result)
+                    continue
+                observation, reward, done, info = result
+                obs_rows, latent_rows, rewards, _ = records[index]
+                rewards.append(float(reward))
+                if done:
+                    require_complete_episode(info)
+                    records[index] = (obs_rows, latent_rows, rewards,
+                                      int(info['remaining_quantity']))
+                    start_episode(slot)
+                    if progress is not None:
+                        progress(index, int(seeds[index]), len(rewards))
+                else:
+                    if len(rewards) >= 100:
+                        raise RuntimeError('training episode failed to terminate')
+                    observations[slot] = (index, observation)
+            if not observations:
+                continue
+            slots = sorted(observations)
+            inputs = np.stack([(finite_observation(observations[s][1]) - mean) / scale
+                               for s in slots])
+            with torch.no_grad():
+                x = torch.as_tensor(inputs, dtype=torch.float32, device=device)
+                mu = model.actor(x)
+                noise = torch.stack([torch.randn(model.action_dim - 1, generator=streams[s])
+                                     for s in slots]).to(device)
+                latents = mu + float(std) * noise
+                actions = to_simplex(latents).cpu().numpy()
+                latents = latents.cpu().numpy()
+            for pos, slot in enumerate(slots):
+                index, _ = observations[slot]
+                obs_rows, latent_rows, _, _ = records[index]
+                obs_rows.append(inputs[pos].copy())
+                latent_rows.append(latents[pos].copy())
+                dispatch(slot, index, 'step', actions[pos])
         return records
 
     def runtime(self):
         return dict(simulator_device='cpu', worker_pids=[p.pid for p in self.processes],
                     learner_pid=os.getpid(), start_method='spawn',
                     inference='central batched policy on learner device',
+                    scheduling='ready-worker-refill-v1',
                     policy_rng='episode-seedsequence-cpu-v1')

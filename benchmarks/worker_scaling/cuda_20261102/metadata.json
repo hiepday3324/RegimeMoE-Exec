@@ -1,0 +1,19 @@
+{
+  "checkpoint_sha256": "102760a56035fe929bb156ea9d78953e20d3aa6946e5b8e7ad4236df598200c0",
+  "checkpoint_update": 4,
+  "device": "cuda:0",
+  "gpu": "Quadro P3200 with Max-Q Design",
+  "contended": false,
+  "profile": "xu2025",
+  "episodes_per_trial": 24,
+  "counts": [
+    4,
+    6,
+    8,
+    10,
+    12
+  ],
+  "repeats": 2,
+  "std": 0.9954784998225841,
+  "collector_sha256": "a23ca0f1c15e43d0377b3f92c8ff962e6fbe660e06b9029fc0dfd0bae1509aff"
+}

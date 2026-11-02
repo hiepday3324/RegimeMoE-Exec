@@ -1,0 +1,13 @@
+[
+  {
+    "variant": "original",
+    "workers": 4,
+    "seconds": 91.41138329399837,
+    "episodes": 12,
+    "transitions": 177,
+    "complete": true,
+    "matches_reference": true,
+    "max_abs_delta": 0.0,
+    "device": "cpu"
+  }
+]

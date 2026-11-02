@@ -1,0 +1,413 @@
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+{"event": "episode", "repeat": 0, "workers": 6, "seed": 10, "steps": 9}
+{"event": "episode", "repeat": 0, "workers": 6, "seed": 8, "steps": 12}
+{"event": "episode", "repeat": 0, "workers": 6, "seed": 11, "steps": 10}
+{"event": "episode", "repeat": 0, "workers": 6, "seed": 9, "steps": 15}
+{"event": "episode", "repeat": 0, "workers": 6, "seed": 13, "steps": 11}
+{"event": "episode", "repeat": 0, "workers": 6, "seed": 17, "steps": 8}
+{"event": "episode", "repeat": 0, "workers": 6, "seed": 16, "steps": 12}
+{"event": "episode", "repeat": 0, "workers": 6, "seed": 12, "steps": 22}
+{"event": "episode", "repeat": 0, "workers": 6, "seed": 14, "steps": 18}
+{"event": "episode", "repeat": 0, "workers": 6, "seed": 15, "steps": 17}
+{"event": "episode", "repeat": 0, "workers": 6, "seed": 7, "steps": 22}
+{"event": "episode", "repeat": 0, "workers": 6, "seed": 20, "steps": 10}
+{"event": "episode", "repeat": 0, "workers": 6, "seed": 19, "steps": 10}
+{"event": "episode", "repeat": 0, "workers": 6, "seed": 21, "steps": 10}
+{"event": "episode", "repeat": 0, "workers": 6, "seed": 25, "steps": 7}
+{"event": "episode", "repeat": 0, "workers": 6, "seed": 22, "steps": 17}
+{"event": "episode", "repeat": 0, "workers": 6, "seed": 24, "steps": 12}
+{"event": "episode", "repeat": 0, "workers": 6, "seed": 28, "steps": 10}
+{"event": "episode", "repeat": 0, "workers": 6, "seed": 27, "steps": 13}
+{"event": "episode", "repeat": 0, "workers": 6, "seed": 30, "steps": 15}
+{"event": "episode", "repeat": 0, "workers": 6, "seed": 23, "steps": 24}
+{"event": "episode", "repeat": 0, "workers": 6, "seed": 18, "steps": 31}
+{"event": "episode", "repeat": 0, "workers": 6, "seed": 26, "steps": 30}
+{"event": "episode", "repeat": 0, "workers": 6, "seed": 29, "steps": 35}
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+{"event": "trial_complete", "repeat": 0, "workers": 6, "seconds": 94.20110901599764, "collection_seconds": 93.28722810600084, "episodes": 24, "transitions": 380, "remaining_quantity": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "matches_repeat_reference": true, "max_abs_delta": 0.0, "runtime": {"simulator_device": "cpu", "worker_pids": [283097, 283098, 283099, 283100, 283101, 283102], "learner_pid": 283051, "start_method": "spawn", "inference": "central batched policy on learner device", "scheduling": "ready-worker-refill-v1", "policy_rng": "episode-seedsequence-cpu-v1"}}
+{"event": "episode", "repeat": 0, "workers": 4, "seed": 8, "steps": 12}
+{"event": "episode", "repeat": 0, "workers": 4, "seed": 10, "steps": 9}
+{"event": "episode", "repeat": 0, "workers": 4, "seed": 11, "steps": 10}
+{"event": "episode", "repeat": 0, "workers": 4, "seed": 9, "steps": 15}
+{"event": "episode", "repeat": 0, "workers": 4, "seed": 13, "steps": 11}
+{"event": "episode", "repeat": 0, "workers": 4, "seed": 7, "steps": 22}
+{"event": "episode", "repeat": 0, "workers": 4, "seed": 12, "steps": 22}
+{"event": "episode", "repeat": 0, "workers": 4, "seed": 14, "steps": 18}
+{"event": "episode", "repeat": 0, "workers": 4, "seed": 17, "steps": 8}
+{"event": "episode", "repeat": 0, "workers": 4, "seed": 16, "steps": 12}
+{"event": "episode", "repeat": 0, "workers": 4, "seed": 15, "steps": 17}
+{"event": "episode", "repeat": 0, "workers": 4, "seed": 19, "steps": 10}
+{"event": "episode", "repeat": 0, "workers": 4, "seed": 20, "steps": 10}
+{"event": "episode", "repeat": 0, "workers": 4, "seed": 21, "steps": 10}
+{"event": "episode", "repeat": 0, "workers": 4, "seed": 24, "steps": 12}
+{"event": "episode", "repeat": 0, "workers": 4, "seed": 22, "steps": 17}
+{"event": "episode", "repeat": 0, "workers": 4, "seed": 25, "steps": 7}
+{"event": "episode", "repeat": 0, "workers": 4, "seed": 27, "steps": 13}
+{"event": "episode", "repeat": 0, "workers": 4, "seed": 18, "steps": 31}
+{"event": "episode", "repeat": 0, "workers": 4, "seed": 23, "steps": 24}
+{"event": "episode", "repeat": 0, "workers": 4, "seed": 28, "steps": 10}
+{"event": "episode", "repeat": 0, "workers": 4, "seed": 30, "steps": 15}
+{"event": "episode", "repeat": 0, "workers": 4, "seed": 26, "steps": 30}
+{"event": "episode", "repeat": 0, "workers": 4, "seed": 29, "steps": 35}
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+{"event": "trial_complete", "repeat": 0, "workers": 4, "seconds": 113.35038931200324, "collection_seconds": 112.5769847119991, "episodes": 24, "transitions": 380, "remaining_quantity": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "matches_repeat_reference": true, "max_abs_delta": 0.0, "runtime": {"simulator_device": "cpu", "worker_pids": [283430, 283431, 283432, 283433], "learner_pid": 283051, "start_method": "spawn", "inference": "central batched policy on learner device", "scheduling": "ready-worker-refill-v1", "policy_rng": "episode-seedsequence-cpu-v1"}}
+{"event": "episode", "repeat": 0, "workers": 8, "seed": 10, "steps": 9}
+{"event": "episode", "repeat": 0, "workers": 8, "seed": 8, "steps": 12}
+{"event": "episode", "repeat": 0, "workers": 8, "seed": 11, "steps": 10}
+{"event": "episode", "repeat": 0, "workers": 8, "seed": 13, "steps": 11}
+{"event": "episode", "repeat": 0, "workers": 8, "seed": 17, "steps": 8}
+{"event": "episode", "repeat": 0, "workers": 8, "seed": 9, "steps": 15}
+{"event": "episode", "repeat": 0, "workers": 8, "seed": 16, "steps": 12}
+{"event": "episode", "repeat": 0, "workers": 8, "seed": 14, "steps": 18}
+{"event": "episode", "repeat": 0, "workers": 8, "seed": 19, "steps": 10}
+{"event": "episode", "repeat": 0, "workers": 8, "seed": 20, "steps": 10}
+{"event": "episode", "repeat": 0, "workers": 8, "seed": 15, "steps": 17}
+{"event": "episode", "repeat": 0, "workers": 8, "seed": 12, "steps": 22}
+{"event": "episode", "repeat": 0, "workers": 8, "seed": 21, "steps": 10}
+{"event": "episode", "repeat": 0, "workers": 8, "seed": 7, "steps": 22}
+{"event": "episode", "repeat": 0, "workers": 8, "seed": 25, "steps": 7}
+{"event": "episode", "repeat": 0, "workers": 8, "seed": 28, "steps": 10}
+{"event": "episode", "repeat": 0, "workers": 8, "seed": 24, "steps": 12}
+{"event": "episode", "repeat": 0, "workers": 8, "seed": 27, "steps": 13}
+{"event": "episode", "repeat": 0, "workers": 8, "seed": 22, "steps": 17}
+{"event": "episode", "repeat": 0, "workers": 8, "seed": 30, "steps": 15}
+{"event": "episode", "repeat": 0, "workers": 8, "seed": 23, "steps": 24}
+{"event": "episode", "repeat": 0, "workers": 8, "seed": 18, "steps": 31}
+{"event": "episode", "repeat": 0, "workers": 8, "seed": 26, "steps": 30}
+{"event": "episode", "repeat": 0, "workers": 8, "seed": 29, "steps": 35}
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+{"event": "trial_complete", "repeat": 0, "workers": 8, "seconds": 86.31746889900023, "collection_seconds": 85.26486828999987, "episodes": 24, "transitions": 380, "remaining_quantity": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "matches_repeat_reference": true, "max_abs_delta": 0.0, "runtime": {"simulator_device": "cpu", "worker_pids": [283779, 283780, 283781, 283782, 283783, 283784, 283785, 283786], "learner_pid": 283051, "start_method": "spawn", "inference": "central batched policy on learner device", "scheduling": "ready-worker-refill-v1", "policy_rng": "episode-seedsequence-cpu-v1"}}
+{"event": "episode", "repeat": 0, "workers": 12, "seed": 17, "steps": 8}
+{"event": "episode", "repeat": 0, "workers": 12, "seed": 10, "steps": 9}
+{"event": "episode", "repeat": 0, "workers": 12, "seed": 8, "steps": 12}
+{"event": "episode", "repeat": 0, "workers": 12, "seed": 11, "steps": 10}
+{"event": "episode", "repeat": 0, "workers": 12, "seed": 13, "steps": 11}
+{"event": "episode", "repeat": 0, "workers": 12, "seed": 16, "steps": 12}
+{"event": "episode", "repeat": 0, "workers": 12, "seed": 9, "steps": 15}
+{"event": "episode", "repeat": 0, "workers": 12, "seed": 20, "steps": 10}
+{"event": "episode", "repeat": 0, "workers": 12, "seed": 19, "steps": 10}
+{"event": "episode", "repeat": 0, "workers": 12, "seed": 21, "steps": 10}
+{"event": "episode", "repeat": 0, "workers": 12, "seed": 25, "steps": 7}
+{"event": "episode", "repeat": 0, "workers": 12, "seed": 15, "steps": 17}
+{"event": "episode", "repeat": 0, "workers": 12, "seed": 28, "steps": 10}
+{"event": "episode", "repeat": 0, "workers": 12, "seed": 14, "steps": 18}
+{"event": "episode", "repeat": 0, "workers": 12, "seed": 24, "steps": 12}
+{"event": "episode", "repeat": 0, "workers": 12, "seed": 12, "steps": 22}
+{"event": "episode", "repeat": 0, "workers": 12, "seed": 22, "steps": 17}
+{"event": "episode", "repeat": 0, "workers": 12, "seed": 27, "steps": 13}
+{"event": "episode", "repeat": 0, "workers": 12, "seed": 30, "steps": 15}
+{"event": "episode", "repeat": 0, "workers": 12, "seed": 7, "steps": 22}
+{"event": "episode", "repeat": 0, "workers": 12, "seed": 23, "steps": 24}
+{"event": "episode", "repeat": 0, "workers": 12, "seed": 18, "steps": 31}
+{"event": "episode", "repeat": 0, "workers": 12, "seed": 26, "steps": 30}
+{"event": "episode", "repeat": 0, "workers": 12, "seed": 29, "steps": 35}
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+{"event": "trial_complete", "repeat": 0, "workers": 12, "seconds": 82.52403039000274, "collection_seconds": 81.12403626499872, "episodes": 24, "transitions": 380, "remaining_quantity": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "matches_repeat_reference": true, "max_abs_delta": 0.0, "runtime": {"simulator_device": "cpu", "worker_pids": [284121, 284122, 284123, 284124, 284125, 284126, 284127, 284128, 284129, 284130, 284131, 284132], "learner_pid": 283051, "start_method": "spawn", "inference": "central batched policy on learner device", "scheduling": "ready-worker-refill-v1", "policy_rng": "episode-seedsequence-cpu-v1"}}
+{"event": "episode", "repeat": 0, "workers": 10, "seed": 8, "steps": 12}
+{"event": "episode", "repeat": 0, "workers": 10, "seed": 10, "steps": 9}
+{"event": "episode", "repeat": 0, "workers": 10, "seed": 11, "steps": 10}
+{"event": "episode", "repeat": 0, "workers": 10, "seed": 13, "steps": 11}
+{"event": "episode", "repeat": 0, "workers": 10, "seed": 16, "steps": 12}
+{"event": "episode", "repeat": 0, "workers": 10, "seed": 17, "steps": 8}
+{"event": "episode", "repeat": 0, "workers": 10, "seed": 9, "steps": 15}
+{"event": "episode", "repeat": 0, "workers": 10, "seed": 19, "steps": 10}
+{"event": "episode", "repeat": 0, "workers": 10, "seed": 20, "steps": 10}
+{"event": "episode", "repeat": 0, "workers": 10, "seed": 15, "steps": 17}
+{"event": "episode", "repeat": 0, "workers": 10, "seed": 21, "steps": 10}
+{"event": "episode", "repeat": 0, "workers": 10, "seed": 14, "steps": 18}
+{"event": "episode", "repeat": 0, "workers": 10, "seed": 25, "steps": 7}
+{"event": "episode", "repeat": 0, "workers": 10, "seed": 12, "steps": 22}
+{"event": "episode", "repeat": 0, "workers": 10, "seed": 28, "steps": 10}
+{"event": "episode", "repeat": 0, "workers": 10, "seed": 24, "steps": 12}
+{"event": "episode", "repeat": 0, "workers": 10, "seed": 7, "steps": 22}
+{"event": "episode", "repeat": 0, "workers": 10, "seed": 22, "steps": 17}
+{"event": "episode", "repeat": 0, "workers": 10, "seed": 27, "steps": 13}
+{"event": "episode", "repeat": 0, "workers": 10, "seed": 30, "steps": 15}
+{"event": "episode", "repeat": 0, "workers": 10, "seed": 23, "steps": 24}
+{"event": "episode", "repeat": 0, "workers": 10, "seed": 18, "steps": 31}
+{"event": "episode", "repeat": 0, "workers": 10, "seed": 26, "steps": 30}
+{"event": "episode", "repeat": 0, "workers": 10, "seed": 29, "steps": 35}
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+{"event": "trial_complete", "repeat": 0, "workers": 10, "seconds": 83.07307366700115, "collection_seconds": 81.77986725899973, "episodes": 24, "transitions": 380, "remaining_quantity": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "matches_repeat_reference": true, "max_abs_delta": 0.0, "runtime": {"simulator_device": "cpu", "worker_pids": [284491, 284492, 284493, 284494, 284495, 284496, 284497, 284498, 284499, 284500], "learner_pid": 283051, "start_method": "spawn", "inference": "central batched policy on learner device", "scheduling": "ready-worker-refill-v1", "policy_rng": "episode-seedsequence-cpu-v1"}}
+{"event": "episode", "repeat": 1, "workers": 10, "seed": 38, "steps": 8}
+{"event": "episode", "repeat": 1, "workers": 10, "seed": 34, "steps": 9}
+{"event": "episode", "repeat": 1, "workers": 10, "seed": 37, "steps": 7}
+{"event": "episode", "repeat": 1, "workers": 10, "seed": 31, "steps": 7}
+{"event": "episode", "repeat": 1, "workers": 10, "seed": 33, "steps": 10}
+{"event": "episode", "repeat": 1, "workers": 10, "seed": 32, "steps": 12}
+{"event": "episode", "repeat": 1, "workers": 10, "seed": 43, "steps": 10}
+{"event": "episode", "repeat": 1, "workers": 10, "seed": 45, "steps": 9}
+{"event": "episode", "repeat": 1, "workers": 10, "seed": 46, "steps": 9}
+{"event": "episode", "repeat": 1, "workers": 10, "seed": 36, "steps": 15}
+{"event": "episode", "repeat": 1, "workers": 10, "seed": 42, "steps": 13}
+{"event": "episode", "repeat": 1, "workers": 10, "seed": 39, "steps": 17}
+{"event": "episode", "repeat": 1, "workers": 10, "seed": 35, "steps": 20}
+{"event": "episode", "repeat": 1, "workers": 10, "seed": 41, "steps": 18}
+{"event": "episode", "repeat": 1, "workers": 10, "seed": 51, "steps": 11}
+{"event": "episode", "repeat": 1, "workers": 10, "seed": 47, "steps": 14}
+{"event": "episode", "repeat": 1, "workers": 10, "seed": 52, "steps": 8}
+{"event": "episode", "repeat": 1, "workers": 10, "seed": 44, "steps": 20}
+{"event": "episode", "repeat": 1, "workers": 10, "seed": 54, "steps": 8}
+{"event": "episode", "repeat": 1, "workers": 10, "seed": 40, "steps": 23}
+{"event": "episode", "repeat": 1, "workers": 10, "seed": 53, "steps": 8}
+{"event": "episode", "repeat": 1, "workers": 10, "seed": 48, "steps": 17}
+{"event": "episode", "repeat": 1, "workers": 10, "seed": 49, "steps": 18}
+{"event": "episode", "repeat": 1, "workers": 10, "seed": 50, "steps": 20}
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+{"event": "trial_complete", "repeat": 1, "workers": 10, "seconds": 51.67339711399836, "collection_seconds": 50.39902817999973, "episodes": 24, "transitions": 311, "remaining_quantity": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "matches_repeat_reference": true, "max_abs_delta": 0.0, "runtime": {"simulator_device": "cpu", "worker_pids": [284849, 284850, 284851, 284852, 284853, 284854, 284855, 284856, 284857, 284858], "learner_pid": 283051, "start_method": "spawn", "inference": "central batched policy on learner device", "scheduling": "ready-worker-refill-v1", "policy_rng": "episode-seedsequence-cpu-v1"}}
+{"event": "episode", "repeat": 1, "workers": 12, "seed": 38, "steps": 8}
+{"event": "episode", "repeat": 1, "workers": 12, "seed": 37, "steps": 7}
+{"event": "episode", "repeat": 1, "workers": 12, "seed": 34, "steps": 9}
+{"event": "episode", "repeat": 1, "workers": 12, "seed": 31, "steps": 7}
+{"event": "episode", "repeat": 1, "workers": 12, "seed": 33, "steps": 10}
+{"event": "episode", "repeat": 1, "workers": 12, "seed": 46, "steps": 9}
+{"event": "episode", "repeat": 1, "workers": 12, "seed": 45, "steps": 9}
+{"event": "episode", "repeat": 1, "workers": 12, "seed": 32, "steps": 12}
+{"event": "episode", "repeat": 1, "workers": 12, "seed": 43, "steps": 10}
+{"event": "episode", "repeat": 1, "workers": 12, "seed": 42, "steps": 13}
+{"event": "episode", "repeat": 1, "workers": 12, "seed": 36, "steps": 15}
+{"event": "episode", "repeat": 1, "workers": 12, "seed": 39, "steps": 17}
+{"event": "episode", "repeat": 1, "workers": 12, "seed": 52, "steps": 8}
+{"event": "episode", "repeat": 1, "workers": 12, "seed": 51, "steps": 11}
+{"event": "episode", "repeat": 1, "workers": 12, "seed": 41, "steps": 18}
+{"event": "episode", "repeat": 1, "workers": 12, "seed": 53, "steps": 8}
+{"event": "episode", "repeat": 1, "workers": 12, "seed": 47, "steps": 14}
+{"event": "episode", "repeat": 1, "workers": 12, "seed": 54, "steps": 8}
+{"event": "episode", "repeat": 1, "workers": 12, "seed": 35, "steps": 20}
+{"event": "episode", "repeat": 1, "workers": 12, "seed": 44, "steps": 20}
+{"event": "episode", "repeat": 1, "workers": 12, "seed": 48, "steps": 17}
+{"event": "episode", "repeat": 1, "workers": 12, "seed": 40, "steps": 23}
+{"event": "episode", "repeat": 1, "workers": 12, "seed": 49, "steps": 18}
+{"event": "episode", "repeat": 1, "workers": 12, "seed": 50, "steps": 20}
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+{"event": "trial_complete", "repeat": 1, "workers": 12, "seconds": 51.153328534994216, "collection_seconds": 49.82780862999789, "episodes": 24, "transitions": 311, "remaining_quantity": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "matches_repeat_reference": true, "max_abs_delta": 0.0, "runtime": {"simulator_device": "cpu", "worker_pids": [285112, 285113, 285114, 285115, 285116, 285117, 285118, 285119, 285120, 285121, 285122, 285123], "learner_pid": 283051, "start_method": "spawn", "inference": "central batched policy on learner device", "scheduling": "ready-worker-refill-v1", "policy_rng": "episode-seedsequence-cpu-v1"}}
+{"event": "episode", "repeat": 1, "workers": 8, "seed": 38, "steps": 8}
+{"event": "episode", "repeat": 1, "workers": 8, "seed": 34, "steps": 9}
+{"event": "episode", "repeat": 1, "workers": 8, "seed": 37, "steps": 7}
+{"event": "episode", "repeat": 1, "workers": 8, "seed": 31, "steps": 7}
+{"event": "episode", "repeat": 1, "workers": 8, "seed": 33, "steps": 10}
+{"event": "episode", "repeat": 1, "workers": 8, "seed": 32, "steps": 12}
+{"event": "episode", "repeat": 1, "workers": 8, "seed": 36, "steps": 15}
+{"event": "episode", "repeat": 1, "workers": 8, "seed": 43, "steps": 10}
+{"event": "episode", "repeat": 1, "workers": 8, "seed": 42, "steps": 13}
+{"event": "episode", "repeat": 1, "workers": 8, "seed": 46, "steps": 9}
+{"event": "episode", "repeat": 1, "workers": 8, "seed": 45, "steps": 9}
+{"event": "episode", "repeat": 1, "workers": 8, "seed": 39, "steps": 17}
+{"event": "episode", "repeat": 1, "workers": 8, "seed": 35, "steps": 20}
+{"event": "episode", "repeat": 1, "workers": 8, "seed": 41, "steps": 18}
+{"event": "episode", "repeat": 1, "workers": 8, "seed": 47, "steps": 14}
+{"event": "episode", "repeat": 1, "workers": 8, "seed": 44, "steps": 20}
+{"event": "episode", "repeat": 1, "workers": 8, "seed": 52, "steps": 8}
+{"event": "episode", "repeat": 1, "workers": 8, "seed": 51, "steps": 11}
+{"event": "episode", "repeat": 1, "workers": 8, "seed": 40, "steps": 23}
+{"event": "episode", "repeat": 1, "workers": 8, "seed": 53, "steps": 8}
+{"event": "episode", "repeat": 1, "workers": 8, "seed": 54, "steps": 8}
+{"event": "episode", "repeat": 1, "workers": 8, "seed": 48, "steps": 17}
+{"event": "episode", "repeat": 1, "workers": 8, "seed": 49, "steps": 18}
+{"event": "episode", "repeat": 1, "workers": 8, "seed": 50, "steps": 20}
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+{"event": "trial_complete", "repeat": 1, "workers": 8, "seconds": 57.41071665100026, "collection_seconds": 56.36838035099936, "episodes": 24, "transitions": 311, "remaining_quantity": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "matches_repeat_reference": true, "max_abs_delta": 0.0, "runtime": {"simulator_device": "cpu", "worker_pids": [285407, 285408, 285409, 285410, 285411, 285412, 285413, 285414], "learner_pid": 283051, "start_method": "spawn", "inference": "central batched policy on learner device", "scheduling": "ready-worker-refill-v1", "policy_rng": "episode-seedsequence-cpu-v1"}}
+{"event": "episode", "repeat": 1, "workers": 4, "seed": 34, "steps": 9}
+{"event": "episode", "repeat": 1, "workers": 4, "seed": 31, "steps": 7}
+{"event": "episode", "repeat": 1, "workers": 4, "seed": 33, "steps": 10}
+{"event": "episode", "repeat": 1, "workers": 4, "seed": 32, "steps": 12}
+{"event": "episode", "repeat": 1, "workers": 4, "seed": 37, "steps": 7}
+{"event": "episode", "repeat": 1, "workers": 4, "seed": 38, "steps": 8}
+{"event": "episode", "repeat": 1, "workers": 4, "seed": 36, "steps": 15}
+{"event": "episode", "repeat": 1, "workers": 4, "seed": 35, "steps": 20}
+{"event": "episode", "repeat": 1, "workers": 4, "seed": 39, "steps": 17}
+{"event": "episode", "repeat": 1, "workers": 4, "seed": 43, "steps": 10}
+{"event": "episode", "repeat": 1, "workers": 4, "seed": 41, "steps": 18}
+{"event": "episode", "repeat": 1, "workers": 4, "seed": 42, "steps": 13}
+{"event": "episode", "repeat": 1, "workers": 4, "seed": 40, "steps": 23}
+{"event": "episode", "repeat": 1, "workers": 4, "seed": 46, "steps": 9}
+{"event": "episode", "repeat": 1, "workers": 4, "seed": 45, "steps": 9}
+{"event": "episode", "repeat": 1, "workers": 4, "seed": 47, "steps": 14}
+{"event": "episode", "repeat": 1, "workers": 4, "seed": 44, "steps": 20}
+{"event": "episode", "repeat": 1, "workers": 4, "seed": 48, "steps": 17}
+{"event": "episode", "repeat": 1, "workers": 4, "seed": 49, "steps": 18}
+{"event": "episode", "repeat": 1, "workers": 4, "seed": 51, "steps": 11}
+{"event": "episode", "repeat": 1, "workers": 4, "seed": 52, "steps": 8}
+{"event": "episode", "repeat": 1, "workers": 4, "seed": 53, "steps": 8}
+{"event": "episode", "repeat": 1, "workers": 4, "seed": 54, "steps": 8}
+{"event": "episode", "repeat": 1, "workers": 4, "seed": 50, "steps": 20}
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+{"event": "trial_complete", "repeat": 1, "workers": 4, "seconds": 74.718403511004, "collection_seconds": 74.01774301099795, "episodes": 24, "transitions": 311, "remaining_quantity": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "matches_repeat_reference": true, "max_abs_delta": 0.0, "runtime": {"simulator_device": "cpu", "worker_pids": [285672, 285673, 285674, 285675], "learner_pid": 283051, "start_method": "spawn", "inference": "central batched policy on learner device", "scheduling": "ready-worker-refill-v1", "policy_rng": "episode-seedsequence-cpu-v1"}}
+{"event": "episode", "repeat": 1, "workers": 6, "seed": 34, "steps": 9}
+{"event": "episode", "repeat": 1, "workers": 6, "seed": 31, "steps": 7}
+{"event": "episode", "repeat": 1, "workers": 6, "seed": 33, "steps": 10}
+{"event": "episode", "repeat": 1, "workers": 6, "seed": 38, "steps": 8}
+{"event": "episode", "repeat": 1, "workers": 6, "seed": 37, "steps": 7}
+{"event": "episode", "repeat": 1, "workers": 6, "seed": 32, "steps": 12}
+{"event": "episode", "repeat": 1, "workers": 6, "seed": 36, "steps": 15}
+{"event": "episode", "repeat": 1, "workers": 6, "seed": 43, "steps": 10}
+{"event": "episode", "repeat": 1, "workers": 6, "seed": 42, "steps": 13}
+{"event": "episode", "repeat": 1, "workers": 6, "seed": 35, "steps": 20}
+{"event": "episode", "repeat": 1, "workers": 6, "seed": 39, "steps": 17}
+{"event": "episode", "repeat": 1, "workers": 6, "seed": 46, "steps": 9}
+{"event": "episode", "repeat": 1, "workers": 6, "seed": 45, "steps": 9}
+{"event": "episode", "repeat": 1, "workers": 6, "seed": 41, "steps": 18}
+{"event": "episode", "repeat": 1, "workers": 6, "seed": 40, "steps": 23}
+{"event": "episode", "repeat": 1, "workers": 6, "seed": 47, "steps": 14}
+{"event": "episode", "repeat": 1, "workers": 6, "seed": 44, "steps": 20}
+{"event": "episode", "repeat": 1, "workers": 6, "seed": 51, "steps": 11}
+{"event": "episode", "repeat": 1, "workers": 6, "seed": 48, "steps": 17}
+{"event": "episode", "repeat": 1, "workers": 6, "seed": 52, "steps": 8}
+{"event": "episode", "repeat": 1, "workers": 6, "seed": 49, "steps": 18}
+{"event": "episode", "repeat": 1, "workers": 6, "seed": 53, "steps": 8}
+{"event": "episode", "repeat": 1, "workers": 6, "seed": 54, "steps": 8}
+{"event": "episode", "repeat": 1, "workers": 6, "seed": 50, "steps": 20}
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+{"event": "trial_complete", "repeat": 1, "workers": 6, "seconds": 57.947435642003256, "collection_seconds": 57.057582437002566, "episodes": 24, "transitions": 311, "remaining_quantity": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "matches_repeat_reference": true, "max_abs_delta": 0.0, "runtime": {"simulator_device": "cpu", "worker_pids": [285926, 285927, 285928, 285929, 285930, 285931], "learner_pid": 283051, "start_method": "spawn", "inference": "central batched policy on learner device", "scheduling": "ready-worker-refill-v1", "policy_rng": "episode-seedsequence-cpu-v1"}}
+[{"workers": 4, "mean_seconds": 94.03439641150362, "episodes_per_second": 0.25522575691317967}, {"workers": 6, "mean_seconds": 76.07427232900045, "episodes_per_second": 0.31548116419972516}, {"workers": 8, "mean_seconds": 71.86409277500024, "episodes_per_second": 0.3339637233735317}, {"workers": 10, "mean_seconds": 67.37323539049976, "episodes_per_second": 0.3562245431868368}, {"workers": 12, "mean_seconds": 66.83867946249848, "episodes_per_second": 0.35907352139513476}]

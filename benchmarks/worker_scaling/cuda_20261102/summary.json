@@ -1,0 +1,27 @@
+[
+  {
+    "workers": 4,
+    "mean_seconds": 94.03439641150362,
+    "episodes_per_second": 0.25522575691317967
+  },
+  {
+    "workers": 6,
+    "mean_seconds": 76.07427232900045,
+    "episodes_per_second": 0.31548116419972516
+  },
+  {
+    "workers": 8,
+    "mean_seconds": 71.86409277500024,
+    "episodes_per_second": 0.3339637233735317
+  },
+  {
+    "workers": 10,
+    "mean_seconds": 67.37323539049976,
+    "episodes_per_second": 0.3562245431868368
+  },
+  {
+    "workers": 12,
+    "mean_seconds": 66.83867946249848,
+    "episodes_per_second": 0.35907352139513476
+  }
+]

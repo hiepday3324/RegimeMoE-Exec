@@ -1,0 +1,14 @@
+{
+  "checkpoint_available": true,
+  "committed_episodes": 5120,
+  "committed_transitions": 66269,
+  "committed_updates": 4,
+  "error": {
+    "message": "",
+    "type": "KeyboardInterrupt"
+  },
+  "run_identity_sha256": "e8fe1f310964e8da8a4305bc54f98b305d1ef1a2ab0c49f1ea1090e3b64fec2f",
+  "schema": "generalist-status-v1",
+  "status": "failed",
+  "updated_at_utc": "2026-11-01T20:30:49.466319+00:00"
+}

@@ -1,0 +1,23 @@
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+{"event": "episode", "variant": "original", "workers": 4, "seed": 10, "steps": 6}
+{"event": "episode", "variant": "original", "workers": 4, "seed": 8, "steps": 12}
+{"event": "episode", "variant": "original", "workers": 4, "seed": 9, "steps": 15}
+{"event": "episode", "variant": "original", "workers": 4, "seed": 7, "steps": 30}
+{"event": "episode", "variant": "original", "workers": 4, "seed": 11, "steps": 11}
+{"event": "episode", "variant": "original", "workers": 4, "seed": 13, "steps": 11}
+{"event": "episode", "variant": "original", "workers": 4, "seed": 14, "steps": 18}
+{"event": "episode", "variant": "original", "workers": 4, "seed": 12, "steps": 22}
+{"event": "episode", "variant": "original", "workers": 4, "seed": 17, "steps": 8}
+{"event": "episode", "variant": "original", "workers": 4, "seed": 16, "steps": 12}
+{"event": "episode", "variant": "original", "workers": 4, "seed": 18, "steps": 15}
+{"event": "episode", "variant": "original", "workers": 4, "seed": 15, "steps": 17}
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/doanduchieu001/miniforge3/envs/abides/lib/python3.8/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+{"variant": "original", "workers": 4, "seconds": 91.41138329399837, "episodes": 12, "transitions": 177, "complete": true, "matches_reference": true, "max_abs_delta": 0.0, "device": "cpu"}

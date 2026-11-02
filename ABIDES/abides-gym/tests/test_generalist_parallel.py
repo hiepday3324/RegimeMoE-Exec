@@ -97,3 +97,42 @@ def test_parallel_configuration_is_explicit():
                      {'collection': 'parallel', 'workers': 3, 'batch_episodes': 2}):
         with pytest.raises(ValueError):
             resolve_config(settings)
+
+
+class UnevenMarket(VariableMarket):
+    def step(self, action):
+        import time
+        time.sleep(.8 if self.seed_value == 10 else .01)
+        return super().step(action)
+
+
+def uneven_factory(levels, profile):
+    return UnevenMarket(levels, [])
+
+
+def test_fast_worker_refills_before_slow_episode_finishes():
+    completed = []
+    with ParallelCollector(2, uneven_factory, 5, 'rmsc04', timeout=30) as collector:
+        rows = collector.collect(LNGeneralist(), [10, 11, 12, 13],
+                                 np.zeros(11), np.ones(11), .7, 9, 0,
+                                 progress=lambda index, seed, steps: completed.append(index))
+    assert completed.index(2) < completed.index(0)
+    assert [len(row[2]) for row in rows] == [2, 3, 1, 2]
+    assert not any(p.is_alive() for p in collector.processes)
+
+
+def test_busy_fast_worker_does_not_hide_slow_worker_timeout():
+    with pytest.raises(TimeoutError, match='simulator worker 0 exceeded'):
+        with ParallelCollector(2, uneven_factory, 5, 'rmsc04', timeout=30) as collector:
+            receive = collector._receive
+
+            def receive_then_shorten_timeout(slot):
+                result = receive(slot)
+                # Allow process startup; subsequent requests have a short deadline.
+                collector.timeout = .15
+                return result
+
+            collector._receive = receive_then_shorten_timeout
+            collector.collect(LNGeneralist(), list(range(10, 30)),
+                              np.zeros(11), np.ones(11), .7, 9, 0)
+    assert not any(p.is_alive() for p in collector.processes)
