@@ -16,8 +16,8 @@ import unittest
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 import numpy as np
 import torch
-import train_regime_moe_specialists as t
-import evaluate_regime_moe_specialists as e
+from regimemoe.training.legacy import train_regime_moe_specialists as t
+from experiments.stationary import evaluate_regime_moe_specialists as e
 
 OUTPUT=None
 
@@ -48,7 +48,7 @@ def native_stage(pool,expert,config,stage,directory,base):
         generalist_updates=2,specialist_updates=2,learning_rate=5e-4,specialist_learning_rate=1e-4,
         market='flow',validation_episodes=4,regime_threshold=0.,num_envs=4,validate_every=1,
         stop_at_generalist_update=None,trajectories_per_env=1,regime_max_batches=100)
-    cfg=dict(config,runner_sha256=t.V6_SHA,source_sha256=config['native_source_sha256'],batch_trajectories=4)
+    cfg=dict(config,runner_sha256=t.hash_file(t.v6.__file__),source_sha256=config['native_source_sha256'],batch_trajectories=4)
     tree=ast.parse(Path(t.v6.__file__).read_text(encoding='utf-8'))
     execute=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='execute')
     wanted={'save','rng','restore','isolated_rng','expert_infer','evaluate','summary','source_unchanged','norm','norm_change','learn','train_stage'}
@@ -190,11 +190,15 @@ class SpecialistTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'scientific configuration'):t.main()
         bad=copy.deepcopy(self.config());bad['generalist_state_sha256']='0'*64
         with self.assertRaises(ValueError):e.verify_training_run(directory,bad,self.g_info)
-    def test_checkpoint_loader_source_hash_is_pinned(self):
-        config=self.config();self.assertEqual(config['loader_sha256'],t.hash_file(t.original.__file__))
-        real_hash=t.hash_file
-        with patch.object(t,'hash_file',side_effect=lambda path:'0'*64 if str(path)==str(t.original.__file__) else real_hash(path)):
-            with self.assertRaisesRegex(ValueError,'loader source changed'):t.load_generalist()
+    def test_registered_run_detects_loader_source_change(self):
+        config = self.config()
+        self.assertEqual(config['loader_sha256'], t.hash_file(t.original.__file__))
+        real_hash = t.hash_file
+        with patch.object(t, 'hash_file', side_effect=lambda path: '0' * 64
+                          if str(path) == str(t.original.__file__) else real_hash(path)):
+            with self.assertRaisesRegex(ValueError, 'loader changed'):
+                t.assert_sources(config, self.g, self.g_info)
+
     def test_flow_only_router_validation_audit(self):
         audit=t.router_audit();self.assertEqual(audit['markets'],['flow']);self.assertFalse(audit['router_or_bo_executed'])
         pool=t.v6.CpuMarketPool(ROOT,20,1,allowed_market='flow')

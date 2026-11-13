@@ -7,9 +7,9 @@ import unittest
 
 import numpy as np
 
-import run_temporal_router60 as run
-import strategic60_selector_common as c
-import temporal_router60 as t
+from experiments.classification import run_temporal_router60 as run
+from regimemoe.routing.static import strategic60_selector_common as c
+from regimemoe.routing.temporal import temporal_router60 as t
 
 
 def observation(step, mof, drift=0., obi=.25):

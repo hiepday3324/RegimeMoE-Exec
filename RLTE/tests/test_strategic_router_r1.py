@@ -16,8 +16,8 @@ from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 import numpy as np
 import torch
-import strategic_router_r1_common as r
-import diagnose_pressure_regimes as diagnostic
+from regimemoe.routing.r1 import strategic_router_r1_common as r
+from diagnostics import pressure_inspection as diagnostic
 
 INPUTS=None
 OUTPUT=None
@@ -193,7 +193,7 @@ class PreCalibration(unittest.TestCase):
     def test_11_worker_slot_isolation_and_deterministic_replay(self):
         seeds=[SEED_START+i for i in range(16,20)];outputs=[]
         for workers in (1,2):
-            pool=r.training.v6.CpuMarketPool(ROOT,20,workers,backend_module='strategic_router_r1_common',allowed_market='strategic')
+            pool=r.training.v6.CpuMarketPool(ROOT,20,workers,backend_module='regimemoe.routing.r1.strategic_router_r1_common',allowed_market='strategic')
             try:
                 arrays,episodes,_=r.collect_jobs(pool,INPUTS,seeds)
                 with self.assertRaises((ValueError,AssertionError)):

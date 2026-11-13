@@ -4,6 +4,8 @@ Primary natural-direction cohorts; separate paired forced-direction scenarios.
 Uses copied native observations and the previously parity-tested Inspector.
 """
 from __future__ import annotations
+
+from regimemoe.common.paths import ROOT, source_path
 import argparse
 import ast
 import copy
@@ -18,11 +20,9 @@ from collections import defaultdict
 from pathlib import Path
 from types import SimpleNamespace
 
-ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT))
 import numpy as np
 from scipy.stats import rankdata
-import diagnose_pressure_regimes as d
+from diagnostics import pressure_inspection as d
 
 SETTINGS=d.SETTINGS
 SIGNALS=('mof_external','obi','native_drift','cumulative_mid_change','mof_noise','generator_q')
@@ -308,11 +308,12 @@ def summarize_rng(pairs):
 def source_info(base):
     runtime=base.runtime_metadata();paths=['simulation/agents.py','simulation/market_gym.py','config/config.py','rl_files/MOE.py',
         'train_regime_moe_market_v6.py','strategic_training_common.py','train_strategic_generalist.py','train_strategic_specialists.py',
-        'diagnose_pressure_regimes.py','diagnostics/audit_strategic_regimes.py']
+        'diagnostics/pressure_inspection.py','diagnostics/audit_strategic_regimes.py']
     references=[]
     wanted={'StrategicAgent','NoiseAgent','RLAgent','make_market','extract_router_signals','direction_rollout','selected_jobs'}
     for path in paths:
-        tree=ast.parse((ROOT/path).read_text(encoding='utf-8'))
+        target=source_path(path)
+        tree=ast.parse(target.read_text(encoding='utf-8'))
         for node in tree.body:
             if isinstance(node,(ast.ClassDef,ast.FunctionDef)) and node.name in wanted:
                 if isinstance(node,ast.ClassDef):
@@ -329,7 +330,8 @@ def source_info(base):
             if value is None or isinstance(value,(str,int,float,bool,np.ndarray,np.generic)):
                 effective[name][key]=d.safe(value)
     env.close()
-    hashes=dict(runtime['source_sha256']);hashes.update({path:d.t.hash_file(ROOT/path) for path in paths})
+    hashes=dict(runtime['source_sha256'])
+    hashes.update({path:d.t.hash_file(source_path(path)) for path in paths})
     return dict(commit=runtime['git_commit'],tracked_worktree_dirty=runtime['tracked_worktree_dirty'],versions=runtime['versions'],
         source_sha256=hashes,effective_agent_configuration=effective,references=references)
 
@@ -474,7 +476,7 @@ def execute(args):
         plot_results(output,episodes,times);report(output,stats,classifiers,times,rng,config)
         changed=[f['path'] for f in audit['inventory'] if d.t.hash_file(f['path'])!=f['sha256']]
         d.require(not changed,'Pre-existing source/artifact changed: '+str(changed[:5]))
-        for name,value in source['source_sha256'].items():d.require(d.t.hash_file(ROOT/name)==value,'Source changed during study.')
+        for name,value in source['source_sha256'].items():d.require(d.t.hash_file(source_path(name))==value,'Source changed during study.')
         write_new(output/'complete.json',dict(passed=True,trajectories=len(episodes),natural_per_direction=counts,
             controlled_pairs=pair_cursor,expanded=expanded,elapsed_seconds=time.monotonic()-started,
             immutable_inventory_files=len(audit['inventory']),config_sha256=config['config_sha256'],training=False,BO=False,

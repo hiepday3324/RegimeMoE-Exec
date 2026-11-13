@@ -4,8 +4,8 @@ from unittest.mock import Mock
 import numpy as np
 import pytest
 
-import run_temporal_router20 as run
-import temporal_router20 as t
+from experiments.classification import run_temporal_router20 as run
+from regimemoe.routing.temporal import temporal_router20 as t
 
 
 def observation(step, mof=.5, drift=2.):

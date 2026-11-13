@@ -13,9 +13,9 @@ import unittest
 from unittest.mock import patch
 
 import numpy as np
-import strategic_router_phase4b as c
-import evaluate_strategic_router_phase4b as native
-import analyze_strategic_router_phase4b as analysis
+from regimemoe.routing.static import strategic_router_phase4b as c
+from experiments.stationary import evaluate_strategic_router_phase4b as native
+from diagnostics import analyze_strategic_router_phase4b as analysis
 
 
 def toy_classifier():
@@ -211,7 +211,8 @@ class NativeInfoCanonicalizationV2Tests(unittest.TestCase):
                 pass
         module = SimpleNamespace(CpuMarketPool=lambda *args, **kwargs: FakePool())
         provider = SimpleNamespace(action=lambda expert, obs: np.array([1., 0., 0., 0., 0., 0., 0.], dtype=np.float32))
-        with patch.dict('sys.modules', {'train_regime_moe_market_v6': module}):
+        from regimemoe.training import legacy
+        with patch.object(legacy, 'train_regime_moe_market_v6', module, create=True):
             result = native.legacy_reference(510000000, 'F', provider, 1)
         self.assertIs(type(result['terminal']['native_direction']), str)
         self.assertEqual(result['terminal'], dict(self.info(), native_direction='buy'))
@@ -404,6 +405,21 @@ class IntegritySeedAndEquivalenceTests(unittest.TestCase):
         self.assertEqual(plan['status'], 'proposal_requires_explicit_user_approval')
         with self.assertRaises(ValueError):
             c.register_owner(c.OWNER, {}, plan, 'cpu', 1, '', False)
+
+    def test_migrated_source_paths_do_not_exempt_native_or_run_artifacts(self):
+        from regimemoe.common import paths
+
+        destination = 'regimemoe/routing/static/strategic_router_phase4b.py'
+        self.assertEqual(paths.source_path('strategic_router_phase4b.py'), paths.ROOT / destination)
+        self.assertEqual(paths.project_path('D:/RegimeMoE-Exec/RLTE/' + destination), paths.ROOT / destination)
+        self.assertTrue(paths.historical_dependency(destination))
+        self.assertFalse(paths.historical_dependency('regime_market_runs/fixture/runner.py'))
+        for protected in ('simulation/agents.py', 'regime_market_runs/fixture/checkpoint.pt',
+                          'regime_market_runs/fixture/runner.py'):
+            with self.subTest(protected=protected), self.assertRaisesRegex(ValueError, 'dependency changed'):
+                paths.verify_recorded_files({protected: 'expected'}, lambda path: 'different')
+        with self.assertRaises(ValueError):
+            paths.project_path('../outside')
 
     def test_checksum_envelope_unwrapped_only_after_verification(self):
         value = {'spec': {'evaluation': 'frozen'}, 'rng': 2 ** 120 + 5}

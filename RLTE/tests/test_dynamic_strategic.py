@@ -4,7 +4,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-import dynamic_strategic as d
+from regimemoe.environments.dynamic import dynamic_strategic as d
 
 
 @pytest.mark.parametrize("requested,effective", [

@@ -4,9 +4,9 @@ import unittest
 
 import numpy as np
 
-import evaluate_hybrid_temporal60 as h
-import strategic60_selector_common as c
-import temporal_router60 as t
+from experiments.stationary import evaluate_hybrid_temporal60 as h
+from regimemoe.routing.static import strategic60_selector_common as c
+from regimemoe.routing.temporal import temporal_router60 as t
 
 
 def observation(step, mof, drift=0.):

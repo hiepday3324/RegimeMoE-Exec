@@ -5,7 +5,7 @@ from unittest.mock import Mock, patch
 import numpy as np
 import pytest
 
-import evaluate_strategic60_gfa_10k as e
+from experiments.stationary import evaluate_strategic60_gfa_10k as e
 
 
 def episode(seed, policy, direction, reward=1.):

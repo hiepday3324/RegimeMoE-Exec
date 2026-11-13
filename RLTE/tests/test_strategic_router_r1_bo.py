@@ -18,8 +18,8 @@ import sys
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 import numpy as np
 import torch
-import strategic_router_r1_bo as b
-import optimize_strategic_router_r1 as runner
+from regimemoe.routing.r1 import strategic_router_r1_bo as b
+from experiments.optimization import optimize_strategic_router_r1 as runner
 r=b.r
 
 
@@ -28,7 +28,8 @@ def unit_config():
         n_trials=4,n_initial=2,top_k=2,bo_seed=0,bo_candidates=16,ei_xi=.01,
         episodes_per_trial=2,confirmation_episodes=3,seed_blocks=b.make_blocks(2500000000,2500010000,2500020000),
         population='Synthetic unit fixtures only; no simulator episodes.',
-        frozen_identity={'unit_fixture':True},source_sha256={},bootstrap_replicates=100,bootstrap_seed=41)
+        frozen_identity={'unit_fixture':True},source_sha256={},bootstrap_replicates=100,bootstrap_seed=41,
+        trace_episodes_per_evaluation=2)
 
 
 def synthetic_rows(seeds,reward):

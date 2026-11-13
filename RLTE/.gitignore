@@ -42,3 +42,8 @@ volume_curves/*
 volume_curves
 actions/*
 actions
+
+# Track the migration documentation without exposing run artifacts.
+!docs/REPOSITORY_STRUCTURE.md
+!docs/MIGRATION_MAP.md
+!docs/RUN_GUIDE.md

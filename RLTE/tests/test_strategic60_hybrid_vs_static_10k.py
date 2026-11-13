@@ -5,7 +5,7 @@ from unittest.mock import Mock, patch
 import numpy as np
 import pytest
 
-import evaluate_strategic60_hybrid_vs_static_10k as e
+from experiments.stationary import evaluate_strategic60_hybrid_vs_static_10k as e
 
 
 STATIC, HYBRID = e.NAMES

@@ -6,8 +6,8 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-import dynamic_strategic as d
-import evaluate_dynamic_strategic as run
+from regimemoe.environments.dynamic import dynamic_strategic as d
+from experiments.dynamic import evaluate_dynamic_strategic as run
 from limit_order_book.limit_order_book import LimitOrder, LimitOrderBook
 
 

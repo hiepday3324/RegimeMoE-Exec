@@ -17,7 +17,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-import analyze_strategic_router_phase4a as study
+from experiments.classification import analyze_strategic_router_phase4a as study
 
 
 def moments():

@@ -26,6 +26,14 @@ class MoETests(unittest.TestCase):
         normalizer.fit(np.array([[-1., -1., -1.], [1., 1., 1.]], dtype=np.float32))
         return RegimeMoE({n: LogisticNormalExpert(61) for n in EXPERT_NAMES}, normalizer)
 
+    def test_v6_backend_checks_the_requested_native_root(self):
+        from regimemoe.training.legacy import train_regime_moe_market_v6 as v6
+
+        with tempfile.TemporaryDirectory() as elsewhere:
+            with self.assertRaisesRegex(ValueError, 'Native module and --project-root differ'):
+                v6.load_backend(elsewhere)
+        self.assertEqual(v6.load_backend(ROOT).PROJECT_ROOT, ROOT)
+
     def test_logistic_action_and_density(self):
         expert = LogisticNormalExpert(61)
         observations = torch.randn(4, 61)

@@ -26,8 +26,8 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import numpy as np
 import torch
 from torch import nn
-import strategic_router_r2 as b
-import optimize_strategic_router_r2 as runner
+from regimemoe.routing.r2 import strategic_router_r2 as b
+from experiments.optimization import optimize_strategic_router_r2 as runner
 
 
 class FakeNormalizer(nn.Module):

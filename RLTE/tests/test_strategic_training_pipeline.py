@@ -14,7 +14,7 @@ from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 import numpy as np
 import torch
-import strategic_training_common as s
+from regimemoe.training.strategic20 import strategic_training_common as s
 
 OUTPUT=None
 

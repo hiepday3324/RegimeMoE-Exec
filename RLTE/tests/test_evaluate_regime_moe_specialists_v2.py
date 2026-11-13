@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import numpy as np
 import torch
-import evaluate_regime_moe_specialists_v2 as e
+from experiments.stationary import evaluate_regime_moe_specialists_v2 as e
 
 OUTPUT = None
 FAKE = 1400000000  # Synthetic audit fixtures, separate from every smoke/final block.
