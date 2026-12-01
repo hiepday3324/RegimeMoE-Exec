@@ -69,17 +69,48 @@ Temporal20 dùng một CLI cho fit và benchmark tĩnh. Lệnh này chạy **50.
 
 ## Stationary evaluation
 
+Temporal20 và Temporal60 có thể nạp model frozen và đăng ký owner mới với các seed riêng. Bỏ `--smoke-only` để chạy toàn bộ protocol nghiên cứu. Temporal60 vẫn hỗ trợ `--evaluate --output-dir "$TEMP60"` để tiếp tục pipeline cùng owner, với kiểm tra source và config nghiêm ngặt.
+
 ```bash
-"$PY" -B -m experiments.classification.run_temporal_router60 --evaluate --output-dir "$TEMP60"
+"$PY" -B -m experiments.classification.run_temporal_router20 --evaluate-only --smoke-only \
+  --training-dir regime_market_runs/strategic20_temporal_router_isolated_v1 \
+  --output-dir regime_market_runs/strategic20_five_policy_smoke_new \
+  --smoke-seed-start "${SMOKE20:?}"
+"$PY" -B -m experiments.classification.run_temporal_router60 --evaluate --smoke-only \
+  --model-dir regime_market_runs/strategic60_temporal_router_phase1_v1 \
+  --output-dir regime_market_runs/strategic60_temporal_router_evaluation_smoke_new \
+  --evaluation-seed-start "${SMOKE60:?}"
+```
+
+Static60 xác minh classifier gốc và yêu cầu hai dải evaluation mới. Dùng cùng owner, seed, device và worker khi chuyển từ equivalence sang confirmation. Thêm `--resume` khi chạy confirmation sau equivalence.
+
+```bash
+"$PY" -B -m experiments.stationary.evaluate_strategic60_causal_selector --preflight-only \
+  --output-dir regime_market_runs/strategic60_causal_selector_evaluation_new \
+  --equivalence-seed-start "${EQUIV60:?}" --confirmation-seed-start "${CONFIRM60:?}"
+```
+
+Hybrid60 tạo smoke receipt riêng cho mã hiện tại từ tám seed mới đã audit. Preflight của evaluation xác minh receipt và dải evaluation mà không chạy native.
+
+```bash
 "$PY" -B -m experiments.stationary.evaluate_hybrid_temporal60 --smoke \
-  --smoke-dir regime_market_runs/strategic60_hybrid_temporal_static_smoke_new
-"$PY" -B -m experiments.stationary.evaluate_hybrid_temporal60 --evaluate \
+  --smoke-dir regime_market_runs/strategic60_hybrid_temporal_static_smoke_new \
+  --smoke-seed-start "${HYBRID_SMOKE60:?}"
+"$PY" -B -m experiments.stationary.evaluate_hybrid_temporal60 --evaluate --preflight-only \
   --smoke-dir regime_market_runs/strategic60_hybrid_temporal_static_smoke_new \
   --output-dir regime_market_runs/strategic60_hybrid_temporal_static_new \
   --seed-start "${HYBRID60:?}"
 ```
 
-Smoke của Hybrid60 theo protocol replay đã đăng ký. Benchmark GFA60 có scope reuse riêng gắn với cohort và owner đã công bố. Dùng `--verify-only` để kiểm tra dữ liệu nguồn mà không chạy lại. Xem `--help` của `experiments.stationary.evaluate_strategic_router_phase4b` và `experiments.stationary.evaluate_strategic60_causal_selector` để chọn stage đăng ký, equivalence hoặc confirmation.
+GFA60 xác minh mã producer từ Git cục bộ tại `168bbfb`, kiểm tra cohort và manifest đã niêm phong, rồi kiểm tra provenance của consumer hiện tại. `--verify-only` đọc cả kết quả G/F/A đã công bố nếu owner đó tồn tại. Smoke chỉ chạy expert trên seed mới. Evaluation đầy đủ chỉ dùng cohort đã công bố để ghép control G/F/A và phải ghi vào owner mới.
+
+```bash
+"$PY" -B -m experiments.stationary.evaluate_strategic60_gfa_10k --smoke-only \
+  --output-dir regime_market_runs/strategic60_gfa_10k_smoke_new \
+  --smoke-seed-start "${GFA_SMOKE60:?}"
+```
+
+Chạy lần lượt các lệnh đăng ký seed trong cùng checkout. Các runner dùng chung khóa cấp phát để hai tiến trình không thể giữ cùng một dải seed.
 
 ## Dynamic Phase 1
 

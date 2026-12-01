@@ -19,6 +19,7 @@ import numpy as np
 
 from experiments.stationary import evaluate_hybrid_temporal60 as hybrid
 from experiments.stationary.evaluate_regime_moe_specialists_v2 import audit_seed_history
+from regimemoe.common.paths import recorded_location
 from regimemoe.routing.static import strategic60_selector_common as c
 from regimemoe.routing.temporal import temporal_router60 as temporal
 
@@ -105,21 +106,44 @@ def audit_exclusions(owner):
     return [owner, *(c.ROOT / name for name in NEW_SOURCES)]
 
 
-def verify_audit(audit, before, owner):
+def verify_audit(audit, before, owner, *, sources=NEW_SOURCES):
     c.require(audit['audit_schema'] == 'specialist_seed_preflight_v2'
-              and audit['roots'] == [str(c.ROOT)] and audit['global_history'] == 'unverified'
+              and [recorded_location(path) for path in audit['roots']] == [c.ROOT] and audit['global_history'] == 'unverified'
               and audit['machine_certifies_globally_unseen'] is False
-              and set(audit['excluded']) == {str(p) for p in audit_exclusions(owner)}, 'Wrong seed audit scope.')
+              and {recorded_location(path) for path in audit['excluded']} == {owner, *(c.ROOT / name for name in sources)},
+              'Wrong seed audit scope.')
     files = before['files']
     audited = {}
+    historical_root, = audit['roots']
     for row in audit['inventory']:
-        name = Path(row['path']).relative_to(c.ROOT).as_posix()
+        relative = Path(row['path']).relative_to(historical_root)
+        c.require('..' not in relative.parts, 'Seed audit entry escapes its recorded root.')
+        name = relative.as_posix()
         c.require(name not in audited and row['sha256'] == files.get(name),
                   'Seed audit differs from the SHA-256 inventory: ' + name)
         audited[name] = row['sha256']
     skipped = {'.git', '__pycache__', '.venv', 'node_modules'}
-    expected = {name for name in files if name not in NEW_SOURCES and not skipped.intersection(Path(name).parts)}
+    expected = {name for name in files if name not in sources and not skipped.intersection(Path(name).parts)}
     c.require(audited.keys() == expected, 'Seed audit did not inventory the expected workspace files.')
+
+
+def audited_snapshot(blocks):
+    """Capture the current workspace and its seed audit in a single full scan."""
+    started = utc_now()
+    files, directories = workspace_paths(None)
+    audit = audit_seed_history([c.ROOT], blocks)
+    c.require(audit['audit_schema'] == 'specialist_seed_preflight_v2' and audit['roots'] == [str(c.ROOT)] and not audit['excluded']
+              and audit['global_history'] == 'unverified' and audit['machine_certifies_globally_unseen'] is False,
+              'Wrong current seed audit scope.')
+    audited = {Path(row['path']).relative_to(c.ROOT).as_posix(): row['sha256'] for row in audit['inventory']}
+    skipped = {'.git', '__pycache__', '.venv', 'node_modules'}
+    omitted = {name for name in files if skipped.intersection((c.ROOT / name).parts)}
+    c.require(len(audited) == len(audit['inventory']) and audited.keys() == set(files) - omitted,
+              'Current seed audit did not inventory the expected workspace files.')
+    before = dict(algorithm='sha256', root=str(c.ROOT), files=dict(audited, **hashed_files(sorted(omitted))),
+                  directories=directories, links={}, scope='before_run', started_at_utc=started, finished_at_utc=utc_now())
+    require_same_paths(None, before['files'], directories)
+    return before, audit
 
 
 def choose_blocks(audit):

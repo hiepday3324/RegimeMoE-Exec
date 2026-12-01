@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from regimemoe.common.paths import new_run_owner
 
-from regimemoe.common.paths import historical_python_source, source_path
+from regimemoe.common.paths import historical_python_source, project_path, recorded_location, source_path, verify_recorded_files
 
 import argparse
 from collections import Counter
@@ -41,6 +41,7 @@ DEPENDENCIES = (*NEW_SOURCES, 'temporal_router60.py', 'strategic_router_phase4b.
     'strategic_router_r1_signals.py', 'train_regime_moe_market_v6.py', 'rl_files/MOE.py',
     'simulation/agents.py', 'simulation/market_gym.py', 'config/config.py', 'regimemoe/common/paths.py')
 COUNTS = dict(train=512, development=128, evaluation=10_000, smoke=12)
+EVALUATION_ROLES = ('evaluation', 'smoke')
 STARTS = dict(train=(3_310_000_000, 3_350_000_000), development=(3_320_000_000, 3_360_000_000),
               evaluation=(3_330_000_000, 3_370_000_000), smoke=(3_340_000_000, 3_380_000_000))
 
@@ -95,7 +96,9 @@ def load_static_reference():
         else:
             c.require(relative in HISTORICAL_DOCS and not os.path.lexists(path), 'Missing historical input: ' + relative)
             unavailable[relative] = digest
-    c.require(all(historical.get(str(c.ROOT / name)) == digest for name, digest in config['source_sha256'].items()),
+    recorded_hashes = {c.recorded_path(name): digest for name, digest in historical.items()}
+    c.require(len(recorded_hashes) == len(historical) and all(
+        recorded_hashes.get(c.recorded_path(name)) == digest for name, digest in config['source_sha256'].items()),
               'Historical executable provenance is not bound to the frozen classifier.')
 
     phase4a = ledger.json(c.PHASE4A / 'complete.json', c.PINS['phase4a_complete'])
@@ -152,7 +155,7 @@ def exclusions(train=TRAIN, evaluation=EVALUATION):
     return [train, evaluation, *(c.ROOT / name for name in NEW_SOURCES)]
 
 
-def choose_plan(audit, *, starts=STARTS):
+def choose_plan(audit, *, starts=STARTS, roles=tuple(COUNTS)):
     candidates = candidate_blocks(starts)
     c.require(audit['candidates'].keys() == candidates.keys(), 'Unexpected seed audit candidates.')
     chosen = {}
@@ -166,7 +169,7 @@ def choose_plan(audit, *, starts=STARTS):
                       and 0 <= start <= end < 2**32, 'Invalid audited seed extent.')
             if not candidate['overlaps']:
                 chosen.setdefault(role, dict(start=start, capacity=capacity, count=COUNTS[role], seed_end=end))
-    c.require(chosen.keys() == COUNTS.keys(), 'No clean candidate block for one or more seed roles.')
+    c.require(chosen.keys() == set(roles), 'No clean candidate block for one or more seed roles.')
     protected = [*c.FORBIDDEN, (3_260_000_000, 3_260_009_999)]
     for block in chosen.values():
         start, end = block['start'], block['seed_end']
@@ -321,6 +324,63 @@ def load_temporal(config, plan, train=TRAIN):
                         normalizer_sha256=model['normalizer_sha256'], classifier_origin='new native Strategic20 fit')
 
 
+def load_frozen_training(train, static_identity, expert_identity):
+    config = c.read_sealed(train / 'config.json')
+    c.require(config['schema'] == train.name and config['market'] == t.MARKET
+              and config['feature_schema'] == c.plain(t.feature_schema()) and config['model_settings'] == t.MODEL_SETTINGS
+              and config['collection_policies'] == list(t.SOURCES) and config['confirmations'] == t.CONFIRMATIONS
+              and config['thresholds'] == {'t_A': .2, 't_F': .6} and config['expert_identity'] == expert_identity
+              and config['global_history'] == 'unverified', 'Incompatible frozen Temporal20 scientific configuration.')
+    for key in ('identity', 'phase4b_artifact_sha256'):
+        c.require(config['static_reference'][key] == static_identity[key], 'Frozen Temporal20 Static-Old lineage changed.')
+    recorded_sources = {source_path(name).relative_to(c.ROOT).as_posix() for name in config['source_sha256']}
+    expected_sources = {source_path(name).relative_to(c.ROOT).as_posix() for name in DEPENDENCIES}
+    c.require(expected_sources - {'regimemoe/common/paths.py'} <= recorded_sources <= expected_sources
+              and len(recorded_sources) == len(config['source_sha256']), 'Frozen Temporal20 source provenance is incomplete.')
+    verify_recorded_files(config['source_sha256'], c.sha)
+    c.require(config['inventory_before_sha256'] == c.sha(train / BEFORE)
+              and config['seed_audit_sha256'] == c.sha(train / AUDIT), 'Frozen Temporal20 seed evidence changed.')
+    plan = config['seed_blocks']
+    before = c.read_json(train / BEFORE)
+    audit = c.read_json(train / AUDIT)
+    c.require(set(plan) == {'train', 'development'} and before['algorithm'] == 'sha256' and not before['links']
+              and audit['audit_schema'] == 'specialist_seed_preflight_v2' and audit['global_history'] == 'unverified'
+              and [recorded_location(path) for path in audit['roots']] == [c.ROOT]
+              and audit['machine_certifies_globally_unseen'] is False,
+              'Invalid frozen Temporal20 training roles.')
+    # Verify historical inventory closure using the producer's archived exclusions.
+    # The active checkout and the new output owner have a separate audit below.
+    archived_exclusions = {project_path(name).relative_to(c.ROOT).as_posix() for name in audit['excluded']}
+    producer_sources = {name for name in archived_exclusions if name.endswith('.py')}
+    archived_owners = archived_exclusions - producer_sources
+    c.require(len(archived_owners) == 2 and all(Path(name).parent == Path('regime_market_runs') for name in archived_owners)
+              and f'regime_market_runs/{train.name}' in archived_owners
+              and any(Path(name).name.startswith('strategic20_five_policy_') for name in archived_owners)
+              and {source_path(name).relative_to(c.ROOT).as_posix() for name in producer_sources} == set(NEW_SOURCES),
+              'Invalid historical Temporal20 audit exclusions.')
+    skipped = {'.git', '__pycache__', '.venv', 'node_modules'}
+    expected = {name: digest for name, digest in before['files'].items()
+                if name not in producer_sources and not skipped.intersection(Path(name).parts)}
+    historical_root, = audit['roots']
+    audited = {Path(row['path']).relative_to(historical_root).as_posix(): row['sha256'] for row in audit['inventory']}
+    c.require(len(audited) == len(audit['inventory']) and audited == expected,
+              'Frozen Temporal20 seed audit disagrees with the producer inventory.')
+    for role, block in plan.items():
+        start = block['start']
+        entry = audit['candidates'][f'{role}_{start}']
+        c.require(type(start) is int and 0 <= start <= 2**32 - 10_000
+                  and block == dict(start=start, capacity=10_000, count=COUNTS[role], seed_end=start + 9_999)
+                  and (entry['seed_start'], entry['seed_end'], entry['capacity']) == (start, start + 9_999, 10_000)
+                  and entry['local_status'] == 'no_local_collision_found' and not entry['overlaps'],
+                  'Frozen Temporal20 training allocation does not match its audit.')
+    c.require(abs(plan['train']['start'] - plan['development']['start']) >= 10_000,
+              'Frozen Temporal20 training and development allocations overlap.')
+    model, identity = load_temporal(config, plan, train)
+    lineage = dict(owner=str(train), config_sha256=c.fingerprint(config), seed_blocks=plan,
+                   seed_manifest_sha256=c.sha(train / 'seed_manifest.json'), **identity)
+    return config, model, identity, lineage
+
+
 def without_snapshot(episode):
     return dict({key: value for key, value in episode.items() if key not in ('native_reset_sha256', 'steps')},
                 steps=[{key: value for key, value in row.items() if key not in ('native_snapshot_sha256', 'native_rng_sha256')}
@@ -423,9 +483,10 @@ def render_report(config, summary, diagnostics, smoke, integrity):
     start = config['seed_blocks']['evaluation']['start']
     end = config['seed_blocks']['evaluation']['seed_end']
     lines = ['# Strategic20 · Five-policy native 10K evaluation', '',
-        f'{summary["native_episodes"]:,} native SELL20 episodes on {start:,}–{end:,}. CUDA with eight CPU simulator workers. '
+        f'{summary["native_episodes"]:,} native SELL20 episodes on {start:,}–{end:,}. '
+        f'CUDA with {config["runtime"]["workers"]} CPU simulator workers. '
         'G280, F140 and A260 are frozen. Static-Old20 uses the sealed Phase4A/4B classifier. Hybrid starts with the same '
-        'decision and uses the newly fitted seven-feature Temporal20 classifier with two confirmations thereafter.', '',
+        'decision and uses the frozen seven-feature Temporal20 classifier with two confirmations thereafter.', '',
         f'Temporal20 was fitted on {COUNTS["train"]} independent seeds and checked on {COUNTS["development"]} development seeds. '
         'The separate evaluation block had no observed local collision. Global history remains unverified.', '',
         '## A. Native performance', '',
@@ -477,7 +538,7 @@ def render_report(config, summary, diagnostics, smoke, integrity):
     return '\n'.join(lines).encode('utf-8')
 
 
-def run(mode, *, train=TRAIN, evaluation=EVALUATION, starts=STARTS):
+def run(mode, *, train=TRAIN, evaluation=EVALUATION, starts=STARTS, smoke_only=False, workers=WORKERS):
     filesystem.fresh(evaluation)
     if mode == 'fresh':
         filesystem.fresh(train)
@@ -487,38 +548,53 @@ def run(mode, *, train=TRAIN, evaluation=EVALUATION, starts=STARTS):
     sources = {path.relative_to(c.ROOT).as_posix(): c.sha(path)
                for path in map(source_path, DEPENDENCIES)}
     runtime = c.runtime()
-    runtime.update(device='cuda', workers=WORKERS, rollout_batch_seeds=BATCH_SEEDS, gpu_name=t.torch.cuda.get_device_name(0), expert_batch_size=1,
+    runtime.update(device='cuda', workers=workers, rollout_batch_seeds=BATCH_SEEDS, gpu_name=t.torch.cuda.get_device_name(0), expert_batch_size=1,
                    deterministic_algorithms=t.torch.are_deterministic_algorithms_enabled(), tf32_matmul=t.torch.backends.cuda.matmul.allow_tf32)
     print('[verified] Phase4A/4B frozen classifier, G280/F140/A260 and CUDA runtime', flush=True)
 
     with allocation_lock():
+        filesystem.fresh(evaluation)
         if mode == 'evaluate':
-            before, audit = c.read_json(train / BEFORE), c.read_json(train / AUDIT)
+            config, model, temporal_identity, lineage = load_frozen_training(train, old_identity, provider.identity)
+            candidates = {role: starts[role] for role in (('smoke',) if smoke_only else EVALUATION_ROLES)}
+            print('[preflight] auditing new Temporal20 evaluation seed capacities', flush=True)
+            before, audit = filesystem.audited_snapshot(candidate_blocks(candidates))
+            plan = choose_plan(audit, starts=candidates, roles=candidates)
+            roles = tuple(candidates)
+            workspace_guard(before, sources, train=None, evaluation=evaluation)
+            c.require(all(block['seed_end'] < reserved['start'] or reserved['seed_end'] < block['start']
+                          for block in plan.values() for reserved in config['seed_blocks'].values()),
+                      'Evaluation allocation overlaps frozen Temporal20 training or development.')
+            evaluation.mkdir()
+            c.write_json(filesystem.fresh(evaluation / BEFORE), before)
+            c.write_json(filesystem.fresh(evaluation / AUDIT), audit)
+            audit_owner = evaluation
+            protected_train = None
         else:
             before, audit = read_or_audit(mode == 'prepared', train, evaluation, starts)
-        check_audit(before, audit, train, evaluation)
-        plan = choose_plan(audit, starts=starts)
-        workspace_guard(before, sources, train=train, evaluation=evaluation)
-        if mode == 'fresh':
-            train.mkdir()
-            c.write_json(filesystem.fresh(train / BEFORE), before)
-            c.write_json(filesystem.fresh(train / AUDIT), audit)
+            check_audit(before, audit, train, evaluation)
+            plan = choose_plan(audit, starts=starts)
+            workspace_guard(before, sources, train=train, evaluation=evaluation)
+            if mode == 'fresh':
+                train.mkdir()
+                c.write_json(filesystem.fresh(train / BEFORE), before)
+                c.write_json(filesystem.fresh(train / AUDIT), audit)
+            audit_owner = protected_train = train
+            roles = EVALUATION_ROLES
         common = dict(market=t.MARKET, feature_schema=t.feature_schema(), source_sha256=sources,
             static_reference=old_identity, expert_identity=provider.identity, runtime=runtime,
             thresholds={'t_A': .2, 't_F': .6}, confirmations=t.CONFIRMATIONS, global_history='unverified',
-            seed_audit_sha256=c.sha(train / AUDIT), inventory_before_sha256=c.sha(train / BEFORE))
-        config = dict(common, schema=train.name, collection_policies=list(t.SOURCES),
-            seed_blocks={role: plan[role] for role in ('train', 'development')}, model_settings=t.MODEL_SETTINGS,
-            n_folds=5, training_weights='Equal regime/source mass, equal episodes within cell, equal valid decisions within episode.',
-            temporal_origin='new native Strategic20 classifier', hysteresis_selection='fixed at two before evaluation')
-        if mode == 'evaluate':
-            c.require(c.read_sealed(train / 'config.json') == c.plain(config), 'Sealed Temporal20 configuration changed.')
-        else:
+            seed_audit_sha256=c.sha(audit_owner / AUDIT), inventory_before_sha256=c.sha(audit_owner / BEFORE))
+        if mode != 'evaluate':
+            config = dict(common, schema=train.name, collection_policies=list(t.SOURCES),
+                seed_blocks={role: plan[role] for role in ('train', 'development')}, model_settings=t.MODEL_SETTINGS,
+                n_folds=5, training_weights='Equal regime/source mass, equal episodes within cell, equal valid decisions within episode.',
+                temporal_origin='new native Strategic20 classifier', hysteresis_selection='fixed at two before evaluation')
             c.write_json(filesystem.fresh(train / 'config.json'), config, sealed=True)
             manifest(train, config, plan, ('train', 'development'))
         print(f'[seed plan] {plan}; {len(audit["coverage_gaps"])} local history gaps', flush=True)
 
-        pool = t.NativePool20(WORKERS)
+        pool = t.NativePool20(workers)
         try:
             if mode != 'evaluate':
                 fit_temporal(pool, provider, static, plan, config, train)
@@ -526,18 +602,19 @@ def run(mode, *, train=TRAIN, evaluation=EVALUATION, starts=STARTS):
                 c.require(provider.guard() == initial_states, 'Expert identity changed while fitting Temporal20.')
                 c.write_json(filesystem.fresh(train / 'complete.json'), dict(schema=train.name, status='frozen',
                     config_sha256=c.fingerprint(config), artifact_sha256=artifact_hashes(train)), sealed=True)
-            model, temporal_identity = load_temporal(config, plan, train)
-            print('[pre-evaluation] verifying workspace hashes before registering evaluation and smoke seeds', flush=True)
-            workspace_guard(before, sources, hash_files=True, train=train, evaluation=evaluation)
-            filesystem.fresh(evaluation).mkdir()
+                model, temporal_identity = load_temporal(config, plan, train)
+                workspace_guard(before, sources, hash_files=True, train=train, evaluation=evaluation)
+                filesystem.fresh(evaluation).mkdir()
             final_config = dict(common, schema=evaluation.name, policies=list(t.POLICIES), temporal=temporal_identity,
-                seed_blocks={role: plan[role] for role in ('evaluation', 'smoke')}, bootstrap_replicates=BOOTSTRAP_REPLICATES,
+                seed_blocks={role: plan[role] for role in roles}, bootstrap_replicates=BOOTSTRAP_REPLICATES,
                 bootstrap_seed=BOOTSTRAP_SEED, tie_tolerance=TIE_TOLERANCE)
+            if mode == 'evaluate':
+                final_config.update(training_lineage=lineage, mode='smoke' if smoke_only else 'evaluation')
             c.write_json(filesystem.fresh(evaluation / 'config.json'), final_config, sealed=True)
             c.write_json(filesystem.fresh(evaluation / 'input_identity.json'), dict(static=old_identity, temporal=temporal_identity,
-                experts=provider.identity, expert_tensor_sha256=initial_states, local_seed_audit=dict(path=str(train / AUDIT),
+                experts=provider.identity, expert_tensor_sha256=initial_states, local_seed_audit=dict(path=str(audit_owner / AUDIT),
                     sha256=common['seed_audit_sha256'], files=len(audit['inventory']), coverage_gaps=len(audit['coverage_gaps']))), sealed=True)
-            manifest(evaluation, final_config, plan, ('evaluation', 'smoke'))
+            manifest(evaluation, final_config, plan, roles)
         except BaseException:
             pool.close()
             raise
@@ -547,11 +624,32 @@ def run(mode, *, train=TRAIN, evaluation=EVALUATION, starts=STARTS):
         c.require(provider.guard() == initial_states, 'Expert integrity failed after smoke.')
         c.write_json(filesystem.fresh(evaluation / 'smoke_verification.json'), smoke, sealed=True)
         print(f'[smoke passed] {smoke}', flush=True)
-        started = monotonic()
-        groups = run_native(pool, provider, seeds_for(plan, 'evaluation'), t.POLICIES, static, model, label='evaluation/cuda')
-        duration = monotonic() - started
+        if not smoke_only:
+            started = monotonic()
+            groups = run_native(pool, provider, seeds_for(plan, 'evaluation'), t.POLICIES, static, model, label='evaluation/cuda')
+            duration = monotonic() - started
     finally:
         pool.close()
+
+    def verify_inputs():
+        ledger.unchanged()
+        after = provider.guard()
+        c.require(after == initial_states and load_temporal(config, config['seed_blocks'], train)[1] == temporal_identity,
+                  'Frozen model identity changed.')
+        c.require(common['seed_audit_sha256'] == c.sha(audit_owner / AUDIT)
+                  and common['inventory_before_sha256'] == c.sha(audit_owner / BEFORE), 'Evaluation seed evidence changed.')
+        verified = workspace_guard(before, sources, hash_files=True, train=protected_train, evaluation=evaluation)
+        return dict(status='passed', baseline_scope=before['scope'], preexisting_files_verified=len(before['files']),
+            protected_files_verified=verified, preexisting_directories_verified=len(before['directories']), changed_files=[],
+            before_inventory_sha256=common['inventory_before_sha256'], frozen_expert_state_before=initial_states,
+            frozen_expert_state_after=after, static_classifier_sha256=static.identity, temporal=temporal_identity)
+
+    if smoke_only:
+        c.write_json(filesystem.fresh(evaluation / 'integrity_verification.json'), verify_inputs(), sealed=True)
+        c.write_json(filesystem.fresh(evaluation / 'complete.json'), dict(schema=evaluation.name, status='smoke_complete',
+            config_sha256=c.fingerprint(final_config), artifact_sha256=artifact_hashes(evaluation)), sealed=True)
+        print(f'[smoke complete] {evaluation}', flush=True)
+        return
 
     episodes = [g[p] for g in groups.values() for p in t.POLICIES]
     c.require(len(groups) == 10_000 and len(episodes) == 50_000, 'Incomplete five-policy native experiment.')
@@ -564,15 +662,8 @@ def run(mode, *, train=TRAIN, evaluation=EVALUATION, starts=STARTS):
     c.write_csv(filesystem.fresh(evaluation / 'paired_rewards.csv'), pairs)
     c.write_json(filesystem.fresh(evaluation / 'summary_metrics.json'), summary, sealed=True)
     c.write_json(filesystem.fresh(evaluation / 'routing_diagnostics.json'), diagnostics, sealed=True)
-    ledger.unchanged()
-    after_states = provider.guard()
-    c.require(after_states == initial_states and load_temporal(config, plan, train)[1] == temporal_identity, 'Frozen model identity changed.')
     print('[integrity] rehashing every pre-existing workspace file before publication', flush=True)
-    verified = workspace_guard(before, sources, hash_files=True, train=train, evaluation=evaluation)
-    integrity = dict(status='passed', baseline_scope=before['scope'], preexisting_files_verified=len(before['files']),
-        protected_files_verified=verified, preexisting_directories_verified=len(before['directories']), changed_files=[],
-        before_inventory_sha256=common['inventory_before_sha256'], frozen_expert_state_before=initial_states,
-        frozen_expert_state_after=after_states, static_classifier_sha256=static.identity, temporal=temporal_identity)
+    integrity = verify_inputs()
     c.write_json(filesystem.fresh(evaluation / 'integrity_verification.json'), integrity, sealed=True)
     c.write_new(filesystem.fresh(evaluation / 'REPORT.md'), render_report(final_config, summary, diagnostics, smoke, integrity))
     c.write_json(filesystem.fresh(evaluation / 'complete.json'), dict(schema=evaluation.name, status='complete',
@@ -588,9 +679,18 @@ def main():
     stages.add_argument('--evaluate-only', action='store_true', help='Load this pipeline’s frozen model with a fresh evaluation owner.')
     parser.add_argument('--training-dir', type=Path, default=TRAIN)
     parser.add_argument('--output-dir', type=Path, default=EVALUATION)
+    parser.add_argument('--smoke-only', action='store_true', help='With --evaluate-only, register and run only the 12-seed native smoke.')
+    parser.add_argument('--workers', type=int, default=WORKERS)
     for role in COUNTS:
         parser.add_argument(f'--{role}-seed-start', type=int, action='append')
     args = parser.parse_args()
+    c.require((not args.smoke_only or args.evaluate_only) and 1 <= args.workers <= 16,
+              'Smoke-only requires --evaluate-only and workers must be in 1..16.')
+    if args.evaluate_only:
+        c.require(args.train_seed_start is None and args.development_seed_start is None,
+                  'Frozen evaluation cannot change training or development seeds.')
+    c.require(not args.smoke_only or args.evaluation_seed_start is None,
+              'Smoke-only allocates only a smoke seed block.')
     os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
     train = new_run_owner(args.training_dir, prefix='strategic20_temporal_router_')
     evaluation = new_run_owner(args.output_dir, prefix='strategic20_five_policy_')
@@ -598,7 +698,7 @@ def main():
     c.require(all(len(values) == len(set(values)) and all(0 <= s <= 2**32 - 10_000 for s in values)
                   for values in starts.values()), 'Invalid Temporal20 candidate seed block.')
     run('evaluate' if args.evaluate_only else 'prepared' if args.use_preflight else 'fresh',
-        train=train, evaluation=evaluation, starts=starts)
+        train=train, evaluation=evaluation, starts=starts, smoke_only=args.smoke_only, workers=args.workers)
 
 
 if __name__ == '__main__':

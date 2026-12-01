@@ -19,7 +19,6 @@ from __future__ import annotations
 
 import argparse
 import json
-from pathlib import Path
 
 import numpy as np
 from regimemoe.routing.static import strategic60_selector_common as c
@@ -328,6 +327,22 @@ def write_report(owner, config, result):
 def run(args):
     provider = c.FrozenExperts(args.device)
     parent = c.load_classifier(args.classifier_dir, provider)
+    if args.resume and (args.output_dir / 'complete.json').is_file():
+        owner = c.check_owner_path(args.output_dir)
+        config = c.read_json(owner / 'run_config.json', sealed=True)['config']
+        c.require(config['kind'] == 'evaluation' and config['market'] == c.MARKET and config['rule'] == c.RULE
+                  and config['classifier_parent'] == parent['identity'] and config['experts'] == provider.identity
+                  and config['mode'] == ('pipeline_check' if args.check_pipeline else 'research')
+                  and all(getattr(args, role + '_seed_start') in (None, config['plan'][role]['start'])
+                          for role in c.EVALUATION_ROLES),
+                  'Completed evaluation does not match the requested frozen inputs.')
+        c.check_config(owner, config)
+        c.verify_complete(owner, config)
+        verify_equivalence(owner, config)
+        print('[resume] completed evaluation and equivalence verified read-only', flush=True)
+        return
+    if not args.resume:
+        c.require(not args.output_dir.exists(), 'Output exists; explicit identical --resume required.')
     config = c.make_config(args, provider, 'evaluation', parent)
     owner = c.prepare_owner(args.output_dir, config, provider, resume=args.resume, parent=parent, preflight=args.preflight_only)
     if args.preflight_only:
@@ -366,8 +381,8 @@ def arguments(argv=None):
     mode.add_argument('--run-confirmation', action='store_true')
     c.add_common_arguments(parser, training=False)
     args = c.validate_arguments(parser.parse_args(argv))
-    args.output_dir = (args.output_dir or (c.CHECK_EVALUATION_OWNER if args.check_pipeline else c.EVALUATION_OWNER)).resolve()
-    args.classifier_dir = (args.classifier_dir or (c.CHECK_CLASSIFIER_OWNER if args.check_pipeline else c.CLASSIFIER_OWNER)).resolve()
+    args.output_dir = c.check_owner_path(args.output_dir or (c.CHECK_EVALUATION_OWNER if args.check_pipeline else c.EVALUATION_OWNER))
+    args.classifier_dir = c.check_owner_path(args.classifier_dir or (c.CHECK_CLASSIFIER_OWNER if args.check_pipeline else c.CLASSIFIER_OWNER))
     return args
 
 

@@ -1,7 +1,7 @@
 """Staged Strategic60 Phase 1 pipeline. Research stages are explicit opt-ins."""
 from __future__ import annotations
 
-from regimemoe.common.paths import source_path, verify_recorded_files
+from regimemoe.common.paths import new_run_owner, recorded_location, source_path, verify_recorded_files
 
 import argparse
 from importlib.metadata import version
@@ -26,6 +26,8 @@ RESEARCH_STARTS = (3_180_000_000, 3_190_000_000, 3_200_000_000)
 SMOKE_STARTS = (3_210_000_000, 3_220_000_000, 3_230_000_000)
 RESEARCH_COUNTS = (512, 128, 512)
 SMOKE_COUNTS = (12, 4, 3)
+EVALUATION_PREFIX = 'strategic60_temporal_router_evaluation_'
+EVALUATION_SMOKE_COUNT = 8
 
 
 def seed_plan(smoke=False, overrides=(None, None, None)):
@@ -358,39 +360,113 @@ def markdown_report(summary, classification, config, device, confirmations):
     return '\n'.join(lines).encode()
 
 
-def evaluate_stage(owner, config, provider, parent, workers, *, smoke=False):
+def frozen_evaluation_inputs(owner, config, parent):
     model, training = load_temporal(owner, config)
     hysteresis = completed_stage(owner, config, 'hysteresis', ('hysteresis.json', 'development_candidate_episodes.csv'),
                                  dict(training_sha256=training))
     frozen = c.read_json(owner / 'hysteresis/hysteresis.json', sealed=True)
+    old_identity = dict(config['old_classifier'], owner=str(recorded_location(config['old_classifier']['owner'])))
     c.require(frozen['training_sha256'] == training and frozen['split'] == 'development'
               and frozen['seeds'] == seeds_for(config['seed_plan'], 'development')
-              and frozen['confirmations'] in t.HYSTERESIS_CANDIDATES and parent['identity'] == config['old_classifier'],
+              and frozen['confirmations'] in t.HYSTERESIS_CANDIDATES and parent['identity'] == old_identity,
               'Hysteresis/model provenance mismatch.')
+    return model, frozen['confirmations'], dict(training_sha256=training, hysteresis_sha256=hysteresis)
+
+
+def write_evaluation(directory, config, provider, parent, workers, stage, seeds, model, confirmations, classification, *, smoke):
+    episodes, groups = native_run(provider, seeds, t.POLICIES, workers, stage, parent=parent, model=model,
+                                  confirmations=confirmations, smoke=smoke)
+    summary, paired = t.summarize_evaluation(groups)
+    steps = [row for episode in episodes for row in episode['steps']]
+    summary.update(mode=config['mode'], device=provider.device, workers=workers, native_episodes=len(episodes),
+        exact_t0_matches=len(seeds), native_rng_probes=sum('native_rng_probe_sha256' in row for row in steps),
+        repeat_native_episodes=2 if smoke else 0, hysteresis_confirmations=confirmations,
+        global_history='unverified', runtime_versions=provider.base.runtime_metadata()['versions'])
+    c.write_csv(directory / 'steps.csv', steps)
+    c.write_csv(directory / 'episodes.csv', episode_rows(episodes))
+    c.write_csv(directory / 'paired_rewards.csv', paired)
+    c.write_json(directory / 'summary_metrics.json', summary)
+    c.write_new(directory / 'REPORT.md', markdown_report(summary, classification, config, provider.device, confirmations))
+    primary = summary['populations']['ALL']['paired'][summary['primary']]
+    print(f'[{stage}] primary mean={primary["mean"]:+.6f} paired CI95={primary["CI95"]}', flush=True)
+
+
+def evaluate_stage(owner, config, provider, parent, workers, *, smoke=False):
+    model, confirmations, inputs = frozen_evaluation_inputs(owner, config, parent)
     seeds = seeds_for(config['seed_plan'], 'evaluation')
     stage = f'evaluation_{provider.device}' if smoke else 'evaluation'
 
     def produce(directory):
-        episodes, groups = native_run(provider, seeds, t.POLICIES, workers, stage, parent=parent, model=model,
-                                      confirmations=frozen['confirmations'], smoke=smoke)
-        summary, paired = t.summarize_evaluation(groups)
-        steps = [row for episode in episodes for row in episode['steps']]
-        summary.update(mode=config['mode'], device=provider.device, workers=workers, native_episodes=len(episodes),
-            exact_t0_matches=len(seeds), native_rng_probes=sum('native_rng_probe_sha256' in row for row in steps),
-            repeat_native_episodes=2 if smoke else 0,
-            hysteresis_confirmations=frozen['confirmations'], global_history='unverified',
-            runtime_versions=provider.base.runtime_metadata()['versions'])
-        c.write_csv(directory / 'steps.csv', steps)
-        c.write_csv(directory / 'episodes.csv', episode_rows(episodes))
-        c.write_csv(directory / 'paired_rewards.csv', paired)
-        c.write_json(directory / 'summary_metrics.json', summary)
         classification = c.read_json(owner / 'training/classifier_metrics.json', sealed=True)
-        c.write_new(directory / 'REPORT.md', markdown_report(summary, classification, config, provider.device, frozen['confirmations']))
+        write_evaluation(directory, config, provider, parent, workers, stage, seeds, model, confirmations, classification, smoke=smoke)
         input_guard(config, provider)
-        primary = summary['populations']['ALL']['paired'][summary['primary']]
-        print(f'[{stage}] primary mean={primary["mean"]:+.6f} paired CI95={primary["CI95"]}', flush=True)
 
-    publish_stage(owner, config, stage, dict(training_sha256=training, hysteresis_sha256=hysteresis), produce)
+    publish_stage(owner, config, stage, inputs, produce)
+
+
+def frozen_evaluation_block(config, start, smoke):
+    c.require(type(start) is int and 0 <= start <= 2**32 - CAPACITY, 'Invalid frozen evaluation seed start.')
+    protected = list(config['seed_plan'].values()) + [dict(start=s, capacity=CAPACITY) for s in (
+        3_040_000_000, 3_050_000_000, 3_150_000_000, 3_160_000_000, 3_170_000_000,
+        *RESEARCH_STARTS, *SMOKE_STARTS)]
+    c.require(all(start + CAPACITY <= b['start'] or b['start'] + b['capacity'] <= start for b in protected),
+              'New Temporal60 evaluation allocation overlaps a reserved seed block.')
+    return dict(start=start, capacity=CAPACITY, count=EVALUATION_SMOKE_COUNT if smoke else RESEARCH_COUNTS[-1])
+
+
+def evaluate_frozen(model_owner, owner, device, workers, start, *, smoke=False):
+    from experiments.stationary import evaluate_regime_moe_specialists_v2 as auditor
+
+    config = load_registration(model_owner, False, frozen=True)
+    c.require(config['market'] == c.MARKET and config['classifier'] == t.MODEL_SETTINGS
+              and config['std_floor'] == c.FLOOR and config['n_folds'] == 5
+              and config['thresholds'] == dict(A_at_or_below=.20, F_at_or_above=.60)
+              and config['evaluation_policies'] == list(t.POLICIES)
+              and config['hysteresis_candidates'] == list(t.HYSTERESIS_CANDIDATES),
+              'Incompatible frozen Temporal60 scientific configuration.')
+    block = frozen_evaluation_block(config, start, smoke)
+    provider = c.FrozenExperts(device)
+    parent = load_old_classifier(provider)
+    model, confirmations, inputs = frozen_evaluation_inputs(model_owner, config, parent)
+    lineage = dict(owner=str(model_owner), config_sha256=c.sha(model_owner / 'config.json'),
+                   split_manifest_sha256=c.sha(model_owner / 'split_manifest.json'), **inputs)
+    initial_states = provider.guard(files=True)
+    sources = source_hashes()
+    seeds = list(range(start, start + block['count']))
+    with c.OwnerLock(RUNS, '.strategic60_selector_allocation.lock'):
+        c.require(not owner.exists(), f'Evaluation owner already exists: {owner}')
+        print('[preflight] auditing the new Temporal60 evaluation capacity', flush=True)
+        audit = auditor.audit_seed_history([c.ROOT], {'evaluation': block})
+        auditor.require_clean_audit(audit)
+        c.require(source_hashes() == sources, 'Temporal60 evaluation code changed during seed audit.')
+        owner.mkdir(exist_ok=False)
+        c.write_json(owner / 'seed_provenance.json', audit, sealed=False)
+        run_config = dict(schema=SCHEMA, mode='frozen_evaluation_smoke' if smoke else 'frozen_evaluation',
+            training_lineage=lineage, market=c.MARKET, expert_identity=provider.identity, old_classifier=parent['identity'],
+            feature_schema=t.feature_schema(), thresholds=config['thresholds'], confirmations=confirmations,
+            evaluation_policies=t.POLICIES, device=device, workers=workers, source_sha256=sources,
+            seed_blocks={'evaluation': block}, seed_audit_sha256=c.sha(owner / 'seed_provenance.json'),
+            global_history='unverified')
+        c.write_json(owner / 'config.json', run_config)
+        c.write_json(owner / 'seed_manifest.json', dict(config_sha256=c.fingerprint(run_config),
+            seed_blocks=run_config['seed_blocks'], seeds=seeds, global_history='unverified'))
+    classification = c.read_json(model_owner / 'training/classifier_metrics.json', sealed=True)
+
+    def produce(directory):
+        write_evaluation(directory, run_config, provider, parent, workers, 'evaluation', seeds, model, confirmations,
+                         classification, smoke=smoke)
+        c.require(source_hashes() == sources and provider.guard(files=True) == initial_states
+                  and run_config['seed_audit_sha256'] == c.sha(owner / 'seed_provenance.json'),
+                  'Evaluation sources, experts or seed evidence changed.')
+        c.require(load_registration(model_owner, False, frozen=True) == config
+                  and frozen_evaluation_inputs(model_owner, config, parent) == (model, confirmations, inputs)
+                  and c.sha(model_owner / 'config.json') == lineage['config_sha256']
+                  and c.sha(model_owner / 'split_manifest.json') == lineage['split_manifest_sha256'],
+                  'Frozen Temporal60 lineage changed.')
+        c.guard_classifier_parent(parent)
+
+    publish_stage(owner, run_config, 'evaluation', inputs, produce)
+    print(f'[complete/{run_config["mode"]}] {owner}', flush=True)
 
 
 def main():
@@ -404,13 +480,23 @@ def main():
     parser.add_argument('--device', choices=('cpu', 'cuda'), default='cuda')
     parser.add_argument('--workers', type=int, default=8)
     parser.add_argument('--output-dir', type=Path)
+    parser.add_argument('--model-dir', type=Path, help='Read-only frozen Temporal60 producer for a separate --evaluate owner.')
+    parser.add_argument('--smoke-only', action='store_true', help='Use eight newly audited seeds with --evaluate and --model-dir.')
     for split in SPLITS:
         parser.add_argument(f'--{split}-seed-start', type=int)
     args = parser.parse_args()
-    owner = (args.output_dir or RUNS / (PREFIX + ('smoke_v1' if args.smoke else 'v1'))).resolve()
-    c.require(args.workers > 0 and owner.parent == RUNS.resolve() and owner.name.startswith(PREFIX),
-              'Use a dedicated temporal owner directly under regime_market_runs and positive workers.')
     overrides = tuple(getattr(args, split + '_seed_start') for split in SPLITS)
+    c.require(args.workers > 0 and (args.model_dir is not None or not args.smoke_only),
+              'Use positive workers and --model-dir for a frozen evaluation smoke.')
+    if args.model_dir is not None:
+        c.require(args.evaluate and args.output_dir is not None and overrides[:2] == (None, None),
+                  'Use --evaluate with a separate --output-dir and only an evaluation seed override.')
+        model_owner = new_run_owner(args.model_dir, prefix=PREFIX)
+        owner = new_run_owner(args.output_dir, prefix=EVALUATION_PREFIX)
+        c.require(not owner.exists(), f'Evaluation owner already exists: {owner}')
+        evaluate_frozen(model_owner, owner, args.device, args.workers, overrides[-1], smoke=args.smoke_only)
+        return
+    owner = new_run_owner(args.output_dir or RUNS / (PREFIX + ('smoke_v1' if args.smoke else 'v1')), prefix=PREFIX)
     c.require(not any(value is not None for value in overrides) or ((args.collect or args.smoke) and not owner.exists()),
               'Seed starts may only be set before initial registration.')
     provider = parent = None

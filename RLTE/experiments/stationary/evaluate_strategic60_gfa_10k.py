@@ -5,11 +5,13 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 import csv
+import hashlib
 from importlib.metadata import version
 import json
 import math
 import os
 from pathlib import Path
+import subprocess
 import sys
 from time import monotonic
 
@@ -18,6 +20,8 @@ sys.dont_write_bytecode = True
 import numpy as np
 
 from experiments.stationary import evaluate_strategic60_hybrid_vs_static_10k as prior
+from experiments.stationary import evaluate_regime_moe_specialists_v2 as auditor
+from regimemoe.common.paths import historical_dependency, new_run_owner, source_path
 from regimemoe.routing.static import strategic60_selector_common as c
 from regimemoe.routing.temporal import temporal_router60 as temporal
 
@@ -26,6 +30,10 @@ SCHEMA = 'strategic60_gfa_10k_v1'
 OUTPUT = prior.RUNS / SCHEMA
 PUBLISHED = prior.OUTPUT
 PUBLISHED_COMPLETE_SHA = 'b0a2318b8f1d79bdee9524a9c3b39f4f2931ed8a3409d3e9c93f64d81ab429a3'
+PUBLISHED_GFA_COMPLETE_SHA = '0cab10e3b9e3b28f180b3fb6f405500e2550eeb7b9f25d0dd8a8a7c72603edf3'
+PRODUCER_REVISION = '168bbfbceeae69f830bee91c0b1f1f15c09d0ac0'
+PRODUCER_SOURCES = ('evaluate_strategic60_hybrid_vs_static_10k.py', 'tests/test_strategic60_hybrid_vs_static_10k.py')
+SMOKE_COUNT = 8
 EXPERTS = ('G60', 'F60', 'A60')
 STATIC, HYBRID = tuple(prior.NAMES.values())
 ARCHIVED = (STATIC, HYBRID)
@@ -168,18 +176,90 @@ def load_source():
     return config, identity, audit, seeds, smoke_seeds, archived
 
 
-def verify_reuse_history(before, source_config, identity, audit):
-    # Reuse is authorized for this cohort. Require the original audited history
-    # plus the sealed publication to account for every current audit input.
+def verify_producer(source_config, identity, audit):
+    recorded = source_config['source_sha256']
+    c.require(set(recorded) == set(PRODUCER_SOURCES), 'Wrong historical producer source list.')
+    for name, digest in recorded.items():
+        try:
+            data = subprocess.check_output(['git', '--no-optional-locks', '-C', str(c.ROOT), 'cat-file', 'blob',
+                                            f'{PRODUCER_REVISION}:RLTE/{name}'],
+                env=dict(os.environ, GIT_NO_LAZY_FETCH='1', GIT_OPTIONAL_LOCKS='0', GIT_TERMINAL_PROMPT='0'))
+        except (OSError, subprocess.CalledProcessError) as error:
+            raise ValueError(f'Cannot verify published producer from local Git revision {PRODUCER_REVISION}: {name}') from error
+        c.require(hashlib.sha256(data).hexdigest() == digest, 'Published producer Git blob checksum differs: ' + name)
+    historical_path = PUBLISHED / prior.BEFORE
+    c.require(c.sha(historical_path) == source_config['workspace_inventory_before_sha256']
+              == identity['artifact_sha256'][prior.BEFORE], 'Historical workspace inventory changed.')
+    historical = c.read_json(historical_path)
+    c.require(historical['algorithm'] == 'sha256' and not historical['links'], 'Invalid historical workspace inventory.')
+    prior.verify_audit(audit, historical, PUBLISHED, sources=PRODUCER_SOURCES)
+    return historical, dict(git_commit=PRODUCER_REVISION, source_sha256=recorded)
+
+
+def existing_controls(identity):
+    """Only the pinned, completed G/F/A consumer can explain existing reuse."""
+    if not os.path.lexists(OUTPUT):
+        return {}
+    path = OUTPUT / 'complete.json'
+    c.require(not OUTPUT.is_symlink() and path.is_file() and c.sha(path) == PUBLISHED_GFA_COMPLETE_SHA,
+              'Existing GFA cohort consumer is incomplete or has an unexpected receipt.')
+    done = c.read_json(path, sealed=True)
+    hashes = done['artifact_sha256']
+    c.require(done['schema'] == SCHEMA and done['status'] == 'complete' and done['native_policies'] == list(EXPERTS)
+              and done['matched_seeds'] == prior.COUNT and done['native_episodes'] == len(EXPERTS) * prior.COUNT
+              and done['source_complete_sha256'] == identity['complete_sha256']
+              and hashes['seed_manifest.json'] == identity['artifact_sha256']['seed_manifest.json']
+              and {p.name for p in OUTPUT.iterdir()} == set(hashes) | {'complete.json'},
+              'Existing GFA cohort consumer differs from the verified cohort.')
+    config = c.read_json(OUTPUT / 'config.json', sealed=True)
+    c.require(c.fingerprint(config) == done['config_sha256']
+              and c.read_json(OUTPUT / 'source_benchmark_identity.json', sealed=True) == identity,
+              'Existing GFA consumer lineage changed.')
+    for name, digest in hashes.items():
+        artifact = OUTPUT / name
+        c.require(Path(name).name == name and not artifact.is_symlink() and c.sha(artifact) == digest,
+                  'Existing GFA artifact changed: ' + name)
+    return {f'{OUTPUT.relative_to(c.ROOT).as_posix()}/{name}': digest
+            for name, digest in dict(hashes, **{'complete.json': PUBLISHED_GFA_COMPLETE_SHA}).items()}
+
+
+def verify_reuse_history(before, historical, identity, current_audit, prior_controls):
     prefix = identity['directory'] + '/'
-    recorded = dict(identity['artifact_sha256'], **{'complete.json': identity['complete_sha256']})
+    published = {prefix + name: digest for name, digest in
+                 dict(identity['artifact_sha256'], **{'complete.json': identity['complete_sha256']}).items()}
     files = before['files']
-    c.require({name.removeprefix(prefix): sha for name, sha in files.items() if name.startswith(prefix)} == recorded,
+    c.require({name: digest for name, digest in files.items() if name.startswith(prefix)} == published,
               'Source benchmark changed between its receipt verification and workspace inventory.')
-    c.require(all(files.get(name) == digest for name, digest in source_config['source_sha256'].items()),
-              'Published evaluator source identity changed.')
-    historical = {name: sha for name, sha in files.items() if not name.startswith(prefix) and name not in (SOURCE, TEST)}
-    prior.verify_audit(audit, dict(files=historical), PUBLISHED)
+    allowed = dict(published, **prior_controls)
+    for name, digest in historical['files'].items():
+        # The producer snapshot records its own Python layout and .gitignore.
+        # All historical scientific data, native sources and other inputs are still required.
+        if files.get(name) != digest:
+            c.require(name == '.gitignore' or historical_dependency(name), 'Historical input missing or changed: ' + name)
+    c.require(all(files.get(name) == digest for name, digest in allowed.items()),
+              'Published cohort or existing consumer changed during current seed audit.')
+    candidate = current_audit['candidates']['cohort_reuse']
+    start = 3_260_000_000
+    end = start + prior.COUNT - 1
+    c.require((candidate['seed_start'], candidate['seed_end'], candidate['capacity']) == (start, end, prior.COUNT)
+              and candidate['local_status'] == 'collision' and candidate['overlaps'],
+              'Expected current evidence of the published evaluation cohort.')
+    unexpected = []
+    for row in candidate['overlaps']:
+        path = Path(row['source'])
+        if (not path.is_relative_to(c.ROOT) or path.relative_to(c.ROOT).as_posix() not in allowed
+                or not start <= row['seed_start'] <= row['seed_end'] <= end):
+            unexpected.append(row)
+    # The reuse exception applies only to the sealed evaluation cohort. Every
+    # other candidate block goes through the ordinary collision gate.
+    candidates = dict(current_audit['candidates'], cohort_reuse=dict(candidate, overlaps=unexpected))
+    auditor.require_clean_audit(dict(current_audit, candidates=candidates))
+
+
+def consumer_sources():
+    paths = {source_path(name) for name in (*c.source_identity(), SOURCE, TEST, prior.SOURCE, 'temporal_router60.py',
+                                            'evaluate_strategic60_selector_ablation.py')}
+    return {path.relative_to(c.ROOT).as_posix(): c.sha(path) for path in sorted(paths)}
 
 
 def validate_native(episode):
@@ -231,7 +311,7 @@ def verify_smoke(pool, provider, seeds):
             for episode in group.values():
                 c.require(all('native_rng_probe_sha256' in r for r in episode['steps']), 'Missing native RNG probe.')
                 probes += len(episode['steps'])
-    return dict(status='passed', source='published smoke replay seeds', seeds=seeds, directions=directions,
+    return dict(status='passed', source='new audited smoke seeds', seeds=seeds, directions=directions,
                 smoke_episodes=len(seeds) * len(EXPERTS), exact_replay_episodes=len(seeds) * len(EXPERTS), native_rng_probes=probes)
 
 
@@ -306,46 +386,108 @@ def render_report(config, summary, paired, integrity):
     return '\n'.join(lines).encode('utf-8')
 
 
-def run():
-    prior.fresh(OUTPUT)
-    source_config, identity, audit, seeds, smoke_seeds, archived = load_source()
+def run(owner=OUTPUT, *, verify_only=False, smoke_only=False, smoke_start=None):
+    if not verify_only:
+        prior.fresh(owner)
+    blocks = {'cohort_reuse': dict(start=3_260_000_000, capacity=prior.COUNT)}
+    if not verify_only:
+        c.require(type(smoke_start) is int and 0 <= smoke_start <= 2**32 - SMOKE_COUNT,
+                  'Specify a fresh --smoke-seed-start for native execution.')
+        blocks['smoke'] = dict(start=smoke_start, capacity=SMOKE_COUNT, count=SMOKE_COUNT)
+        smoke_seeds = list(range(smoke_start, smoke_start + SMOKE_COUNT))
+    source_config, identity, historical_audit, seeds, _, archived = load_source()
+    historical, producer = verify_producer(source_config, identity, historical_audit)
+    prior_controls = existing_controls(identity)
     provider = c.FrozenExperts(DEVICE)
     versions = dict(python=sys.version.split()[0], torch=str(provider.torch.__version__), numpy=np.__version__,
                     gymnasium=version('gymnasium'), scikit_learn=version('scikit-learn'))
     c.require(provider.identity == source_config['frozen_inputs']['experts'] and versions == source_config['versions'],
               'Frozen expert or runtime identity differs from the published benchmark.')
     initial_states = provider.guard(files=True)
-    print('[verified] original receipt, 11 artifact hashes, exact cohort and published metrics', flush=True)
+    sources = consumer_sources()
+    print('[verified] historical producer and cohort, published metrics, and frozen experts', flush=True)
+    if verify_only:
+        print('[preflight] validating existing cohort against current local seed history', flush=True)
     with prior.allocation_lock():
-        prior.fresh(OUTPUT)
+        if not verify_only:
+            prior.fresh(owner)
         print('[integrity] inventorying the workspace and checking for new seed ownership', flush=True)
-        before = prior.snapshot(OUTPUT)
-        verify_reuse_history(before, source_config, identity, audit)
-        OUTPUT.mkdir()
-        c.write_json(prior.fresh(OUTPUT / prior.BEFORE), before, sealed=False)
-        c.write_json(prior.fresh(OUTPUT / 'source_benchmark_identity.json'), identity)
-        manifest_bytes = (PUBLISHED / 'seed_manifest.json').read_bytes()
-        c.write_new(prior.fresh(OUTPUT / 'seed_manifest.json'), manifest_bytes)
-        c.require(c.sha(OUTPUT / 'seed_manifest.json') == identity['artifact_sha256']['seed_manifest.json'], 'Copied manifest checksum mismatch.')
-        config = dict(schema=SCHEMA, market=c.MARKET, experts=provider.identity, device=DEVICE, workers=WORKERS,
+        before, audit = prior.audited_snapshot(blocks)
+        verify_reuse_history(before, historical, identity, audit, prior_controls)
+        c.require(sources == consumer_sources() and all(before['files'].get(name) == digest for name, digest in sources.items()),
+                  'Migrated GFA consumer source changed during preflight.')
+        c.require(provider.guard(files=True) == initial_states, 'Frozen experts changed during preflight.')
+        if verify_only:
+            print(json.dumps(dict(status='verified', matched_seeds=len(seeds), producer=producer,
+                source_complete_sha256=identity['complete_sha256'], seed_manifest_sha256=identity['artifact_sha256']['seed_manifest.json'],
+                existing_controls_complete_sha256=PUBLISHED_GFA_COMPLETE_SHA if prior_controls else None,
+                consumer_source_sha256=sources, coverage_gaps=len(audit['coverage_gaps']), global_history='unverified',
+                native_episodes=0), indent=2), flush=True)
+            return
+        owner.mkdir()
+        c.write_json(prior.fresh(owner / prior.BEFORE), before, sealed=False)
+        c.write_json(prior.fresh(owner / prior.AUDIT), audit, sealed=False)
+        c.write_json(prior.fresh(owner / 'source_benchmark_identity.json'), identity)
+        config = dict(schema=SCHEMA, mode='smoke' if smoke_only else 'cohort_reuse', market=c.MARKET,
+            experts=provider.identity, device=DEVICE, workers=WORKERS, producer=producer,
             versions=versions, deterministic=True, native_policies=list(EXPERTS), archived_policies=list(ARCHIVED),
             source_complete_sha256=PUBLISHED_COMPLETE_SHA, seed_manifest_sha256=identity['artifact_sha256']['seed_manifest.json'],
-            seed_reuse='byte-identical copy of existing reservation for post-hoc paired controls', global_history='unverified',
-            source_sha256={name: before['files'][name] for name in (SOURCE, TEST) if name in before['files']},
-            workspace_inventory_sha256=c.sha(OUTPUT / prior.BEFORE), bootstrap_replicates=prior.BOOTSTRAP_REPLICATES)
-        c.write_json(prior.fresh(OUTPUT / 'config.json'), config)
-    print(f'[registered] reused {len(seeds):,} seeds, no additional seed ownership', flush=True)
+            seed_reuse='verified only' if smoke_only else 'published cohort for post-hoc paired controls',
+            global_history='unverified', source_sha256=sources, seed_blocks={'smoke': blocks['smoke']},
+            seed_audit_sha256=c.sha(owner / prior.AUDIT), workspace_inventory_sha256=c.sha(owner / prior.BEFORE),
+            bootstrap_replicates=prior.BOOTSTRAP_REPLICATES)
+        if not smoke_only:
+            manifest_bytes = (PUBLISHED / 'seed_manifest.json').read_bytes()
+            c.write_new(prior.fresh(owner / 'seed_manifest.json'), manifest_bytes)
+            c.require(c.sha(owner / 'seed_manifest.json') == config['seed_manifest_sha256'], 'Copied manifest checksum mismatch.')
+        c.write_json(prior.fresh(owner / 'config.json'), config)
+        c.write_json(prior.fresh(owner / 'smoke_seed_manifest.json'), dict(config_sha256=c.fingerprint(config),
+            seed_blocks=config['seed_blocks'], seeds=smoke_seeds, global_history='unverified'))
+    print(f'[registered] audited {len(smoke_seeds)} new smoke seeds; verified {len(seeds):,} archived matched seeds', flush=True)
 
     pool = c.NativePool(WORKERS)
     try:
         smoke = verify_smoke(pool, provider, smoke_seeds)
         c.require(provider.guard(files=True) == initial_states, 'Expert integrity failed after smoke.')
         print(f'[smoke passed] {smoke}', flush=True)
-        started = monotonic()
-        matched = run_native(pool, provider, seeds, archived)
-        native_seconds = monotonic() - started
+        if not smoke_only:
+            started = monotonic()
+            matched = run_native(pool, provider, seeds, archived)
+            native_seconds = monotonic() - started
     finally:
         pool.close()
+
+    def verify_inputs():
+        states = provider.guard(files=True)
+        _, final_identity = verify_source_receipt()
+        c.require(final_identity == identity and states == initial_states and consumer_sources() == sources
+                  and existing_controls(identity) == prior_controls, 'Producer, consumer sources or frozen experts changed.')
+        c.require(c.sha(owner / prior.BEFORE) == config['workspace_inventory_sha256']
+                  and c.sha(owner / prior.AUDIT) == config['seed_audit_sha256'], 'Workspace inventory or seed audit changed.')
+        prior.require_same_paths(owner, before['files'], before['directories'])
+        print(f'[integrity] rehashing {len(before["files"]):,} protected files before sealing', flush=True)
+        after = prior.hashed_files(sorted(before['files']))
+        changed = [name for name, digest in before['files'].items() if after[name] != digest]
+        c.require(not changed, f'Existing files changed: {changed[:10]}')
+        prior.require_same_paths(owner, before['files'], before['directories'])
+        return dict(status='passed', preexisting_files_verified=len(before['files']), protected_files_verified=len(before['files']),
+            directories_verified=len(before['directories']), workspace_inventory_sha256=config['workspace_inventory_sha256'],
+            source_complete_sha256=PUBLISHED_COMPLETE_SHA, source_artifacts_verified=len(identity['artifact_sha256']),
+            source_reward_rows_unchanged=2 * len(seeds), frozen_states_before=initial_states, frozen_states_after=states,
+            changed_files=changed)
+
+    common = (prior.BEFORE, prior.AUDIT, 'source_benchmark_identity.json', 'smoke_seed_manifest.json', 'config.json',
+              'integrity_verification.json')
+    if smoke_only:
+        c.write_json(prior.fresh(owner / 'smoke_verification.json'), smoke)
+        c.write_json(prior.fresh(owner / 'integrity_verification.json'), verify_inputs())
+        expected = (*common, 'smoke_verification.json')
+        c.require({p.name for p in owner.iterdir()} == set(expected), 'Unexpected smoke outputs before sealing.')
+        c.write_json(prior.fresh(owner / 'complete.json'), dict(schema=SCHEMA, status='smoke_complete',
+            config_sha256=c.fingerprint(config), source_complete_sha256=PUBLISHED_COMPLETE_SHA,
+            artifact_sha256={name: c.sha(owner / name) for name in expected}, finished_at_utc=prior.utc_now()))
+        print(f'[smoke complete] {owner}', flush=True)
+        return
     episodes = [g[p] for g in matched.values() for p in EXPERTS]
     c.require(len(episodes) == 3 * prior.COUNT, 'Expected exactly 30,000 new native episodes.')
     summary = dict(schema=SCHEMA, sample_std_ddof=1, native_episodes=len(episodes), matched_seeds=len(seeds),
@@ -355,50 +497,37 @@ def run():
     episode_rows = [dict({k: v for k, v in e.items() if k != 'steps'}, initial_expert=e['steps'][0]['selected_expert'])
                     for e in episodes]
     steps = [row for episode in episodes for row in episode['steps']]
-    c.write_csv(prior.fresh(OUTPUT / 'episodes.csv'), episode_rows)
-    c.write_csv(prior.fresh(OUTPUT / 'steps.csv'), steps)
-    c.write_json(prior.fresh(OUTPUT / 'summary_metrics.json'), summary)
-    c.write_json(prior.fresh(OUTPUT / 'paired_comparisons.json'), paired)
-
-    states = provider.guard(files=True)
-    _, final_identity = verify_source_receipt()
-    c.require(final_identity == identity and states == initial_states, 'Published benchmark or expert state changed.')
-    c.require(c.sha(OUTPUT / prior.BEFORE) == config['workspace_inventory_sha256'], 'Initial workspace inventory changed.')
-    prior.require_same_paths(OUTPUT, before['files'], before['directories'])
-    print(f'[integrity] rehashing {len(before["files"]):,} protected files before sealing', flush=True)
-    after = prior.hashed_files(sorted(before['files']))
-    changed = [name for name, digest in before['files'].items() if after[name] != digest]
-    c.require(not changed, f'Existing files changed: {changed[:10]}')
-    prior.require_same_paths(OUTPUT, before['files'], before['directories'])
-    integrity = dict(status='passed', preexisting_files_verified=len(before['files']) - len(config['source_sha256']),
-        protected_files_verified=len(before['files']), directories_verified=len(before['directories']),
-        workspace_inventory_sha256=config['workspace_inventory_sha256'], source_complete_sha256=PUBLISHED_COMPLETE_SHA,
-        source_artifacts_verified=len(identity['artifact_sha256']), source_reward_rows_unchanged=2 * len(seeds),
-        frozen_states_before=initial_states, frozen_states_after=states, changed_files=changed)
-    c.write_json(prior.fresh(OUTPUT / 'integrity_verification.json'), integrity)
-    c.write_new(prior.fresh(OUTPUT / 'REPORT.md'), render_report(config, summary, paired, integrity))
-    expected = (prior.BEFORE, 'source_benchmark_identity.json', 'seed_manifest.json', 'config.json', 'episodes.csv',
-                'steps.csv', 'summary_metrics.json', 'paired_comparisons.json', 'integrity_verification.json', 'REPORT.md')
-    c.require({p.name for p in OUTPUT.iterdir()} == set(expected), 'Unexpected outputs before sealing.')
-    c.write_json(prior.fresh(OUTPUT / 'complete.json'), dict(schema=SCHEMA, status='complete', config_sha256=c.fingerprint(config),
+    c.write_csv(prior.fresh(owner / 'episodes.csv'), episode_rows)
+    c.write_csv(prior.fresh(owner / 'steps.csv'), steps)
+    c.write_json(prior.fresh(owner / 'summary_metrics.json'), summary)
+    c.write_json(prior.fresh(owner / 'paired_comparisons.json'), paired)
+    integrity = verify_inputs()
+    c.write_json(prior.fresh(owner / 'integrity_verification.json'), integrity)
+    c.write_new(prior.fresh(owner / 'REPORT.md'), render_report(config, summary, paired, integrity))
+    expected = (*common, 'seed_manifest.json', 'episodes.csv', 'steps.csv', 'summary_metrics.json', 'paired_comparisons.json', 'REPORT.md')
+    c.require({p.name for p in owner.iterdir()} == set(expected), 'Unexpected outputs before sealing.')
+    c.write_json(prior.fresh(owner / 'complete.json'), dict(schema=SCHEMA, status='complete', config_sha256=c.fingerprint(config),
         source_complete_sha256=PUBLISHED_COMPLETE_SHA, native_policies=list(EXPERTS), matched_seeds=len(seeds),
-        native_episodes=len(episodes), decision_rows=len(steps), artifact_sha256={name: c.sha(OUTPUT / name) for name in expected},
+        native_episodes=len(episodes), decision_rows=len(steps), artifact_sha256={name: c.sha(owner / name) for name in expected},
         finished_at_utc=prior.utc_now()))
-    print(f'[complete] {OUTPUT}', flush=True)
+    print(f'[complete] {owner}', flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--device', choices=(DEVICE,), default=DEVICE)
     parser.add_argument('--workers', type=int, choices=(WORKERS,), default=WORKERS)
-    parser.add_argument('--verify-only', action='store_true', help='Verify the published input benchmark without native execution.')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--verify-only', action='store_true', help='Verify the published cohort and its current consumer without native execution.')
+    mode.add_argument('--smoke-only', action='store_true', help='Verify cohort reuse and run G/F/A only on new isolated smoke seeds.')
+    parser.add_argument('--smoke-seed-start', type=int)
+    parser.add_argument('--output-dir', type=Path)
     args = parser.parse_args()
     os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
     if args.verify_only:
-        _, identity, _, seeds, _, _ = load_source()
-        print(f'Verified {len(seeds)} published seeds and source receipt {identity["complete_sha256"]}.')
-        return
-    run()
+        c.require(args.output_dir is None and args.smoke_seed_start is None, '--verify-only does not register an owner or seeds.')
+    owner = new_run_owner(args.output_dir or OUTPUT, prefix='strategic60_gfa_10k_')
+    run(owner, verify_only=args.verify_only, smoke_only=args.smoke_only, smoke_start=args.smoke_seed_start)
 
 
 if __name__ == '__main__':

@@ -8,3 +8,11 @@
 *.txt
 *.md
 *.xml
+*.png
+*.gz
+*.jsonl
+*.sqlite3-wal
+/RLTE/regime_market_runs/external_baseline_final_10k_v1/diagnostics/smoke
+*.sqlite3
+*.sqlite3-shm
+*.svg

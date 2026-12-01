@@ -9,7 +9,7 @@ seeds and budgets and cannot produce research-compatible classifier artifacts.
 """
 from __future__ import annotations
 
-from regimemoe.common.paths import source_path, verify_recorded_files
+from regimemoe.common.paths import recorded_location, source_path, verify_recorded_files
 
 from regimemoe.common.paths import ROOT as PROJECT_ROOT
 
@@ -46,6 +46,7 @@ FLOOR = 1e-6
 CV_SEED = 20261104
 BOOTSTRAP_SEED = 20261106
 ROLES = ('calibration', 'development', 'secondary', 'equivalence', 'confirmation', 'future_final')
+EVALUATION_ROLES = ('equivalence', 'confirmation')
 SOURCE_NAMES = ('strategic60_selector_common.py', 'train_strategic60_causal_selector.py',
                 'evaluate_strategic60_causal_selector.py')
 METHOD_SOURCES = (
@@ -544,11 +545,13 @@ def plan_for(args):
     return blocks
 
 
-def validate_plan(plan):
-    require(set(plan) == set(ROLES), 'Missing/unknown seed role.')
+def validate_plan(plan, *, roles=ROLES):
+    require(set(plan) == set(roles), 'Missing/unknown seed role.')
     spans = []
     # Protect known final reservations even if a historical registry disappears.
     fixed = [(s, s + 9999) for s in (310000000, 420000000, 450000000)]
+    if roles == EVALUATION_ROLES:
+        fixed += [(3050000000, 3050009999), (3150000000, 3150009999)]
     for role, block in plan.items():
         a, cap, n = block['start'], block['capacity'], block['count']
         require(all(type(v) is int for v in (a, cap, n)) and cap == 10000 and 0 <= n <= cap
@@ -565,6 +568,20 @@ def role_seeds(config, role):
     require(role in ROLES and role != 'future_final', 'Final/unknown role is non-executable.')
     block = config['plan'][role]
     return list(range(block['start'], block['start'] + block['count']))
+
+
+def evaluation_plan(args, parent):
+    starts = {role: getattr(args, role + '_seed_start', None) for role in EVALUATION_ROLES}
+    require(all(value is not None for value in starts.values()),
+            'Specify fresh --equivalence-seed-start and --confirmation-seed-start for evaluation.')
+    counts = dict(equivalence=32, confirmation=4 if args.check_pipeline else 512)
+    plan = {role: dict(start=starts[role], capacity=10_000, count=counts[role]) for role in EVALUATION_ROLES}
+    validate_plan(plan, roles=EVALUATION_ROLES)
+    for block in plan.values():
+        require(all(block['start'] + block['capacity'] <= old['start']
+                    or old['start'] + old['capacity'] <= block['start'] for old in parent['config']['plan'].values()),
+                'New evaluation seed block overlaps the frozen classifier reservation.')
+    return plan
 
 
 class OwnerLock:
@@ -589,9 +606,8 @@ def make_config(args, provider, kind, parent=None):
     if parent is None:
         plan = plan_for(args)
     else:
-        plan = copy.deepcopy(parent['config']['plan'])
         require(parent['config']['mode'] == ('pipeline_check' if args.check_pipeline else 'research'), 'Smoke classifier cannot seed research evaluation.')
-    validate_plan(plan)
+        plan = evaluation_plan(args, parent)
     torch = provider.torch
     hardware = dict(device=args.device, torch_threads=torch.get_num_threads(),
                     deterministic_algorithms=torch.are_deterministic_algorithms_enabled(),
@@ -615,13 +631,18 @@ def make_config(args, provider, kind, parent=None):
         no_router_or_bo=True, final_test_run=False)
 
 
+def seed_manifest(owner, config):
+    return dict(schema=SCHEMA, config_sha256=fingerprint(config), owner=str(Path(owner).resolve()),
+                seed_blocks=config['plan'], seeds={r: role_seeds(config, r) for r in config['plan'] if r != 'future_final'},
+                global_history='unverified', future_final_executable=False)
+
+
 def check_config(owner, config):
     registered = read_json(Path(owner) / 'run_config.json', sealed=True)
     require(registered == dict(config=config, config_sha256=fingerprint(config)), 'Resume source/config/runtime/expert/classifier mismatch.')
     manifest = read_json(Path(owner) / 'seed_manifest.json', sealed=True)
-    expected = dict(schema=SCHEMA, config_sha256=fingerprint(config), owner=str(Path(owner).resolve()),
-                    seed_blocks=config['plan'], seeds={r: role_seeds(config, r) for r in ROLES if r != 'future_final'},
-                    global_history='unverified', future_final_executable=False)
+    manifest['owner'] = str(recorded_location(manifest['owner']))
+    expected = seed_manifest(owner, config)
     require(manifest == expected, 'Seed manifest changed.')
     return manifest
 
@@ -634,8 +655,7 @@ def seed_audit(owner, config, parent=None, resume=False):
         exclusions.append(Path(owner))
         reasons.append(dict(path=str(owner), reason='Verified identical same-owner resume'))
     if parent is not None:
-        exclusions.append(parent['owner'])
-        reasons.append(dict(path=str(parent['owner']), reason='Verified completed classifier; consumer of its reserved equivalence/confirmation roles'))
+        validate_plan(config['plan'], roles=EVALUATION_ROLES)
     print('[preflight] full capacities, including unused/final reservations; global history remains unverified', flush=True)
     report = auditor.audit_seed_history([ROOT], config['plan'], exclude=exclusions)
     report['verified_owner_exclusions'] = reasons
@@ -644,8 +664,10 @@ def seed_audit(owner, config, parent=None, resume=False):
 
 
 def check_owner_path(owner):
-    owner = Path(owner).resolve()
-    require(owner.is_relative_to(ROOT / 'regime_market_runs') and owner.name.startswith('strategic60_causal_selector_'),
+    path = Path(owner)
+    owner = path.resolve()
+    require(not path.is_symlink() and owner.parent == ROOT / 'regime_market_runs'
+            and owner.name.startswith('strategic60_causal_selector_'),
             'Use a separate Strategic60 selector owner under regime_market_runs.')
     return owner
 
@@ -669,6 +691,7 @@ def prepare_owner(owner, config, provider, *, resume=False, parent=None, preflig
     # No reallocation on a verified completed owner. Native callers return after
     # verify_complete; this supports classifier -> evaluation resumes safely.
     with OwnerLock(ROOT / 'regime_market_runs', '.strategic60_selector_allocation.lock'):
+        require(resume or not owner.exists(), 'Output exists; explicit identical --resume required.')
         report = seed_audit(owner, config, parent, resume)
         require(source_identity() == config['source_sha256'], 'Sources changed during preflight.')
         provider.guard(files=True)
@@ -677,9 +700,7 @@ def prepare_owner(owner, config, provider, *, resume=False, parent=None, preflig
         if not owner.exists():
             owner.mkdir(parents=True, exist_ok=False)
             write_json(owner / 'run_config.json', dict(config=config, config_sha256=fingerprint(config)))
-            write_json(owner / 'seed_manifest.json', dict(schema=SCHEMA, config_sha256=fingerprint(config), owner=str(owner),
-                seed_blocks=config['plan'], seeds={r: role_seeds(config, r) for r in ROLES if r != 'future_final'},
-                global_history='unverified', future_final_executable=False))
+            write_json(owner / 'seed_manifest.json', seed_manifest(owner, config))
             write_json(owner / 'seed_provenance.json', report, sealed=False)
             write_json(owner / 'input_sha256.json', dict(files=provider.files, sources=config['source_sha256']))
     return owner
@@ -998,6 +1019,8 @@ def add_common_arguments(parser, *, training):
                                 help='Actual start, used literally. Defaults are separate for research/private check modes.')
     else:
         parser.add_argument('--classifier-dir', type=Path)
+        for role in EVALUATION_ROLES:
+            parser.add_argument(f'--{role}-seed-start', type=int, help='Start of an independent evaluation reservation.')
 
 
 def validate_arguments(args):

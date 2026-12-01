@@ -62,8 +62,8 @@ def recorded_location(value, *, root=ROOT):
     """Resolve a persisted location, including independently supplied run roots."""
     text = str(value).replace("\\", "/")
     for prefix in _ARCHIVED_ROOTS:
-        if text.startswith(prefix + "/"):
-            text = text[len(prefix) + 1:]
+        if text == prefix or text.startswith(prefix + "/"):
+            text = text[len(prefix):].lstrip('/') or '.'
             break
     if not text:
         raise ValueError('Missing recorded path')

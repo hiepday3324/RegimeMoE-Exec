@@ -1,13 +1,11 @@
 """Frozen Hybrid-Temporal evaluation in the native stationary Strategic60 market."""
 from __future__ import annotations
 
-from regimemoe.common.paths import new_run_owner
+from regimemoe.common.paths import new_run_owner, recorded_location
 
 import argparse
 from collections import Counter
-import os
 from pathlib import Path
-from tempfile import TemporaryDirectory
 from types import FunctionType
 
 import numpy as np
@@ -21,7 +19,6 @@ from regimemoe.routing.temporal import temporal_router60 as t
 SCHEMA = 'strategic60_hybrid_temporal_static_v1'
 RUNS = phase1.RUNS
 PHASE1 = RUNS / 'strategic60_temporal_router_phase1_v1'
-PHASE1_SMOKE = RUNS / 'strategic60_temporal_router_phase1_smoke_v1'
 SMOKE = RUNS / 'strategic60_hybrid_temporal_static_smoke_v1'
 OUTPUT = RUNS / SCHEMA
 HYBRID = 'Hybrid-Temporal'
@@ -42,7 +39,7 @@ PHASE1_PINS = {
     'hysteresis/complete.json': 'a4be8f034c5078cd9fff4f77210c838eec8b02d1a086f4411f05151a2d58206c',
     'hysteresis/hysteresis.json': 'bf5678d2b9bbd3ecd5c27fccde2a18c098302880e93c1170024a1b150ab869b5',
 }
-SMOKE_MANIFEST_PIN = 'd3b59be0535827420e448345e79860f6999ca549a2dc4f02dbb80c8139760d80'
+SMOKE_COUNT = 8
 
 
 class HybridEpisodeRouter(t.EpisodeRouter):
@@ -97,7 +94,8 @@ def load_phase1():
 def load_provider(device, config):
     provider = c.FrozenExperts(device)
     parent = phase1.load_old_classifier(provider)
-    c.require(parent['identity'] == config['old_classifier'] and provider.identity == config['experts'],
+    old_identity = dict(config['old_classifier'], owner=str(recorded_location(config['old_classifier']['owner'])))
+    c.require(parent['identity'] == old_identity and provider.identity == config['experts'],
               'Frozen Static-Old classifier or experts differ from Phase 1.')
     return provider, parent['classifier']
 
@@ -106,6 +104,10 @@ def identity(config):
     return dict(phase1_owner=str(PHASE1), phase1_sha256=PHASE1_PINS, old_classifier=config['old_classifier'],
                 experts=config['experts'], phase1_sources=config['source_sha256'],
                 evaluator_sha256=c.sha(Path(__file__)))
+
+
+def runtime_sources():
+    return dict(phase1.source_hashes(), hybrid_evaluator=c.sha(Path(__file__)))
 
 
 def initial_equivalence(group):
@@ -153,50 +155,59 @@ def seal_completion(directory, config):
         config_sha256=c.fingerprint(config), artifact_sha256=hashes))
 
 
-def smoke_test(config, temporal, workers, owner=SMOKE):
-    manifest_path = PHASE1_SMOKE / 'split_manifest.json'
-    c.require(manifest_path.is_file() and c.sha(manifest_path) == SMOKE_MANIFEST_PIN, 'Missing Phase 1 smoke seed fixture.')
-    previous = c.read_json(manifest_path, sealed=True)
-    seeds = previous['seeds']['train'][:8]
-    c.require(seeds == list(range(SEED_CANDIDATES[0], SEED_CANDIDATES[0] + 8)), 'Unexpected smoke seed fixture.')
+def smoke_test(config, temporal, workers, owner=SMOKE, *, seed_start):
+    from experiments.stationary import evaluate_regime_moe_specialists_v2 as auditor
+
+    c.require(type(seed_start) is int and 0 <= seed_start <= 2**32 - SMOKE_COUNT, 'Invalid smoke seed start.')
+    block = dict(start=seed_start, capacity=SMOKE_COUNT, count=SMOKE_COUNT)
+    seeds = list(range(seed_start, seed_start + SMOKE_COUNT))
     run_config = dict(schema=SCHEMA, mode='smoke', inputs=identity(config), policies=POLICIES,
-                      confirmations=CONFIRMATIONS, market=c.MARKET, workers=workers)
+                      confirmations=CONFIRMATIONS, market=c.MARKET, workers=workers,
+                      runtime_source_sha256=runtime_sources(), seed_block=block)
     results = {}
-    with TemporaryDirectory(dir=RUNS, prefix='.hybrid-smoke-') as temp:
-        directory = Path(temp)
-        provider, frozen_old = load_provider('cpu', config)
-        devices = ['cpu', 'cuda'] if provider.torch.cuda.is_available() else ['cpu']
-        for device in devices:
-            if device != 'cpu':
-                provider, frozen_old = load_provider(device, config)
-            episodes, groups = native_run(provider, frozen_old, temporal, seeds, workers, probe=True)
-            directions = Counter(g[STATIC]['native_direction'] for g in groups)
-            c.require(min(directions['buy'], directions['sell']) >= 2, 'Smoke must cover multiple BUY and SELL seeds.')
-            for group in groups:
-                t.native_prefix(group[STATIC], group[HYBRID])
-            replay_seeds = [next(g[STATIC]['seed'] for g in groups if g[STATIC]['native_direction'] == direction)
-                            for direction in ('buy', 'sell')]
-            _, replay = native_run(provider, frozen_old, temporal, replay_seeds, workers, probe=True)
-            originals = {g[STATIC]['seed']: g for g in groups}
-            for group in replay:
-                seed = group[STATIC]['seed']
-                mismatch = c.first_difference(originals[seed], group)
-                c.require(mismatch is None, f'Native repeat or legacy regression at {device}/{seed}: {mismatch}')
-            results[device] = dict(native_episodes=len(episodes), exact_initial_matches=len(groups), directions=directions,
-                repeat_seeds=replay_seeds, exact_replay_episodes=len(replay) * len(POLICIES),
-                native_state_rng_probes=sum('native_rng_probe_sha256' in row for e in episodes for row in e['steps']),
-                hybrid_switches=sum(e['expert_switches'] for e in episodes if e['policy'] == HYBRID))
-            phase1.input_guard(config, provider, frozen=True)
-            write_traces(directory, episodes, prefix=device + '_')
-        verify_phase1_pins()
-        c.write_json(directory / 'config.json', run_config)
-        c.write_json(directory / 'seed_manifest.json', dict(kind='test_only_replay', seeds=seeds,
-            source=str(manifest_path), source_sha256=SMOKE_MANIFEST_PIN, source_split='train'))
-        c.write_json(directory / 'validation.json', results)
-        seal_completion(directory, run_config)
-        with c.OwnerLock(RUNS, '.strategic60_selector_allocation.lock'):
-            c.require(not owner.exists(), 'Smoke owner already published.')
-            os.rename(directory, owner)
+    with c.OwnerLock(RUNS, '.strategic60_selector_allocation.lock'):
+        c.require(not owner.exists(), 'Smoke owner already published.')
+        print('[preflight] auditing the new Hybrid60 smoke seeds', flush=True)
+        audit = auditor.audit_seed_history([c.ROOT], {'smoke': block})
+        auditor.require_clean_audit(audit)
+        owner.mkdir(exist_ok=False)
+        c.write_json(owner / 'seed_provenance.json', audit, sealed=False)
+        run_config['seed_audit_sha256'] = c.sha(owner / 'seed_provenance.json')
+        c.write_json(owner / 'config.json', run_config)
+        c.write_json(owner / 'seed_manifest.json', dict(kind='isolated_native_smoke', seeds=seeds,
+            seed_blocks={'smoke': block}, config_sha256=c.fingerprint(run_config), global_history='unverified'))
+    provider, frozen_old = load_provider('cpu', config)
+    devices = ['cpu', 'cuda'] if provider.torch.cuda.is_available() else ['cpu']
+    for device in devices:
+        if device != 'cpu':
+            provider, frozen_old = load_provider(device, config)
+        episodes, groups = native_run(provider, frozen_old, temporal, seeds, workers, probe=True)
+        directions = Counter(g[STATIC]['native_direction'] for g in groups)
+        c.require(min(directions['buy'], directions['sell']) >= 2, 'Smoke must cover multiple BUY and SELL seeds.')
+        for group in groups:
+            t.native_prefix(group[STATIC], group[HYBRID])
+        replay_seeds = [next(g[STATIC]['seed'] for g in groups if g[STATIC]['native_direction'] == direction)
+                        for direction in ('buy', 'sell')]
+        _, replay = native_run(provider, frozen_old, temporal, replay_seeds, workers, probe=True)
+        originals = {g[STATIC]['seed']: g for g in groups}
+        for group in replay:
+            seed = group[STATIC]['seed']
+            mismatch = c.first_difference(originals[seed], group)
+            c.require(mismatch is None, f'Native repeat or legacy regression at {device}/{seed}: {mismatch}')
+        results[device] = dict(native_episodes=len(episodes), exact_initial_matches=len(groups), directions=directions,
+            repeat_seeds=replay_seeds, exact_replay_episodes=len(replay) * len(POLICIES),
+            native_state_rng_probes=sum('native_rng_probe_sha256' in row for e in episodes for row in e['steps']),
+            hybrid_switches=sum(e['expert_switches'] for e in episodes if e['policy'] == HYBRID))
+        phase1.input_guard(config, provider, frozen=True)
+        write_traces(owner, episodes, prefix=device + '_')
+    verify_phase1_pins()
+    c.require(run_config['inputs'] == identity(config) and run_config['runtime_source_sha256'] == runtime_sources()
+              and run_config['seed_audit_sha256'] == c.sha(owner / 'seed_provenance.json'),
+              'Smoke sources, inputs or audit changed during execution.')
+    c.write_json(owner / 'validation.json', results)
+    seal_completion(owner, run_config)
+    for device in devices:
+        verify_smoke(config, device, owner)
     print(f'[smoke complete] {owner}', flush=True)
 
 
@@ -204,22 +215,46 @@ def verify_smoke(config, device, owner=SMOKE):
     receipt = c.read_json(owner / 'complete.json', sealed=True)
     run_config = c.read_json(owner / 'config.json', sealed=True)
     c.require(receipt['schema'] == SCHEMA and receipt['mode'] == 'smoke'
-              and receipt['config_sha256'] == c.fingerprint(run_config) and run_config['inputs'] == identity(config),
+              and receipt['config_sha256'] == c.fingerprint(run_config) and run_config['inputs'] == identity(config)
+              and run_config.get('runtime_source_sha256') == runtime_sources(),
               'Smoke evidence belongs to different code or frozen inputs.')
+    c.require(run_config['schema'] == SCHEMA and run_config['mode'] == 'smoke' and run_config['market'] == c.MARKET
+              and run_config['policies'] == list(POLICIES) and run_config['confirmations'] == CONFIRMATIONS,
+              'Smoke scientific configuration mismatch.')
     files = receipt['artifact_sha256']
-    c.require({'config.json', 'seed_manifest.json', 'validation.json', f'{device}_episodes.csv', f'{device}_steps.csv'} <= files.keys(),
+    c.require({'config.json', 'seed_manifest.json', 'seed_provenance.json', 'validation.json',
+               f'{device}_episodes.csv', f'{device}_steps.csv'} <= files.keys(),
               'Missing smoke evidence for requested device.')
     for name, sha in files.items():
         c.require(Path(name).name == name and c.sha(c.inside(owner, name)) == sha, 'Smoke artifact changed.')
+    block = run_config['seed_block']
+    manifest = c.read_json(owner / 'seed_manifest.json', sealed=True)
+    audit = c.read_json(owner / 'seed_provenance.json')
+    candidate = audit['candidates']['smoke']
+    start = block['start']
+    c.require(block == dict(start=start, capacity=SMOKE_COUNT, count=SMOKE_COUNT)
+              and type(start) is int and 0 <= start <= 2**32 - SMOKE_COUNT
+              and manifest == dict(kind='isolated_native_smoke', seeds=list(range(start, start + SMOKE_COUNT)),
+                   seed_blocks={'smoke': block}, config_sha256=receipt['config_sha256'], global_history='unverified')
+              and run_config['seed_audit_sha256'] == files['seed_provenance.json']
+              and audit['audit_schema'] == 'specialist_seed_preflight_v2' and audit['roots'] == [str(c.ROOT)]
+              and not audit['excluded'] and audit['global_history'] == 'unverified'
+              and audit['machine_certifies_globally_unseen'] is False
+              and (candidate['seed_start'], candidate['seed_end'], candidate['capacity']) == (start, start + SMOKE_COUNT - 1, SMOKE_COUNT)
+              and candidate['local_status'] == 'no_local_collision_found' and not candidate['overlaps'],
+              'Smoke seed manifest or audit mismatch.')
     result = c.read_json(owner / 'validation.json', sealed=True)[device]
-    c.require(result['exact_initial_matches'] == 8 and result['exact_replay_episodes'] == 2 * len(POLICIES)
+    c.require(result['exact_initial_matches'] == SMOKE_COUNT and result['native_episodes'] == SMOKE_COUNT * len(POLICIES)
+              and result['exact_replay_episodes'] == 2 * len(POLICIES)
+              and len(set(result['repeat_seeds'])) == 2 and set(result['repeat_seeds']) <= set(manifest['seeds'])
+              and set(result['directions']) == {'buy', 'sell'} and sum(result['directions'].values()) == SMOKE_COUNT
               and min(result['directions'].values()) >= 2 and result['native_state_rng_probes'] > 0,
               'Smoke validation did not meet the protocol.')
     return c.sha(owner / 'complete.json')
 
 
-def select_clean_seed_block(audit):
-    for start in SEED_CANDIDATES:
+def select_clean_seed_block(audit, starts=SEED_CANDIDATES):
+    for start in starts:
         block = audit['candidates'][str(start)]
         c.require(block['seed_start'] == start and block['capacity'] == old.CAPACITY
                   and block['seed_end'] == start + old.CAPACITY - 1, 'Invalid audited seed capacity.')
@@ -366,22 +401,31 @@ def render_report(summary, seed_block):
     return '\n'.join(lines).encode()
 
 
-def evaluate(config, temporal, device, workers, *, owner=OUTPUT, smoke_owner=SMOKE, seed_starts=SEED_CANDIDATES):
+def evaluate(config, temporal, device, workers, *, owner=OUTPUT, smoke_owner=SMOKE, seed_starts=SEED_CANDIDATES,
+             preflight_only=False):
     from experiments.stationary import evaluate_regime_moe_specialists_v2 as auditor
 
     smoke_sha = verify_smoke(config, device, smoke_owner)
     provider, frozen_old = load_provider(device, config)
+    sources = runtime_sources()
     with c.OwnerLock(RUNS, '.strategic60_selector_allocation.lock'):
         c.require(not owner.exists(), 'Evaluation owner already exists.')
         candidates = {str(start): dict(start=start, capacity=old.CAPACITY) for start in seed_starts}
         print('[preflight] auditing entire candidate capacities after smoke validation', flush=True)
         audit = auditor.audit_seed_history([c.ROOT], candidates)
-        block = select_clean_seed_block(audit)
+        block = select_clean_seed_block(audit, seed_starts)
         seeds = list(range(block['start'], block['start'] + block['count']))
         run_config = dict(schema=SCHEMA, mode='research', inputs=identity(config), smoke_complete_sha256=smoke_sha,
             market=c.MARKET, policies=POLICIES, confirmations=CONFIRMATIONS, thresholds=config['thresholds'],
             device=device, workers=workers, versions=provider.base.runtime_metadata()['versions'],
-            seed_block=block, bootstrap_replicates=old.BOOTSTRAP_REPLICATES, diagnostic_margin=MARGIN)
+            seed_block=block, bootstrap_replicates=old.BOOTSTRAP_REPLICATES, diagnostic_margin=MARGIN,
+            runtime_source_sha256=sources)
+        c.require(verify_smoke(config, device, smoke_owner) == smoke_sha and runtime_sources() == sources,
+                  'Code or smoke evidence changed during seed audit.')
+        if preflight_only:
+            print(f'[preflight passed] verified current smoke {smoke_sha}; clean evaluation capacity {block}; '
+                  f'{len(audit["coverage_gaps"])} coverage gaps; no owner created or native evaluation started', flush=True)
+            return
         owner.mkdir(exist_ok=False)
         c.write_json(owner / 'seed_manifest.json', dict(seed_blocks={'evaluation': block}, seeds=seeds,
             global_history='unverified', rejected_candidates={name: entry['overlaps'] for name, entry in audit['candidates'].items()
@@ -395,7 +439,8 @@ def evaluate(config, temporal, device, workers, *, owner=OUTPUT, smoke_owner=SMO
     summary.update(mode='research', native_episodes=len(episodes), device=device, global_history='unverified')
     phase1.input_guard(config, provider, frozen=True)
     verify_phase1_pins()
-    c.require(run_config['inputs'] == identity(config) and verify_smoke(config, device, smoke_owner) == smoke_sha,
+    c.require(run_config['inputs'] == identity(config) and runtime_sources() == sources
+              and verify_smoke(config, device, smoke_owner) == smoke_sha,
               'Code or smoke evidence changed during evaluation.')
     write_traces(owner, episodes)
     c.write_csv(owner / 'paired_rewards.csv', rows)
@@ -414,20 +459,25 @@ def main():
     parser.add_argument('--workers', type=int, default=8)
     parser.add_argument('--output-dir', type=Path, default=OUTPUT)
     parser.add_argument('--smoke-dir', type=Path, default=SMOKE)
+    parser.add_argument('--smoke-seed-start', type=int, help='Fresh contiguous eight-seed block for --smoke.')
     parser.add_argument('--seed-start', type=int, action='append', help='Fresh candidate capacity, checked before allocation.')
+    parser.add_argument('--preflight-only', action='store_true', help='With --evaluate, verify the smoke and audit seeds without running the benchmark.')
     args = parser.parse_args()
     owner = new_run_owner(args.output_dir, prefix='strategic60_hybrid_temporal_static_')
     smoke_owner = new_run_owner(args.smoke_dir, prefix='strategic60_hybrid_temporal_static_smoke_')
     c.require(args.workers > 0 and owner != smoke_owner and not (smoke_owner if args.smoke else owner).exists(),
               'Use positive workers and a fresh output owner.')
+    c.require((args.smoke_seed_start is not None) == args.smoke and (not args.preflight_only or args.evaluate),
+              'Use --smoke-seed-start with --smoke, or --preflight-only with --evaluate.')
     seed_starts = tuple(args.seed_start or SEED_CANDIDATES)
     c.require(len(seed_starts) == len(set(seed_starts)) and all(0 <= s <= 2**32 - old.CAPACITY for s in seed_starts),
               'Invalid candidate seed starts.')
     config, temporal = load_phase1()
     if args.smoke:
-        smoke_test(config, temporal, args.workers, smoke_owner)
+        smoke_test(config, temporal, args.workers, smoke_owner, seed_start=args.smoke_seed_start)
     else:
-        evaluate(config, temporal, args.device, args.workers, owner=owner, smoke_owner=smoke_owner, seed_starts=seed_starts)
+        evaluate(config, temporal, args.device, args.workers, owner=owner, smoke_owner=smoke_owner,
+                 seed_starts=seed_starts, preflight_only=args.preflight_only)
 
 
 if __name__ == '__main__':
