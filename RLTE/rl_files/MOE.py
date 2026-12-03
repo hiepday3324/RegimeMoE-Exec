@@ -1,10 +1,3 @@
-"""RegimeMoE cho RLTE, theo cac cong thuc trong RegimeMoE (3)(2).pdf.
-
-Ba expert F/G/A la ba policy cua CUNG MOT execution agent.
-Router la cong thuc symbolic; tham so router duoc toi uu bang BO,
-khong phai mot mang MLP duoc hoc end-to-end.
-"""
-
 from __future__ import annotations
 
 import bisect
