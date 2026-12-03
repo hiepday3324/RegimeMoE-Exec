@@ -1,0 +1,65 @@
+component,inventory,scenario,policy,completed,pass,buy,sell,early_completion,at_horizon,terminal_liquidation,partial_parent_fill,partial_order_fill,reversal_observed_at_decision,expert_switch
+dynamic,20,S1,A15,8,8,4,4,5,3,3,8,NOT AVAILABLE,4,0
+dynamic,20,S1,DualClock MoE,8,8,4,4,4,4,4,8,NOT AVAILABLE,5,7
+dynamic,20,S1,F15,8,8,4,4,4,4,4,7,NOT AVAILABLE,7,0
+dynamic,20,S1,G15,8,8,4,4,5,3,3,8,NOT AVAILABLE,4,0
+dynamic,20,S1,Oracle15,8,8,4,4,4,4,4,8,NOT AVAILABLE,5,5
+dynamic,20,S4,A15,8,8,4,4,6,2,2,8,NOT AVAILABLE,5,0
+dynamic,20,S4,DualClock MoE,8,8,4,4,4,4,4,8,NOT AVAILABLE,6,7
+dynamic,20,S4,F15,8,8,4,4,3,5,5,6,NOT AVAILABLE,7,0
+dynamic,20,S4,G15,8,8,4,4,6,2,2,8,NOT AVAILABLE,5,0
+dynamic,20,S4,Oracle15,8,8,4,4,6,2,2,8,NOT AVAILABLE,6,6
+dynamic,20,S5,A15,8,8,4,4,6,2,2,8,NOT AVAILABLE,6,0
+dynamic,20,S5,DualClock MoE,8,8,4,4,5,3,3,8,NOT AVAILABLE,7,7
+dynamic,20,S5,F15,8,8,4,4,5,3,3,7,NOT AVAILABLE,7,0
+dynamic,20,S5,G15,8,8,4,4,5,3,3,7,NOT AVAILABLE,7,0
+dynamic,20,S5,Oracle15,8,8,4,4,5,3,3,8,NOT AVAILABLE,7,7
+dynamic,60,S1,A15,8,8,4,4,7,1,1,8,NOT AVAILABLE,4,0
+dynamic,60,S1,DualClock MoE,8,8,4,4,7,1,1,8,NOT AVAILABLE,4,5
+dynamic,60,S1,F15,8,8,4,4,4,4,4,8,NOT AVAILABLE,5,0
+dynamic,60,S1,G15,8,8,4,4,5,3,3,8,NOT AVAILABLE,4,0
+dynamic,60,S1,Oracle15,8,8,4,4,7,1,1,8,NOT AVAILABLE,5,5
+dynamic,60,S4,A15,8,8,4,4,7,1,1,8,NOT AVAILABLE,4,0
+dynamic,60,S4,DualClock MoE,8,8,4,4,6,2,2,8,NOT AVAILABLE,4,6
+dynamic,60,S4,F15,8,8,4,4,6,2,2,8,NOT AVAILABLE,7,0
+dynamic,60,S4,G15,8,8,4,4,6,2,2,8,NOT AVAILABLE,6,0
+dynamic,60,S4,Oracle15,8,8,4,4,6,2,2,8,NOT AVAILABLE,6,6
+dynamic,60,S5,A15,8,8,4,4,7,1,1,8,NOT AVAILABLE,6,0
+dynamic,60,S5,DualClock MoE,8,8,4,4,6,2,2,8,NOT AVAILABLE,5,7
+dynamic,60,S5,F15,8,8,4,4,6,2,2,8,NOT AVAILABLE,7,0
+dynamic,60,S5,G15,8,8,4,4,5,3,3,8,NOT AVAILABLE,7,0
+dynamic,60,S5,Oracle15,8,8,4,4,6,2,2,8,NOT AVAILABLE,7,7
+external,20,S1,Heuristic POV,8,8,4,4,2,6,6,8,0,8,0
+external,20,S1,SL,8,8,4,4,4,4,4,8,6,5,0
+external,20,S1,TWAP,8,8,4,4,2,6,6,8,8,8,0
+external,20,S4,Heuristic POV,8,8,4,4,2,6,6,8,0,8,0
+external,20,S4,SL,8,8,4,4,4,4,4,8,6,6,0
+external,20,S4,TWAP,8,8,4,4,2,6,6,8,8,8,0
+external,20,S5,Heuristic POV,8,8,4,4,2,6,6,8,0,8,0
+external,20,S5,SL,8,8,4,4,5,3,3,8,7,7,0
+external,20,S5,TWAP,8,8,4,4,2,6,6,8,8,8,0
+external,20,Stationary,Heuristic POV,8,8,4,4,2,6,6,8,0,0,0
+external,20,Stationary,SL,8,8,4,4,5,3,3,8,6,0,0
+external,20,Stationary,TWAP,8,8,4,4,1,7,7,8,6,0,0
+external,60,S1,Heuristic POV,8,8,4,4,5,3,3,8,0,7,0
+external,60,S1,SL,8,8,4,4,2,6,6,8,5,7,0
+external,60,S1,TWAP,8,8,4,4,1,7,7,8,8,8,0
+external,60,S4,Heuristic POV,8,8,4,4,5,3,3,8,0,8,0
+external,60,S4,SL,8,8,4,4,2,6,6,8,6,8,0
+external,60,S4,TWAP,8,8,4,4,2,6,6,8,8,8,0
+external,60,S5,Heuristic POV,8,8,4,4,5,3,3,8,0,8,0
+external,60,S5,SL,8,8,4,4,2,6,6,8,6,8,0
+external,60,S5,TWAP,8,8,4,4,2,6,6,8,8,8,0
+external,60,Stationary,Heuristic POV,8,8,4,4,3,5,5,8,0,0,0
+external,60,Stationary,SL,8,8,4,4,2,6,6,8,4,0,0
+external,60,Stationary,TWAP,8,8,4,4,1,7,7,8,7,0,0
+stationary,20,Stationary,A,8,8,4,4,4,4,NOT AVAILABLE,8,NOT AVAILABLE,0,0
+stationary,20,Stationary,F,8,8,4,4,3,5,NOT AVAILABLE,5,NOT AVAILABLE,0,0
+stationary,20,Stationary,G,8,8,4,4,4,4,NOT AVAILABLE,5,NOT AVAILABLE,0,0
+stationary,20,Stationary,Hybrid-Temporal,8,8,4,4,4,4,NOT AVAILABLE,5,NOT AVAILABLE,0,3
+stationary,20,Stationary,Static-Old,8,8,4,4,4,4,NOT AVAILABLE,5,NOT AVAILABLE,0,0
+stationary,60,Stationary,A,8,8,4,4,7,1,NOT AVAILABLE,8,NOT AVAILABLE,0,0
+stationary,60,Stationary,F,8,8,4,4,4,4,NOT AVAILABLE,8,NOT AVAILABLE,0,0
+stationary,60,Stationary,G,8,8,4,4,6,2,NOT AVAILABLE,8,NOT AVAILABLE,0,0
+stationary,60,Stationary,Hybrid-Temporal,8,8,4,4,6,2,NOT AVAILABLE,8,NOT AVAILABLE,0,2
+stationary,60,Stationary,Static-Old,8,8,4,4,6,2,NOT AVAILABLE,8,NOT AVAILABLE,0,0

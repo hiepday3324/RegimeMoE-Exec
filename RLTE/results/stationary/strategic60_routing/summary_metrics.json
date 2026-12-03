@@ -1,0 +1,1165 @@
+{
+  "primary": "Hybrid-Temporal60 minus Static-Old60",
+  "native_episodes": 20000,
+  "exact_initial_matches": 10000,
+  "identical_action_trajectories": 8819,
+  "sample_std_ddof": 1,
+  "bootstrap_replicates": 20000,
+  "bootstrap_seed": 20261106,
+  "bootstrap_seeds": {
+    "ALL": 2768671616144132418,
+    "BUY": 2294182867040618237,
+    "SELL": 9451434450134835859
+  },
+  "bootstrap_unit": "whole matched episode seed",
+  "tie_tolerance": 1e-12,
+  "diagnostic_margin": -0.05,
+  "diagnostic_margin_is_formal": false,
+  "populations": {
+    "ALL": {
+      "matched_seeds": 10000,
+      "paired": {
+        "n": 10000,
+        "mean": 0.00017666666666666487,
+        "median": 0.0,
+        "std": 0.07986235331697603,
+        "standard_error": 0.0007986235331697602,
+        "minimum": -2.333333333333334,
+        "maximum": 2.350000000000001,
+        "quantiles": [
+          -2.333333333333334,
+          -0.13333333333333242,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.1333333333333333,
+          2.350000000000001
+        ],
+        "worst5pct_mean": -0.10366666666666673,
+        "CI95": [
+          -0.0013800416666666694,
+          0.0017583749999999956
+        ],
+        "win_rate": 0.0274,
+        "loss_rate": 0.0309,
+        "tie_rate": 0.9417,
+        "negative_count": 349,
+        "largest_observed_degradation": -2.333333333333334,
+        "worst_seed": 3260003456,
+        "ci_lower_above_exploratory_margin": true
+      },
+      "policies": {
+        "Static-Old60": {
+          "episodes": 10000,
+          "decisions": 62196,
+          "reward": {
+            "n": 10000,
+            "mean": 0.34632833333333346,
+            "median": -0.7583333333333333,
+            "std": 2.176284997536614,
+            "standard_error": 0.02176284997536614,
+            "minimum": -5.283333333333333,
+            "maximum": 4.783333333333333,
+            "quantiles": [
+              -5.283333333333333,
+              -3.2500000000000004,
+              -2.5333333333333337,
+              -1.5833333333333335,
+              -0.7583333333333333,
+              2.5166666666666666,
+              3.45,
+              3.833333333333335,
+              4.783333333333333
+            ],
+            "worst5pct_mean": -2.980966666666667
+          },
+          "completion_time": {
+            "n": 10000,
+            "mean": 85.83022508522042,
+            "median": 90.0,
+            "std": 64.64150516733261,
+            "standard_error": 0.6464150516733261,
+            "minimum": 15.0,
+            "maximum": 150.0,
+            "quantiles": [
+              15.0,
+              15.0,
+              15.0,
+              15.0,
+              90.0,
+              150.0,
+              150.0,
+              150.0,
+              150.0
+            ],
+            "worst5pct_mean": 15.0
+          },
+          "completed_episodes": 10000,
+          "completed_before_horizon": 5044,
+          "passive_fill_share": {
+            "n": 10000,
+            "mean": 0.26580333333333334,
+            "median": 0.03333333333333333,
+            "std": 0.30435608919417007,
+            "standard_error": 0.0030435608919417005,
+            "minimum": 0.0,
+            "maximum": 0.9666666666666667,
+            "quantiles": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.03333333333333333,
+              0.55,
+              0.8166666666666667,
+              0.9,
+              0.9666666666666667
+            ],
+            "worst5pct_mean": 0.0
+          },
+          "expert_switches": {
+            "n": 10000,
+            "mean": 0.0,
+            "median": 0.0,
+            "std": 0.0,
+            "standard_error": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0,
+            "quantiles": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "worst5pct_mean": 0.0
+          },
+          "total_expert_switches": 0,
+          "episodes_with_switch": 0,
+          "selected_expert_decisions": {
+            "G": 6028,
+            "F": 46972,
+            "A": 9196
+          },
+          "episodes_with_specialist_error": 288,
+          "A_on_BUY": {
+            "count": 166,
+            "denominator": 49991,
+            "rate": 0.0033205977075873657,
+            "affected_episodes": 72,
+            "eligible_episodes": 5060
+          },
+          "F_on_SELL": {
+            "count": 1075,
+            "denominator": 12205,
+            "rate": 0.08807865628840639,
+            "affected_episodes": 216,
+            "eligible_episodes": 4940
+          },
+          "expert_transition_matrix": {
+            "G": {
+              "G": 5043,
+              "F": 0,
+              "A": 0
+            },
+            "F": {
+              "G": 0,
+              "F": 42166,
+              "A": 0
+            },
+            "A": {
+              "G": 0,
+              "F": 0,
+              "A": 4987
+            }
+          },
+          "reward_by_switching": {
+            "with_switches": {
+              "n": 0,
+              "mean": null,
+              "median": null,
+              "std": null,
+              "standard_error": null,
+              "minimum": null,
+              "maximum": null,
+              "quantiles": null,
+              "worst5pct_mean": null
+            },
+            "without_switches": {
+              "n": 10000,
+              "mean": 0.34632833333333346,
+              "median": -0.7583333333333333,
+              "std": 2.176284997536614,
+              "standard_error": 0.02176284997536614,
+              "minimum": -5.283333333333333,
+              "maximum": 4.783333333333333,
+              "quantiles": [
+                -5.283333333333333,
+                -3.2500000000000004,
+                -2.5333333333333337,
+                -1.5833333333333335,
+                -0.7583333333333333,
+                2.5166666666666666,
+                3.45,
+                3.833333333333335,
+                4.783333333333333
+              ],
+              "worst5pct_mean": -2.980966666666667
+            }
+          },
+          "switches_per_episode_histogram": {
+            "0": 10000
+          }
+        },
+        "Hybrid-Temporal60": {
+          "episodes": 10000,
+          "decisions": 62173,
+          "reward": {
+            "n": 10000,
+            "mean": 0.3465050000000001,
+            "median": -0.7666666666666666,
+            "std": 2.1757438904150055,
+            "standard_error": 0.021757438904150054,
+            "minimum": -5.183333333333334,
+            "maximum": 4.783333333333333,
+            "quantiles": [
+              -5.183333333333334,
+              -3.2333333333333334,
+              -2.5333333333333337,
+              -1.5833333333333335,
+              -0.7666666666666666,
+              2.500000000000001,
+              3.45,
+              3.833333333333335,
+              4.783333333333333
+            ],
+            "worst5pct_mean": -2.9656333333333333
+          },
+          "completion_time": {
+            "n": 10000,
+            "mean": 85.79563277923566,
+            "median": 90.0,
+            "std": 64.62972340672728,
+            "standard_error": 0.6462972340672728,
+            "minimum": 15.0,
+            "maximum": 150.0,
+            "quantiles": [
+              15.0,
+              15.0,
+              15.0,
+              15.0,
+              90.0,
+              150.0,
+              150.0,
+              150.0,
+              150.0
+            ],
+            "worst5pct_mean": 15.0
+          },
+          "completed_episodes": 10000,
+          "completed_before_horizon": 5046,
+          "passive_fill_share": {
+            "n": 10000,
+            "mean": 0.26570166666666667,
+            "median": 0.03333333333333333,
+            "std": 0.30485862185544077,
+            "standard_error": 0.003048586218554408,
+            "minimum": 0.0,
+            "maximum": 0.9666666666666667,
+            "quantiles": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.03333333333333333,
+              0.55,
+              0.8166666666666667,
+              0.9,
+              0.9666666666666667
+            ],
+            "worst5pct_mean": 0.0
+          },
+          "expert_switches": {
+            "n": 10000,
+            "mean": 0.1224,
+            "median": 0.0,
+            "std": 0.3406315355105842,
+            "standard_error": 0.0034063153551058423,
+            "minimum": 0.0,
+            "maximum": 2.0,
+            "quantiles": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              2.0
+            ],
+            "worst5pct_mean": 0.0
+          },
+          "total_expert_switches": 1224,
+          "episodes_with_switch": 1181,
+          "selected_expert_decisions": {
+            "G": 2324,
+            "F": 49583,
+            "A": 10266
+          },
+          "episodes_with_specialist_error": 302,
+          "A_on_BUY": {
+            "count": 166,
+            "denominator": 49978,
+            "rate": 0.0033214614430349355,
+            "affected_episodes": 75,
+            "eligible_episodes": 5060
+          },
+          "F_on_SELL": {
+            "count": 692,
+            "denominator": 12195,
+            "rate": 0.05674456744567446,
+            "affected_episodes": 227,
+            "eligible_episodes": 4940
+          },
+          "expert_transition_matrix": {
+            "G": {
+              "G": 1289,
+              "F": 426,
+              "A": 534
+            },
+            "F": {
+              "G": 40,
+              "F": 44341,
+              "A": 204
+            },
+            "A": {
+              "G": 10,
+              "F": 10,
+              "A": 5319
+            }
+          },
+          "reward_by_switching": {
+            "with_switches": {
+              "n": 1181,
+              "mean": -0.9212108382726502,
+              "median": -2.2999999999999994,
+              "std": 2.4604606904936226,
+              "standard_error": 0.07159644886311707,
+              "minimum": -5.183333333333334,
+              "maximum": 4.466666666666668,
+              "quantiles": [
+                -5.183333333333334,
+                -3.783333333333333,
+                -3.3666666666666667,
+                -2.7833333333333337,
+                -2.2999999999999994,
+                1.900000000000001,
+                3.2333333333333334,
+                3.683333333333335,
+                4.466666666666668
+              ],
+              "worst5pct_mean": -3.646111111111111
+            },
+            "without_switches": {
+              "n": 8819,
+              "mean": 0.5162716861322146,
+              "median": 0.8999999999999999,
+              "std": 2.0769435694859077,
+              "standard_error": 0.0221164300242785,
+              "minimum": -3.933333333333333,
+              "maximum": 4.783333333333333,
+              "quantiles": [
+                -3.933333333333333,
+                -2.4000000000000004,
+                -1.9666666666666668,
+                -1.5,
+                0.8999999999999999,
+                2.533333333333334,
+                3.4666666666666663,
+                3.8500000000000014,
+                4.783333333333333
+              ],
+              "worst5pct_mean": -2.2410430839002267
+            }
+          },
+          "switches_per_episode_histogram": {
+            "0": 8819,
+            "1": 1138,
+            "2": 43
+          }
+        }
+      }
+    },
+    "BUY": {
+      "matched_seeds": 5060,
+      "paired": {
+        "n": 5060,
+        "mean": -0.0006488801054018456,
+        "median": 0.0,
+        "std": 0.10738099720948163,
+        "standard_error": 0.0015095662388863612,
+        "minimum": -2.333333333333334,
+        "maximum": 2.350000000000001,
+        "quantiles": [
+          -2.333333333333334,
+          -0.2734999999999999,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.23333333333333428,
+          2.350000000000001
+        ],
+        "worst5pct_mean": -0.1752964426877471,
+        "CI95": [
+          -0.003583827404479579,
+          0.0022859848484848453
+        ],
+        "win_rate": 0.030632411067193676,
+        "loss_rate": 0.040513833992094864,
+        "tie_rate": 0.9288537549407114,
+        "negative_count": 216,
+        "largest_observed_degradation": -2.333333333333334,
+        "worst_seed": 3260003456,
+        "ci_lower_above_exploratory_margin": true
+      },
+      "policies": {
+        "Static-Old60": {
+          "episodes": 5060,
+          "decisions": 49991,
+          "reward": {
+            "n": 5060,
+            "mean": 2.3566798418972335,
+            "median": 2.5000000000000004,
+            "std": 0.9331598638681616,
+            "standard_error": 0.013118397692201593,
+            "minimum": -2.6833333333333336,
+            "maximum": 4.783333333333333,
+            "quantiles": [
+              -2.6833333333333336,
+              -1.5234999999999999,
+              0.8333333333333333,
+              1.8666666666666678,
+              2.5000000000000004,
+              2.85,
+              3.6333333333333337,
+              4.00683333333333,
+              4.783333333333333
+            ],
+            "worst5pct_mean": -0.2534914361001317
+          },
+          "completion_time": {
+            "n": 5060,
+            "mean": 147.97084171160662,
+            "median": 150.0,
+            "std": 15.436211636800632,
+            "standard_error": 0.21700286408926617,
+            "minimum": 15.0,
+            "maximum": 150.0,
+            "quantiles": [
+              15.0,
+              27.0,
+              150.0,
+              150.0,
+              150.0,
+              150.0,
+              150.0,
+              150.0,
+              150.0
+            ],
+            "worst5pct_mean": 109.41683423213236
+          },
+          "completed_episodes": 5060,
+          "completed_before_horizon": 104,
+          "passive_fill_share": {
+            "n": 5060,
+            "mean": 0.5245816864295125,
+            "median": 0.5333333333333333,
+            "std": 0.21789793287314968,
+            "standard_error": 0.003063217622637137,
+            "minimum": 0.0,
+            "maximum": 0.9666666666666667,
+            "quantiles": [
+              0.0,
+              0.016666666666666666,
+              0.13333333333333333,
+              0.36666666666666664,
+              0.5333333333333333,
+              0.7,
+              0.8666666666666667,
+              0.9166666666666666,
+              0.9666666666666667
+            ],
+            "worst5pct_mean": 0.06765480895915679
+          },
+          "expert_switches": {
+            "n": 5060,
+            "mean": 0.0,
+            "median": 0.0,
+            "std": 0.0,
+            "standard_error": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0,
+            "quantiles": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "worst5pct_mean": 0.0
+          },
+          "total_expert_switches": 0,
+          "episodes_with_switch": 0,
+          "selected_expert_decisions": {
+            "G": 3928,
+            "F": 45897,
+            "A": 166
+          },
+          "episodes_with_specialist_error": 72,
+          "A_on_BUY": {
+            "count": 166,
+            "denominator": 49991,
+            "rate": 0.0033205977075873657,
+            "affected_episodes": 72,
+            "eligible_episodes": 5060
+          },
+          "F_on_SELL": {
+            "count": 0,
+            "denominator": 0,
+            "rate": null,
+            "affected_episodes": 0,
+            "eligible_episodes": 0
+          },
+          "expert_transition_matrix": {
+            "G": {
+              "G": 3530,
+              "F": 0,
+              "A": 0
+            },
+            "F": {
+              "G": 0,
+              "F": 41307,
+              "A": 0
+            },
+            "A": {
+              "G": 0,
+              "F": 0,
+              "A": 94
+            }
+          },
+          "reward_by_switching": {
+            "with_switches": {
+              "n": 0,
+              "mean": null,
+              "median": null,
+              "std": null,
+              "standard_error": null,
+              "minimum": null,
+              "maximum": null,
+              "quantiles": null,
+              "worst5pct_mean": null
+            },
+            "without_switches": {
+              "n": 5060,
+              "mean": 2.3566798418972335,
+              "median": 2.5000000000000004,
+              "std": 0.9331598638681616,
+              "standard_error": 0.013118397692201593,
+              "minimum": -2.6833333333333336,
+              "maximum": 4.783333333333333,
+              "quantiles": [
+                -2.6833333333333336,
+                -1.5234999999999999,
+                0.8333333333333333,
+                1.8666666666666678,
+                2.5000000000000004,
+                2.85,
+                3.6333333333333337,
+                4.00683333333333,
+                4.783333333333333
+              ],
+              "worst5pct_mean": -0.2534914361001317
+            }
+          },
+          "switches_per_episode_histogram": {
+            "0": 5060
+          }
+        },
+        "Hybrid-Temporal60": {
+          "episodes": 5060,
+          "decisions": 49978,
+          "reward": {
+            "n": 5060,
+            "mean": 2.356030961791832,
+            "median": 2.5000000000000004,
+            "std": 0.9368862464561564,
+            "standard_error": 0.01317078332368383,
+            "minimum": -2.716666666666667,
+            "maximum": 4.783333333333333,
+            "quantiles": [
+              -2.716666666666667,
+              -1.5401666666666667,
+              0.8333333333333333,
+              1.8666666666666678,
+              2.5000000000000004,
+              2.866666666666666,
+              3.633333333333334,
+              4.00683333333333,
+              4.783333333333333
+            ],
+            "worst5pct_mean": -0.27009222661396565
+          },
+          "completion_time": {
+            "n": 5060,
+            "mean": 147.92578972577854,
+            "median": 150.0,
+            "std": 15.554384822090128,
+            "standard_error": 0.21866414732829847,
+            "minimum": 15.0,
+            "maximum": 150.0,
+            "quantiles": [
+              15.0,
+              27.0,
+              150.0,
+              150.0,
+              150.0,
+              150.0,
+              150.0,
+              150.0,
+              150.0
+            ],
+            "worst5pct_mean": 108.51579451557095
+          },
+          "completed_episodes": 5060,
+          "completed_before_horizon": 106,
+          "passive_fill_share": {
+            "n": 5060,
+            "mean": 0.5242720685111989,
+            "median": 0.5333333333333333,
+            "std": 0.2197549239367195,
+            "standard_error": 0.0030893232752975423,
+            "minimum": 0.0,
+            "maximum": 0.9666666666666667,
+            "quantiles": [
+              0.0,
+              0.016666666666666666,
+              0.13333333333333333,
+              0.36666666666666664,
+              0.5333333333333333,
+              0.7,
+              0.8666666666666667,
+              0.9166666666666666,
+              0.9666666666666667
+            ],
+            "worst5pct_mean": 0.06640316205533596
+          },
+          "expert_switches": {
+            "n": 5060,
+            "mean": 0.0891304347826087,
+            "median": 0.0,
+            "std": 0.29851122119990403,
+            "standard_error": 0.0041964823680397355,
+            "minimum": 0.0,
+            "maximum": 2.0,
+            "quantiles": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              2.0
+            ],
+            "worst5pct_mean": 0.0
+          },
+          "total_expert_switches": 451,
+          "episodes_with_switch": 431,
+          "selected_expert_decisions": {
+            "G": 921,
+            "F": 48891,
+            "A": 166
+          },
+          "episodes_with_specialist_error": 75,
+          "A_on_BUY": {
+            "count": 166,
+            "denominator": 49978,
+            "rate": 0.0033214614430349355,
+            "affected_episodes": 75,
+            "eligible_episodes": 5060
+          },
+          "F_on_SELL": {
+            "count": 0,
+            "denominator": 0,
+            "rate": null,
+            "affected_episodes": 0,
+            "eligible_episodes": 0
+          },
+          "expert_transition_matrix": {
+            "G": {
+              "G": 500,
+              "F": 416,
+              "A": 0
+            },
+            "F": {
+              "G": 22,
+              "F": 43876,
+              "A": 3
+            },
+            "A": {
+              "G": 1,
+              "F": 9,
+              "A": 91
+            }
+          },
+          "reward_by_switching": {
+            "with_switches": {
+              "n": 431,
+              "mean": 2.1212296983758705,
+              "median": 2.4333333333333336,
+              "std": 1.2409761343309567,
+              "standard_error": 0.05977571704278527,
+              "minimum": -2.716666666666667,
+              "maximum": 4.466666666666668,
+              "quantiles": [
+                -2.716666666666667,
+                -2.098333333333333,
+                -0.4000000000000001,
+                1.6750000000000007,
+                2.4333333333333336,
+                2.883333333333333,
+                3.6166666666666667,
+                3.7833333333333363,
+                4.466666666666668
+              ],
+              "worst5pct_mean": -1.4856060606060604
+            },
+            "without_switches": {
+              "n": 4629,
+              "mean": 2.377892993447109,
+              "median": 2.5000000000000004,
+              "std": 0.9004444393706196,
+              "standard_error": 0.013234676497709388,
+              "minimum": -2.6833333333333336,
+              "maximum": 4.783333333333333,
+              "quantiles": [
+                -2.6833333333333336,
+                -1.4333333333333331,
+                0.95,
+                1.8833333333333337,
+                2.5000000000000004,
+                2.8500000000000005,
+                3.6333333333333346,
+                4.02866666666667,
+                4.783333333333333
+              ],
+              "worst5pct_mean": -0.06300287356321842
+            }
+          },
+          "switches_per_episode_histogram": {
+            "0": 4629,
+            "1": 411,
+            "2": 20
+          }
+        }
+      }
+    },
+    "SELL": {
+      "matched_seeds": 4940,
+      "paired": {
+        "n": 4940,
+        "mean": 0.00102226720647773,
+        "median": 0.0,
+        "std": 0.03316622686112871,
+        "standard_error": 0.0004718811102677253,
+        "minimum": -0.55,
+        "maximum": 0.8166666666666664,
+        "quantiles": [
+          -0.55,
+          -0.03333333333333366,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.06666666666666671,
+          0.8166666666666664
+        ],
+        "worst5pct_mean": -0.03029689608636984,
+        "CI95": [
+          0.00012483130904183257,
+          0.001963562753036432
+        ],
+        "win_rate": 0.02408906882591093,
+        "loss_rate": 0.021052631578947368,
+        "tie_rate": 0.9548582995951417,
+        "negative_count": 133,
+        "largest_observed_degradation": -0.55,
+        "worst_seed": 3260007355,
+        "ci_lower_above_exploratory_margin": true
+      },
+      "policies": {
+        "Static-Old60": {
+          "episodes": 4940,
+          "decisions": 12205,
+          "reward": {
+            "n": 4940,
+            "mean": -1.712857624831309,
+            "median": -1.5833333333333335,
+            "std": 0.56115004338409,
+            "standard_error": 0.007983908046206228,
+            "minimum": -5.283333333333333,
+            "maximum": -0.3833333333333333,
+            "quantiles": [
+              -5.283333333333333,
+              -3.4833333333333334,
+              -2.9,
+              -1.9166666666666667,
+              -1.5833333333333335,
+              -1.35,
+              -1.0333333333333334,
+              -0.85,
+              -0.3833333333333333
+            ],
+            "worst5pct_mean": -3.2649797570850194
+          },
+          "completion_time": {
+            "n": 4940,
+            "mean": 22.180119795845084,
+            "median": 15.0,
+            "std": 14.392285501598728,
+            "standard_error": 0.20476998153034304,
+            "minimum": 15.0,
+            "maximum": 135.0,
+            "quantiles": [
+              15.0,
+              15.0,
+              15.0,
+              15.0,
+              15.0,
+              30.0,
+              60.0,
+              75.0,
+              135.0
+            ],
+            "worst5pct_mean": 15.0
+          },
+          "completed_episodes": 4940,
+          "completed_before_horizon": 4940,
+          "passive_fill_share": {
+            "n": 4940,
+            "mean": 0.0007388663967611336,
+            "median": 0.0,
+            "std": 0.004618656612710051,
+            "standard_error": 6.571313702570564e-05,
+            "minimum": 0.0,
+            "maximum": 0.15,
+            "quantiles": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.016666666666666666,
+              0.15
+            ],
+            "worst5pct_mean": 0.0
+          },
+          "expert_switches": {
+            "n": 4940,
+            "mean": 0.0,
+            "median": 0.0,
+            "std": 0.0,
+            "standard_error": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0,
+            "quantiles": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "worst5pct_mean": 0.0
+          },
+          "total_expert_switches": 0,
+          "episodes_with_switch": 0,
+          "selected_expert_decisions": {
+            "G": 2100,
+            "F": 1075,
+            "A": 9030
+          },
+          "episodes_with_specialist_error": 216,
+          "A_on_BUY": {
+            "count": 0,
+            "denominator": 0,
+            "rate": null,
+            "affected_episodes": 0,
+            "eligible_episodes": 0
+          },
+          "F_on_SELL": {
+            "count": 1075,
+            "denominator": 12205,
+            "rate": 0.08807865628840639,
+            "affected_episodes": 216,
+            "eligible_episodes": 4940
+          },
+          "expert_transition_matrix": {
+            "G": {
+              "G": 1513,
+              "F": 0,
+              "A": 0
+            },
+            "F": {
+              "G": 0,
+              "F": 859,
+              "A": 0
+            },
+            "A": {
+              "G": 0,
+              "F": 0,
+              "A": 4893
+            }
+          },
+          "reward_by_switching": {
+            "with_switches": {
+              "n": 0,
+              "mean": null,
+              "median": null,
+              "std": null,
+              "standard_error": null,
+              "minimum": null,
+              "maximum": null,
+              "quantiles": null,
+              "worst5pct_mean": null
+            },
+            "without_switches": {
+              "n": 4940,
+              "mean": -1.712857624831309,
+              "median": -1.5833333333333335,
+              "std": 0.56115004338409,
+              "standard_error": 0.007983908046206228,
+              "minimum": -5.283333333333333,
+              "maximum": -0.3833333333333333,
+              "quantiles": [
+                -5.283333333333333,
+                -3.4833333333333334,
+                -2.9,
+                -1.9166666666666667,
+                -1.5833333333333335,
+                -1.35,
+                -1.0333333333333334,
+                -0.85,
+                -0.3833333333333333
+              ],
+              "worst5pct_mean": -3.2649797570850194
+            }
+          },
+          "switches_per_episode_histogram": {
+            "0": 4940
+          }
+        },
+        "Hybrid-Temporal60": {
+          "episodes": 4940,
+          "decisions": 12195,
+          "reward": {
+            "n": 4940,
+            "mean": -1.7118353576248313,
+            "median": -1.5833333333333335,
+            "std": 0.5566564649642118,
+            "standard_error": 0.00791997449166818,
+            "minimum": -5.183333333333334,
+            "maximum": -0.3833333333333333,
+            "quantiles": [
+              -5.183333333333334,
+              -3.4166666666666665,
+              -2.8833333333333333,
+              -1.9166666666666667,
+              -1.5833333333333335,
+              -1.35,
+              -1.0333333333333334,
+              -0.85,
+              -0.3833333333333333
+            ],
+            "worst5pct_mean": -3.232591093117408
+          },
+          "completion_time": {
+            "n": 4940,
+            "mean": 22.156241250995375,
+            "median": 15.0,
+            "std": 14.247769961656603,
+            "standard_error": 0.20271384913625531,
+            "minimum": 15.0,
+            "maximum": 135.0,
+            "quantiles": [
+              15.0,
+              15.0,
+              15.0,
+              15.0,
+              15.0,
+              30.0,
+              60.0,
+              75.0,
+              135.0
+            ],
+            "worst5pct_mean": 15.0
+          },
+          "completed_episodes": 4940,
+          "completed_before_horizon": 4940,
+          "passive_fill_share": {
+            "n": 4940,
+            "mean": 0.0008502024291497976,
+            "median": 0.0,
+            "std": 0.005637793414857118,
+            "standard_error": 8.021317068119185e-05,
+            "minimum": 0.0,
+            "maximum": 0.2,
+            "quantiles": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.016666666666666666,
+              0.2
+            ],
+            "worst5pct_mean": 0.0
+          },
+          "expert_switches": {
+            "n": 4940,
+            "mean": 0.15647773279352226,
+            "median": 0.0,
+            "std": 0.37594255239743646,
+            "standard_error": 0.00534882034561792,
+            "minimum": 0.0,
+            "maximum": 2.0,
+            "quantiles": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              2.0
+            ],
+            "worst5pct_mean": 0.0
+          },
+          "total_expert_switches": 773,
+          "episodes_with_switch": 750,
+          "selected_expert_decisions": {
+            "G": 1403,
+            "F": 692,
+            "A": 10100
+          },
+          "episodes_with_specialist_error": 227,
+          "A_on_BUY": {
+            "count": 0,
+            "denominator": 0,
+            "rate": null,
+            "affected_episodes": 0,
+            "eligible_episodes": 0
+          },
+          "F_on_SELL": {
+            "count": 692,
+            "denominator": 12195,
+            "rate": 0.05674456744567446,
+            "affected_episodes": 227,
+            "eligible_episodes": 4940
+          },
+          "expert_transition_matrix": {
+            "G": {
+              "G": 789,
+              "F": 10,
+              "A": 534
+            },
+            "F": {
+              "G": 18,
+              "F": 465,
+              "A": 201
+            },
+            "A": {
+              "G": 9,
+              "F": 1,
+              "A": 5228
+            }
+          },
+          "reward_by_switching": {
+            "with_switches": {
+              "n": 750,
+              "mean": -2.6696,
+              "median": -2.666666666666667,
+              "std": 0.515678659678167,
+              "standard_error": 0.018829922288650786,
+              "minimum": -5.183333333333334,
+              "maximum": -1.05,
+              "quantiles": [
+                -5.183333333333334,
+                -3.9251666666666667,
+                -3.4833333333333334,
+                -3.0,
+                -2.666666666666667,
+                -2.35,
+                -1.8150000000000015,
+                -1.3826666666666672,
+                -1.05
+              ],
+              "worst5pct_mean": -3.7811403508771924
+            },
+            "without_switches": {
+              "n": 4190,
+              "mean": -1.5403977724741449,
+              "median": -1.5166666666666666,
+              "std": 0.35236822395507367,
+              "standard_error": 0.005443644128426999,
+              "minimum": -3.933333333333333,
+              "maximum": -0.3833333333333333,
+              "quantiles": [
+                -3.933333333333333,
+                -2.5333333333333337,
+                -2.1833333333333336,
+                -1.7333333333333334,
+                -1.5166666666666666,
+                -1.3166666666666667,
+                -1.0166666666666666,
+                -0.8333333333333334,
+                -0.3833333333333333
+              ],
+              "worst5pct_mean": -2.422857142857143
+            }
+          },
+          "switches_per_episode_histogram": {
+            "0": 4190,
+            "1": 727,
+            "2": 23
+          }
+        }
+      }
+    }
+  },
+  "native_run_seconds": 1405.2674878790276,
+  "payload_sha256": "39e8ea9f1986b600d7f00b354e08500d722df1458b0d91c067f6b041b35854c2"
+}

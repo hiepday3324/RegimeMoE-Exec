@@ -1,0 +1,380 @@
+{
+  "excluded_flow_parent": {
+    "path": "regime_market_runs/flow20_FA300_from_A1I_seed0/run_config.json",
+    "sha256": "0bece2fbc27eacfecebf4dc947412b2571df94ab30a8ca4d5b343c7473c939d1",
+    "state_sha256": "2c2eb5e7e6fd7b004ee804aa4c25b581cbf73139601f129ecbdfa45fa8468053"
+  },
+  "historical": {
+    "20": {
+      "generalist": {
+        "config_sha256": "9d39ceaa119da44a181e7fd4778b936a57cb28b3a0363a1406ff403dab1c333f",
+        "path": "regime_market_runs/strategic20_G400_seed0/run_config.json",
+        "sha256": "9f46d76029442dc6b060a9c8b85ad93bb855027c881f71af5b0579996ccac998"
+      },
+      "specialists": {
+        "config_sha256": "5612337b290e63177ea6694a5ba1d4b6c9973d93fc1c2f724a247529b0f96c17",
+        "path": "regime_market_runs/strategic20_FA300_from_G400_seed0/run_config.json",
+        "sha256": "0e465cf4be48ba1764db22a468cba3a26ee6195376e8c9ec9dd308b09f57e64e"
+      }
+    },
+    "60": {
+      "generalist": {
+        "config_sha256": "8e7dbc89cc130a50855d8e0e60ccca6a31b53fd34e6775589999e7df4d89d54b",
+        "path": "regime_market_runs/strategic60_G400_seed0/run_config.json",
+        "sha256": "f4da79f05d9a69c2c9be1e793adc7e5223ac61dcfaa07cf6b50f8be728d703f9"
+      },
+      "specialists": {
+        "config_sha256": "bfd4345674de1a46c35609c94811d5a3aa9e03d977fb1118acf80cc6fa5464f7",
+        "path": "regime_market_runs/strategic60_FA300_from_G400_seed0/run_config.json",
+        "sha256": "5fd97ac6777e442cd2901e75f6d586ca6a1d39f867ebc146e04feafd7d13c8c7"
+      }
+    }
+  },
+  "schema": 1,
+  "seed_plans": {
+    "20": {
+      "train_adverse": {
+        "capacity": 9000000,
+        "start": 1740000000
+      },
+      "train_favorable": {
+        "capacity": 9000000,
+        "start": 1720000000
+      },
+      "train_generalist": {
+        "capacity": 900000,
+        "start": 1700000000
+      },
+      "validation_adverse": {
+        "capacity": 100000,
+        "start": 1770000000
+      },
+      "validation_favorable": {
+        "capacity": 100000,
+        "start": 1760000000
+      },
+      "validation_generalist": {
+        "capacity": 100000,
+        "start": 1710000000
+      }
+    },
+    "60": {
+      "train_adverse": {
+        "capacity": 9000000,
+        "start": 1240000000
+      },
+      "train_favorable": {
+        "capacity": 9000000,
+        "start": 1220000000
+      },
+      "train_generalist": {
+        "capacity": 900000,
+        "start": 1200000000
+      },
+      "validation_adverse": {
+        "capacity": 100000,
+        "start": 1270000000
+      },
+      "validation_favorable": {
+        "capacity": 100000,
+        "start": 1260000000
+      },
+      "validation_generalist": {
+        "capacity": 100000,
+        "start": 1210000000
+      }
+    }
+  },
+  "selected_parents": {
+    "20": {
+      "file": {
+        "path": "strategic20/experts/G.pt",
+        "sha256": "3253b0e0e9e0c01b0b081619eb15f028b3ceb1505bb9a468b7f5685bc7eb3b4b",
+        "source_path": "regime_market_runs/strategic20_G400_seed0/strategic_lots_20/generalist_checkpoint.pt"
+      },
+      "selected_update": 280,
+      "state_sha256": "9de3c884cd3aecb71fa83505b112a8be8e87ceff982a6327a38dee93446b7f22",
+      "training_config_sha256": "9d39ceaa119da44a181e7fd4778b936a57cb28b3a0363a1406ff403dab1c333f"
+    },
+    "60": {
+      "file": {
+        "path": "strategic60/experts/G.pt",
+        "sha256": "556abbce08708f6e9fe75e06828b1e6adb275d6f3ea74904dcb5a6001ac356df",
+        "source_path": "regime_market_runs/strategic60_G400_seed0/strategic_lots_60/generalist_checkpoint.pt"
+      },
+      "selected_update": 320,
+      "state_sha256": "72d86c06f8b19b530386e31dff7462551b921bf1ab93910cf25bf43b839c68d5",
+      "training_config_sha256": "8e7dbc89cc130a50855d8e0e60ccca6a31b53fd34e6775589999e7df4d89d54b"
+    }
+  },
+  "smoke_seed_offsets": {
+    "20": 400000000,
+    "60": 600000000
+  },
+  "templates": {
+    "generalist": {
+      "actor_critic_optimizers": "independent_Adam",
+      "actor_initialization": "paper",
+      "actor_latent_bias": [
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "actor_loss": "negative_mean_detached_normalized_advantage_times_latent_log_prob",
+      "adam_epsilon": 1e-05,
+      "advantage_normalization": "whole_batch",
+      "advantage_std_unbiased": false,
+      "architecture": {
+        "action_dim": 7,
+        "activation": "Tanh",
+        "hidden_sizes": [
+          128,
+          128
+        ]
+      },
+      "batch_trajectories": 1280,
+      "benchmark_modes": [
+        "deterministic"
+      ],
+      "bo_candidates": 512,
+      "bo_initial_points": 5,
+      "bo_trials": 15,
+      "bo_validation_episodes": 300,
+      "critic_loss": "mean_squared_error",
+      "critic_loss_coefficient": 1.0,
+      "device": "cuda",
+      "direction_label_note": "Latent trader direction is persistent; observable OBI/MOF/drift may reverse sign.",
+      "drop_feature": null,
+      "effective_workers": 8,
+      "entropy_loss_coefficient": 0.0,
+      "evaluation_batch_size": 128,
+      "evaluation_checkpoint": {},
+      "evaluation_mode": "deterministic",
+      "final_test_used_for_selection": false,
+      "forced_direction": null,
+      "forced_liquidation": true,
+      "gamma": 1.0,
+      "generalist_exploration": {
+        "formula": "1 - 0.9*k/(K-1)",
+        "horizon": 400,
+        "index_base": 0,
+        "normal_scale": "sqrt(variance)",
+        "parameter": "variance"
+      },
+      "generalist_markets": [
+        "strategic"
+      ],
+      "generalist_network_init": "rlte-gains",
+      "generalist_std_schedule": "legacy-variance",
+      "generalist_updates": 400,
+      "generalist_variance": "linear_1_to_0.1_per_update",
+      "implementation_choices": [
+        "Strategic-only G from scratch; no Flow weights",
+        "Unchanged V6 actor/critic update, optimizers, return-to-go, clipping and exploration",
+        "Deterministic overall natural-direction G validation selection",
+        "F/A use natural reset-time BUY/SELL direction; no pressure threshold or forced override",
+        "No router optimization or final held-out evaluation in this pipeline"
+      ],
+      "imports_old_trainer": false,
+      "initial_lob_shapes_identical": true,
+      "initialization_gains": {
+        "actor_hidden": 1.4142135623730951,
+        "actor_output": 1e-05,
+        "critic_hidden": 1.4142135623730951,
+        "critic_output": 1.0
+      },
+      "initialization_implementation": "native AgentLogisticNormal constructor gains; baseline actor bias retained",
+      "initialization_note": "paper initialization: all-negative latent bias",
+      "initialization_parent_checkpoint": null,
+      "learning_rate": 0.0005,
+      "lots": [
+        20
+      ],
+      "max_grad_norm": 1.0,
+      "mode": "research",
+      "no_router_or_bo": true,
+      "noise_flow_regime": "not used in this experiment",
+      "num_envs": 128,
+      "optimizer_steps_per_network_per_update": 1,
+      "policies": [
+        "generalist"
+      ],
+      "policy_rng": "Torch seed 50000000 + first environment seed of each fixed evaluation batch (<=128)",
+      "protocol": "strategic_natural_direction_v1",
+      "regime_document": {
+        "action_mixture": "(70), (106)",
+        "evidence": "(52)-(56)",
+        "expert_training": "(78)-(83)",
+        "memberships": "(39)-(40)",
+        "name": "RegimeMoE (2).pdf",
+        "pages": 13,
+        "pipeline": "(111)",
+        "router_optimization": "(84)-(91)",
+        "routing_weights": "(64)-(69)",
+        "sha256": "22e7eaa0716f3307d9f56d03ae15a3ba3790bd600ef4cc6c5ac8f8ed72c7cf8c",
+        "signal_importance": "(50)",
+        "signal_statistics": "(33), train data only",
+        "stochastic_test": "(92)-(106)"
+      },
+      "regime_max_batches": 100,
+      "regime_protocol": "strategic_natural_direction_v1",
+      "regime_threshold": null,
+      "return_estimator": "full_episode_undiscounted_return_to_go",
+      "router_calibration": "not run; Generalist-only training",
+      "run_kind": "strategic_generalist_from_scratch",
+      "seed": 0,
+      "seed_offsets": {
+        "expert_G_selection": 1710000000,
+        "train_G": 1700000000
+      },
+      "seed_plan": {
+        "train_adverse": {
+          "capacity": 9000000,
+          "start": 1740000000
+        },
+        "train_favorable": {
+          "capacity": 9000000,
+          "start": 1720000000
+        },
+        "train_generalist": {
+          "capacity": 900000,
+          "start": 1700000000
+        },
+        "validation_adverse": {
+          "capacity": 100000,
+          "start": 1770000000
+        },
+        "validation_favorable": {
+          "capacity": 100000,
+          "start": 1760000000
+        },
+        "validation_generalist": {
+          "capacity": 100000,
+          "start": 1710000000
+        }
+      },
+      "software_versions": {
+        "gymnasium": "0.29.1",
+        "numpy": "1.26.4",
+        "pandas": "2.2.2",
+        "python": "3.11.0",
+        "scikit-learn": "1.4.1.post1",
+        "scipy": "1.11.3",
+        "sortedcontainers": "2.4.0",
+        "torch": "2.2.2+cu121"
+      },
+      "specialist_action_std": 0.31622776601683794,
+      "specialist_learning_rate": 0.0001,
+      "specialist_markets": "strategic",
+      "specialist_updates": 300,
+      "specialist_variance": "fixed_0.1_no_restart",
+      "specialization_episodes": 300,
+      "strategic_regime": "natural sampled direction; F buy / A sell; no P0 filtering",
+      "target_market": "strategic",
+      "terminal_time": 150,
+      "test_batch": 1000,
+      "test_episodes": 10000,
+      "time_delta": 15,
+      "torch_version": "2.2.2+cu121",
+      "training_artifact_schema": 1,
+      "training_diagnostics": true,
+      "training_gradient_kernel_ast_sha256": "ffe1f8b2bf9047459a3428be3f15741203db13d8b28ab3be5327846c4ed650d5",
+      "training_scope": "generalist",
+      "trajectories_per_env": 10,
+      "validate_every": 20,
+      "validation_and_selected_action_std": 0.31622776601683794,
+      "validation_episodes": 100,
+      "version": 6,
+      "workers": 8
+    },
+    "specialists": {
+      "accepted_per_update": 1280,
+      "action_std": 0.31622776601683794,
+      "adam_betas": [
+        0.9,
+        0.999
+      ],
+      "adam_epsilon": 1e-05,
+      "architecture": {
+        "action_dim": 7,
+        "hidden_dim": 128,
+        "observation_dim": 67
+      },
+      "calibration": {
+        "adverse": "sell",
+        "favorable": "buy",
+        "future_information": false,
+        "protocol": "natural native reset-time direction only"
+      },
+      "device": "cuda",
+      "direction_label_note": "Latent trader direction is persistent; observable OBI/MOF/drift may reverse sign.",
+      "drop_feature": null,
+      "experiment": "Strategic20_FA300_from_StrategicG400",
+      "expert_rng_seeds": {
+        "adverse": 400000,
+        "favorable": 200000
+      },
+      "final_test_used_for_selection": false,
+      "forced_direction": null,
+      "forced_liquidation": true,
+      "gamma": 1.0,
+      "learning_rate": 0.0001,
+      "loader_sha256": "89407daa5eaa482fdc4428afbd709dc2b2c6f75bd789c9c9563beb7812e203f8",
+      "lots": 20,
+      "market": "strategic",
+      "max_grad_norm": 1.0,
+      "mode": "research",
+      "no_generalist_training": true,
+      "no_router_or_bo": true,
+      "num_envs": 128,
+      "optimizer_state_inheritance": "fresh independent actor/critic Adam per clone",
+      "protocol": "strategic_natural_direction_v1",
+      "regime_max_batches": 100,
+      "regime_threshold": null,
+      "schema": 1,
+      "seed": 0,
+      "seed_plan": {
+        "train_adverse": {
+          "capacity": 9000000,
+          "start": 1740000000
+        },
+        "train_favorable": {
+          "capacity": 9000000,
+          "start": 1720000000
+        },
+        "train_generalist": {
+          "capacity": 900000,
+          "start": 1700000000
+        },
+        "validation_adverse": {
+          "capacity": 100000,
+          "start": 1770000000
+        },
+        "validation_favorable": {
+          "capacity": 100000,
+          "start": 1760000000
+        },
+        "validation_generalist": {
+          "capacity": 100000,
+          "start": 1710000000
+        }
+      },
+      "selection": "deterministic natural direction-conditioned validation; inherited G included at update0",
+      "terminal_time": 150,
+      "time_delta": 15,
+      "training_diagnostics": true,
+      "training_gradient_kernel_ast_sha256": "ffe1f8b2bf9047459a3428be3f15741203db13d8b28ab3be5327846c4ed650d5",
+      "training_regime": "natural native StrategicAgent direction at reset; accept complete trajectories",
+      "trajectories_per_env": 10,
+      "updates_per_expert": 300,
+      "v6_runner_sha256": "3ff1bf3c898a1d176aefa8ab3e90ac183a2b94560f54322c8407c3945ee2b246",
+      "validation_episodes": 300,
+      "validation_every": 20,
+      "workers": 8
+    }
+  },
+  "training_gradient_kernel_ast_sha256": "ffe1f8b2bf9047459a3428be3f15741203db13d8b28ab3be5327846c4ed650d5"
+}

@@ -50,6 +50,13 @@ class Market(gym.Env):
         assert config['drop_feature'] in [None, 'volume', 'order_info', 'drift']
 
         seed = config['seed']
+        forced_direction = config.get('forced_direction')
+        if forced_direction is not None:
+            if not isinstance(forced_direction, str) or forced_direction.lower() not in ('buy', 'sell'):
+                raise ValueError('forced_direction must be None, buy, or sell')
+            forced_direction = forced_direction.lower()
+            if config['market_env'] != 'strategic':
+                raise ValueError('forced_direction only applies to strategic markets')
         
         assert config['market_env'] in ['noise', 'flow', 'strategic']
         assert config['execution_agent'] in ['market_agent', 'sl_agent', 'linear_sl_agent', 'rl_agent']
@@ -116,7 +123,10 @@ class Market(gym.Env):
             # strategic_agent_config['market_volume'] = 1
             # strategic_agent_config['limit_volume'] = 2
             strategic_agent_config['rng'] = np.random.default_rng(seed)
-            agent = StrategicAgent(**strategic_agent_config)
+            # Keep the override local: later benchmark environments stay random.
+            strategic_settings = dict(strategic_agent_config)
+            strategic_settings['forced_direction'] = forced_direction
+            agent = StrategicAgent(**strategic_settings)
             self.agents[agent.agent_id] = agent 
             # adjust start time for noise agent 
             # this might be redundant (probably already in the config) 

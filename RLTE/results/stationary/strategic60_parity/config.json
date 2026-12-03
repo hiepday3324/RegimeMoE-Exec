@@ -1,0 +1,70 @@
+{
+  "schema": "strategic_stationary_100k_reproduction_v1",
+  "inventory": 60,
+  "market": {
+    "market": "strategic",
+    "execution_direction": "sell",
+    "num_lots": 60,
+    "terminal_time": 150,
+    "time_delta": 15,
+    "drop_feature": null,
+    "forced_direction": null,
+    "observation_dim": 147,
+    "action_dim": 7,
+    "hidden_dim": 128
+  },
+  "device": "cuda",
+  "workers": 8,
+  "policies": [
+    "G60",
+    "F60",
+    "A60",
+    "Static-Old60",
+    "Hybrid-Temporal60"
+  ],
+  "blocks": {
+    "20": {
+      "start": 3330000000,
+      "capacity": 10000
+    },
+    "60": {
+      "start": 3260000000,
+      "capacity": 10000
+    }
+  },
+  "producer_commit": "168bbfbceeae69f830bee91c0b1f1f15c09d0ac0",
+  "approved_sha256": {
+    "regime_market_runs/strategic60_hybrid_vs_static_10k_v1/workspace_inventory_before.json": "fa715af42058adb3b47bc02fdc4163e29658c59fbfe9f0856e723db49d51ed3c",
+    "regime_market_runs/strategic60_hybrid_vs_static_10k_v1/seed_provenance.json": "68fdb96ca436288653a025e6d76667b6c3516a57eff142c8f56c7685411ee133",
+    "regime_market_runs/strategic60_hybrid_vs_static_10k_v1/config.json": "7517d62fb5b3f5467d2fa27cebc8741a3c40a2c63afc8aac4fe27d4ecb92ea81",
+    "regime_market_runs/strategic60_hybrid_vs_static_10k_v1/seed_manifest.json": "7d810538f65501c34a197fbb3531a0b2370e22712b4ff4af33be9aeafec7d2f5",
+    "regime_market_runs/strategic60_hybrid_vs_static_10k_v1/smoke_verification.json": "3c6718e8eef0c90691dd1375863ce4703f40b6eec5e1e30dc7fe73dd241b4487",
+    "regime_market_runs/strategic60_hybrid_vs_static_10k_v1/episodes.csv": "564c9e0ad1261d6d437da940f7edc9c0a7508a6648aa19ca75b7d4c144c2ac5c",
+    "regime_market_runs/strategic60_hybrid_vs_static_10k_v1/steps.csv": "8636c80a72d4fea3d4357ac970fdc268e4c7535f946b611f1b570600898ee137",
+    "regime_market_runs/strategic60_hybrid_vs_static_10k_v1/paired_rewards.csv": "65f13a6726bb3afa988e44d0dc464594a534967b6467cbd0a7a41222ba9d3279",
+    "regime_market_runs/strategic60_hybrid_vs_static_10k_v1/summary_metrics.json": "828585fbb9b6605746b3192703aa5c461c1a475c1773de457d593e51398f0e30",
+    "regime_market_runs/strategic60_hybrid_vs_static_10k_v1/integrity_verification.json": "8da38d24a0c86116a512f2b6a0fc8c7103a082e20f88881dfc369fcfd6f94a4a",
+    "regime_market_runs/strategic60_hybrid_vs_static_10k_v1/REPORT.md": "f35bb0d39682d0703f4bd546a9f2d7a1c3b085294aa0f9afe1870b727bed2931",
+    "regime_market_runs/strategic60_hybrid_vs_static_10k_v1/complete.json": "b0a2318b8f1d79bdee9524a9c3b39f4f2931ed8a3409d3e9c93f64d81ab429a3",
+    "regime_market_runs/strategic60_gfa_10k_v1/workspace_inventory_before.json": "91baf877ee2944eebcc9736431bb31ca6190966f739de5380bfa6ce7993da532",
+    "regime_market_runs/strategic60_gfa_10k_v1/source_benchmark_identity.json": "bd25082a5e4dca09f181a0c089bbd3f9a97c70e0e79438b1ae2336e50e8a2b9f",
+    "regime_market_runs/strategic60_gfa_10k_v1/seed_manifest.json": "7d810538f65501c34a197fbb3531a0b2370e22712b4ff4af33be9aeafec7d2f5",
+    "regime_market_runs/strategic60_gfa_10k_v1/config.json": "01f43dba67b8e08ab594244968916de1fbd465e83d18f1117ee86b30bc8b4b5d",
+    "regime_market_runs/strategic60_gfa_10k_v1/episodes.csv": "b8bef9a6a2028ee41a8b228de259b3db9f5243c8f2dcee4570b15f531c308bbb",
+    "regime_market_runs/strategic60_gfa_10k_v1/steps.csv": "0b35da44cb1e90c5b249f1a262b3eccc5daa2982cfa40f7801a0df77388c5353",
+    "regime_market_runs/strategic60_gfa_10k_v1/summary_metrics.json": "b3eee24748ee5c221e66a70a0676a5843dedecdeba9be095777bd0c08ae4488a",
+    "regime_market_runs/strategic60_gfa_10k_v1/paired_comparisons.json": "cb51bf5c6fa6a98fde1b3525ac189fdfd47d18feed1db86e7a89d7525ebc5250",
+    "regime_market_runs/strategic60_gfa_10k_v1/integrity_verification.json": "916da2377081e06997b9613a2a754f335477e1f356483b22ee665f02cf7bb7f4",
+    "regime_market_runs/strategic60_gfa_10k_v1/REPORT.md": "990a944b77b7f82616ca481dcaf39b85f480a2d7404b7f545e3c010e6252b09d",
+    "regime_market_runs/strategic60_gfa_10k_v1/complete.json": "0cab10e3b9e3b28f180b3fb6f405500e2550eeb7b9f25d0dd8a8a7c72603edf3"
+  },
+  "frozen_tensor_sha256": {
+    "G": "72d86c06f8b19b530386e31dff7462551b921bf1ab93910cf25bf43b839c68d5",
+    "F": "468bbf8ee1bf8482e92e04dfca1625452660ab7060aee2635f50ff9f2fa8f3cd",
+    "A": "324afd4b8fc2da001185c973fa9781575bb491685815975a9a1ccaa6bf499e92"
+  },
+  "audit_sha256": "779887205d88541042bd88c2de0dba9113abe4a04b6486e6d29d20f9f82dc8d2",
+  "inventory_sha256": "afe17c8028bd744074b81c8526d2dc1a6f2f7fdfca6a6107e2954544ec5875fe",
+  "global_history": "unverified",
+  "payload_sha256": "eb0a11b4c5c19c03bdeb8fac459cffb51152203e75eae59b7170636180feee9a"
+}

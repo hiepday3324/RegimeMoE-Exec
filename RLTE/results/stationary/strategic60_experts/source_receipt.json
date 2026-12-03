@@ -1,0 +1,28 @@
+{
+  "schema": "strategic60_gfa_10k_v1",
+  "status": "complete",
+  "config_sha256": "3d635525dd5fa5ee07e87b47f3deb51637077a3e58379f5f81447024a1c86d25",
+  "source_complete_sha256": "b0a2318b8f1d79bdee9524a9c3b39f4f2931ed8a3409d3e9c93f64d81ab429a3",
+  "native_policies": [
+    "G60",
+    "F60",
+    "A60"
+  ],
+  "matched_seeds": 10000,
+  "native_episodes": 30000,
+  "decision_rows": 167149,
+  "artifact_sha256": {
+    "workspace_inventory_before.json": "91baf877ee2944eebcc9736431bb31ca6190966f739de5380bfa6ce7993da532",
+    "source_benchmark_identity.json": "bd25082a5e4dca09f181a0c089bbd3f9a97c70e0e79438b1ae2336e50e8a2b9f",
+    "seed_manifest.json": "7d810538f65501c34a197fbb3531a0b2370e22712b4ff4af33be9aeafec7d2f5",
+    "config.json": "01f43dba67b8e08ab594244968916de1fbd465e83d18f1117ee86b30bc8b4b5d",
+    "episodes.csv": "b8bef9a6a2028ee41a8b228de259b3db9f5243c8f2dcee4570b15f531c308bbb",
+    "steps.csv": "0b35da44cb1e90c5b249f1a262b3eccc5daa2982cfa40f7801a0df77388c5353",
+    "summary_metrics.json": "b3eee24748ee5c221e66a70a0676a5843dedecdeba9be095777bd0c08ae4488a",
+    "paired_comparisons.json": "cb51bf5c6fa6a98fde1b3525ac189fdfd47d18feed1db86e7a89d7525ebc5250",
+    "integrity_verification.json": "916da2377081e06997b9613a2a754f335477e1f356483b22ee665f02cf7bb7f4",
+    "REPORT.md": "990a944b77b7f82616ca481dcaf39b85f480a2d7404b7f545e3c010e6252b09d"
+  },
+  "finished_at_utc": "2026-11-09T20:33:43.529259+00:00",
+  "payload_sha256": "d29e33da78a0bbd4fc5fd329c4e7db2f25392ae67f84bf433b7b741bb5f32080"
+}

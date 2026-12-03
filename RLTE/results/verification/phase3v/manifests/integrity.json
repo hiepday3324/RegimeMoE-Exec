@@ -1,0 +1,18 @@
+{
+  "byte_identical": 50416,
+  "changed": [],
+  "checked_files": 50416,
+  "expected_files": 50416,
+  "final_canonical_sha256": "9bcfdaf740e60a17e5ccf878b1f5ab1de97a40cb627b8a496f42bde40a8b1f70",
+  "final_snapshot_sha256": "9bcfdaf740e60a17e5ccf878b1f5ab1de97a40cb627b8a496f42bde40a8b1f70",
+  "frozen_package_files": 23,
+  "frozen_package_unchanged": 23,
+  "git_scope": "Reported separately using the read-only branch, refs, index and working tree checks.",
+  "missing": [],
+  "new_outside_audit": [],
+  "original_canonical_sha256": "9bcfdaf740e60a17e5ccf878b1f5ab1de97a40cb627b8a496f42bde40a8b1f70",
+  "original_snapshot_sha256": "fffd1a3bf0e52edb6a91bc96babf2028b3087f670f2ada23849034bda996462e",
+  "protected_bytes": 7632804435,
+  "scientific_scope": "All regular files in the RLTE workspace outside Git metadata and the new audit owner, including ignored results, models, existing code and configuration.",
+  "status": "PASS"
+}

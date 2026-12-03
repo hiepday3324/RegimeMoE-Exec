@@ -1,0 +1,19 @@
+{
+  "schema": "strategic_stationary_100k_reproduction_v1",
+  "status": "complete",
+  "verdict": "EXACT PASS",
+  "native_episodes": 50000,
+  "matched_seeds": 10000,
+  "artifact_sha256": {
+    "REPORT.md": "0653f9e64e2bf580a3fc5217c50e2e21cbe3ad093892eb498b3c086568672f8b",
+    "comparison.json": "b74cd377f78a496c23fb0203f46165f2eae17ed2a8d0a441ce43dd0ebcaf511b",
+    "config.json": "2675109ae4d8920333a3e427f45817ac9c4b112ff8e9c5ac7ef10c5a5b86604c",
+    "episodes.csv": "a8688b9c73b6c82b4ad72297fc312fc9532055e5305285541bef7dbd599a755f",
+    "integrity_verification.json": "2be46cb83324cb0eaa8c293a305a22965bce44022fe1f69f041c5d522410f641",
+    "rollouts.sqlite3": "02f7ed7c5f552e802b7aa38cff1dcf731806674f83dac3a97ccea476f93917f0",
+    "seed_manifest.json": "e3a37921698ffe56d2b75ed06bd7bf1ff234df44bfc2a1d7cfcac9d969674794",
+    "smoke_verification.json": "d4819a5d2cfe1860d6a16a4b127805302f580a325bb948233cfade00669f826f",
+    "steps.csv": "2e811e4c06a9703f5ee2a1b84d7add86a187ce335d0188b3b16cbfb8632f07f0"
+  },
+  "payload_sha256": "1cf16ce4bd98c7d923579ec60217e48e61a4725b5cbb89bb22a88edd962fe879"
+}

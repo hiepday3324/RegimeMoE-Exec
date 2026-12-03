@@ -1,0 +1,104 @@
+{
+  "schema": "strategic60_gfa_10k_v1",
+  "market": {
+    "market": "strategic",
+    "execution_direction": "sell",
+    "num_lots": 60,
+    "terminal_time": 150,
+    "time_delta": 15,
+    "drop_feature": null,
+    "forced_direction": null,
+    "observation_dim": 147,
+    "action_dim": 7,
+    "hidden_dim": 128
+  },
+  "experts": {
+    "G": {
+      "path": "regime_market_runs/strategic60_G400_seed0/strategic_lots_60/generalist_checkpoint.pt",
+      "file_sha256": "556abbce08708f6e9fe75e06828b1e6adb275d6f3ea74904dcb5a6001ac356df",
+      "state_sha256": "72d86c06f8b19b530386e31dff7462551b921bf1ab93910cf25bf43b839c68d5",
+      "selected_update": 320,
+      "variance": 0.3162277638912201,
+      "architecture": {
+        "market": "strategic",
+        "execution_direction": "sell",
+        "num_lots": 60,
+        "terminal_time": 150,
+        "time_delta": 15,
+        "drop_feature": null,
+        "forced_direction": null,
+        "observation_dim": 147,
+        "action_dim": 7,
+        "hidden_dim": 128
+      }
+    },
+    "F": {
+      "path": "regime_market_runs/strategic60_FA300_from_G400_seed0/favorable/best_checkpoint.pt",
+      "file_sha256": "a2f0e12f9a9ce1b5280b283ec0201a9bd17ee6565665d0950e8db3ec56d42191",
+      "state_sha256": "468bbf8ee1bf8482e92e04dfca1625452660ab7060aee2635f50ff9f2fa8f3cd",
+      "selected_update": 180,
+      "variance": 0.3162277638912201,
+      "architecture": {
+        "market": "strategic",
+        "execution_direction": "sell",
+        "num_lots": 60,
+        "terminal_time": 150,
+        "time_delta": 15,
+        "drop_feature": null,
+        "forced_direction": null,
+        "observation_dim": 147,
+        "action_dim": 7,
+        "hidden_dim": 128
+      }
+    },
+    "A": {
+      "path": "regime_market_runs/strategic60_FA300_from_G400_seed0/adverse/best_checkpoint.pt",
+      "file_sha256": "cc0a523d0ec2a67e424c1147d218ffca2adcb39214699101c28f05576350886a",
+      "state_sha256": "324afd4b8fc2da001185c973fa9781575bb491685815975a9a1ccaa6bf499e92",
+      "selected_update": 300,
+      "variance": 0.3162277638912201,
+      "architecture": {
+        "market": "strategic",
+        "execution_direction": "sell",
+        "num_lots": 60,
+        "terminal_time": 150,
+        "time_delta": 15,
+        "drop_feature": null,
+        "forced_direction": null,
+        "observation_dim": 147,
+        "action_dim": 7,
+        "hidden_dim": 128
+      }
+    }
+  },
+  "device": "cuda",
+  "workers": 8,
+  "versions": {
+    "python": "3.11.0",
+    "torch": "2.2.2+cu121",
+    "numpy": "1.26.4",
+    "gymnasium": "0.29.1",
+    "scikit_learn": "1.4.1.post1"
+  },
+  "deterministic": true,
+  "native_policies": [
+    "G60",
+    "F60",
+    "A60"
+  ],
+  "archived_policies": [
+    "Static-Old60",
+    "Hybrid-Temporal60"
+  ],
+  "source_complete_sha256": "b0a2318b8f1d79bdee9524a9c3b39f4f2931ed8a3409d3e9c93f64d81ab429a3",
+  "seed_manifest_sha256": "7d810538f65501c34a197fbb3531a0b2370e22712b4ff4af33be9aeafec7d2f5",
+  "seed_reuse": "byte-identical copy of existing reservation for post-hoc paired controls",
+  "global_history": "unverified",
+  "source_sha256": {
+    "evaluate_strategic60_gfa_10k.py": "aaf6465c55a3911fc8d324617e6315f2fcdd7aeced785a245c68b58015d8f939",
+    "tests/test_strategic60_gfa_10k.py": "53ea16e6cc0afebe0e9f85e075ae2d07f34848dac9ea5d7bed375deafaa64659"
+  },
+  "workspace_inventory_sha256": "91baf877ee2944eebcc9736431bb31ca6190966f739de5380bfa6ce7993da532",
+  "bootstrap_replicates": 20000,
+  "payload_sha256": "3d635525dd5fa5ee07e87b47f3deb51637077a3e58379f5f81447024a1c86d25"
+}

@@ -1,0 +1,9 @@
+family,inventory,scenario,policy,source,source_records,n,frozen_total_share,frozen_external_coefficient,mean_external_lots,mean_regular_filled_lots,mean_regular_requested_lots,mean_terminal_liquidation_lots,terminal_liquidation_rate,mean_realized_total_share,total_share_defined_n,mean_realized_external_ratio,external_ratio_defined_n
+Stationary,20,Stationary,Heuristic POV,new external benchmark,episodes/stationary_episode_records.csv,10000,0.1,1/9,152.1925,14.7863,14.7863,5.2137,0.9778,0.08845520784690332,10000,0.09705939180840373,10000
+Stationary,60,Stationary,Heuristic POV,new external benchmark,episodes/stationary_episode_records.csv,10000,0.3,3/7,144.8715,56.8853,56.8853,3.1147,0.4466,0.28189552358773673,10000,0.39290329546157665,10000
+Dynamic,20,S1,Heuristic POV,new external benchmark,episodes/dynamic_episode_records.csv,10000,0.1,1/9,150.2168,14.5755,14.5755,5.4245,0.9858,0.08836997266196006,10000,0.09695627657357048,10000
+Dynamic,20,S4,Heuristic POV,new external benchmark,episodes/dynamic_episode_records.csv,10000,0.1,1/9,149.8057,14.5535,14.5535,5.4465,0.9889,0.08846514073529683,10000,0.0970706267230004,10000
+Dynamic,20,S5,Heuristic POV,new external benchmark,episodes/dynamic_episode_records.csv,10000,0.1,1/9,149.763,14.5429,14.5429,5.4571,0.9894,0.0884303820252847,10000,0.09702883124980746,10000
+Dynamic,60,S1,Heuristic POV,new external benchmark,episodes/dynamic_episode_records.csv,10000,0.3,3/7,143.564,56.2084,56.2084,3.7916,0.525,0.28124381908055957,10000,0.3916430094875812,10000
+Dynamic,60,S4,Heuristic POV,new external benchmark,episodes/dynamic_episode_records.csv,10000,0.3,3/7,143.3332,56.1405,56.1405,3.8595,0.5333,0.2813146589558528,10000,0.3917690828016061,10000
+Dynamic,60,S5,Heuristic POV,new external benchmark,episodes/dynamic_episode_records.csv,10000,0.3,3/7,143.2834,56.0864,56.0864,3.9136,0.5474,0.2811926820546246,10000,0.39152923503513537,10000

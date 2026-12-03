@@ -1293,7 +1293,7 @@ class StrategicAgent():
     - just sends limit and market orders at some frequency
     - we do not keep track of the agents position 
     """
-    def __init__(self, start_time, time_delta, market_volume, limit_volume, terminal_time, rng, priority=-1) -> None:
+    def __init__(self, start_time, time_delta, market_volume, limit_volume, terminal_time, rng, priority=-1, forced_direction=None) -> None:
         # assert 0 <= offset < frequency, 'offset must be in {0,1, ..., frequency-1}'        
         self.start_time = start_time
         self.time_delta = time_delta
@@ -1301,6 +1301,11 @@ class StrategicAgent():
         self.limit_order_volume = limit_volume
         self.agent_id = 'strategic_agent'
         self.rng = rng
+        if forced_direction is not None:
+            if not isinstance(forced_direction, str) or forced_direction.lower() not in ('buy', 'sell'):
+                raise ValueError('forced_direction must be None, buy, or sell')
+            forced_direction = forced_direction.lower()
+        self.forced_direction = forced_direction
         self.direction = None 
         self.priority = priority
         self.terminal_time = terminal_time   
@@ -1327,7 +1332,9 @@ class StrategicAgent():
             return None 
         
     def reset(self):
-        self.direction = self.rng.choice(['buy', 'sell'])
+        # The default branch preserves the original RNG call exactly.
+        self.direction = (self.rng.choice(['buy', 'sell'])
+                          if self.forced_direction is None else self.forced_direction)
         return None
     
     def new_event(self, time, event):

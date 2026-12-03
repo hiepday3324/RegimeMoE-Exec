@@ -1,0 +1,393 @@
+{
+  "schema": 1,
+  "static_15s": {
+    "20": {
+      "calibration": {
+        "decisions": 7167,
+        "moments_from_frozen_bundle": true,
+        "policy": "G"
+      },
+      "observations": {
+        "reset_rows": {
+          "path": "regime_market_runs/strategic20_phase4a_causal_feasibility_v1/classification_predictions.csv",
+          "sha256": "e7981d8076c356781d2868460f2dd0556829ad5e403a0bc76af69766fd9db97d"
+        }
+      },
+      "partitions": {
+        "calibration": {
+          "capacity": 1024,
+          "count": 1024,
+          "start": 380000000
+        },
+        "development_oof": {
+          "capacity": 256,
+          "count": 256,
+          "start": 430000000
+        },
+        "secondary_historical_diagnostic": {
+          "capacity": 512,
+          "count": 512,
+          "start": 440000000
+        }
+      },
+      "settings": {
+        "C": 1.0,
+        "bootstrap_replicates": 10000,
+        "bootstrap_scope": "Conditional on persisted fitted/OOF predictions; no repeated model refitting. OOF training-dependence and fitting uncertainty not fully captured.",
+        "bootstrap_seed": 20261105,
+        "bootstrap_unit": "unique episode seed",
+        "calibration_bins": 10,
+        "classifier_seed": 20261104,
+        "expert_inference_run": false,
+        "features": [
+          "total_mof",
+          "short_term_price_drift",
+          "cumulative_price_change"
+        ],
+        "final_test_run": false,
+        "five_fold_stratified": true,
+        "frozen_normalizer_sha256": "410ca3044cba0d2a6290e15b41775b18988466b1ab2481c00c305501d35df8f5",
+        "max_A_conditional_wrong_upper": 0.1,
+        "max_A_false_BUY_upper": 0.05,
+        "max_F_false_SELL_upper": 0.1,
+        "max_iter": 2000,
+        "min_A_selected": 5,
+        "min_F_selected": 5,
+        "models": [
+          "majority_prior",
+          "mof_only",
+          "drift_only",
+          "cumulative_only",
+          "logistic_3"
+        ],
+        "new_preprocessing": "none",
+        "no_test_feedback": true,
+        "outcome_triage": {
+          "qualification": "Predeclared descriptive diagnostics only; not deployment acceptance or execution-success criteria.",
+          "strong_AUC": 0.9,
+          "strong_Brier_max": 0.15,
+          "strong_ECE_max": 0.1,
+          "strong_coverage_min": 0.25,
+          "weak_AUC": 0.75,
+          "weak_AUC_bootstrap_lower": 0.65
+        },
+        "penalty": "l2",
+        "probability_BUY_threshold": 0.5,
+        "probability_tie_rule": "BUY at p>=.5",
+        "schema": "phase4a_offline_classifier_study_v1",
+        "simulator_run": false,
+        "solver": "lbfgs",
+        "threshold_grid_A": [
+          0.0,
+          0.01,
+          0.025,
+          0.05,
+          0.1,
+          0.2,
+          0.3,
+          0.4
+        ],
+        "threshold_grid_F": [
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          0.95,
+          0.975,
+          0.99,
+          1.0
+        ],
+        "tol": 1e-10
+      },
+      "source": {
+        "path": "regime_market_runs/strategic20_phase4a_causal_feasibility_v1/analysis_config.json",
+        "sha256": "51c9c430219dca7faaa0f0bd43a409d2dcc3643424556c198c4f5ec9a6abfb31"
+      }
+    },
+    "60": {
+      "collection_batch_size": 8,
+      "observations": {
+        "calibration": {
+          "path": "regime_market_runs/strategic60_causal_selector_classifier_v1/episodes/calibration/G"
+        },
+        "development": {
+          "path": "regime_market_runs/strategic60_causal_selector_classifier_v1/episodes/development/G"
+        },
+        "secondary": {
+          "path": "regime_market_runs/strategic60_causal_selector_classifier_v1/episodes/secondary/G"
+        }
+      },
+      "partitions": {
+        "calibration": {
+          "capacity": 10000,
+          "count": 1024,
+          "start": 3000000000
+        },
+        "confirmation": {
+          "capacity": 10000,
+          "count": 512,
+          "start": 3040000000
+        },
+        "development": {
+          "capacity": 10000,
+          "count": 256,
+          "start": 3010000000
+        },
+        "equivalence": {
+          "capacity": 10000,
+          "count": 32,
+          "start": 3030000000
+        },
+        "future_final": {
+          "capacity": 10000,
+          "count": 0,
+          "start": 3050000000
+        },
+        "secondary": {
+          "capacity": 10000,
+          "count": 512,
+          "start": 3020000000
+        }
+      },
+      "settings": {
+        "C": 1.0,
+        "cv_seed": 20261104,
+        "folds": 5,
+        "max_iter": 2000,
+        "penalty": "l2",
+        "preprocessing": "frozen independent training-side moments only",
+        "solver": "lbfgs",
+        "tol": 1e-10
+      },
+      "source": {
+        "path": "regime_market_runs/strategic60_causal_selector_classifier_v1/run_config.json",
+        "sha256": "7c7bbea5ce493ed6613d7307e2b35b08d182456efd371ebac36b0f2f40188b4e"
+      },
+      "thresholds": {
+        "A_probability_buy_lte": 0.2,
+        "F_probability_buy_gte": 0.6,
+        "otherwise": "G",
+        "selected_before_first_action": true,
+        "switching": false,
+        "tuned_on_strategic60": false
+      }
+    }
+  },
+  "temporal_15s": {
+    "20": {
+      "collection_batch_size": 32,
+      "confirmations": 2,
+      "folds": 5,
+      "observations": {
+        "development": {
+          "path": "regime_market_runs/strategic20_temporal_router_isolated_v1/development_observations.npz",
+          "sha256": "25c5b90282040ea8e00884bf3b35318dc6ce2b9783645a2085b4e63cafd19173"
+        },
+        "train": {
+          "path": "regime_market_runs/strategic20_temporal_router_isolated_v1/train_observations.npz",
+          "sha256": "eb461e8587c2a133973537bc6c5749a12103c3f2c9d6c40c6c4f60f1f880212c"
+        }
+      },
+      "partitions": {
+        "development": {
+          "capacity": 10000,
+          "count": 128,
+          "start": 3320000000
+        },
+        "train": {
+          "capacity": 10000,
+          "count": 512,
+          "start": 3310000000
+        }
+      },
+      "settings": {
+        "C": 1.0,
+        "class_weight": null,
+        "fit_intercept": true,
+        "max_iter": 2000,
+        "penalty": "l2",
+        "random_state": 20261104,
+        "solver": "lbfgs",
+        "tol": 1e-10
+      },
+      "source": {
+        "path": "regime_market_runs/strategic20_temporal_router_isolated_v1/config.json",
+        "sha256": "2979022728090701494803cdf162687a5726bb88e7114c17cc7f694f038ed1aa"
+      },
+      "sources": [
+        "G20",
+        "F20",
+        "A20",
+        "Static-Old20"
+      ],
+      "thresholds": {
+        "t_A": 0.2,
+        "t_F": 0.6
+      }
+    },
+    "60": {
+      "confirmations": {
+        "candidates": [
+          2,
+          3
+        ],
+        "objective": "Maximum mean native reward on development seeds. Break ties by fewer confirmations.",
+        "selected": 2
+      },
+      "folds": 5,
+      "hysteresis": {
+        "path": "regime_market_runs/strategic60_temporal_router_phase1_v1/hysteresis/hysteresis.json",
+        "sha256": "bf5678d2b9bbd3ecd5c27fccde2a18c098302880e93c1170024a1b150ab869b5"
+      },
+      "observations": {
+        "development": {
+          "path": "regime_market_runs/strategic60_temporal_router_phase1_v1/collection/development_observations.npz",
+          "sha256": "50f6ac8085e870f822f69f7e734071e9dc643a1cd23ccc709e61f6e2e48710ec"
+        },
+        "train": {
+          "path": "regime_market_runs/strategic60_temporal_router_phase1_v1/collection/train_observations.npz",
+          "sha256": "be0cfa86c9a490c377de5317251848325920b9ca7b07614233f59dd5fd7d154f"
+        }
+      },
+      "partitions": {
+        "development": {
+          "capacity": 10000,
+          "count": 128,
+          "start": 3190000000
+        },
+        "evaluation": {
+          "capacity": 10000,
+          "count": 512,
+          "start": 3200000000
+        },
+        "train": {
+          "capacity": 10000,
+          "count": 512,
+          "start": 3180000000
+        }
+      },
+      "settings": {
+        "C": 1.0,
+        "class_weight": null,
+        "fit_intercept": true,
+        "max_iter": 2000,
+        "penalty": "l2",
+        "random_state": 20261104,
+        "solver": "lbfgs",
+        "tol": 1e-10
+      },
+      "source": {
+        "path": "regime_market_runs/strategic60_temporal_router_phase1_v1/config.json",
+        "sha256": "33fd3b084dff3f54bb9a0e82ea139a7593dc77dd0fbf28ccd2d6b442a57485c9"
+      },
+      "sources": [
+        "G60",
+        "F60",
+        "A60",
+        "Static-Old"
+      ],
+      "thresholds": {
+        "t_A": 0.2,
+        "t_F": 0.6
+      }
+    }
+  },
+  "temporal_5s": {
+    "20": {
+      "observations": {
+        "DEVELOPMENT": {
+          "path": "regime_market_runs/regime_classifier_5s_v1/data/strategic20/development.npz",
+          "sha256": "03b5f5f8c9aab68a134985c60469c1f8b9ade116564b9549d799e2b4b44c8ff8"
+        },
+        "TEST": {
+          "path": "regime_market_runs/regime_classifier_5s_v1/data/strategic20/test.npz",
+          "sha256": "d8f2dd6e3bd7522b4696636382834aa8b1644517ee7406f97f780bbbf568d2e7"
+        },
+        "TRAIN": {
+          "path": "regime_market_runs/regime_classifier_5s_v1/data/strategic20/train.npz",
+          "sha256": "4f65ca887d926a5a6732e7256c635e0f96e7769fb01a0bc99e01a3d16d093fe0"
+        }
+      },
+      "partitions": {
+        "DEVELOPMENT": {
+          "capacity": 112,
+          "count": 112,
+          "start": 3946710000
+        },
+        "SMOKE": {
+          "capacity": 8,
+          "count": 8,
+          "start": 3946730000
+        },
+        "TEST": {
+          "capacity": 224,
+          "count": 224,
+          "start": 3946720000
+        },
+        "TRAIN": {
+          "capacity": 336,
+          "count": 336,
+          "start": 3946700000
+        }
+      },
+      "selected_settings": {
+        "C": 0.1,
+        "development_auc": 0.9115944399651819,
+        "development_brier": 0.12096111266724945,
+        "window": 3
+      },
+      "source": {
+        "path": "regime_market_runs/regime_classifier_5s_v1/code/protocol.py",
+        "sha256": "2916ff1b19cd2bb12f1c8015fb007e344c4d392da0bc01ef6bfc9836b1617803"
+      }
+    },
+    "60": {
+      "observations": {
+        "DEVELOPMENT": {
+          "path": "regime_market_runs/regime_classifier_5s_v1/data/strategic60/development.npz",
+          "sha256": "4f698dd0723a2c0755e6b97602f458868588c28cabc174d9e360f36d1079e34a"
+        },
+        "TEST": {
+          "path": "regime_market_runs/regime_classifier_5s_v1/data/strategic60/test.npz",
+          "sha256": "0e4a75bc5345d45090f96b30c35bbe9b9c265991cf756004b81dd146ab8912e8"
+        },
+        "TRAIN": {
+          "path": "regime_market_runs/regime_classifier_5s_v1/data/strategic60/train.npz",
+          "sha256": "59981d1d6e8fbf51d51f7f4678ff3e0c84d4648927d8706bc3466c165ceb2d9b"
+        }
+      },
+      "partitions": {
+        "DEVELOPMENT": {
+          "capacity": 112,
+          "count": 112,
+          "start": 3946750000
+        },
+        "SMOKE": {
+          "capacity": 8,
+          "count": 8,
+          "start": 3946770000
+        },
+        "TEST": {
+          "capacity": 224,
+          "count": 224,
+          "start": 3946760000
+        },
+        "TRAIN": {
+          "capacity": 336,
+          "count": 336,
+          "start": 3946740000
+        }
+      },
+      "selected_settings": {
+        "C": 10.0,
+        "development_auc": 0.9326552966089071,
+        "development_brier": 0.10484728351038203,
+        "window": 3
+      },
+      "source": {
+        "path": "regime_market_runs/regime_classifier_5s_v1/code/protocol.py",
+        "sha256": "2916ff1b19cd2bb12f1c8015fb007e344c4d392da0bc01ef6bfc9836b1617803"
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "coefficient": [
+    0.3163573790951942,
+    0.6037638110363318,
+    -1.699754936440139,
+    2.2187694948403016,
+    1.969760808453322,
+    0.5482611642953147,
+    0.2277016744539272
+  ],
+  "intercept": 0.4281593078258267,
+  "feature_names": [
+    "mof",
+    "short_mid_drift",
+    "obi",
+    "cumulative_mid_change",
+    "mof_mean_last3",
+    "mof_std_last3",
+    "short_mid_drift_std_last3"
+  ],
+  "classifier": {
+    "penalty": "l2",
+    "C": 1.0,
+    "solver": "lbfgs",
+    "max_iter": 2000,
+    "tol": 1e-10,
+    "fit_intercept": true,
+    "class_weight": null,
+    "random_state": 20261104
+  },
+  "fit_split": "train",
+  "data_sha256": "eb461e8587c2a133973537bc6c5749a12103c3f2c9d6c40c6c4f60f1f880212c",
+  "normalizer_sha256": "7ea5e99d7469c13861fbac0f6090a9193732bbaa2985072779bdc1754155d7d6",
+  "frozen": true,
+  "payload_sha256": "2f04dd3791d867c1d34fdb44bac1d9f56827c0de9cd6ace20d96a79a248bcd8d"
+}

@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "primary_contrasts": 30,
+  "resamples": 20000,
+  "prespecified_seed": 39488115,
+  "used_one_resampling_vector_per_matched_seed_across_all_cells": true,
+  "simultaneous_critical_value": 3.036099073827993,
+  "primary_family_sha256": "0c01b2bf6157062370cc8c1415cef4db08f887ab7207c94001f338bea787f520",
+  "primary_results_sha256": "2310f9f74e664a88a74a8034dc627d2cfda126ab3d2268a75088053175763589",
+  "marginal_absolute_intervals": "whole-seed percentile",
+  "paired_ci": "simultaneous max standardized bootstrap deviations",
+  "payload_sha256": "68d1edc426fe15a20f175c3ed1f13f2387a3a197f0313bfb25dd1b0d19eedeba"
+}

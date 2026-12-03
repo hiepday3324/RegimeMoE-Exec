@@ -1,0 +1,368 @@
+{
+  "status": "LOCKED",
+  "native_main_episodes": 300000,
+  "cells": [
+    [
+      20,
+      "S1"
+    ],
+    [
+      20,
+      "S4"
+    ],
+    [
+      20,
+      "S5"
+    ],
+    [
+      60,
+      "S1"
+    ],
+    [
+      60,
+      "S4"
+    ],
+    [
+      60,
+      "S5"
+    ]
+  ],
+  "seeds_per_cell": 10000,
+  "policies": [
+    "G15",
+    "F15",
+    "A15",
+    "DualClock MoE",
+    "Oracle15"
+  ],
+  "execution_interval_s": 15,
+  "history_interval_s": 5,
+  "probability_inference_interval_s": 15,
+  "threshold": 0.5,
+  "working_orders_persist_at_intermediate_ticks": true,
+  "scheduler": "same sealed pilot virtual read-only observation adapter; original native 15s execution and orders",
+  "native_experts": "original inventory-specific deterministic CUDA batch-one checkpoints",
+  "workers": 8,
+  "array_schema": {
+    "episodes": [
+      [
+        "seed",
+        "<u4"
+      ],
+      [
+        "policy",
+        "|u1"
+      ],
+      [
+        "initial_buy",
+        "|b1"
+      ],
+      [
+        "final_buy",
+        "|b1"
+      ],
+      [
+        "reward",
+        "<f8"
+      ],
+      [
+        "completion_seconds",
+        "<f8"
+      ],
+      [
+        "passive_fill_share",
+        "<f8"
+      ],
+      [
+        "terminal_inventory",
+        "|u1"
+      ],
+      [
+        "native_terminal_liquidation",
+        "|b1"
+      ],
+      [
+        "executed_reversals",
+        "|u1"
+      ],
+      [
+        "strategic_events",
+        "|u1"
+      ],
+      [
+        "first_decision",
+        "<u4"
+      ],
+      [
+        "decisions",
+        "|u1"
+      ],
+      [
+        "reset_sha256",
+        "|S64"
+      ],
+      [
+        "schedule_sha256",
+        "|S64"
+      ],
+      [
+        "terminal_observation_sha256",
+        "|S64"
+      ]
+    ],
+    "decisions": [
+      [
+        "time",
+        "|u1"
+      ],
+      [
+        "buy",
+        "|b1"
+      ],
+      [
+        "recent_reversal",
+        "<i2"
+      ],
+      [
+        "volume_before",
+        "|u1"
+      ],
+      [
+        "volume_after",
+        "|u1"
+      ],
+      [
+        "reward",
+        "<f8"
+      ],
+      [
+        "cumulative_reward",
+        "<f8"
+      ],
+      [
+        "next_time",
+        "<f8"
+      ],
+      [
+        "expert",
+        "|i1"
+      ],
+      [
+        "nomination",
+        "|i1"
+      ],
+      [
+        "probability_buy",
+        "<f8"
+      ],
+      [
+        "pending",
+        "|i1"
+      ],
+      [
+        "pending_count",
+        "|u1"
+      ],
+      [
+        "action",
+        "<f4",
+        [
+          7
+        ]
+      ]
+    ],
+    "expert_observations": "<f4",
+    "router": [
+      [
+        "episode",
+        "<u4"
+      ],
+      [
+        "time",
+        "|u1"
+      ],
+      [
+        "boundary",
+        "|b1"
+      ],
+      [
+        "buy",
+        "|b1"
+      ],
+      [
+        "last_reversal",
+        "<i2"
+      ],
+      [
+        "nomination",
+        "|i1"
+      ],
+      [
+        "active_expert",
+        "|i1"
+      ],
+      [
+        "activation_time",
+        "|u1"
+      ],
+      [
+        "remaining",
+        "|u1"
+      ],
+      [
+        "latest_native_log_time",
+        "<f8"
+      ],
+      [
+        "p_buy",
+        "<f8"
+      ],
+      [
+        "compact_obs",
+        "<f4",
+        [
+          6
+        ]
+      ],
+      [
+        "temporal_features",
+        "<f8",
+        [
+          7
+        ]
+      ]
+    ],
+    "events": [
+      [
+        "episode",
+        "<u4"
+      ],
+      [
+        "seed",
+        "<u4"
+      ],
+      [
+        "policy",
+        "|u1"
+      ],
+      [
+        "requested_seconds",
+        "<i2"
+      ],
+      [
+        "effective_seconds",
+        "<i2"
+      ],
+      [
+        "before_buy",
+        "|b1"
+      ],
+      [
+        "after_buy",
+        "|b1"
+      ]
+    ],
+    "fills": [
+      [
+        "episode",
+        "<u4"
+      ],
+      [
+        "decision",
+        "|u1"
+      ],
+      [
+        "time",
+        "<f8"
+      ],
+      [
+        "mode",
+        "|u1"
+      ],
+      [
+        "lots",
+        "|u1"
+      ],
+      [
+        "price",
+        "<f8"
+      ],
+      [
+        "liquidation",
+        "|b1"
+      ]
+    ],
+    "order_requests": [
+      [
+        "episode",
+        "<u4"
+      ],
+      [
+        "time",
+        "<f8"
+      ],
+      [
+        "kind",
+        "<U30"
+      ],
+      [
+        "side",
+        "<U3"
+      ],
+      [
+        "lots",
+        "|u1"
+      ],
+      [
+        "price",
+        "<f8"
+      ],
+      [
+        "order_id",
+        "<i8"
+      ]
+    ],
+    "execution_calls": [
+      [
+        "episode",
+        "<u4"
+      ],
+      [
+        "time",
+        "|u1"
+      ],
+      [
+        "liquidation",
+        "|b1"
+      ],
+      [
+        "action_sha256",
+        "|S64"
+      ]
+    ],
+    "reference_bid": "<f8",
+    "reset_state": "|S64",
+    "static_features": "<f4"
+  },
+  "source": {
+    "code/df_io.py": "6486b8a35f5b798d2639072bbdb114658528bbd89587a71dc3ea6cdedb6f0477",
+    "code/df_inputs.py": "3036e3d039c79ab133996c2f368f435192fe758d6314d339c67d11d3ca971766",
+    "code/df_native.py": "9d524c8b2a5d68b493a12aaa9d708e9c5644f28d253cdbdbcc669586527bf8f2",
+    "code/df_store.py": "3557bc7b40343c8c47308c86021e01c32e3c134c0296783d967a3e420eb34740",
+    "code/run_final.py": "942c0b42ffb5dbca6e53bb2ccbcfb349761094c1ecf08f390b025dba0302d839",
+    "tests/test_final.py": "526f55063f05b47de23151ee9cafada92da5c6fe75c7ed6dcaf72328e4a8a89b"
+  },
+  "pinned_inputs": {
+    "manifests/seed_manifest.json": "f2b92c8e58cce38d048f9e3b4947609a4db54d9a318a94539b28900447163edf",
+    "manifests/nested_seed_manifest_check.json": "167d7cf0280bee48e89b4c19c4067ba648bab201a6fe64a075f07ffe42f42fba",
+    "manifests/source_archives.json": "6223c3bf3999e8fe4daea84f9dca8a26d6d082a61f6a7e1717ef2ac2018eca07",
+    "manifests/scientific_preflight.json": "70b55da51a76adf372da00aefb0be8700f85d83c3b21a87845ec870419a91714",
+    "manifests/configuration_manifest.json": "793df579c1d8b110415d5e649005f731094783268727dcffd8679a944e1082de",
+    "manifests/frozen_model_identity.json": "075bc2bbf2a2798c26388b9e1cab0141d9e397f22964927a9e3d55aecff54689",
+    "manifests/preflight_results.json": "0eae1287a0d92842a68bfad5d56682b9b1932e5063408d6feca0cab557b66d30",
+    "diagnostics/boundary_only_parity.json": "dfdbe74d20c5ffd42a682717c5962d365a34037221098bcdc8430144f258cee9",
+    "manifests/git_provenance_start.json": "4372330d405ed9b5d8c5a93363a24065247486bf22ed1cdfe0cc69dca4343629",
+    "manifests/statistical_registration.json": "0c01b2bf6157062370cc8c1415cef4db08f887ab7207c94001f338bea787f520"
+  },
+  "payload_sha256": "83ee53df2edbf2cb2638e36f28f3cda20aac6ae59ae234d844a48c4cd1e25c1b"
+}

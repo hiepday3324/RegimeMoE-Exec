@@ -1,0 +1,21 @@
+{
+  "episodes": 10000,
+  "difference_definition": "I minus L",
+  "mean_difference": 0.25977,
+  "std_difference": 0.3970381732668826,
+  "paired_bootstrap_ci95": [
+    0.251839875,
+    0.267575375
+  ],
+  "bootstrap": {
+    "method": "paired episode percentile bootstrap",
+    "replicates": 10000,
+    "seed": 20261026,
+    "numpy_quantile_method": "linear"
+  },
+  "i_win_rate": 0.7661,
+  "l_win_rate": 0.1959,
+  "tie_rate": 0.038,
+  "tie_absolute_tolerance": 1e-12,
+  "inference_scope": "conditional on these two selected checkpoints and their shared training seed; not training-seed uncertainty"
+}

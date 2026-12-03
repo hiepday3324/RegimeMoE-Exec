@@ -1,12 +1,11 @@
 # RegimeMoE-Exec
 
+Regime-aware execution experiments built on the native RLTE simulator. The router identifies market regimes. The G/F/A experts learn execution behavior.
 
+- [RLTE layout](RLTE/docs/REPOSITORY_STRUCTURE.md)
+- [Migration map and verification](RLTE/docs/MIGRATION_MAP.md)
+- [Run guide](RLTE/docs/RUN_GUIDE.md)
+- [Original RLTE instructions](RLTE/read-me.md)
+- [ABIDES](ABIDES/README.md) and [JAX-LOB](JAX-LOB/README.md) remain independent implementations. See the [repository license](LICENSE).
 
-## ABIDES-Gym Logistic-Normal integration
-
-See [the implementation and run instructions](abides-ln-starter/ORIGINAL_GYM.md)
-for the original execution environment with allocation actions and no training.
-
-## Native ABIDES-Gym MoE inference
-
-Run `python ABIDES/run_execution.py --policy moe` or select `--policy logistic-normal`. Both use the same original Gym execution environment and allocation adapter. See [quickstart](ABIDES/MOE_QUICKSTART.md). Without a checkpoint the demo experts are untrained. Staged training and saved rmsc04 smoke checkpoints are now included; see the quickstart for setup, limitations and measured results.
+Run migrated entry points with `python -m` from `RLTE/`. Published research inputs and outputs remain under their original owners in `RLTE/regime_market_runs/`. A checkout does not include the local frozen artifacts.

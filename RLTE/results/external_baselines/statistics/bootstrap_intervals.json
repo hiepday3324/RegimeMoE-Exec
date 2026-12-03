@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "families": {
+    "Stationary": {
+      "resamples": 20000,
+      "critical_value": 2.5254625838522404,
+      "resampling_groups": {
+        "Stationary20": [
+          0,
+          1,
+          2
+        ],
+        "Stationary60": [
+          3,
+          4,
+          5
+        ]
+      },
+      "random_seed": 41204183
+    },
+    "Dynamic": {
+      "resamples": 20000,
+      "critical_value": 2.9231793251027227,
+      "resampling_groups": {
+        "Dynamic": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      },
+      "random_seed": 304778619
+    }
+  },
+  "independent_max_statistic_per_family": true,
+  "quantile_algorithm": "higher",
+  "batch_draws": 64,
+  "registration_sha256": "9360819ab5679a3fce8a9a51d3012d8815698cbe19fd32205695bd0a50868ce3",
+  "payload_sha256": "b69fede7af561caf2b0cc8760365e9757dc0e1196a9ce9abdbd9e985fc125b1c"
+}

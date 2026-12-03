@@ -1,0 +1,74 @@
+{
+  "status": "LOCKED",
+  "contrasts": [
+    {
+      "id": 1,
+      "inventory": 20,
+      "candidate": "DualClock MoE",
+      "comparator": "G"
+    },
+    {
+      "id": 2,
+      "inventory": 20,
+      "candidate": "DualClock MoE",
+      "comparator": "F"
+    },
+    {
+      "id": 3,
+      "inventory": 20,
+      "candidate": "DualClock MoE",
+      "comparator": "A"
+    },
+    {
+      "id": 4,
+      "inventory": 20,
+      "candidate": "DualClock MoE",
+      "comparator": "Static-Old"
+    },
+    {
+      "id": 5,
+      "inventory": 20,
+      "candidate": "DualClock MoE",
+      "comparator": "Hybrid-Temporal"
+    },
+    {
+      "id": 6,
+      "inventory": 60,
+      "candidate": "DualClock MoE",
+      "comparator": "G"
+    },
+    {
+      "id": 7,
+      "inventory": 60,
+      "candidate": "DualClock MoE",
+      "comparator": "F"
+    },
+    {
+      "id": 8,
+      "inventory": 60,
+      "candidate": "DualClock MoE",
+      "comparator": "A"
+    },
+    {
+      "id": 9,
+      "inventory": 60,
+      "candidate": "DualClock MoE",
+      "comparator": "Static-Old"
+    },
+    {
+      "id": 10,
+      "inventory": 60,
+      "candidate": "DualClock MoE",
+      "comparator": "Hybrid-Temporal"
+    }
+  ],
+  "family_size": 10,
+  "statistic": "paired native reward per initial lot",
+  "bootstrap_replicates": 20000,
+  "bootstrap_seed": 291408503,
+  "resampling": "within each inventory, one shared draw for all policies and contrasts; independent draws across disjoint historical inventories",
+  "simultaneous_interval": "two-sided max absolute centered bootstrap deviation standardized by observed paired standard errors",
+  "superiority": "strictly positive simultaneous 95% lower endpoint",
+  "locked_at": "2026-11-27T23:42:21.834256+00:00",
+  "payload_sha256": "945ece12fb94b7ada96f14ad5d4b04634837e7e252a66735bf005076701aa033"
+}

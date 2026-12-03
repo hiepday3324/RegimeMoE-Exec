@@ -1,0 +1,1915 @@
+{
+  "schema": "strategic_r1_total_v1",
+  "mode": "research",
+  "selected_trial": 64,
+  "selection_method": "Top-k by fixed BO-validation mean (earlier trial breaks ties); best independent confirmation mean (earlier BO trial breaks ties).",
+  "validation_progression": [
+    {
+      "trial": 0,
+      "mean_reward": 0.7369140624999999,
+      "std_reward": 1.6816059808821822,
+      "best_trial_so_far": 0,
+      "best_validation_mean": 0.7369140624999999,
+      "duration_seconds": 15.318871277000653
+    },
+    {
+      "trial": 1,
+      "mean_reward": 0.8193359375,
+      "std_reward": 1.7673973188793353,
+      "best_trial_so_far": 1,
+      "best_validation_mean": 0.8193359375,
+      "duration_seconds": 13.446708249999574
+    },
+    {
+      "trial": 2,
+      "mean_reward": 0.7904296875000001,
+      "std_reward": 1.75491360910699,
+      "best_trial_so_far": 1,
+      "best_validation_mean": 0.8193359375,
+      "duration_seconds": 15.670397817000776
+    },
+    {
+      "trial": 3,
+      "mean_reward": 0.7140624999999999,
+      "std_reward": 1.640461884981919,
+      "best_trial_so_far": 1,
+      "best_validation_mean": 0.8193359375,
+      "duration_seconds": 27.024977205999676
+    },
+    {
+      "trial": 4,
+      "mean_reward": 0.8607421875000001,
+      "std_reward": 1.821632492352293,
+      "best_trial_so_far": 4,
+      "best_validation_mean": 0.8607421875000001,
+      "duration_seconds": 14.919065583999327
+    },
+    {
+      "trial": 5,
+      "mean_reward": 0.858203125,
+      "std_reward": 1.8327551032209277,
+      "best_trial_so_far": 4,
+      "best_validation_mean": 0.8607421875000001,
+      "duration_seconds": 12.024194306999561
+    },
+    {
+      "trial": 6,
+      "mean_reward": 0.7757812500000001,
+      "std_reward": 1.7255858269232602,
+      "best_trial_so_far": 4,
+      "best_validation_mean": 0.8607421875000001,
+      "duration_seconds": 11.601800779000769
+    },
+    {
+      "trial": 7,
+      "mean_reward": 0.8419921874999999,
+      "std_reward": 1.8031683270357761,
+      "best_trial_so_far": 4,
+      "best_validation_mean": 0.8607421875000001,
+      "duration_seconds": 11.745963589000894
+    },
+    {
+      "trial": 8,
+      "mean_reward": 0.791015625,
+      "std_reward": 1.7583295726425725,
+      "best_trial_so_far": 4,
+      "best_validation_mean": 0.8607421875000001,
+      "duration_seconds": 12.029821489000824
+    },
+    {
+      "trial": 9,
+      "mean_reward": 0.7802734375,
+      "std_reward": 1.708517165652977,
+      "best_trial_so_far": 4,
+      "best_validation_mean": 0.8607421875000001,
+      "duration_seconds": 11.519772869998633
+    },
+    {
+      "trial": 10,
+      "mean_reward": 0.797265625,
+      "std_reward": 1.7210667986005361,
+      "best_trial_so_far": 4,
+      "best_validation_mean": 0.8607421875000001,
+      "duration_seconds": 11.52785662899987
+    },
+    {
+      "trial": 11,
+      "mean_reward": 0.861328125,
+      "std_reward": 1.7936622066374728,
+      "best_trial_so_far": 11,
+      "best_validation_mean": 0.861328125,
+      "duration_seconds": 11.247416035001152
+    },
+    {
+      "trial": 12,
+      "mean_reward": 0.86171875,
+      "std_reward": 1.8310501045285783,
+      "best_trial_so_far": 12,
+      "best_validation_mean": 0.86171875,
+      "duration_seconds": 11.51449372999923
+    },
+    {
+      "trial": 13,
+      "mean_reward": 0.7810546875,
+      "std_reward": 1.7577566085885625,
+      "best_trial_so_far": 12,
+      "best_validation_mean": 0.86171875,
+      "duration_seconds": 12.45879786200021
+    },
+    {
+      "trial": 14,
+      "mean_reward": 0.840625,
+      "std_reward": 1.7747051674496666,
+      "best_trial_so_far": 12,
+      "best_validation_mean": 0.86171875,
+      "duration_seconds": 12.065638677000607
+    },
+    {
+      "trial": 15,
+      "mean_reward": 0.769140625,
+      "std_reward": 1.6954624690828834,
+      "best_trial_so_far": 12,
+      "best_validation_mean": 0.86171875,
+      "duration_seconds": 11.713812051999412
+    },
+    {
+      "trial": 16,
+      "mean_reward": 0.654296875,
+      "std_reward": 1.5789240236008577,
+      "best_trial_so_far": 12,
+      "best_validation_mean": 0.86171875,
+      "duration_seconds": 11.754734136999105
+    },
+    {
+      "trial": 17,
+      "mean_reward": 1.07109375,
+      "std_reward": 2.1095916283099188,
+      "best_trial_so_far": 17,
+      "best_validation_mean": 1.07109375,
+      "duration_seconds": 11.26542709900059
+    },
+    {
+      "trial": 18,
+      "mean_reward": 0.914453125,
+      "std_reward": 1.8870783761662147,
+      "best_trial_so_far": 17,
+      "best_validation_mean": 1.07109375,
+      "duration_seconds": 11.40520788700087
+    },
+    {
+      "trial": 19,
+      "mean_reward": 1.03671875,
+      "std_reward": 2.045127968334193,
+      "best_trial_so_far": 17,
+      "best_validation_mean": 1.07109375,
+      "duration_seconds": 11.71494935299961
+    },
+    {
+      "trial": 20,
+      "mean_reward": 0.980078125,
+      "std_reward": 1.943484235661485,
+      "best_trial_so_far": 17,
+      "best_validation_mean": 1.07109375,
+      "duration_seconds": 11.687971018000098
+    },
+    {
+      "trial": 21,
+      "mean_reward": 0.9798828125,
+      "std_reward": 1.961440943400675,
+      "best_trial_so_far": 17,
+      "best_validation_mean": 1.07109375,
+      "duration_seconds": 11.430750849000106
+    },
+    {
+      "trial": 22,
+      "mean_reward": 0.9144531250000001,
+      "std_reward": 1.8479522566592885,
+      "best_trial_so_far": 17,
+      "best_validation_mean": 1.07109375,
+      "duration_seconds": 12.590279424999608
+    },
+    {
+      "trial": 23,
+      "mean_reward": 1.067578125,
+      "std_reward": 2.1126518030502264,
+      "best_trial_so_far": 17,
+      "best_validation_mean": 1.07109375,
+      "duration_seconds": 14.309564986000623
+    },
+    {
+      "trial": 24,
+      "mean_reward": 1.0787109375,
+      "std_reward": 2.1011915150175775,
+      "best_trial_so_far": 24,
+      "best_validation_mean": 1.0787109375,
+      "duration_seconds": 14.618149620000622
+    },
+    {
+      "trial": 25,
+      "mean_reward": 0.7072265624999999,
+      "std_reward": 1.721962094341943,
+      "best_trial_so_far": 24,
+      "best_validation_mean": 1.0787109375,
+      "duration_seconds": 14.344227297999169
+    },
+    {
+      "trial": 26,
+      "mean_reward": 1.0189453125,
+      "std_reward": 2.00306198472354,
+      "best_trial_so_far": 24,
+      "best_validation_mean": 1.0787109375,
+      "duration_seconds": 14.722473882000486
+    },
+    {
+      "trial": 27,
+      "mean_reward": 1.0431640625,
+      "std_reward": 2.037343076703977,
+      "best_trial_so_far": 24,
+      "best_validation_mean": 1.0787109375,
+      "duration_seconds": 14.063682328998766
+    },
+    {
+      "trial": 28,
+      "mean_reward": 0.832421875,
+      "std_reward": 1.7996959421159529,
+      "best_trial_so_far": 24,
+      "best_validation_mean": 1.0787109375,
+      "duration_seconds": 16.661877817999994
+    },
+    {
+      "trial": 29,
+      "mean_reward": 0.890234375,
+      "std_reward": 1.8770028110517252,
+      "best_trial_so_far": 24,
+      "best_validation_mean": 1.0787109375,
+      "duration_seconds": 11.406909149000057
+    },
+    {
+      "trial": 30,
+      "mean_reward": 1.0337890625,
+      "std_reward": 2.022219926180307,
+      "best_trial_so_far": 24,
+      "best_validation_mean": 1.0787109375,
+      "duration_seconds": 11.983780118998766
+    },
+    {
+      "trial": 31,
+      "mean_reward": 1.05078125,
+      "std_reward": 2.082541663307547,
+      "best_trial_so_far": 24,
+      "best_validation_mean": 1.0787109375,
+      "duration_seconds": 11.342670619000273
+    },
+    {
+      "trial": 32,
+      "mean_reward": 0.8978515625,
+      "std_reward": 1.885986836249753,
+      "best_trial_so_far": 24,
+      "best_validation_mean": 1.0787109375,
+      "duration_seconds": 13.497201353999117
+    },
+    {
+      "trial": 33,
+      "mean_reward": 0.862109375,
+      "std_reward": 1.7875467479832492,
+      "best_trial_so_far": 24,
+      "best_validation_mean": 1.0787109375,
+      "duration_seconds": 12.330325446000643
+    },
+    {
+      "trial": 34,
+      "mean_reward": 1.0611328125,
+      "std_reward": 2.090647494676601,
+      "best_trial_so_far": 24,
+      "best_validation_mean": 1.0787109375,
+      "duration_seconds": 11.764377342000444
+    },
+    {
+      "trial": 35,
+      "mean_reward": 0.7894531249999999,
+      "std_reward": 1.728896875362222,
+      "best_trial_so_far": 24,
+      "best_validation_mean": 1.0787109375,
+      "duration_seconds": 11.517549465001139
+    },
+    {
+      "trial": 36,
+      "mean_reward": 1.0650390625,
+      "std_reward": 2.104947113684644,
+      "best_trial_so_far": 24,
+      "best_validation_mean": 1.0787109375,
+      "duration_seconds": 11.375937336000788
+    },
+    {
+      "trial": 37,
+      "mean_reward": 1.081640625,
+      "std_reward": 2.083458390854391,
+      "best_trial_so_far": 37,
+      "best_validation_mean": 1.081640625,
+      "duration_seconds": 11.759621058001358
+    },
+    {
+      "trial": 38,
+      "mean_reward": 1.0439453125,
+      "std_reward": 2.0882191636485192,
+      "best_trial_so_far": 37,
+      "best_validation_mean": 1.081640625,
+      "duration_seconds": 14.10357325699988
+    },
+    {
+      "trial": 39,
+      "mean_reward": 1.0490234374999998,
+      "std_reward": 2.072832915960123,
+      "best_trial_so_far": 37,
+      "best_validation_mean": 1.081640625,
+      "duration_seconds": 11.700360458000432
+    },
+    {
+      "trial": 40,
+      "mean_reward": 1.0523437500000001,
+      "std_reward": 2.0749094889307584,
+      "best_trial_so_far": 37,
+      "best_validation_mean": 1.081640625,
+      "duration_seconds": 11.892721073001667
+    },
+    {
+      "trial": 41,
+      "mean_reward": 1.0607421875,
+      "std_reward": 2.0928336723999075,
+      "best_trial_so_far": 37,
+      "best_validation_mean": 1.081640625,
+      "duration_seconds": 11.939954688999933
+    },
+    {
+      "trial": 42,
+      "mean_reward": 1.0812499999999998,
+      "std_reward": 2.120700956999739,
+      "best_trial_so_far": 37,
+      "best_validation_mean": 1.081640625,
+      "duration_seconds": 11.459573513000578
+    },
+    {
+      "trial": 43,
+      "mean_reward": 0.7210937499999999,
+      "std_reward": 1.6628891627667368,
+      "best_trial_so_far": 37,
+      "best_validation_mean": 1.081640625,
+      "duration_seconds": 11.593619462000788
+    },
+    {
+      "trial": 44,
+      "mean_reward": 1.072265625,
+      "std_reward": 2.0583717969931628,
+      "best_trial_so_far": 37,
+      "best_validation_mean": 1.081640625,
+      "duration_seconds": 11.309552609000093
+    },
+    {
+      "trial": 45,
+      "mean_reward": 0.8763671875000001,
+      "std_reward": 1.848825298997511,
+      "best_trial_so_far": 37,
+      "best_validation_mean": 1.081640625,
+      "duration_seconds": 11.71388706200014
+    },
+    {
+      "trial": 46,
+      "mean_reward": 0.9208984374999999,
+      "std_reward": 1.8988806747912275,
+      "best_trial_so_far": 37,
+      "best_validation_mean": 1.081640625,
+      "duration_seconds": 11.440936985000008
+    },
+    {
+      "trial": 47,
+      "mean_reward": 0.8080078125000001,
+      "std_reward": 1.7658537722690304,
+      "best_trial_so_far": 37,
+      "best_validation_mean": 1.081640625,
+      "duration_seconds": 11.873698629999126
+    },
+    {
+      "trial": 48,
+      "mean_reward": 1.0611328125000001,
+      "std_reward": 2.0476057481699756,
+      "best_trial_so_far": 37,
+      "best_validation_mean": 1.081640625,
+      "duration_seconds": 11.634435820000363
+    },
+    {
+      "trial": 49,
+      "mean_reward": 1.07578125,
+      "std_reward": 2.087704287291778,
+      "best_trial_so_far": 37,
+      "best_validation_mean": 1.081640625,
+      "duration_seconds": 11.56356244500057
+    },
+    {
+      "trial": 50,
+      "mean_reward": 1.0556640625,
+      "std_reward": 2.1041595472845973,
+      "best_trial_so_far": 37,
+      "best_validation_mean": 1.081640625,
+      "duration_seconds": 11.475612931999422
+    },
+    {
+      "trial": 51,
+      "mean_reward": 1.0380859375,
+      "std_reward": 2.0222935553371904,
+      "best_trial_so_far": 37,
+      "best_validation_mean": 1.081640625,
+      "duration_seconds": 11.29583506400013
+    },
+    {
+      "trial": 52,
+      "mean_reward": 1.086328125,
+      "std_reward": 2.088654833494609,
+      "best_trial_so_far": 52,
+      "best_validation_mean": 1.086328125,
+      "duration_seconds": 11.101289144000475
+    },
+    {
+      "trial": 53,
+      "mean_reward": 1.0771484375,
+      "std_reward": 2.1193634064190445,
+      "best_trial_so_far": 52,
+      "best_validation_mean": 1.086328125,
+      "duration_seconds": 11.334924545999456
+    },
+    {
+      "trial": 54,
+      "mean_reward": 1.0556640625,
+      "std_reward": 2.1155162417377875,
+      "best_trial_so_far": 52,
+      "best_validation_mean": 1.086328125,
+      "duration_seconds": 11.364729808999982
+    },
+    {
+      "trial": 55,
+      "mean_reward": 1.0710937500000002,
+      "std_reward": 2.1226565798268813,
+      "best_trial_so_far": 52,
+      "best_validation_mean": 1.086328125,
+      "duration_seconds": 11.339082641999994
+    },
+    {
+      "trial": 56,
+      "mean_reward": 1.034765625,
+      "std_reward": 2.0382427898420583,
+      "best_trial_so_far": 52,
+      "best_validation_mean": 1.086328125,
+      "duration_seconds": 11.186814268001399
+    },
+    {
+      "trial": 57,
+      "mean_reward": 0.865625,
+      "std_reward": 1.8241543837313428,
+      "best_trial_so_far": 52,
+      "best_validation_mean": 1.086328125,
+      "duration_seconds": 11.450354979999247
+    },
+    {
+      "trial": 58,
+      "mean_reward": 1.058203125,
+      "std_reward": 2.0640078786875584,
+      "best_trial_so_far": 52,
+      "best_validation_mean": 1.086328125,
+      "duration_seconds": 11.437597636999271
+    },
+    {
+      "trial": 59,
+      "mean_reward": 0.86875,
+      "std_reward": 1.8265149500469735,
+      "best_trial_so_far": 52,
+      "best_validation_mean": 1.086328125,
+      "duration_seconds": 11.342147346000274
+    },
+    {
+      "trial": 60,
+      "mean_reward": 1.0705078125,
+      "std_reward": 2.071340225397675,
+      "best_trial_so_far": 52,
+      "best_validation_mean": 1.086328125,
+      "duration_seconds": 11.186329121999734
+    },
+    {
+      "trial": 61,
+      "mean_reward": 0.8128906250000001,
+      "std_reward": 1.7868884786267494,
+      "best_trial_so_far": 52,
+      "best_validation_mean": 1.086328125,
+      "duration_seconds": 11.313017817999935
+    },
+    {
+      "trial": 62,
+      "mean_reward": 0.9726562500000001,
+      "std_reward": 1.9467354209084522,
+      "best_trial_so_far": 52,
+      "best_validation_mean": 1.086328125,
+      "duration_seconds": 11.289040311001372
+    },
+    {
+      "trial": 63,
+      "mean_reward": 1.0931640625,
+      "std_reward": 2.1010226614575895,
+      "best_trial_so_far": 63,
+      "best_validation_mean": 1.0931640625,
+      "duration_seconds": 11.084012671999517
+    },
+    {
+      "trial": 64,
+      "mean_reward": 1.0845703125,
+      "std_reward": 2.1356374377747267,
+      "best_trial_so_far": 63,
+      "best_validation_mean": 1.0931640625,
+      "duration_seconds": 11.133805456000118
+    },
+    {
+      "trial": 65,
+      "mean_reward": 0.9236328125,
+      "std_reward": 1.8812902554972535,
+      "best_trial_so_far": 63,
+      "best_validation_mean": 1.0931640625,
+      "duration_seconds": 11.142029931001161
+    },
+    {
+      "trial": 66,
+      "mean_reward": 1.0277343749999999,
+      "std_reward": 2.0168730271383075,
+      "best_trial_so_far": 63,
+      "best_validation_mean": 1.0931640625,
+      "duration_seconds": 11.120845473998997
+    },
+    {
+      "trial": 67,
+      "mean_reward": 1.0369140625,
+      "std_reward": 2.081565834173291,
+      "best_trial_so_far": 63,
+      "best_validation_mean": 1.0931640625,
+      "duration_seconds": 11.145732708999276
+    },
+    {
+      "trial": 68,
+      "mean_reward": 0.9974609375,
+      "std_reward": 2.0236114577164934,
+      "best_trial_so_far": 63,
+      "best_validation_mean": 1.0931640625,
+      "duration_seconds": 10.863264239000273
+    },
+    {
+      "trial": 69,
+      "mean_reward": 0.688671875,
+      "std_reward": 1.6009521045088677,
+      "best_trial_so_far": 63,
+      "best_validation_mean": 1.0931640625,
+      "duration_seconds": 11.423641537001458
+    },
+    {
+      "trial": 70,
+      "mean_reward": 1.0810546875,
+      "std_reward": 2.075364948047881,
+      "best_trial_so_far": 63,
+      "best_validation_mean": 1.0931640625,
+      "duration_seconds": 11.188260717000958
+    },
+    {
+      "trial": 71,
+      "mean_reward": 0.7486328124999999,
+      "std_reward": 1.68452241615449,
+      "best_trial_so_far": 63,
+      "best_validation_mean": 1.0931640625,
+      "duration_seconds": 11.31781639700057
+    },
+    {
+      "trial": 72,
+      "mean_reward": 0.9242187500000001,
+      "std_reward": 1.87215912235359,
+      "best_trial_so_far": 63,
+      "best_validation_mean": 1.0931640625,
+      "duration_seconds": 11.340830094999546
+    },
+    {
+      "trial": 73,
+      "mean_reward": 0.8337890625,
+      "std_reward": 1.7740948806439187,
+      "best_trial_so_far": 63,
+      "best_validation_mean": 1.0931640625,
+      "duration_seconds": 11.311247245999766
+    },
+    {
+      "trial": 74,
+      "mean_reward": 1.023046875,
+      "std_reward": 2.080416647031334,
+      "best_trial_so_far": 63,
+      "best_validation_mean": 1.0931640625,
+      "duration_seconds": 11.006042506000085
+    },
+    {
+      "trial": 75,
+      "mean_reward": 0.84140625,
+      "std_reward": 1.7927152084554454,
+      "best_trial_so_far": 63,
+      "best_validation_mean": 1.0931640625,
+      "duration_seconds": 11.38672052900074
+    },
+    {
+      "trial": 76,
+      "mean_reward": 1.068359375,
+      "std_reward": 2.093494789830875,
+      "best_trial_so_far": 63,
+      "best_validation_mean": 1.0931640625,
+      "duration_seconds": 11.170439792998877
+    },
+    {
+      "trial": 77,
+      "mean_reward": 1.06484375,
+      "std_reward": 2.097293862127491,
+      "best_trial_so_far": 63,
+      "best_validation_mean": 1.0931640625,
+      "duration_seconds": 11.39880434099905
+    },
+    {
+      "trial": 78,
+      "mean_reward": 1.04375,
+      "std_reward": 2.0419425583900996,
+      "best_trial_so_far": 63,
+      "best_validation_mean": 1.0931640625,
+      "duration_seconds": 11.334612937000202
+    },
+    {
+      "trial": 79,
+      "mean_reward": 0.973828125,
+      "std_reward": 1.9613917112226564,
+      "best_trial_so_far": 63,
+      "best_validation_mean": 1.0931640625,
+      "duration_seconds": 11.117328816999361
+    },
+    {
+      "trial": 80,
+      "mean_reward": 0.9664062499999999,
+      "std_reward": 1.9873236449073521,
+      "best_trial_so_far": 63,
+      "best_validation_mean": 1.0931640625,
+      "duration_seconds": 10.848924773999897
+    },
+    {
+      "trial": 81,
+      "mean_reward": 0.9943359374999999,
+      "std_reward": 1.992096429579313,
+      "best_trial_so_far": 63,
+      "best_validation_mean": 1.0931640625,
+      "duration_seconds": 10.419980411999859
+    },
+    {
+      "trial": 82,
+      "mean_reward": 1.0994140625,
+      "std_reward": 2.1318246001768335,
+      "best_trial_so_far": 82,
+      "best_validation_mean": 1.0994140625,
+      "duration_seconds": 11.53632644499885
+    },
+    {
+      "trial": 83,
+      "mean_reward": 1.0376953125,
+      "std_reward": 2.0344664861511133,
+      "best_trial_so_far": 82,
+      "best_validation_mean": 1.0994140625,
+      "duration_seconds": 11.232689806000053
+    },
+    {
+      "trial": 84,
+      "mean_reward": 0.9218750000000001,
+      "std_reward": 1.9174559329752434,
+      "best_trial_so_far": 82,
+      "best_validation_mean": 1.0994140625,
+      "duration_seconds": 11.990631241000301
+    },
+    {
+      "trial": 85,
+      "mean_reward": 0.9947265624999999,
+      "std_reward": 1.99089139643269,
+      "best_trial_so_far": 82,
+      "best_validation_mean": 1.0994140625,
+      "duration_seconds": 14.530200941000658
+    },
+    {
+      "trial": 86,
+      "mean_reward": 1.0812499999999998,
+      "std_reward": 2.096037344376194,
+      "best_trial_so_far": 82,
+      "best_validation_mean": 1.0994140625,
+      "duration_seconds": 13.797103619999689
+    },
+    {
+      "trial": 87,
+      "mean_reward": 1.0595703125,
+      "std_reward": 2.1000878158430547,
+      "best_trial_so_far": 82,
+      "best_validation_mean": 1.0994140625,
+      "duration_seconds": 13.920967938000103
+    },
+    {
+      "trial": 88,
+      "mean_reward": 1.073828125,
+      "std_reward": 2.1025937748666155,
+      "best_trial_so_far": 82,
+      "best_validation_mean": 1.0994140625,
+      "duration_seconds": 12.581022852000388
+    },
+    {
+      "trial": 89,
+      "mean_reward": 1.07421875,
+      "std_reward": 2.0880752406904097,
+      "best_trial_so_far": 82,
+      "best_validation_mean": 1.0994140625,
+      "duration_seconds": 11.34379434999937
+    },
+    {
+      "trial": 90,
+      "mean_reward": 1.0753906249999998,
+      "std_reward": 2.0868965239598456,
+      "best_trial_so_far": 82,
+      "best_validation_mean": 1.0994140625,
+      "duration_seconds": 11.800962568999239
+    },
+    {
+      "trial": 91,
+      "mean_reward": 1.0271484375,
+      "std_reward": 2.0351651841802694,
+      "best_trial_so_far": 82,
+      "best_validation_mean": 1.0994140625,
+      "duration_seconds": 10.625462821999463
+    },
+    {
+      "trial": 92,
+      "mean_reward": 1.0871093749999998,
+      "std_reward": 2.104423409399689,
+      "best_trial_so_far": 82,
+      "best_validation_mean": 1.0994140625,
+      "duration_seconds": 11.166289087999758
+    },
+    {
+      "trial": 93,
+      "mean_reward": 1.0726562499999999,
+      "std_reward": 2.0798035293239203,
+      "best_trial_so_far": 82,
+      "best_validation_mean": 1.0994140625,
+      "duration_seconds": 10.724131457998737
+    },
+    {
+      "trial": 94,
+      "mean_reward": 1.02734375,
+      "std_reward": 2.0157551922537715,
+      "best_trial_so_far": 82,
+      "best_validation_mean": 1.0994140625,
+      "duration_seconds": 11.0283827559997
+    },
+    {
+      "trial": 95,
+      "mean_reward": 1.0296875,
+      "std_reward": 2.065870537674462,
+      "best_trial_so_far": 82,
+      "best_validation_mean": 1.0994140625,
+      "duration_seconds": 11.055803728000683
+    }
+  ],
+  "validation_summary": {
+    "episodes": 256,
+    "mean_reward": 1.0845703125,
+    "std_reward": 2.1356374377747267,
+    "mean_completion_time": 102.77455157032998,
+    "completion_time_quantiles": [
+      15.042041365675152,
+      48.8992674582082,
+      150.0,
+      150.0,
+      150.0
+    ],
+    "passive_fill_share": 0.073828125,
+    "mean_action_allocations": {
+      "action_market_mean": 0.1913343900869222,
+      "action_limit_mean": 0.7490864028222859,
+      "action_inactive_mean": 0.05957920893342816
+    },
+    "standard_error": 0.13347733986092042,
+    "direction_subsets": {
+      "buy": {
+        "episodes": 125,
+        "mean_reward": 3.1276,
+        "std_reward": 0.9475659820416628,
+        "mean_completion_time": 150.0,
+        "completion_time_quantiles": [
+          150.0,
+          150.0,
+          150.0,
+          150.0,
+          150.0
+        ],
+        "passive_fill_share": 0.010000000000000002,
+        "mean_action_allocations": {
+          "action_market_mean": 0.0057119643799960615,
+          "action_limit_mean": 0.941114333152771,
+          "action_inactive_mean": 0.05317370542883873
+        }
+      },
+      "sell": {
+        "episodes": 131,
+        "mean_reward": -0.8648854961832061,
+        "std_reward": 0.49697913036544134,
+        "mean_completion_time": 57.7121007786601,
+        "completion_time_quantiles": [
+          15.042041365675152,
+          37.23488055935491,
+          49.20554589128299,
+          67.5040121464207,
+          150.0
+        ],
+        "passive_fill_share": 0.13473282442748094,
+        "mean_action_allocations": {
+          "action_market_mean": 0.3684550253034548,
+          "action_limit_mean": 0.5658536448733498,
+          "action_inactive_mean": 0.06569133059811273
+        }
+      }
+    }
+  },
+  "confirmation_summary": {
+    "episodes": 512,
+    "mean_reward": 1.16943359375,
+    "std_reward": 2.166433186360287,
+    "mean_completion_time": 104.58312688651716,
+    "completion_time_quantiles": [
+      0.5742985758830448,
+      49.80346654722595,
+      150.0,
+      150.0,
+      150.0
+    ],
+    "passive_fill_share": 0.07236328125000001,
+    "mean_action_allocations": {
+      "action_market_mean": 0.18802299124072874,
+      "action_limit_mean": 0.7518834518850781,
+      "action_inactive_mean": 0.06009355830792629
+    },
+    "standard_error": 0.09574372481643363,
+    "direction_subsets": {
+      "buy": {
+        "episodes": 259,
+        "mean_reward": 3.157722007722007,
+        "std_reward": 0.9815636868069075,
+        "mean_completion_time": 149.95366795366795,
+        "completion_time_quantiles": [
+          138.0,
+          150.0,
+          150.0,
+          150.0,
+          150.0
+        ],
+        "passive_fill_share": 0.012741312741312742,
+        "mean_action_allocations": {
+          "action_market_mean": 0.006720804984056082,
+          "action_limit_mean": 0.9391651404410255,
+          "action_inactive_mean": 0.05411405122073001
+        }
+      },
+      "sell": {
+        "episodes": 253,
+        "mean_reward": -0.8660079051383398,
+        "std_reward": 0.5552157738148443,
+        "mean_completion_time": 58.13660460828769,
+        "completion_time_quantiles": [
+          0.5742985758830448,
+          35.39816849569395,
+          49.55423663068466,
+          73.76997123096763,
+          150.0
+        ],
+        "passive_fill_share": 0.13339920948616601,
+        "mean_action_allocations": {
+          "action_market_mean": 0.37362483408846875,
+          "action_limit_mean": 0.5601603003594244,
+          "action_inactive_mean": 0.06621487188730904
+        }
+      }
+    }
+  },
+  "confirmation_controls": {
+    "G": {
+      "episodes": 512,
+      "mean_reward": 1.1681640624999998,
+      "std_reward": 2.194701444606181,
+      "mean_completion_time": 102.79101365442646,
+      "completion_time_quantiles": [
+        0.5742985758830448,
+        47.4701049143645,
+        150.0,
+        150.0,
+        150.0
+      ],
+      "passive_fill_share": 0.0587890625,
+      "mean_action_allocations": {
+        "action_market_mean": 0.21210438389567798,
+        "action_limit_mean": 0.724146666303568,
+        "action_inactive_mean": 0.06374894916552876
+      },
+      "standard_error": 0.09699301713505891,
+      "direction_subsets": {
+        "buy": {
+          "episodes": 259,
+          "mean_reward": 3.1905405405405403,
+          "std_reward": 0.9445258937942193,
+          "mean_completion_time": 150.0,
+          "completion_time_quantiles": [
+            150.0,
+            150.0,
+            150.0,
+            150.0,
+            150.0
+          ],
+          "passive_fill_share": 0.01274131274131274,
+          "mean_action_allocations": {
+            "action_market_mean": 0.004489375550850945,
+            "action_limit_mean": 0.9421776613673648,
+            "action_inactive_mean": 0.053332963088189314
+          }
+        },
+        "sell": {
+          "episodes": 253,
+          "mean_reward": -0.9021739130434783,
+          "std_reward": 0.5890074525488112,
+          "mean_completion_time": 54.46244660500533,
+          "completion_time_quantiles": [
+            0.5742985758830448,
+            34.23592464179771,
+            47.388742252697696,
+            71.50852689925466,
+            150.0
+          ],
+          "passive_fill_share": 0.10592885375494071,
+          "mean_action_allocations": {
+            "action_market_mean": 0.42464306832773413,
+            "action_limit_mean": 0.5009449757046615,
+            "action_inactive_mean": 0.07441195467553238
+          }
+        }
+      }
+    },
+    "F": {
+      "episodes": 512,
+      "mean_reward": 0.87490234375,
+      "std_reward": 2.6322662901285536,
+      "mean_completion_time": 117.61219438269819,
+      "completion_time_quantiles": [
+        17.689172367498376,
+        76.33102881022955,
+        150.0,
+        150.0,
+        150.0
+      ],
+      "passive_fill_share": 0.07783203125,
+      "mean_action_allocations": {
+        "action_market_mean": 0.13862632479691683,
+        "action_limit_mean": 0.7917178569477983,
+        "action_inactive_mean": 0.06965581529584597
+      },
+      "standard_error": 0.11633083397741602,
+      "direction_subsets": {
+        "buy": {
+          "episodes": 259,
+          "mean_reward": 3.33030888030888,
+          "std_reward": 0.8310695809673259,
+          "mean_completion_time": 150.0,
+          "completion_time_quantiles": [
+            150.0,
+            150.0,
+            150.0,
+            150.0,
+            150.0
+          ],
+          "passive_fill_share": 0.0013513513513513512,
+          "mean_action_allocations": {
+            "action_market_mean": 0.00019183407394255018,
+            "action_limit_mean": 0.9696219650935022,
+            "action_inactive_mean": 0.030186198227481493
+          }
+        },
+        "sell": {
+          "episodes": 253,
+          "mean_reward": -1.6387351778656125,
+          "std_reward": 0.8961345457214474,
+          "mean_completion_time": 84.45629851360265,
+          "completion_time_quantiles": [
+            17.689172367498376,
+            60.84746956299979,
+            76.21716521243435,
+            108.47686799975531,
+            150.0
+          ],
+          "passive_fill_share": 0.15612648221343872,
+          "mean_action_allocations": {
+            "action_market_mean": 0.28034384692043596,
+            "action_limit_mean": 0.6095946790436982,
+            "action_inactive_mean": 0.11006147071365782
+          }
+        }
+      }
+    },
+    "A": {
+      "episodes": 512,
+      "mean_reward": -0.0775390625,
+      "std_reward": 0.9414063876612757,
+      "mean_completion_time": 81.37335018651027,
+      "completion_time_quantiles": [
+        0.38501195534111177,
+        27.754651488603265,
+        59.41237487105269,
+        150.0,
+        150.0
+      ],
+      "passive_fill_share": 0.15830078124999997,
+      "mean_action_allocations": {
+        "action_market_mean": 0.25009147896616923,
+        "action_limit_mean": 0.6691984718781896,
+        "action_inactive_mean": 0.0807100504043774
+      },
+      "standard_error": 0.04160467753547623,
+      "direction_subsets": {
+        "buy": {
+          "episodes": 259,
+          "mean_reward": 0.4368725868725869,
+          "std_reward": 1.0431306613872626,
+          "mean_completion_time": 118.00278112202119,
+          "completion_time_quantiles": [
+            2.387377243649916,
+            96.0,
+            150.0,
+            150.0,
+            150.0
+          ],
+          "passive_fill_share": 0.15791505791505792,
+          "mean_action_allocations": {
+            "action_market_mean": 0.16477541029129653,
+            "action_limit_mean": 0.6953796414104668,
+            "action_inactive_mean": 0.13984495159741994
+          }
+        },
+        "sell": {
+          "episodes": 253,
+          "mean_reward": -0.6041501976284585,
+          "std_reward": 0.3642678147231989,
+          "mean_completion_time": 43.87523709442598,
+          "completion_time_quantiles": [
+            0.38501195534111177,
+            23.65251364391041,
+            36.19828035568804,
+            55.73129263270795,
+            150.0
+          ],
+          "passive_fill_share": 0.15869565217391302,
+          "mean_action_allocations": {
+            "action_market_mean": 0.3374308536175211,
+            "action_limit_mean": 0.6423964050447517,
+            "action_inactive_mean": 0.02017274048738918
+          }
+        }
+      }
+    },
+    "R1_default": {
+      "episodes": 512,
+      "mean_reward": 0.8785156249999999,
+      "std_reward": 1.733823005678368,
+      "mean_completion_time": 104.56706603798321,
+      "completion_time_quantiles": [
+        6.379160884743082,
+        52.672946127518415,
+        150.0,
+        150.0,
+        150.0
+      ],
+      "passive_fill_share": 0.15166015625,
+      "mean_action_allocations": {
+        "action_market_mean": 0.16674803647595127,
+        "action_limit_mean": 0.767267310875468,
+        "action_inactive_mean": 0.06598465739079984
+      },
+      "standard_error": 0.07662487529327598,
+      "direction_subsets": {
+        "buy": {
+          "episodes": 259,
+          "mean_reward": 2.4191119691119694,
+          "std_reward": 0.9681615594743379,
+          "mean_completion_time": 149.73359073359075,
+          "completion_time_quantiles": [
+            81.0,
+            150.0,
+            150.0,
+            150.0,
+            150.0
+          ],
+          "passive_fill_share": 0.09343629343629345,
+          "mean_action_allocations": {
+            "action_market_mean": 0.0346313873020497,
+            "action_limit_mean": 0.8761672540981337,
+            "action_inactive_mean": 0.08920136455115664
+          }
+        },
+        "sell": {
+          "episodes": 253,
+          "mean_reward": -0.6986166007905138,
+          "std_reward": 0.44671204376060925,
+          "mean_completion_time": 58.32939846421897,
+          "completion_time_quantiles": [
+            6.379160884743082,
+            35.115174319727544,
+            50.645789034779035,
+            75.17000740062197,
+            150.0
+          ],
+          "passive_fill_share": 0.21126482213438735,
+          "mean_action_allocations": {
+            "action_market_mean": 0.30199788681603235,
+            "action_limit_mean": 0.6557847603036481,
+            "action_inactive_mean": 0.042217356384742874
+          }
+        }
+      }
+    }
+  },
+  "paired_confirmation_comparisons": {
+    "G": {
+      "episodes": 512,
+      "mean_difference": 0.0012695312500000011,
+      "ci95": [
+        -0.022956542968750004,
+        0.02529296875
+      ],
+      "win_rate": 0.291015625,
+      "tie_rate": 0.435546875,
+      "caveat": "Descriptive paired episode bootstrap on confirmation selection data; not an unbiased held-out significance claim."
+    },
+    "F": {
+      "episodes": 512,
+      "mean_difference": 0.29453125,
+      "ci95": [
+        0.21815185546875004,
+        0.36810302734374983
+      ],
+      "win_rate": 0.59375,
+      "tie_rate": 0.12109375,
+      "caveat": "Descriptive paired episode bootstrap on confirmation selection data; not an unbiased held-out significance claim."
+    },
+    "A": {
+      "episodes": 512,
+      "mean_difference": 1.2469726562499999,
+      "ci95": [
+        1.0909130859375,
+        1.4038208007812498
+      ],
+      "win_rate": 0.552734375,
+      "tie_rate": 0.064453125,
+      "caveat": "Descriptive paired episode bootstrap on confirmation selection data; not an unbiased held-out significance claim."
+    },
+    "R1_default": {
+      "episodes": 512,
+      "mean_difference": 0.29091796875000003,
+      "ci95": [
+        0.2288037109375,
+        0.35283691406249995
+      ],
+      "win_rate": 0.5390625,
+      "tie_rate": 0.09765625,
+      "caveat": "Descriptive paired episode bootstrap on confirmation selection data; not an unbiased held-out significance claim."
+    }
+  },
+  "parameters": {
+    "beta_1": 1.5634933710098267,
+    "beta_2": -0.9913047552108765,
+    "beta_3": -1.6411126852035522,
+    "theta_1": 1.7009655237197876,
+    "theta_2": 1.2105884552001953,
+    "theta_3": 1.6764978170394897,
+    "tau_1": 0.07886864989995956,
+    "tau_2": 0.7931137681007385,
+    "tau_3": 0.368486613035202
+  },
+  "alpha": [
+    0.8942282199859619,
+    0.06948860734701157,
+    0.03628320246934891
+  ],
+  "per_signal": [
+    {
+      "signal": "total_mof",
+      "beta": 1.5634933710098267,
+      "alpha": 0.8942282199859619,
+      "theta": 1.7009655237197876,
+      "tau": 0.07886864989995956
+    },
+    {
+      "signal": "short_term_price_drift",
+      "beta": -0.9913047552108765,
+      "alpha": 0.06948860734701157,
+      "theta": 1.2105884552001953,
+      "tau": 0.7931137681007385
+    },
+    {
+      "signal": "cumulative_price_change",
+      "beta": -1.6411126852035522,
+      "alpha": 0.03628320246934891,
+      "theta": 1.6764978170394897,
+      "tau": 0.368486613035202
+    }
+  ],
+  "selected_routing_diagnostics": {
+    "expert_order": [
+      "favorable",
+      "generalist",
+      "adverse"
+    ],
+    "feature_names": [
+      "total_mof",
+      "short_term_price_drift",
+      "cumulative_price_change"
+    ],
+    "all_decisions": {
+      "decisions": 3711,
+      "weights_mean": [
+        0.062345943068773654,
+        0.8589655020756322,
+        0.07868855350277391
+      ],
+      "weights_std": [
+        0.14734951806556307,
+        0.24203385332384114,
+        0.21164201616907277
+      ],
+      "weights_quantiles": [
+        [
+          0.0015613492578268051,
+          0.14207622408866882,
+          0.002544381422922015
+        ],
+        [
+          0.011375533416867256,
+          0.9576836824417114,
+          0.014902126975357533
+        ],
+        [
+          0.5397729277610779,
+          0.9744707942008972,
+          0.8505036532878876
+        ]
+      ],
+      "collapse_fraction": 0.8585286984640259,
+      "raw_signal_mean": [
+        0.06304457077590386,
+        0.10765292374023175,
+        0.8497709512260846
+      ],
+      "raw_signal_std": [
+        0.5325954851985649,
+        0.6446602293940231,
+        2.037839120127634
+      ],
+      "normalized_signal_mean": [
+        -0.046367961444799884,
+        -0.027725048895249692,
+        -0.06375951128598976
+      ],
+      "normalized_signal_std": [
+        1.012505509429836,
+        1.0210915747581621,
+        1.0634103821120422
+      ]
+    },
+    "by_decision_time": {
+      "0.0": {
+        "decisions": 512,
+        "weights_mean": [
+          0.05170793053844136,
+          0.8418885114369914,
+          0.10640354832366938
+        ],
+        "weights_std": [
+          0.13582889045133786,
+          0.26914132166333804,
+          0.2525581707536456
+        ],
+        "weights_quantiles": [
+          [
+            0.0016516413306817412,
+            0.06751096993684769,
+            0.003962094429880381
+          ],
+          [
+            0.009953413158655167,
+            0.9576635360717773,
+            0.016286835074424744
+          ],
+          [
+            0.5434765338897702,
+            0.9737597107887268,
+            0.9308373928070068
+          ]
+        ],
+        "collapse_fraction": 0.876953125,
+        "raw_signal_mean": [
+          -0.012841239506087732,
+          -0.0234375,
+          0.0
+        ],
+        "raw_signal_std": [
+          0.5455949730438552,
+          0.8346953387876022,
+          0.0
+        ],
+        "normalized_signal_mean": [
+          -0.19063279624515417,
+          -0.23536207369761541,
+          -0.5071974992752075
+        ],
+        "normalized_signal_std": [
+          1.0372185412942487,
+          1.3220923815948378,
+          0.0
+        ]
+      },
+      "15.0": {
+        "decisions": 506,
+        "weights_mean": [
+          0.053980826426390835,
+          0.8223681376341421,
+          0.12365104035291052
+        ],
+        "weights_std": [
+          0.13862989241857057,
+          0.27515031836137255,
+          0.25940443647386224
+        ],
+        "weights_quantiles": [
+          [
+            0.0015671824803575873,
+            0.10181497037410736,
+            0.002883868757635355
+          ],
+          [
+            0.009953413158655167,
+            0.9583815932273865,
+            0.01628684066236019
+          ],
+          [
+            0.5349804162979126,
+            0.9737597703933716,
+            0.8883018493652344
+          ]
+        ],
+        "collapse_fraction": 0.7806324110671937,
+        "raw_signal_mean": [
+          -0.11581635444973533,
+          0.13438735177865613,
+          -0.17984189723320157
+        ],
+        "raw_signal_std": [
+          0.5666197535815428,
+          0.6493561117291693,
+          0.925200958142706
+        ],
+        "normalized_signal_mean": [
+          -0.38639651841333084,
+          0.01462020186096312,
+          -0.6010448053008012
+        ],
+        "normalized_signal_std": [
+          1.0771882984818362,
+          1.0285294858926652,
+          0.48279979620886065
+        ]
+      },
+      "30.0": {
+        "decisions": 471,
+        "weights_mean": [
+          0.05137155043852769,
+          0.8484625223225216,
+          0.10016592387693307
+        ],
+        "weights_std": [
+          0.13677759047473972,
+          0.25689008517154616,
+          0.23592372994467758
+        ],
+        "weights_quantiles": [
+          [
+            0.0015613492578268051,
+            0.10181497037410736,
+            0.002701693447306752
+          ],
+          [
+            0.010048439726233482,
+            0.9583817720413208,
+            0.016286717727780342
+          ],
+          [
+            0.5355557203292847,
+            0.9745537042617798,
+            0.8883018493652344
+          ]
+        ],
+        "collapse_fraction": 0.8450106157112527,
+        "raw_signal_mean": [
+          -0.03994955407997352,
+          -0.03503184713375796,
+          -0.24416135881104034
+        ],
+        "raw_signal_std": [
+          0.540099360711759,
+          0.6478315528392603,
+          1.4364983401989466
+        ],
+        "normalized_signal_mean": [
+          -0.24216782076050963,
+          -0.25372661134493074,
+          -0.6346087718734442
+        ],
+        "normalized_signal_std": [
+          1.0267709625485733,
+          1.0261147094028282,
+          0.7496113113474266
+        ]
+      },
+      "45.0": {
+        "decisions": 415,
+        "weights_mean": [
+          0.051493109775572476,
+          0.8576441764741777,
+          0.09086270869782487
+        ],
+        "weights_std": [
+          0.1343998041586259,
+          0.2485543968467644,
+          0.22597508867981478
+        ],
+        "weights_quantiles": [
+          [
+            0.001557059003971517,
+            0.09225394576787949,
+            0.002611217088997364
+          ],
+          [
+            0.010239649564027786,
+            0.9583516716957092,
+            0.015206563286483288
+          ],
+          [
+            0.5355557203292847,
+            0.9745537638664246,
+            0.897879958152771
+          ]
+        ],
+        "collapse_fraction": 0.8554216867469879,
+        "raw_signal_mean": [
+          0.013911495582166925,
+          0.02530120481927711,
+          0.006024096385542169
+        ],
+        "raw_signal_std": [
+          0.5431517144650595,
+          0.6091359421530184,
+          1.816746025150815
+        ],
+        "normalized_signal_mean": [
+          -0.13977376408201744,
+          -0.15816375390592827,
+          -0.504053904223873
+        ],
+        "normalized_signal_std": [
+          1.0325737222198466,
+          0.9648238750041753,
+          0.948036860376894
+        ]
+      },
+      "60.0": {
+        "decisions": 352,
+        "weights_mean": [
+          0.06834187600774881,
+          0.8526202674679966,
+          0.07903785472163607
+        ],
+        "weights_std": [
+          0.1578914426415468,
+          0.24386098561164987,
+          0.20825737166292893
+        ],
+        "weights_quantiles": [
+          [
+            0.001557059003971517,
+            0.3297211766242982,
+            0.0025565306190401317
+          ],
+          [
+            0.01136788073927164,
+            0.9574610590934753,
+            0.014907699543982744
+          ],
+          [
+            0.5369860529899597,
+            0.9745533674955368,
+            0.6673514604568471
+          ]
+        ],
+        "collapse_fraction": 0.8409090909090909,
+        "raw_signal_mean": [
+          0.10715289587493647,
+          0.14772727272727273,
+          0.6122159090909091
+        ],
+        "raw_signal_std": [
+          0.5470911256460539,
+          0.6072904189039732,
+          2.0308819397944458
+        ],
+        "normalized_signal_mean": [
+          0.037485399889357555,
+          0.035749598406255245,
+          -0.1877234014999968
+        ],
+        "normalized_signal_std": [
+          1.04006285329102,
+          0.9619007064301436,
+          1.0597799060732183
+        ]
+      },
+      "75.0": {
+        "decisions": 321,
+        "weights_mean": [
+          0.05926280644830357,
+          0.880341738323185,
+          0.06039545125243866
+        ],
+        "weights_std": [
+          0.13967442190497756,
+          0.222129452593265,
+          0.18728792774174358
+        ],
+        "weights_quantiles": [
+          [
+            0.001557059003971517,
+            0.4185596704483032,
+            0.002544381422922015
+          ],
+          [
+            0.011453117243945599,
+            0.9581542015075684,
+            0.01490204781293869
+          ],
+          [
+            0.5369860529899597,
+            0.9744707942008972,
+            0.20566824078559875
+          ]
+        ],
+        "collapse_fraction": 0.9065420560747663,
+        "raw_signal_mean": [
+          0.1214403200233094,
+          0.1791277258566978,
+          1.1573208722741433
+        ],
+        "raw_signal_std": [
+          0.48405102565143243,
+          0.6074566655396375,
+          2.1358133676137885
+        ],
+        "normalized_signal_mean": [
+          0.06464690887122604,
+          0.0854854704434998,
+          0.09672999705805957
+        ],
+        "normalized_signal_std": [
+          0.9202187058947792,
+          0.9621640248776983,
+          1.1145365217210423
+        ]
+      },
+      "90.0": {
+        "decisions": 299,
+        "weights_mean": [
+          0.06550268581885389,
+          0.8854765786375091,
+          0.04902073636574727
+        ],
+        "weights_std": [
+          0.1465182539166854,
+          0.20868889113420405,
+          0.16328125652918835
+        ],
+        "weights_quantiles": [
+          [
+            0.0023025403730571273,
+            0.43393308818340304,
+            0.002544381422922015
+          ],
+          [
+            0.015305440872907639,
+            0.9625977277755737,
+            0.014734706841409206
+          ],
+          [
+            0.5369860529899597,
+            0.9737299740314483,
+            0.08002043440937996
+          ]
+        ],
+        "collapse_fraction": 0.8896321070234113,
+        "raw_signal_mean": [
+          0.1819332184824457,
+          0.17391304347826086,
+          1.7107023411371238
+        ],
+        "raw_signal_std": [
+          0.4816170812144558,
+          0.5439128697042085,
+          2.125829173273574
+        ],
+        "normalized_signal_mean": [
+          0.17964862075861682,
+          0.07722582117370937,
+          0.38550233914451454
+        ],
+        "normalized_signal_std": [
+          0.9155915906024373,
+          0.8615156047023761,
+          1.1093264505068736
+        ]
+      },
+      "105.0": {
+        "decisions": 287,
+        "weights_mean": [
+          0.06948058651427605,
+          0.8918628535827278,
+          0.03865655918422282
+        ],
+        "weights_std": [
+          0.15021118413440346,
+          0.19771421853304244,
+          0.14201934503072855
+        ],
+        "weights_quantiles": [
+          [
+            0.002297667600214482,
+            0.4342617690563202,
+            0.002528124093078077
+          ],
+          [
+            0.015392063185572624,
+            0.9621509909629822,
+            0.014733930118381977
+          ],
+          [
+            0.5410723090171814,
+            0.9737299680709839,
+            0.08007634207606315
+          ]
+        ],
+        "collapse_fraction": 0.9094076655052264,
+        "raw_signal_mean": [
+          0.16136375112452572,
+          0.20905923344947736,
+          2.1898954703832754
+        ],
+        "raw_signal_std": [
+          0.462526942890781,
+          0.5660439339550926,
+          2.1566691772947135
+        ],
+        "normalized_signal_mean": [
+          0.14054445960341533,
+          0.13289464620763,
+          0.6355608098131024
+        ],
+        "normalized_signal_std": [
+          0.8792997526961042,
+          0.8965694845402629,
+          1.125419756966379
+        ]
+      },
+      "120.0": {
+        "decisions": 277,
+        "weights_mean": [
+          0.07700694769382181,
+          0.8896014726576177,
+          0.033391581173517176
+        ],
+        "weights_std": [
+          0.15797998312698364,
+          0.19422085105929482,
+          0.1274596979997719
+        ],
+        "weights_quantiles": [
+          [
+            0.007141116634011269,
+            0.41358286142349243,
+            0.002528123930096626
+          ],
+          [
+            0.02461138926446438,
+            0.9602002501487732,
+            0.014733930118381977
+          ],
+          [
+            0.5463518857955932,
+            0.973729407787323,
+            0.04918608292937278
+          ]
+        ],
+        "collapse_fraction": 0.8844765342960289,
+        "raw_signal_mean": [
+          0.20106993478450536,
+          0.2563176895306859,
+          2.747292418772563
+        ],
+        "raw_signal_std": [
+          0.45880679683225006,
+          0.5108972924939955,
+          1.960632835759244
+        ],
+        "normalized_signal_mean": [
+          0.2160290107702574,
+          0.20774836025943824,
+          0.9264285661791206
+        ],
+        "normalized_signal_std": [
+          0.8722274660788276,
+          0.8092215012183183,
+          1.0231216444416966
+        ]
+      },
+      "135.0": {
+        "decisions": 271,
+        "weights_mean": [
+          0.10359608185283387,
+          0.8673572892467474,
+          0.029046639389396264
+        ],
+        "weights_std": [
+          0.1871922786767679,
+          0.21019662903175287,
+          0.11463021842519101
+        ],
+        "weights_quantiles": [
+          [
+            0.00716743990778923,
+            0.41443198919296265,
+            0.0025246524019166827
+          ],
+          [
+            0.025088928639888763,
+            0.9569912552833557,
+            0.01471845991909504
+          ],
+          [
+            0.580926388502121,
+            0.969960629940033,
+            0.04770850948989391
+          ]
+        ],
+        "collapse_fraction": 0.8487084870848709,
+        "raw_signal_mean": [
+          0.291783020381448,
+          0.21033210332103322,
+          3.206642066420664
+        ],
+        "raw_signal_std": [
+          0.45035505000086756,
+          0.5517870000257536,
+          1.8364172204803848
+        ],
+        "normalized_signal_mean": [
+          0.38848165586776345,
+          0.13491077682628844,
+          1.1661320669899566
+        ],
+        "normalized_signal_std": [
+          0.8561600358355528,
+          0.8739876069996771,
+          0.9583019161519909
+        ]
+      }
+    },
+    "by_native_direction": {
+      "buy": {
+        "decisions": 2590,
+        "weights_mean": [
+          0.08642126349640136,
+          0.902032713517259,
+          0.011546021267339883
+        ],
+        "weights_std": [
+          0.17079867339801996,
+          0.1697866326205858,
+          0.009350984033013373
+        ],
+        "weights_quantiles": [
+          [
+            0.009953412227332592,
+            0.4344167709350586,
+            0.0025283187977038326
+          ],
+          [
+            0.02314432803541422,
+            0.9633944034576416,
+            0.014733930118381977
+          ],
+          [
+            0.5557858347892761,
+            0.9745523929595947,
+            0.017462005931884045
+          ]
+        ],
+        "collapse_fraction": 0.8795366795366796,
+        "raw_signal_mean": [
+          0.3008499991493911,
+          0.3418918918918919,
+          1.8868725868725869
+        ],
+        "raw_signal_std": [
+          0.406227949240322,
+          0.5375853096454788,
+          1.3004088558065563
+        ],
+        "normalized_signal_mean": [
+          0.4057186848759061,
+          0.3432912289175748,
+          0.47743367730535596
+        ],
+        "normalized_signal_std": [
+          0.7722709826785678,
+          0.851493236103697,
+          0.6785954052999084
+        ]
+      },
+      "sell": {
+        "decisions": 1121,
+        "weights_mean": [
+          0.006721429324299297,
+          0.7594614185485906,
+          0.23381715162032443
+        ],
+        "weights_std": [
+          0.006484388013595255,
+          0.3363571479549076,
+          0.3370453960018864
+        ],
+        "weights_quantiles": [
+          [
+            0.00155636144336313,
+            0.06751096993684769,
+            0.016286835074424744
+          ],
+          [
+            0.004140790551900864,
+            0.9418990015983582,
+            0.05246405303478241
+          ],
+          [
+            0.009953415021300316,
+            0.9735820293426514,
+            0.9308373928070068
+          ]
+        ],
+        "collapse_fraction": 0.8099910793933988,
+        "raw_signal_mean": [
+          -0.4863899158318855,
+          -0.4335414808206958,
+          -1.5463871543264942
+        ],
+        "raw_signal_std": [
+          0.3538701274811141,
+          0.53703089009338,
+          1.270360625070589
+        ],
+        "normalized_signal_mean": [
+          -1.0908857259145845,
+          -0.8849348254654686,
+          -1.3141523377370026
+        ],
+        "normalized_signal_std": [
+          0.672734667243845,
+          0.8506150970314946,
+          0.6629152763545306
+        ]
+      }
+    },
+    "interpretation": "Available pre-termination decisions, not independent samples. Late-time survivor denominators differ. Own-order/price endogeneity remains."
+  },
+  "frozen_inputs_unchanged": true,
+  "normalizer_refitted": false,
+  "final_test_run": false,
+  "global_seed_history": "unverified",
+  "seed_preflight_sha256": "4772cd04020ecd34feff12adb79a94c9645947e6763326d7fea7bee539ec7944",
+  "limitations": [
+    "Confirmation is used to select among top-k; paired intervals are descriptive, not fresh held-out significance.",
+    "Total MOF contains own orders; price/flow are endogenous to the fused policy.",
+    "Normalizer population is selected-G calibration, not optimized-MoE occupancy.",
+    "One set of frozen experts/training seed; no claim about training-seed robustness."
+  ],
+  "payload_sha256": "9de57864ab92ca33a646079d1dcd3ad15f58088fde515af6f47356f11e305614"
+}

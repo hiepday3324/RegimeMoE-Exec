@@ -1,0 +1,235 @@
+{
+  "status": "LOCKED",
+  "primary": [
+    {
+      "id": 1,
+      "inventory": 20,
+      "scenario": "S1",
+      "candidate": "DualClock MoE",
+      "comparator": "G15"
+    },
+    {
+      "id": 2,
+      "inventory": 20,
+      "scenario": "S1",
+      "candidate": "DualClock MoE",
+      "comparator": "F15"
+    },
+    {
+      "id": 3,
+      "inventory": 20,
+      "scenario": "S1",
+      "candidate": "DualClock MoE",
+      "comparator": "A15"
+    },
+    {
+      "id": 4,
+      "inventory": 20,
+      "scenario": "S1",
+      "candidate": "Oracle15",
+      "comparator": "DualClock MoE"
+    },
+    {
+      "id": 5,
+      "inventory": 20,
+      "scenario": "S1",
+      "candidate": "Oracle15",
+      "comparator": "G15"
+    },
+    {
+      "id": 6,
+      "inventory": 20,
+      "scenario": "S4",
+      "candidate": "DualClock MoE",
+      "comparator": "G15"
+    },
+    {
+      "id": 7,
+      "inventory": 20,
+      "scenario": "S4",
+      "candidate": "DualClock MoE",
+      "comparator": "F15"
+    },
+    {
+      "id": 8,
+      "inventory": 20,
+      "scenario": "S4",
+      "candidate": "DualClock MoE",
+      "comparator": "A15"
+    },
+    {
+      "id": 9,
+      "inventory": 20,
+      "scenario": "S4",
+      "candidate": "Oracle15",
+      "comparator": "DualClock MoE"
+    },
+    {
+      "id": 10,
+      "inventory": 20,
+      "scenario": "S4",
+      "candidate": "Oracle15",
+      "comparator": "G15"
+    },
+    {
+      "id": 11,
+      "inventory": 20,
+      "scenario": "S5",
+      "candidate": "DualClock MoE",
+      "comparator": "G15"
+    },
+    {
+      "id": 12,
+      "inventory": 20,
+      "scenario": "S5",
+      "candidate": "DualClock MoE",
+      "comparator": "F15"
+    },
+    {
+      "id": 13,
+      "inventory": 20,
+      "scenario": "S5",
+      "candidate": "DualClock MoE",
+      "comparator": "A15"
+    },
+    {
+      "id": 14,
+      "inventory": 20,
+      "scenario": "S5",
+      "candidate": "Oracle15",
+      "comparator": "DualClock MoE"
+    },
+    {
+      "id": 15,
+      "inventory": 20,
+      "scenario": "S5",
+      "candidate": "Oracle15",
+      "comparator": "G15"
+    },
+    {
+      "id": 16,
+      "inventory": 60,
+      "scenario": "S1",
+      "candidate": "DualClock MoE",
+      "comparator": "G15"
+    },
+    {
+      "id": 17,
+      "inventory": 60,
+      "scenario": "S1",
+      "candidate": "DualClock MoE",
+      "comparator": "F15"
+    },
+    {
+      "id": 18,
+      "inventory": 60,
+      "scenario": "S1",
+      "candidate": "DualClock MoE",
+      "comparator": "A15"
+    },
+    {
+      "id": 19,
+      "inventory": 60,
+      "scenario": "S1",
+      "candidate": "Oracle15",
+      "comparator": "DualClock MoE"
+    },
+    {
+      "id": 20,
+      "inventory": 60,
+      "scenario": "S1",
+      "candidate": "Oracle15",
+      "comparator": "G15"
+    },
+    {
+      "id": 21,
+      "inventory": 60,
+      "scenario": "S4",
+      "candidate": "DualClock MoE",
+      "comparator": "G15"
+    },
+    {
+      "id": 22,
+      "inventory": 60,
+      "scenario": "S4",
+      "candidate": "DualClock MoE",
+      "comparator": "F15"
+    },
+    {
+      "id": 23,
+      "inventory": 60,
+      "scenario": "S4",
+      "candidate": "DualClock MoE",
+      "comparator": "A15"
+    },
+    {
+      "id": 24,
+      "inventory": 60,
+      "scenario": "S4",
+      "candidate": "Oracle15",
+      "comparator": "DualClock MoE"
+    },
+    {
+      "id": 25,
+      "inventory": 60,
+      "scenario": "S4",
+      "candidate": "Oracle15",
+      "comparator": "G15"
+    },
+    {
+      "id": 26,
+      "inventory": 60,
+      "scenario": "S5",
+      "candidate": "DualClock MoE",
+      "comparator": "G15"
+    },
+    {
+      "id": 27,
+      "inventory": 60,
+      "scenario": "S5",
+      "candidate": "DualClock MoE",
+      "comparator": "F15"
+    },
+    {
+      "id": 28,
+      "inventory": 60,
+      "scenario": "S5",
+      "candidate": "DualClock MoE",
+      "comparator": "A15"
+    },
+    {
+      "id": 29,
+      "inventory": 60,
+      "scenario": "S5",
+      "candidate": "Oracle15",
+      "comparator": "DualClock MoE"
+    },
+    {
+      "id": 30,
+      "inventory": 60,
+      "scenario": "S5",
+      "candidate": "Oracle15",
+      "comparator": "G15"
+    }
+  ],
+  "family_size": 30,
+  "policies": [
+    "G15",
+    "F15",
+    "A15",
+    "DualClock MoE",
+    "Oracle15"
+  ],
+  "domain": "matched seed episode reward in native price ticks per initial lot, all seeds including early completion",
+  "bootstrap_replicates": 20000,
+  "bootstrap_seed": 39488115,
+  "shared_draw": "same PCG64 seed multiplicities per replicate across policies, all three scenarios and both inventories",
+  "intervals": "two-sided centered maximum absolute standardized paired mean, fixed observed standard errors across the single 30-contrast family",
+  "supported_superiority": "simultaneous 95% lower endpoint strictly greater than zero",
+  "lower_performance": "simultaneous upper endpoint strictly less than zero; otherwise report inconclusive",
+  "absolute_reward_interval": "marginal whole-seed percentile 95%",
+  "oracle_fraction": "secondary descriptive ratio only where simultaneous Oracle15\u2212G15 lower endpoint is positive; no clipping",
+  "pilot": "comparison for reference only, no pooling or architecture selection",
+  "registered_at": "2026-11-27T18:26:21.877198+00:00",
+  "payload_sha256": "3e2dab2e107da1cf2a37dbfc03e4f546ae0dde943b1bea99ed2beac947673be1"
+}

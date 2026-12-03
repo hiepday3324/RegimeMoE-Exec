@@ -1,0 +1,5 @@
+# Preserve the SHA-256 identities of publication inputs and outputs.
+models/** -text
+initial_shape/** -text
+experiments/protocols/*.json -text
+results/** -text
