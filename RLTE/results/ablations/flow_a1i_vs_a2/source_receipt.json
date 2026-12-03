@@ -1,0 +1,66 @@
+{
+  "mode": "evaluation",
+  "episodes_per_policy": 10000,
+  "protocol": {
+    "seed_start": 70000000,
+    "seed_end": 70009999,
+    "episodes": 10000,
+    "requested_usage": "unverified",
+    "local_candidate": {
+      "seed_start": 70000000,
+      "seed_end": 70009999,
+      "local_interval_hits": [
+        {
+          "source": "/mnt/d/RegimeMoE-Exec/RLTE/regime_market_runs/flow20_A2_checks_20261027/seed_audit_v1/complete.json",
+          "kind": "configured_interval",
+          "seed_start": 70000000,
+          "seed_end": 70009999,
+          "context": "root/candidates/*"
+        }
+      ],
+      "source_references": [
+        {
+          "source": "/mnt/d/RegimeMoE-Exec/RLTE/evaluate_generalist_ablation_a2.py",
+          "line": 21,
+          "seed_literals": [
+            70000000
+          ],
+          "text": "PROPOSED_SEED_START = 70000000"
+        }
+      ],
+      "local_status": "overlap_or_reservation_found",
+      "global_history": "unverified"
+    },
+    "external_history_statement": "No observed local overlap; external history unverified",
+    "status_basis": "unverified",
+    "machine_certifies_globally_unseen": false
+  },
+  "all_inputs_and_weights_unchanged": true,
+  "input_sha256": {
+    "/mnt/d/RegimeMoE-Exec/RLTE/regime_market_runs/flow20_I_seed0/flow_lots_20/generalist_checkpoint.pt": "20c3b38fc777d45f2e605c0193df8d7a8a9880c0a1344b3d4cf0e7798975d587",
+    "/mnt/d/RegimeMoE-Exec/RLTE/regime_market_runs/flow20_I_seed0/run_config.json": "6d92a5539bf848e08b29fa397c49fc055eb70b15eb3cb26cdb066ccd01b4485d",
+    "/mnt/d/RegimeMoE-Exec/RLTE/regime_market_runs/flow20_I_seed0/flow_lots_20/complete.json": "977826b07c0d7448f0625a8738c02a5f9a002e484db77e0a268d8e8be086d8c0",
+    "/mnt/d/RegimeMoE-Exec/RLTE/regime_market_runs/flow20_I_seed0/flow_lots_20/generalist/selected.pt": "4a50f8661580609a725c7b03ca25b481490425169bf25f3f4bd538d067d94c84",
+    "/mnt/d/RegimeMoE-Exec/RLTE/regime_market_runs/flow20_I_seed0/flow_lots_20/generalist/stage_complete.json": "29bdae3d8968ce7fe358d0be019f619e6ad47b64ff76cd6fa596810586442205",
+    "/mnt/d/RegimeMoE-Exec/RLTE/regime_market_runs/flow20_I_seed0/flow_lots_20/generalist/normalizer.pt": "e28615f82e6dbea9dde84b27fb5f86f50c570599e820a92bb9478c72bc1e1add",
+    "/mnt/d/RegimeMoE-Exec/RLTE/simulation/agents.py": "2f31da650401558d8e936fa1dc03bf573ce4ecf63927d58800f1ccb553511662",
+    "/mnt/d/RegimeMoE-Exec/RLTE/simulation/market_gym.py": "9509d98cbee7c3f38d472d45097ce32cd006776807582ef46836a2011de908c6",
+    "/mnt/d/RegimeMoE-Exec/RLTE/config/config.py": "bebf43c2b6ed3a4c160186fae0119e136f302c54e5780889e9aa6b8e04242102",
+    "/mnt/d/RegimeMoE-Exec/RLTE/limit_order_book/limit_order_book.py": "52820fc2ef075a9c232c3acfbfc63f77cf49f1348eb561fe064b62f3531d1203",
+    "/mnt/d/RegimeMoE-Exec/RLTE/rl_files/actor_critic.py": "bbe66d54e0d1b4b2dfa0e5806078578e7606e9c4596eb1b6aff1f0e381df9dd2",
+    "/mnt/d/RegimeMoE-Exec/RLTE/rl_files/MOE.py": "4f1a26269a76d33d570cf6fddc7ea42245da9e096384437f5001b4ac8f28769e",
+    "/mnt/d/RegimeMoE-Exec/RLTE/initial_shape/noise_65.npz": "4fdf6261886f0e3d2a39db70ea7c0a7e7ed89b15d030dd041a39a5d700c0d254",
+    "/mnt/d/RegimeMoE-Exec/RLTE/initial_shape/noise_flow_65.npz": "4fdf6261886f0e3d2a39db70ea7c0a7e7ed89b15d030dd041a39a5d700c0d254",
+    "/mnt/d/RegimeMoE-Exec/RLTE/train_regime_moe_market_v6.py": "3ff1bf3c898a1d176aefa8ab3e90ac183a2b94560f54322c8407c3945ee2b246",
+    "/mnt/d/RegimeMoE-Exec/RLTE/regime_market_runs/flow20_A2_linear_seed0/flow_lots_20/generalist_checkpoint.pt": "badbc3049985fa392030cf475816576c3d543e13b9bb620709a651dcacbfaadc",
+    "/mnt/d/RegimeMoE-Exec/RLTE/regime_market_runs/flow20_A2_linear_seed0/run_config.json": "b5211214492b49439beae58dc9b91ebdbb1a9a92380a9e46ac3eb035049a7f8a",
+    "/mnt/d/RegimeMoE-Exec/RLTE/regime_market_runs/flow20_A2_linear_seed0/flow_lots_20/complete.json": "e5d69d5c46550f243783f5b370c20fb7d8d366b3b0a54d27bb8ab7a61a469053",
+    "/mnt/d/RegimeMoE-Exec/RLTE/regime_market_runs/flow20_A2_linear_seed0/flow_lots_20/generalist/selected.pt": "9feab65df3680997bf5de4b4a8fba62862fff51fc38f6ad94cf8f052a1ebbe7f",
+    "/mnt/d/RegimeMoE-Exec/RLTE/regime_market_runs/flow20_A2_linear_seed0/flow_lots_20/generalist/stage_complete.json": "2891c61fa1ee4150269c60c520d6f4294e3810093a01312ead7351ff95559a97",
+    "/mnt/d/RegimeMoE-Exec/RLTE/regime_market_runs/flow20_A2_linear_seed0/flow_lots_20/generalist/normalizer.pt": "2b7e67969a1495e4c034785c23d2fb893785bdf0a98eacc5c33995f0b0d41439",
+    "/mnt/d/RegimeMoE-Exec/RLTE/evaluate_generalist_ablation_v6.py": "89407daa5eaa482fdc4428afbd709dc2b2c6f75bd789c9c9563beb7812e203f8",
+    "/mnt/d/RegimeMoE-Exec/RLTE/train_regime_moe_market_a2.py": "af8d194d7955f1f219033da6f3afe38ae57fdcd1909e4b81b3832120c5ead7df",
+    "/mnt/d/RegimeMoE-Exec/RLTE/evaluate_generalist_ablation_a2.py": "7c27be71ce3edb6d8cbaa3a62e29bcacfec46c602b4b1f10c995d820222f5602"
+  },
+  "finished_at_utc": "2026-10-27T16:13:10.008698+00:00"
+}

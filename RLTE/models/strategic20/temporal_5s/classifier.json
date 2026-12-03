@@ -1,0 +1,53 @@
+{
+  "schema": "independent_regime_classifier_5s_v1",
+  "inventory": 20,
+  "kind": "temporal",
+  "window": 3,
+  "feature_names": [
+    "total_mof_5s",
+    "short_mid_drift_5s",
+    "obi_5_levels",
+    "cumulative_mid_change",
+    "rolling_mof_mean",
+    "rolling_mof_population_sd",
+    "rolling_drift_population_sd"
+  ],
+  "coefficient": [
+    0.8072933877110386,
+    0.3266168185680745,
+    -0.3698067260670031,
+    0.0484351876258573,
+    0.7670616941910887,
+    -0.009570873858967079,
+    -0.020081103139187248
+  ],
+  "intercept": 0.07110338062998825,
+  "classes": {
+    "sell": 0,
+    "buy": 1
+  },
+  "fit_settings": {
+    "penalty": "l2",
+    "solver": "lbfgs",
+    "C": 0.1,
+    "max_iter": 2000,
+    "tol": 1e-10,
+    "fit_intercept": true,
+    "class_weight": null,
+    "random_state": 20261121
+  },
+  "thresholds": {
+    "A_probability_buy_lte": 0.2,
+    "F_probability_buy_gte": 0.6,
+    "otherwise": "G"
+  },
+  "fit_partition": "TRAIN",
+  "selection_partition": "DEVELOPMENT",
+  "identities": {
+    "TRAIN": "75f049d34873cbc32d8cff729c513930b082e942333e1c2ce2d029bc07e50cf2",
+    "DEVELOPMENT": "e8946572f5362a5034d6fb897a1ed9bbc348c07d62b8a8695caccf93b2ad3516",
+    "seed_manifest": "2c786df139aa0b521ddb03e648560030d7c64a124c17eaf7dd091d2d48423d52"
+  },
+  "normalizer_sha256": "c72e0ae5e9dbe0b500683978b4c8abb93a28f340447a6aaedafced3825f7251d",
+  "payload_sha256": "617fe375cef6b281355e93e32cf43a5429c6985a9c397dcbe106ffcd31ba50ed"
+}

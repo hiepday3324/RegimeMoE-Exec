@@ -1,0 +1,167 @@
+{
+  "status": "LOCKED",
+  "families": {
+    "Stationary": [
+      {
+        "inventory": 20,
+        "scenario": "Stationary",
+        "candidate": "Hybrid-Temporal",
+        "comparator": "SL"
+      },
+      {
+        "inventory": 20,
+        "scenario": "Stationary",
+        "candidate": "Hybrid-Temporal",
+        "comparator": "TWAP"
+      },
+      {
+        "inventory": 20,
+        "scenario": "Stationary",
+        "candidate": "Hybrid-Temporal",
+        "comparator": "Heuristic POV"
+      },
+      {
+        "inventory": 60,
+        "scenario": "Stationary",
+        "candidate": "Hybrid-Temporal",
+        "comparator": "SL"
+      },
+      {
+        "inventory": 60,
+        "scenario": "Stationary",
+        "candidate": "Hybrid-Temporal",
+        "comparator": "TWAP"
+      },
+      {
+        "inventory": 60,
+        "scenario": "Stationary",
+        "candidate": "Hybrid-Temporal",
+        "comparator": "Heuristic POV"
+      }
+    ],
+    "Dynamic": [
+      {
+        "inventory": 20,
+        "scenario": "S1",
+        "candidate": "DualClock MoE",
+        "comparator": "SL"
+      },
+      {
+        "inventory": 20,
+        "scenario": "S1",
+        "candidate": "DualClock MoE",
+        "comparator": "TWAP"
+      },
+      {
+        "inventory": 20,
+        "scenario": "S1",
+        "candidate": "DualClock MoE",
+        "comparator": "Heuristic POV"
+      },
+      {
+        "inventory": 20,
+        "scenario": "S4",
+        "candidate": "DualClock MoE",
+        "comparator": "SL"
+      },
+      {
+        "inventory": 20,
+        "scenario": "S4",
+        "candidate": "DualClock MoE",
+        "comparator": "TWAP"
+      },
+      {
+        "inventory": 20,
+        "scenario": "S4",
+        "candidate": "DualClock MoE",
+        "comparator": "Heuristic POV"
+      },
+      {
+        "inventory": 20,
+        "scenario": "S5",
+        "candidate": "DualClock MoE",
+        "comparator": "SL"
+      },
+      {
+        "inventory": 20,
+        "scenario": "S5",
+        "candidate": "DualClock MoE",
+        "comparator": "TWAP"
+      },
+      {
+        "inventory": 20,
+        "scenario": "S5",
+        "candidate": "DualClock MoE",
+        "comparator": "Heuristic POV"
+      },
+      {
+        "inventory": 60,
+        "scenario": "S1",
+        "candidate": "DualClock MoE",
+        "comparator": "SL"
+      },
+      {
+        "inventory": 60,
+        "scenario": "S1",
+        "candidate": "DualClock MoE",
+        "comparator": "TWAP"
+      },
+      {
+        "inventory": 60,
+        "scenario": "S1",
+        "candidate": "DualClock MoE",
+        "comparator": "Heuristic POV"
+      },
+      {
+        "inventory": 60,
+        "scenario": "S4",
+        "candidate": "DualClock MoE",
+        "comparator": "SL"
+      },
+      {
+        "inventory": 60,
+        "scenario": "S4",
+        "candidate": "DualClock MoE",
+        "comparator": "TWAP"
+      },
+      {
+        "inventory": 60,
+        "scenario": "S4",
+        "candidate": "DualClock MoE",
+        "comparator": "Heuristic POV"
+      },
+      {
+        "inventory": 60,
+        "scenario": "S5",
+        "candidate": "DualClock MoE",
+        "comparator": "SL"
+      },
+      {
+        "inventory": 60,
+        "scenario": "S5",
+        "candidate": "DualClock MoE",
+        "comparator": "TWAP"
+      },
+      {
+        "inventory": 60,
+        "scenario": "S5",
+        "candidate": "DualClock MoE",
+        "comparator": "Heuristic POV"
+      }
+    ]
+  },
+  "resamples": 20000,
+  "pcg64_seeds": {
+    "Stationary": 41204183,
+    "Dynamic": 304778619
+  },
+  "stationarity": "Independent within-inventory counts for disjoint historical cohorts, shared across policies within each inventory.",
+  "dynamic": "One shared multiplicity vector over the common evaluation seeds for all policies, scenarios and inventories.",
+  "method": "Center bootstrap paired means at the observed mean, standardize by the fixed observed paired sample SD / sqrt(n), take the replicate maximum absolute statistic, and use its 0.95 empirical higher quantile separately per family.",
+  "tie": "Exact zero difference in integer native priced reward ticks (before dividing by parent size).",
+  "conclusion": "Interval wholly positive means supported superiority; wholly negative means supported lower reward; otherwise inconclusive.",
+  "lower_tail": "Linear fifth percentile; arithmetic mean of the 500 smallest observed rewards in each 10,000-episode cell.",
+  "conditional": "BUY/SELL descriptive matched subgroup means and counts, outside primary inference.",
+  "registered_at": "2026-11-28T10:31:45.189267+00:00",
+  "payload_sha256": "7b84b04ede61dc811a6f62d6a118360048c53e9af1c2b32fb6df1da4c6141a97"
+}

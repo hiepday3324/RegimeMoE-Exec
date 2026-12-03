@@ -1,0 +1,13 @@
+family,inventory,scenario,candidate,comparator,initial_regime,matched_n,mean_paired_gap,paired_sd,win_rate,tie_rate,loss_rate,inference,unit
+Stationary,20,Stationary,Hybrid-Temporal,SL,BUY,4930,2.0606490872210954,0.8570280290567757,0.9793103448275862,0.0016227180527383367,0.019066937119675456,descriptive subgroup,native price ticks per initial parent-order lot
+Stationary,20,Stationary,Hybrid-Temporal,SL,SELL,5070,3.7064201183431957,1.1237363105065985,0.9879684418145956,0.0,0.012031558185404339,descriptive subgroup,native price ticks per initial parent-order lot
+Stationary,20,Stationary,Hybrid-Temporal,TWAP,BUY,4930,0.6260243407707912,0.7614302562378558,0.8466531440162272,0.014198782961460446,0.13914807302231239,descriptive subgroup,native price ticks per initial parent-order lot
+Stationary,20,Stationary,Hybrid-Temporal,TWAP,SELL,5070,2.5714891518737675,0.8286735148539675,0.9982248520710059,0.0001972386587771203,0.0015779092702169625,descriptive subgroup,native price ticks per initial parent-order lot
+Stationary,20,Stationary,Hybrid-Temporal,Heuristic POV,BUY,4930,0.7800912778904666,0.7254570842695307,0.9058823529411765,0.00973630831643002,0.08438133874239351,descriptive subgroup,native price ticks per initial parent-order lot
+Stationary,20,Stationary,Hybrid-Temporal,Heuristic POV,SELL,5070,2.2872485207100595,0.6125686142256452,0.9988165680473373,0.0003944773175542406,0.0007889546351084812,descriptive subgroup,native price ticks per initial parent-order lot
+Stationary,60,Stationary,Hybrid-Temporal,SL,BUY,5060,1.2397266139657444,0.9031803796523767,0.9359683794466404,0.0017786561264822134,0.06225296442687747,descriptive subgroup,native price ticks per initial parent-order lot
+Stationary,60,Stationary,Hybrid-Temporal,SL,SELL,4940,4.4192678812415656,0.7353259030507691,1.0,0.0,0.0,descriptive subgroup,native price ticks per initial parent-order lot
+Stationary,60,Stationary,Hybrid-Temporal,TWAP,BUY,5060,0.43683465085638995,0.8521176591005103,0.8047430830039526,0.007312252964426878,0.18794466403162055,descriptive subgroup,native price ticks per initial parent-order lot
+Stationary,60,Stationary,Hybrid-Temporal,TWAP,SELL,4940,3.0976990553306343,0.887730661071213,0.9997975708502024,0.0,0.00020242914979757084,descriptive subgroup,native price ticks per initial parent-order lot
+Stationary,60,Stationary,Hybrid-Temporal,Heuristic POV,BUY,5060,1.1059123847167325,0.9231707902999143,0.9349802371541502,0.002173913043478261,0.06284584980237154,descriptive subgroup,native price ticks per initial parent-order lot
+Stationary,60,Stationary,Hybrid-Temporal,Heuristic POV,SELL,4940,1.6072368421052632,0.638177889432834,0.9890688259109311,0.0008097165991902834,0.010121457489878543,descriptive subgroup,native price ticks per initial parent-order lot

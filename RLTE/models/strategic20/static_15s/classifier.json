@@ -1,0 +1,246 @@
+{
+  "approval": "OFFLINE RESEARCH ONLY - NOT APPROVED FOR DEPLOYMENT",
+  "models": {
+    "majority_prior": {
+      "model": "majority_prior",
+      "coefficient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "intercept": -0.04688358589885038,
+      "feature_order": [
+        "total_mof",
+        "short_term_price_drift",
+        "cumulative_price_change"
+      ],
+      "selected_features": [],
+      "orientation": [
+        "uninformative",
+        "uninformative",
+        "uninformative"
+      ],
+      "constant_prior_fallback": true,
+      "training_buy_prior": 0.48828125,
+      "random_seed": 20261104,
+      "fit_population": "development_oof",
+      "C": 1.0,
+      "penalty": "l2",
+      "solver": "lbfgs",
+      "max_iter": 2000,
+      "tol": 1e-10,
+      "additional_preprocessing": "none; frozen Phase1 moments only",
+      "approval": "OFFLINE RESEARCH ONLY - NOT APPROVED FOR DEPLOYMENT"
+    },
+    "mof_only": {
+      "model": "mof_only",
+      "coefficient": [
+        2.3609964342072858,
+        0.0,
+        0.0
+      ],
+      "intercept": 0.37161653197742844,
+      "feature_order": [
+        "total_mof",
+        "short_term_price_drift",
+        "cumulative_price_change"
+      ],
+      "selected_features": [
+        "total_mof"
+      ],
+      "orientation": [
+        "positive_buy",
+        "uninformative",
+        "uninformative"
+      ],
+      "constant_prior_fallback": false,
+      "training_buy_prior": 0.48828125,
+      "random_seed": 20261104,
+      "fit_population": "development_oof",
+      "C": 1.0,
+      "penalty": "l2",
+      "solver": "lbfgs",
+      "max_iter": 2000,
+      "tol": 1e-10,
+      "additional_preprocessing": "none; frozen Phase1 moments only",
+      "approval": "OFFLINE RESEARCH ONLY - NOT APPROVED FOR DEPLOYMENT"
+    },
+    "drift_only": {
+      "model": "drift_only",
+      "coefficient": [
+        0.0,
+        2.9757188437369306,
+        0.0
+      ],
+      "intercept": 0.3943240183582102,
+      "feature_order": [
+        "total_mof",
+        "short_term_price_drift",
+        "cumulative_price_change"
+      ],
+      "selected_features": [
+        "short_term_price_drift"
+      ],
+      "orientation": [
+        "uninformative",
+        "positive_buy",
+        "uninformative"
+      ],
+      "constant_prior_fallback": false,
+      "training_buy_prior": 0.48828125,
+      "random_seed": 20261104,
+      "fit_population": "development_oof",
+      "C": 1.0,
+      "penalty": "l2",
+      "solver": "lbfgs",
+      "max_iter": 2000,
+      "tol": 1e-10,
+      "additional_preprocessing": "none; frozen Phase1 moments only",
+      "approval": "OFFLINE RESEARCH ONLY - NOT APPROVED FOR DEPLOYMENT"
+    },
+    "cumulative_only": {
+      "model": "cumulative_only",
+      "coefficient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "intercept": -0.04688358589885038,
+      "feature_order": [
+        "total_mof",
+        "short_term_price_drift",
+        "cumulative_price_change"
+      ],
+      "selected_features": [
+        "cumulative_price_change"
+      ],
+      "orientation": [
+        "uninformative",
+        "uninformative",
+        "uninformative"
+      ],
+      "constant_prior_fallback": true,
+      "training_buy_prior": 0.48828125,
+      "random_seed": 20261104,
+      "fit_population": "development_oof",
+      "C": 1.0,
+      "penalty": "l2",
+      "solver": "lbfgs",
+      "max_iter": 2000,
+      "tol": 1e-10,
+      "additional_preprocessing": "none; frozen Phase1 moments only",
+      "approval": "OFFLINE RESEARCH ONLY - NOT APPROVED FOR DEPLOYMENT"
+    },
+    "logistic_3": {
+      "model": "logistic_3",
+      "coefficient": [
+        1.1831861920112927,
+        2.613748969239981,
+        6.791908307554337e-09
+      ],
+      "intercept": 0.6070737408662371,
+      "feature_order": [
+        "total_mof",
+        "short_term_price_drift",
+        "cumulative_price_change"
+      ],
+      "selected_features": [
+        "total_mof",
+        "short_term_price_drift",
+        "cumulative_price_change"
+      ],
+      "orientation": [
+        "positive_buy",
+        "positive_buy",
+        "positive_buy"
+      ],
+      "constant_prior_fallback": false,
+      "training_buy_prior": 0.48828125,
+      "random_seed": 20261104,
+      "fit_population": "development_oof",
+      "C": 1.0,
+      "penalty": "l2",
+      "solver": "lbfgs",
+      "max_iter": 2000,
+      "tol": 1e-10,
+      "additional_preprocessing": "none; frozen Phase1 moments only",
+      "approval": "OFFLINE RESEARCH ONLY - NOT APPROVED FOR DEPLOYMENT"
+    }
+  },
+  "feature_order": [
+    "total_mof",
+    "short_term_price_drift",
+    "cumulative_price_change"
+  ],
+  "frozen_normalizer_sha256": "410ca3044cba0d2a6290e15b41775b18988466b1ab2481c00c305501d35df8f5",
+  "development_dataset_sha256": "3fd6ccde5d7a36067ebe70663ac3b2fe9971e56937cbf4e815c0d38dabda6bbb",
+  "config": {
+    "schema": "phase4a_offline_classifier_study_v1",
+    "features": [
+      "total_mof",
+      "short_term_price_drift",
+      "cumulative_price_change"
+    ],
+    "models": [
+      "majority_prior",
+      "mof_only",
+      "drift_only",
+      "cumulative_only",
+      "logistic_3"
+    ],
+    "C": 1.0,
+    "penalty": "l2",
+    "solver": "lbfgs",
+    "max_iter": 2000,
+    "tol": 1e-10,
+    "new_preprocessing": "none",
+    "frozen_normalizer_sha256": "410ca3044cba0d2a6290e15b41775b18988466b1ab2481c00c305501d35df8f5",
+    "five_fold_stratified": true,
+    "classifier_seed": 20261104,
+    "bootstrap_seed": 20261105,
+    "bootstrap_replicates": 10000,
+    "bootstrap_unit": "unique episode seed",
+    "bootstrap_scope": "Conditional on persisted fitted/OOF predictions; no repeated model refitting. OOF training-dependence and fitting uncertainty not fully captured.",
+    "max_A_false_BUY_upper": 0.05,
+    "max_F_false_SELL_upper": 0.1,
+    "max_A_conditional_wrong_upper": 0.1,
+    "min_A_selected": 5,
+    "min_F_selected": 5,
+    "threshold_grid_A": [
+      0.0,
+      0.01,
+      0.025,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.4
+    ],
+    "threshold_grid_F": [
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      0.95,
+      0.975,
+      0.99,
+      1.0
+    ],
+    "probability_BUY_threshold": 0.5,
+    "probability_tie_rule": "BUY at p>=.5",
+    "calibration_bins": 10,
+    "outcome_triage": {
+      "weak_AUC": 0.75,
+      "weak_AUC_bootstrap_lower": 0.65,
+      "strong_AUC": 0.9,
+      "strong_Brier_max": 0.15,
+      "strong_ECE_max": 0.1,
+      "strong_coverage_min": 0.25,
+      "qualification": "Predeclared descriptive diagnostics only; not deployment acceptance or execution-success criteria."
+    },
+    "no_test_feedback": true,
+    "final_test_run": false,
+    "simulator_run": false,
+    "expert_inference_run": false
+  }
+}

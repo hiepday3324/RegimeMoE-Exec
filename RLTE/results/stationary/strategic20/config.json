@@ -1,0 +1,287 @@
+{
+  "market": {
+    "market": "strategic",
+    "execution_direction": "sell",
+    "num_lots": 20,
+    "terminal_time": 150,
+    "time_delta": 15,
+    "drop_feature": null,
+    "forced_direction": null,
+    "observation_dim": 67,
+    "action_dim": 7,
+    "hidden_dim": 128
+  },
+  "feature_schema": {
+    "market": {
+      "market": "strategic",
+      "execution_direction": "sell",
+      "num_lots": 20,
+      "terminal_time": 150,
+      "time_delta": 15,
+      "drop_feature": null,
+      "forced_direction": null,
+      "observation_dim": 67,
+      "action_dim": 7,
+      "hidden_dim": 128
+    },
+    "dtype": "float32",
+    "feature_names": [
+      "mof",
+      "short_mid_drift",
+      "obi",
+      "cumulative_mid_change",
+      "mof_mean_last3",
+      "mof_std_last3",
+      "short_mid_drift_std_last3"
+    ],
+    "first_four_indices": [
+      63,
+      66,
+      5,
+      3
+    ],
+    "first_four_multipliers": [
+      1.0,
+      10.0,
+      1.0,
+      10.0
+    ],
+    "observation_layout": "16 base/depth + 7 order allocation + 20 levels + 20 queues + 4 final features",
+    "sources": [
+      "simulation/agents.py:1063-1097,1173-1180,1198-1233",
+      "simulation/market_gym.py:192-282",
+      "strategic_router_r1_signals.py:extract_r1_total"
+    ],
+    "mof": "Native requested market volume including own orders, inclusive processed logs [t-15,t].",
+    "obi": "Native five-level imbalance before depth normalization, including own resting orders.",
+    "short_drift": "Native bisect_left(t-15) log-window midpoint change in price units.",
+    "cumulative": "Native reset midpoint after warm-up. Raw change is zero at t=0.",
+    "rolling": {
+      "max_observations": 3,
+      "includes_current": true,
+      "episode_local": true,
+      "std_ddof": 0
+    },
+    "timing": "Use only native returned pre-action observations, without terminal padding.",
+    "private_direction": "Offline binary training target and evaluation stratification only."
+  },
+  "source_sha256": {
+    "temporal_router20.py": "047fe26c49efbf4141a72f5ef0f8b749b0c981842841166b75983c0d3b3caa52",
+    "run_temporal_router20.py": "56ed5fa8a3cfcabb53bd39587b9bfef2954deb96679a52d7084e5b41ac1e5f52",
+    "tests/test_temporal_router20.py": "850c80da60c5a00aed08c2e9aa7d17b96d54c78e1bf14a92196b5162412d34a9",
+    "temporal_router60.py": "f7af0ae4fd6c5c39785a575dc7f4a3e744077e69d697b506caacad0a33696634",
+    "strategic_router_phase4b.py": "2344e58feb75a473e293e20789540a784afb8097029de49b9dde7c5311b874f3",
+    "evaluate_strategic_router_phase4b.py": "24c30313555d4b294952232dd422d2681b169c8ee1c623d3bd16e137e574f5c0",
+    "analyze_strategic_router_phase4b.py": "dadbce5ff4808da39af590faa4eacab691530ba9a882a3511ecdcc3ad1842567",
+    "strategic_router_r1_common.py": "741e720f1ca075b51d94f2fd7a150628da4524178d62e49d5514b3ab03930421",
+    "strategic_router_r1_signals.py": "68d640d45491683f1fb56141cbbdb388b80499ec1f1e0e7a2ac0526e17f59741",
+    "train_regime_moe_market_v6.py": "3ff1bf3c898a1d176aefa8ab3e90ac183a2b94560f54322c8407c3945ee2b246",
+    "rl_files/MOE.py": "4f1a26269a76d33d570cf6fddc7ea42245da9e096384437f5001b4ac8f28769e",
+    "simulation/agents.py": "2f31da650401558d8e936fa1dc03bf573ce4ecf63927d58800f1ccb553511662",
+    "simulation/market_gym.py": "9509d98cbee7c3f38d472d45097ce32cd006776807582ef46836a2011de908c6",
+    "config/config.py": "bebf43c2b6ed3a4c160186fae0119e136f302c54e5780889e9aa6b8e04242102"
+  },
+  "static_reference": {
+    "identity": {
+      "classifier_sha256": "6494ced9e354305d6dbb74dde5bb9751f725a7dc54f949a9b970c77d8c100bb9",
+      "classifier_model": {
+        "model": "logistic_3",
+        "coefficient": [
+          1.1831861920112927,
+          2.613748969239981,
+          6.791908307554337e-09
+        ],
+        "intercept": 0.6070737408662371,
+        "feature_order": [
+          "total_mof",
+          "short_term_price_drift",
+          "cumulative_price_change"
+        ],
+        "selected_features": [
+          "total_mof",
+          "short_term_price_drift",
+          "cumulative_price_change"
+        ],
+        "orientation": [
+          "positive_buy",
+          "positive_buy",
+          "positive_buy"
+        ],
+        "constant_prior_fallback": false,
+        "training_buy_prior": 0.48828125,
+        "random_seed": 20261104,
+        "fit_population": "development_oof",
+        "C": 1.0,
+        "penalty": "l2",
+        "solver": "lbfgs",
+        "max_iter": 2000,
+        "tol": 1e-10,
+        "additional_preprocessing": "none; frozen Phase1 moments only",
+        "approval": "OFFLINE RESEARCH ONLY - NOT APPROVED FOR DEPLOYMENT"
+      },
+      "thresholds": {
+        "t_A": 0.2,
+        "t_F": 0.6
+      },
+      "feature_order": [
+        "total_mof",
+        "short_term_price_drift",
+        "cumulative_price_change"
+      ],
+      "positive_class": "BUY",
+      "phase4a_complete_sha256": "dc0be6d0d3217f7f1f1564a280c6a9c584558311a14942ac3fb6f92c73060ebc",
+      "normalization": {
+        "mean": [
+          0.08743492513895035,
+          0.125156968832016,
+          0.9719548225402832
+        ],
+        "std": [
+          0.5260173678398132,
+          0.631344199180603,
+          1.916324257850647
+        ],
+        "signs": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "count": 7167
+      },
+      "normalizer_file_sha256": "410ca3044cba0d2a6290e15b41775b18988466b1ab2481c00c305501d35df8f5",
+      "normalizer_state_sha256": "70398c4aad9c7577a4e13b91b78d890942d0d0e51f2b26e715fc4c3457fc7561",
+      "frozen_experts": {
+        "generalist": {
+          "path": "regime_market_runs/strategic20_G400_seed0/strategic_lots_20/generalist_checkpoint.pt",
+          "selected_update": 280,
+          "file_sha256": "3253b0e0e9e0c01b0b081619eb15f028b3ceb1505bb9a468b7f5685bc7eb3b4b",
+          "state_sha256": "9de3c884cd3aecb71fa83505b112a8be8e87ceff982a6327a38dee93446b7f22"
+        },
+        "favorable": {
+          "path": "regime_market_runs/strategic20_FA300_from_G400_seed0/favorable/best_checkpoint.pt",
+          "selected_update": 140,
+          "file_sha256": "8542bdfc25c48116e0cb7d1889a9d8f9192515c6480c652e5f00e91643e61e34",
+          "state_sha256": "9b5ac13582c1cda92deeff86b170ea9e147883659cc0d22d7dd34531d1595051"
+        },
+        "adverse": {
+          "path": "regime_market_runs/strategic20_FA300_from_G400_seed0/adverse/best_checkpoint.pt",
+          "selected_update": 260,
+          "file_sha256": "532f59ad3842495bf920c75dd0f47d293b1656f4b3334ce2c2a88592cc441860",
+          "state_sha256": "d014a7a789595ba4229d84b8cb0a4e2db5ff56767976421a6e5d1cbedc7d3396"
+        }
+      },
+      "R1_checkpoint_sha256": "2aa960f6f9c59cbea45a2a3be2820c0959b9412ccd6537d5250ffa8cdc88c8d6",
+      "R2_checkpoint_sha256": "e065336f9114f980a738eb9acf32436efece7ebc74790ed85b11ad148c6445dc",
+      "phase4a_source_approval_preserved": true,
+      "new_authorization": "Controlled Phase4B research benchmark only; no live deployment."
+    },
+    "phase4b_artifact_sha256": {
+      "complete.json": "b7557d5c6472c610f62808ff67e275130c8d6466e0607ba0ad3b8c2a5d0c6b23",
+      "run_config.json": "9496d4c81d626df8cebe4f72b12504f62f9dba5421fb63d6b5fff9da0c93f153",
+      "classifier_identity.json": "1d36a3145f0bfbe56c47ccc2aec299b556a4aa07a5e449f355e87176c1e718b0",
+      "input_sha256.json": "54577b6ca18f9067745bc070752c72ddac89689c8788576f98abc06c8cd9ae1d"
+    },
+    "verified_checkout_files": 733,
+    "historical_code_verified_from_git": {
+      "optimize_regime_moe_router.py": {
+        "git_blob": "2ffdc3df5e704b14db3a004b0c50bd83ea809ecd",
+        "sha256": "20a3a282d268f2fede0b0ffa42dd445ca1dadcbe1d51616c4ede42e8e0df60d3"
+      },
+      "evaluate_regime_moe_router.py": {
+        "git_blob": "4ee9fd1ed594b64788a7a6c4c4436e474a30f57d",
+        "sha256": "f78d306c50256031e310375fca141b872b7456b3e9cfa69f74356b929d0bda6e"
+      }
+    },
+    "historical_handoff_documents_unavailable": {
+      "PHASE3_R2_IMPLEMENTATION_HANDOFF.md": "17d5cef297f22d99227df4a69eafcc569950670522a9e399cbeb79cf36b1c867",
+      "PHASE4A_CAUSAL_ORACLE_FEASIBILITY_HANDOFF.md": "484298fe4e764ee8d1db6344f1406c46260cbef5a28d4bef6b3bebaefe0a857d",
+      "PHASE4B_FROZEN_SELECTOR_IMPLEMENTATION_HANDOFF.md": "a0182348c79882b5164db57943276d529e61ab596bcc0e309bcba3bab9f7b00c"
+    },
+    "verification_scope": "Sealed frozen inference inputs. Full historical handoff document reconstruction is unavailable."
+  },
+  "expert_identity": {
+    "generalist": {
+      "path": "regime_market_runs/strategic20_G400_seed0/strategic_lots_20/generalist_checkpoint.pt",
+      "selected_update": 280,
+      "file_sha256": "3253b0e0e9e0c01b0b081619eb15f028b3ceb1505bb9a468b7f5685bc7eb3b4b",
+      "state_sha256": "9de3c884cd3aecb71fa83505b112a8be8e87ceff982a6327a38dee93446b7f22"
+    },
+    "favorable": {
+      "path": "regime_market_runs/strategic20_FA300_from_G400_seed0/favorable/best_checkpoint.pt",
+      "selected_update": 140,
+      "file_sha256": "8542bdfc25c48116e0cb7d1889a9d8f9192515c6480c652e5f00e91643e61e34",
+      "state_sha256": "9b5ac13582c1cda92deeff86b170ea9e147883659cc0d22d7dd34531d1595051"
+    },
+    "adverse": {
+      "path": "regime_market_runs/strategic20_FA300_from_G400_seed0/adverse/best_checkpoint.pt",
+      "selected_update": 260,
+      "file_sha256": "532f59ad3842495bf920c75dd0f47d293b1656f4b3334ce2c2a88592cc441860",
+      "state_sha256": "d014a7a789595ba4229d84b8cb0a4e2db5ff56767976421a6e5d1cbedc7d3396"
+    }
+  },
+  "runtime": {
+    "python": "3.11.0 | packaged by conda-forge | (main, Jan 14 2023, 12:27:40) [GCC 11.3.0]",
+    "executable": "/home/hiepday3324/miniforge3/envs/rlte/bin/python",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "versions": {
+      "numpy": "1.26.4",
+      "torch": "2.2.2+cu121",
+      "gymnasium": "0.29.1",
+      "scipy": "1.11.3",
+      "scikit-learn": "1.4.1.post1"
+    },
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+    },
+    "device": "cuda",
+    "workers": 8,
+    "rollout_batch_seeds": 32,
+    "gpu_name": "NVIDIA GeForce RTX 3060",
+    "expert_batch_size": 1,
+    "deterministic_algorithms": true,
+    "tf32_matmul": false
+  },
+  "thresholds": {
+    "t_A": 0.2,
+    "t_F": 0.6
+  },
+  "confirmations": 2,
+  "global_history": "unverified",
+  "seed_audit_sha256": "5ed0663d00bfe8f8bae3fe7fcdb30fd06e09b7e271acf6b06232b81b5be20072",
+  "inventory_before_sha256": "0fe564bcb0766c7af349a95efb59ce9d1485f520994189e0925cadc171d6d443",
+  "schema": "strategic20_five_policy_10k_v1",
+  "policies": [
+    "G20",
+    "F20",
+    "A20",
+    "Static-Old20",
+    "Hybrid-Temporal20"
+  ],
+  "temporal": {
+    "complete_sha256": "c000ce2ae098a4363fc9776d5eb81dd302438746eefeffcb490631799c53c626",
+    "model_sha256": "b5ea09598832ad564996bfc9343f90e34a9ab05c4205e0422af1b1566e792be8",
+    "normalizer_sha256": "7ea5e99d7469c13861fbac0f6090a9193732bbaa2985072779bdc1754155d7d6",
+    "classifier_origin": "new native Strategic20 fit"
+  },
+  "seed_blocks": {
+    "evaluation": {
+      "start": 3330000000,
+      "capacity": 10000,
+      "count": 10000,
+      "seed_end": 3330009999
+    },
+    "smoke": {
+      "start": 3340000000,
+      "capacity": 10000,
+      "count": 12,
+      "seed_end": 3340009999
+    }
+  },
+  "bootstrap_replicates": 20000,
+  "bootstrap_seed": 20261106,
+  "tie_tolerance": 1e-12,
+  "payload_sha256": "ef310680d91bde0c0abe3412f415a328427290e3ed99ff90e86db5be96b7416d"
+}

@@ -1,0 +1,250 @@
+{
+  "schema": "strategic60_hybrid_vs_static_10k_v1",
+  "market": {
+    "market": "strategic",
+    "execution_direction": "sell",
+    "num_lots": 60,
+    "terminal_time": 150,
+    "time_delta": 15,
+    "drop_feature": null,
+    "forced_direction": null,
+    "observation_dim": 147,
+    "action_dim": 7,
+    "hidden_dim": 128
+  },
+  "policies": [
+    "Static-Old60",
+    "Hybrid-Temporal60"
+  ],
+  "deterministic": true,
+  "frozen_inputs": {
+    "phase1_owner": "/mnt/d/RegimeMoE-Exec/RLTE/regime_market_runs/strategic60_temporal_router_phase1_v1",
+    "phase1_sha256": {
+      "config.json": "33fd3b084dff3f54bb9a0e82ea139a7593dc77dd0fbf28ccd2d6b442a57485c9",
+      "split_manifest.json": "500014ad0a60be57e56ffa5b32ab9b42990a4a7fbd7914abd8b152630d0613d4",
+      "training/complete.json": "79f17599cafeacc1760ef6e23c34f4755e773e38c40e67ea5deae442b4a08220",
+      "training/model.json": "1bf3a6d7ceba245400691d863f493af7ff52874a622623a2b22600e99bcc28da",
+      "training/normalizer.json": "290810ef8c579061443d70e6370c422eb38d5e2da4cb67ec0aee8d4cb512db3f",
+      "hysteresis/complete.json": "a4be8f034c5078cd9fff4f77210c838eec8b02d1a086f4411f05151a2d58206c",
+      "hysteresis/hysteresis.json": "bf5678d2b9bbd3ecd5c27fccde2a18c098302880e93c1170024a1b150ab869b5"
+    },
+    "old_classifier": {
+      "owner": "/mnt/d/RegimeMoE-Exec/RLTE/regime_market_runs/strategic60_causal_selector_classifier_v1",
+      "classifier_sha256": "5735fe30641bd021c09aaac6fae8fea2936ec888fe39842bfc027c171ec96811",
+      "normalizer_sha256": "d26bad986b4b8615e3c300649000a61c67e31e07cebbf30c3c5993816116c603",
+      "complete_sha256": "dfaaa895066b6618bc9248424c141cdc939dff955a1cfa3f22e98bf7f4dc9a57",
+      "config_sha256": "57dfa7d25ff70954ce77499db044027567bbf705608f6f6c5beea77d078b3920",
+      "seed_manifest_sha256": "2c0850712544e158f2931aa94b7a332fb39a60ec7699b471f1dd594ecd8f83ed"
+    },
+    "experts": {
+      "G": {
+        "path": "regime_market_runs/strategic60_G400_seed0/strategic_lots_60/generalist_checkpoint.pt",
+        "file_sha256": "556abbce08708f6e9fe75e06828b1e6adb275d6f3ea74904dcb5a6001ac356df",
+        "state_sha256": "72d86c06f8b19b530386e31dff7462551b921bf1ab93910cf25bf43b839c68d5",
+        "selected_update": 320,
+        "variance": 0.3162277638912201,
+        "architecture": {
+          "market": "strategic",
+          "execution_direction": "sell",
+          "num_lots": 60,
+          "terminal_time": 150,
+          "time_delta": 15,
+          "drop_feature": null,
+          "forced_direction": null,
+          "observation_dim": 147,
+          "action_dim": 7,
+          "hidden_dim": 128
+        }
+      },
+      "F": {
+        "path": "regime_market_runs/strategic60_FA300_from_G400_seed0/favorable/best_checkpoint.pt",
+        "file_sha256": "a2f0e12f9a9ce1b5280b283ec0201a9bd17ee6565665d0950e8db3ec56d42191",
+        "state_sha256": "468bbf8ee1bf8482e92e04dfca1625452660ab7060aee2635f50ff9f2fa8f3cd",
+        "selected_update": 180,
+        "variance": 0.3162277638912201,
+        "architecture": {
+          "market": "strategic",
+          "execution_direction": "sell",
+          "num_lots": 60,
+          "terminal_time": 150,
+          "time_delta": 15,
+          "drop_feature": null,
+          "forced_direction": null,
+          "observation_dim": 147,
+          "action_dim": 7,
+          "hidden_dim": 128
+        }
+      },
+      "A": {
+        "path": "regime_market_runs/strategic60_FA300_from_G400_seed0/adverse/best_checkpoint.pt",
+        "file_sha256": "cc0a523d0ec2a67e424c1147d218ffca2adcb39214699101c28f05576350886a",
+        "state_sha256": "324afd4b8fc2da001185c973fa9781575bb491685815975a9a1ccaa6bf499e92",
+        "selected_update": 300,
+        "variance": 0.3162277638912201,
+        "architecture": {
+          "market": "strategic",
+          "execution_direction": "sell",
+          "num_lots": 60,
+          "terminal_time": 150,
+          "time_delta": 15,
+          "drop_feature": null,
+          "forced_direction": null,
+          "observation_dim": 147,
+          "action_dim": 7,
+          "hidden_dim": 128
+        }
+      }
+    },
+    "phase1_sources": {
+      "strategic60_selector_common.py": "73321e267a64902bef7a6635b3801afdee1c0b5599b8b2b0c936fa6302587eb5",
+      "train_strategic60_causal_selector.py": "b291839fd972e654302be257f2a963d3ec370e2088e09291a31d18431814ed73",
+      "evaluate_strategic60_causal_selector.py": "fcf302fe57c1f1cbfe95c645530f09171209b473c0a676c6dfb9a264640b3b47",
+      "analyze_strategic_router_phase4a.py": "54cda21ca7bd17fc04f1dc5b1434af72cd427c80f1eabdbcac415af4dc8f3f29",
+      "strategic_router_phase4b.py": "2344e58feb75a473e293e20789540a784afb8097029de49b9dde7c5311b874f3",
+      "evaluate_strategic_router_phase4b.py": "24c30313555d4b294952232dd422d2681b169c8ee1c623d3bd16e137e574f5c0",
+      "analyze_strategic_router_phase4b.py": "dadbce5ff4808da39af590faa4eacab691530ba9a882a3511ecdcc3ad1842567",
+      "strategic60_training_common.py": "e8298ca213a906c42fd143aefd2dd7e96cb11d786d06765b4e046a8cbefd0b53",
+      "train_regime_moe_market_v6.py": "3ff1bf3c898a1d176aefa8ab3e90ac183a2b94560f54322c8407c3945ee2b246",
+      "train_regime_moe_specialists.py": "9736375c858ede0bd53253341cec178f2042792a03f64dbac26d4423fa007e53",
+      "strategic_training_common.py": "19b15d2ed30fffbbcec70901ef4d6b61b09fce1f0b87925b94964bb0dee0630b",
+      "evaluate_regime_moe_specialists_v2.py": "39fa36476eccba9096cbcb2050a5e6be712f68f1e5e11269ec0b991d134bc303",
+      "simulation/agents.py": "2f31da650401558d8e936fa1dc03bf573ce4ecf63927d58800f1ccb553511662",
+      "simulation/market_gym.py": "9509d98cbee7c3f38d472d45097ce32cd006776807582ef46836a2011de908c6",
+      "config/config.py": "bebf43c2b6ed3a4c160186fae0119e136f302c54e5780889e9aa6b8e04242102",
+      "rl_files/MOE.py": "4f1a26269a76d33d570cf6fddc7ea42245da9e096384437f5001b4ac8f28769e",
+      "rl_files/actor_critic.py": "bbe66d54e0d1b4b2dfa0e5806078578e7606e9c4596eb1b6aff1f0e381df9dd2",
+      "limit_order_book/limit_order_book.py": "52820fc2ef075a9c232c3acfbfc63f77cf49f1348eb561fe064b62f3531d1203",
+      "initial_shape/noise_65.npz": "4fdf6261886f0e3d2a39db70ea7c0a7e7ed89b15d030dd041a39a5d700c0d254",
+      "initial_shape/noise_flow_65.npz": "4fdf6261886f0e3d2a39db70ea7c0a7e7ed89b15d030dd041a39a5d700c0d254",
+      "evaluate_strategic60_selector_ablation.py": "feb7bf08c23f44af4e379e2eec667b6fa6674ebf2e47fb0964f1ff3f901e19e0",
+      "temporal_router60.py": "f7af0ae4fd6c5c39785a575dc7f4a3e744077e69d697b506caacad0a33696634",
+      "run_temporal_router60.py": "42e42eaa59a78eb04665ec68066abac4a4c45058861276126b21a4099793408d"
+    },
+    "evaluator_sha256": "9cb87bb0ad6b7e543b6e8558f35cf359d16e3b85b18919f8850bf94b23531b24",
+    "reference_complete_sha256": "687875ad95a231d7445420240526fc7289fc51bf0ddf17f3512667f9e9cc7ec3",
+    "thresholds": {
+      "A_at_or_below": 0.2,
+      "F_at_or_above": 0.6
+    },
+    "confirmations": 2,
+    "temporal_feature_schema": {
+      "observation_shape": [
+        147
+      ],
+      "dtype": "float32",
+      "market": {
+        "market": "strategic",
+        "execution_direction": "sell",
+        "num_lots": 60,
+        "terminal_time": 150,
+        "time_delta": 15,
+        "drop_feature": null,
+        "forced_direction": null,
+        "observation_dim": 147,
+        "action_dim": 7,
+        "hidden_dim": 128
+      },
+      "features": [
+        {
+          "name": "mof",
+          "index": 143,
+          "scale": 1,
+          "unit": "imbalance",
+          "market_input": "Native requested market-order flow in [t-15,t], including own orders. A live trade tape may not expose this quantity."
+        },
+        {
+          "name": "short_mid_drift",
+          "index": 146,
+          "scale": 10,
+          "unit": "native price",
+          "market_input": "Public book midpoint change using the native 15s log window. Previous executions can move the quotes."
+        },
+        {
+          "name": "obi",
+          "index": 5,
+          "scale": 1,
+          "unit": "imbalance",
+          "market_input": "Public five-level bid/ask depth imbalance before depth normalization. Own resting orders and fills can change the book."
+        },
+        {
+          "name": "cumulative_mid_change",
+          "index": 3,
+          "scale": 10,
+          "unit": "native price",
+          "market_input": "Public book midpoint relative to its reset-time value. Own actions can move the quotes. Zero at t=0."
+        },
+        {
+          "name": "mof_mean_last3",
+          "source": "mof",
+          "statistic": "mean"
+        },
+        {
+          "name": "mof_std_last3",
+          "source": "mof",
+          "statistic": "population_std"
+        },
+        {
+          "name": "short_mid_drift_std_last3",
+          "source": "short_mid_drift",
+          "statistic": "population_std"
+        }
+      ],
+      "window": {
+        "max_observations": 3,
+        "includes_current": true,
+        "episode_local": true,
+        "startup": "Use available observations. At t=0 both standard deviations are zero.",
+        "execution_influence": "Rolling features inherit the influence of execution on their source signals."
+      },
+      "timing": "One returned native pre-action observation per decision. No terminal observations.",
+      "excluded": [
+        "private StrategicAgent direction at inference",
+        "time and inventory as predictors",
+        "own order allocation/queue fields as predictors",
+        "future observations",
+        "rewards"
+      ],
+      "native_sources": [
+        "simulation/agents.py:1056-1235",
+        "simulation/market_gym.py:192-282",
+        "config/config.py:93"
+      ]
+    }
+  },
+  "source_sha256": {
+    "evaluate_strategic60_hybrid_vs_static_10k.py": "014826aeeb45c22f8e4769179f6ea7b7f3b78176de1b9e79a5a6ffc2230aafd4",
+    "tests/test_strategic60_hybrid_vs_static_10k.py": "d685a2a89b94eeec8aebd0d49cce0bb2e211b71d453cf6b3d1ed3ac7b32cbd38"
+  },
+  "workers": 8,
+  "device": "cuda",
+  "versions": {
+    "python": "3.11.0",
+    "torch": "2.2.2+cu121",
+    "numpy": "1.26.4",
+    "gymnasium": "0.29.1",
+    "scikit_learn": "1.4.1.post1"
+  },
+  "cuda_device": "NVIDIA GeForce RTX 3060",
+  "seed_blocks": {
+    "evaluation": {
+      "start": 3260000000,
+      "capacity": 10000,
+      "count": 10000,
+      "seed_end": 3260009999
+    },
+    "smoke": {
+      "start": 3250000000,
+      "capacity": 12,
+      "count": 12,
+      "seed_end": 3250000011
+    }
+  },
+  "global_history": "unverified",
+  "bootstrap_seed": 20261106,
+  "bootstrap_replicates": 20000,
+  "tie_tolerance": 1e-12,
+  "diagnostic_margin": -0.05,
+  "seed_audit_sha256": "68fdb96ca436288653a025e6d76667b6c3516a57eff142c8f56c7685411ee133",
+  "workspace_inventory_before_sha256": "fa715af42058adb3b47bc02fdc4163e29658c59fbfe9f0856e723db49d51ed3c",
+  "payload_sha256": "39b1ae4f33c1e170798e6e70cc1bc8f85c926a3a163b0a3e9f21e5ca288ef889"
+}

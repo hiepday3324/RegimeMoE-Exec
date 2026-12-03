@@ -1,0 +1,944 @@
+{
+  "schema": "phase4a_t0_offline_dataset_v1",
+  "features": [
+    "total_mof",
+    "short_term_price_drift",
+    "cumulative_price_change"
+  ],
+  "contract": [
+    [
+      63,
+      1.0,
+      "native_signed_requested_market_volume_imbalance"
+    ],
+    [
+      66,
+      10.0,
+      "native_price"
+    ],
+    [
+      3,
+      10.0,
+      "native_price"
+    ]
+  ],
+  "phase3_owner": "/mnt/d/RegimeMoE-Exec/RLTE/regime_market_runs/strategic20_R2_total_BO96",
+  "phase1_owner": "/mnt/d/RegimeMoE-Exec/RLTE/regime_market_runs/strategic20_R1_total_phase1",
+  "config_sha256": "a69440fafc34cff82451e56bf5794215509ecd03e7bad5be762002a0772dc9df",
+  "selected_trial": 71,
+  "selected_router_sha256": "e065336f9114f980a738eb9acf32436efece7ebc74790ed85b11ad148c6445dc",
+  "source_references": [
+    {
+      "result": "trials/trial_0000/result.json",
+      "payload_sha256": "a9d269bd89ed1c1059a444e1e6722f0d69d916cee1c93d31ca174dd57c736147",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0000/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0000/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0001/result.json",
+      "payload_sha256": "ac96bfd10b91482b164f8ca08d20102d49ce7c2a028a99e518a517ffc4b8654d",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0001/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0001/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0002/result.json",
+      "payload_sha256": "f2704d53ee9c12d1d319f10e22fe898ef5cdacf1f5f30a18b2f8546c26bda8b2",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0002/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0002/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0003/result.json",
+      "payload_sha256": "a4065c69f0a3237878dc356b644463c5fa65d1002afd4bc868eb6513a8f4419b",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0003/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0003/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0004/result.json",
+      "payload_sha256": "572deefc8f4f799168163ee468b976e225898d227a6e1b16be8a7713ba0974b9",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0004/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0004/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0005/result.json",
+      "payload_sha256": "03bf0469c78b4a685e7bd507eba5fd1d8de1a2304f8313754804787d8d003b3a",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0005/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0005/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0006/result.json",
+      "payload_sha256": "df4a77ae3c6f723d0717212270e4ea20269a553f34bcdffb30d778895dd265af",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0006/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0006/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0007/result.json",
+      "payload_sha256": "dceb6be2406a08bb88aca36da869ad38f44d32d8ce8abe56fe2b74261c3258ad",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0007/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0007/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0008/result.json",
+      "payload_sha256": "760cbee5e50f6c94aeef89357557cef5a6691e8d91fad492a85498cfb59b9537",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0008/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0008/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0009/result.json",
+      "payload_sha256": "14449ce81e545692103584d5b261ba2dff883ab9fb8474051daccfeeedc4838a",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0009/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0009/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0010/result.json",
+      "payload_sha256": "6143b725d21733a7b0c2949fb0344b2d308770f44e1a33e10b818df613d2a02a",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0010/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0010/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0011/result.json",
+      "payload_sha256": "5c6660b4ba0fd7583d783d56cff9ce43d2641441b80172ebae998bd13697c4e8",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0011/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0011/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0012/result.json",
+      "payload_sha256": "6676da5d4202fb28b33bee932f8b73253e9a95be7949fe6381748408a2c32019",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0012/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0012/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0013/result.json",
+      "payload_sha256": "e84c9264fe7c42b30f5a5259edb3599be6f6929cb35f4fe94a485549b40dd04c",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0013/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0013/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0014/result.json",
+      "payload_sha256": "ca4376730de8de8ad579aaa7fa04f272da47e753338a464d8a5ec4c0c2ea6599",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0014/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0014/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0015/result.json",
+      "payload_sha256": "d4c9aef1f6fbb3446f5316875d42fa91d2e7e686e9cc423237fd98096054cba7",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0015/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0015/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0016/result.json",
+      "payload_sha256": "10c302bf05a808825592a94406d9068bad383c7148d3a6e5b38023439023847f",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0016/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0016/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0017/result.json",
+      "payload_sha256": "8ec7407606e98f846737dd95983646502c6f73da7d45ed4585c706e2211f3410",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0017/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0017/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0018/result.json",
+      "payload_sha256": "c8dd2b1ec5e1a480e5928039a741f2272c9c51fafdaa1223e864b496ad174d0d",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0018/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0018/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0019/result.json",
+      "payload_sha256": "7a8c64a63cac62556347456be3881c5979e562bc2a40fa9fce7f3424f5582250",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0019/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0019/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0020/result.json",
+      "payload_sha256": "24a54cbb741ce35171617558945869c52f58a1a2f912ec09b7ac2e27233e86ee",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0020/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0020/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0021/result.json",
+      "payload_sha256": "2cc33f2319563bd675edaed4f41ac976dbc3ff7329c4712e14a587f668a04080",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0021/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0021/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0022/result.json",
+      "payload_sha256": "5af365ed2389a26209fc7e2892298205388a5350ed8fc1647c6b6d1e9aaa9f3a",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0022/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0022/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0023/result.json",
+      "payload_sha256": "9309fe4a7453684508cbd7e5d0f810c620faab6e1e1ae674ad057cc3184fb5b8",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0023/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0023/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0024/result.json",
+      "payload_sha256": "3bbd1fb9a77bd3fe951bce4d3250f2d20fc75a987aee3dddf7d57c3020138d88",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0024/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0024/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0025/result.json",
+      "payload_sha256": "d13745cabe760de79349536078b7058bfdd0c4bbcae52133e18d5ef490d87344",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0025/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0025/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0026/result.json",
+      "payload_sha256": "a68b28a85890845ecdbeeb51fea9be0a9c9e539e86f3209e1abdf11b59806f6b",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0026/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0026/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0027/result.json",
+      "payload_sha256": "b0f989159ce84eed2f79c6edd37a89b9eeea5aa6163afd4fdc25775117a2db96",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0027/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0027/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0028/result.json",
+      "payload_sha256": "44934cf1c4f5d7e12ab946974b6e02f71afc3c150845457b0da96c810a83ad6e",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0028/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0028/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0029/result.json",
+      "payload_sha256": "23a4951d803c480041cadb5aeadfaab00c53247dbe9fe4c0db174043f0150963",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0029/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0029/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0030/result.json",
+      "payload_sha256": "a006deb71f645a0a98d0b4a3247b97036829fe2a64859b6e78df06dcc05b1cdc",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0030/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0030/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0031/result.json",
+      "payload_sha256": "abd436445b9c483e3a8a40f68cb251c75847bae3541229d8af97f8b6cea5db1d",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0031/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0031/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0032/result.json",
+      "payload_sha256": "cd2d21d85a7da1de11236753bddb5dcf29f5836e0688fa0eaa1c3dee3f720cc5",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0032/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0032/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0033/result.json",
+      "payload_sha256": "e0ec1e00059d2e50e7b544420a63b3a2ca73905c9e4feb24edb8d53041ada956",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0033/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0033/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0034/result.json",
+      "payload_sha256": "1f22ff54b0f282b75637d7b78828c79c38248f7ac1ae9562c656122f9e0c775d",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0034/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0034/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0035/result.json",
+      "payload_sha256": "b0356a3b9887fbffac448219eca60eee131cd1eb050a05c2a49e672cfa81f08e",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0035/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0035/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0036/result.json",
+      "payload_sha256": "44311cfe7ae889fc0f1ca788a04cc566d61eb5361074a9d9aff7468cd03df95c",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0036/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0036/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0037/result.json",
+      "payload_sha256": "84bb27e03840f57d9b794b09e9833abd0bdd4b5319bcb20a6f58aa8074a04729",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0037/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0037/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0038/result.json",
+      "payload_sha256": "48e98017d2e9c17aecd219cd57b9e167c18aa19ab030a898a6aa2f1b9793a7ed",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0038/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0038/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0039/result.json",
+      "payload_sha256": "5c98bfba657ea7aa1e62b159cd925b7f2d702bd6193b34a61ae50985ff97c8b7",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0039/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0039/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0040/result.json",
+      "payload_sha256": "c6387bd9d1ff77eda18197ee337ca43e67f70e3b3c618fed63f7ba7147555860",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0040/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0040/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0041/result.json",
+      "payload_sha256": "b5c08b1e3e0655fb18d0e3f9101dc34f1c72ea293d96648759536553b946972d",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0041/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0041/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0042/result.json",
+      "payload_sha256": "c9a34c721477ae7706bec69e47bd438f896aafe74ea87774f0d02717c4574ab2",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0042/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0042/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0043/result.json",
+      "payload_sha256": "34328543863b4b414748b407ab23d486291eba4173bbd6f8b3db05cb6cb6757f",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0043/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0043/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0044/result.json",
+      "payload_sha256": "f5c71a75672af679395ad7dc0729857ddd58f36e00989281053c55ed232b363e",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0044/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0044/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0045/result.json",
+      "payload_sha256": "0fa5b30f9e6f5783232be4b88019695375efe7e3989eb81967b9ee703e529ce7",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0045/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0045/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0046/result.json",
+      "payload_sha256": "c339409a25b068d2895adf926c41b530e1c8ac4d5b15c60b4578d9cdc585feba",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0046/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0046/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0047/result.json",
+      "payload_sha256": "be0755873166c1173160c36344292c6d07822bb469048e2ca9fd8b24b038dfa3",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0047/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0047/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0048/result.json",
+      "payload_sha256": "adb03850c8529f816c74fdb3c7965e12fbcfc3840c17190061fe08baa32a8000",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0048/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0048/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0049/result.json",
+      "payload_sha256": "21fc095d851500c65cc92c5a4dcc13ca8621c624c8c754669477edbcd73a0e01",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0049/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0049/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0050/result.json",
+      "payload_sha256": "430da125055aca25cd6c5f1ca97d81638e3b4baa252438c71f7a2e3758be967a",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0050/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0050/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0051/result.json",
+      "payload_sha256": "98fdb6e129027e47fa87867e354dfde4871c6926259b2d08c23f13c835819db2",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0051/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0051/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0052/result.json",
+      "payload_sha256": "e177a6315edf79853a909a03bd2b67e3361507679fe2739ae8ab5f01e34bbdaa",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0052/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0052/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0053/result.json",
+      "payload_sha256": "4ec0dbef46ae96949b0febba6e0733d4bf39213a2c85f7117e63264fe3c6c586",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0053/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0053/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0054/result.json",
+      "payload_sha256": "8a438c73300ec70374e9b1540c6ae5197997341186fc9c57c3f3c87c7f315c48",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0054/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0054/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0055/result.json",
+      "payload_sha256": "9592b9e6485999298407ceef88a79402dd13021e69300eb3a8351809a272dfca",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0055/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0055/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0056/result.json",
+      "payload_sha256": "ba246e6aba43406fe8452e62e18f842adc8e63b71b7f2bd4bb6ebf4184f0996b",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0056/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0056/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0057/result.json",
+      "payload_sha256": "d36e9cab56f5e2217a358cee595d41d160ec36e0588c10a87a19d13a73d4b8b9",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0057/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0057/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0058/result.json",
+      "payload_sha256": "7ba67cd995f8fb77b5d077d1fb6e010ceffe435da49dbf460c35274854243145",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0058/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0058/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0059/result.json",
+      "payload_sha256": "6ac14b36bc19a155d43ce9170e318beae1ac24a0c54918ee7dea1264deac5e60",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0059/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0059/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0060/result.json",
+      "payload_sha256": "7a6514f2af19c1f7e452a42db4e3fb82c8bb8dc8e8bf0a45e595dc37bffceecf",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0060/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0060/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0061/result.json",
+      "payload_sha256": "d849ad685dd537450a98435e03b2bd72a12aefd3ecdf495eaa791f17519b5527",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0061/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0061/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0062/result.json",
+      "payload_sha256": "d8cae167aa20ffe330e1192b26c6ae70b170672373efdbac698a73a8763abb78",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0062/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0062/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0063/result.json",
+      "payload_sha256": "7f5edcb83957339fcda2040db00745f0a94691716de4ec35ccf0946574f00d00",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0063/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0063/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0064/result.json",
+      "payload_sha256": "fb2382eaddfb78e4c623cec5bf28a78fa65a11b03ddbe00e9d439aa81c8ab91e",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0064/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0064/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0065/result.json",
+      "payload_sha256": "5710c27b431952cd47a4758db4d57407f6e9e1aa9172ac58abbd9243488d8cd9",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0065/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0065/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0066/result.json",
+      "payload_sha256": "5fe18ddd37cc5c4177cb6ff7c6d48000efa1c76ca46a466fd70aa46e282446de",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0066/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0066/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0067/result.json",
+      "payload_sha256": "07ad90cdfb81a2279d357d17e68f3229af204bf94c6b8de3783bc66c2343c23c",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0067/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0067/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0068/result.json",
+      "payload_sha256": "54a34dd3517a4f5fd07b49fb5910067d7318606301c67ce9d6fdbe6f3d28d12e",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0068/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0068/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0069/result.json",
+      "payload_sha256": "7fe2ca68a18ae866fb3409c26b560ff612195577499619a028b61c70c71ebd39",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0069/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0069/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0070/result.json",
+      "payload_sha256": "97d9b884b1c493ed2426b8668c7b89a958b1e47f7be00e3d9a3bf87175004a0d",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0070/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0070/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0071/result.json",
+      "payload_sha256": "f09a7bf9aba6eecfff26e1340d88c8464ee6a0c2c4e0df8f243eb39a2b76b841",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0071/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0071/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0072/result.json",
+      "payload_sha256": "6d53f614e763574d93ea97a5bb31e2dbd1f876c2d3d786a9275692151e53da73",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0072/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0072/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0073/result.json",
+      "payload_sha256": "7328b2526bca9883397de5275407a9a2993c30a9885fbdb7d44aa39875924382",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0073/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0073/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0074/result.json",
+      "payload_sha256": "3ca5813587e1258da86791e142e96ab15e37ec3250b7b8c9dbee89e54f468457",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0074/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0074/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0075/result.json",
+      "payload_sha256": "03e02b14ea75adb8cc210da924637626709fd4e13d340343f199d25e1dfff74a",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0075/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0075/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0076/result.json",
+      "payload_sha256": "8624a6678cab4232533fb48a87901ba224b8a51f42f3b0c9241c73d18f410e82",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0076/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0076/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0077/result.json",
+      "payload_sha256": "e12398e6b91ce39b5b00937a78a70d8316b4697bcdad0d2acb39353898f6e45a",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0077/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0077/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0078/result.json",
+      "payload_sha256": "151fdebffac3841eac02d1e26661f5d3627d80fa2a066ddd8a10df7eb3b7cef5",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0078/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0078/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0079/result.json",
+      "payload_sha256": "584ce04414f3ed8676ac161a6c71ec156633b14d19192909b0f27fb534774655",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0079/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0079/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0080/result.json",
+      "payload_sha256": "0472ef559346a773aafdc85330a228649f06ae2992fc3fb8c8a3fcc797e4dd1e",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0080/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0080/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0081/result.json",
+      "payload_sha256": "36c147601477a95d3f880d178d25ae509d36def7330c0239d472be29e88515fb",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0081/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0081/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0082/result.json",
+      "payload_sha256": "9f5635135b972cd6a8692a2d7bbbce0f8bd3ef2e8f3f632541e0aae2e62d6bb6",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0082/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0082/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0083/result.json",
+      "payload_sha256": "11f96fdde25c859907149e46a79b52e017fd16fb8732ee615df5ef7197c3e7e7",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0083/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0083/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0084/result.json",
+      "payload_sha256": "d0023f5fbee484b7162bba0f252d4af0123c7d48fe9d0cf9336e82191b9f5378",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0084/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0084/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0085/result.json",
+      "payload_sha256": "5beccfc890d63685ed7e926e6325660cbf01e385e4482e52d90c9d52bf7fe774",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0085/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0085/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0086/result.json",
+      "payload_sha256": "5a14ddb3225d21af84731d956ec93e98dbd9a89104064abfc75583774ea2497c",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0086/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0086/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0087/result.json",
+      "payload_sha256": "03528cc44bf5fa6d0fe102dad9d0018fdf392e9bace36f8559d10952fba1b7da",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0087/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0087/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0088/result.json",
+      "payload_sha256": "bf5b0a39c17170febf8961722cb75c8e6e18ce548f3e663e9d9b091bd5c93ae9",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0088/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0088/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0089/result.json",
+      "payload_sha256": "17a5541c32ee979add292986cd1503eb077b199399a3e36864f8385dbda92503",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0089/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0089/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0090/result.json",
+      "payload_sha256": "872acfa300ddb8d8e1134d1413a1d45755f124063516dd468019986b93327002",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0090/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0090/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0091/result.json",
+      "payload_sha256": "fe065c9aec94f6b5cd3d79e3505b0880f170d11c3c2da5d16f98c2cb0b691cd1",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0091/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0091/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0092/result.json",
+      "payload_sha256": "5328b593c6a1628df60608b97dc4ff945b2ee2c3d2271e82fc8c066bc72b400b",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0092/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0092/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0093/result.json",
+      "payload_sha256": "1bd9a8f14874f978e49df3fc27edc8af327aee2d6bf1a1367ab7ae39bfa87241",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0093/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0093/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0094/result.json",
+      "payload_sha256": "1e16ca27ae3c4e94171de0231656a214b45d9feb4a561ea003a6f7ce321e5fa9",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0094/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0094/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "trials/trial_0095/result.json",
+      "payload_sha256": "0d79a48da35d273f61cb3fc16defdfe81a5691ee6474b4f6c1582fa66042c17a",
+      "population": "development_oof",
+      "episode_csv": "trials/trial_0095/attempt_0000/episodes.csv",
+      "decisions_csv": "trials/trial_0095/attempt_0000/decisions.csv",
+      "unique_seeds": 256
+    },
+    {
+      "result": "confirmation/rank_00/result.json",
+      "payload_sha256": "2edfa2c7bad582a978ca3ebbd927bde6ed788d10c578b586d7aafc86043b4da3",
+      "population": "secondary_historical_diagnostic",
+      "episode_csv": "confirmation/rank_00/attempt_0000/episodes.csv",
+      "decisions_csv": "confirmation/rank_00/attempt_0000/decisions.csv",
+      "unique_seeds": 512
+    },
+    {
+      "result": "confirmation/rank_01/result.json",
+      "payload_sha256": "b10154e3a4f5b004bb6dd6341651aa598aea4f01a5e29ea20e17ea3c4b9ec73a",
+      "population": "secondary_historical_diagnostic",
+      "episode_csv": "confirmation/rank_01/attempt_0000/episodes.csv",
+      "decisions_csv": "confirmation/rank_01/attempt_0000/decisions.csv",
+      "unique_seeds": 512
+    },
+    {
+      "result": "confirmation/rank_02/result.json",
+      "payload_sha256": "cb621c70fa4e1c51a8d2e0a96ed08c909c51633f6c4e232acc8153a60ffef52c",
+      "population": "secondary_historical_diagnostic",
+      "episode_csv": "confirmation/rank_02/attempt_0000/episodes.csv",
+      "decisions_csv": "confirmation/rank_02/attempt_0000/decisions.csv",
+      "unique_seeds": 512
+    },
+    {
+      "result": "confirmation/rank_03/result.json",
+      "payload_sha256": "7541e18b9a22fa16fd0b17a654d480a7fc42b19fda3af87fb6e518b048976c47",
+      "population": "secondary_historical_diagnostic",
+      "episode_csv": "confirmation/rank_03/attempt_0000/episodes.csv",
+      "decisions_csv": "confirmation/rank_03/attempt_0000/decisions.csv",
+      "unique_seeds": 512
+    },
+    {
+      "result": "confirmation/rank_04/result.json",
+      "payload_sha256": "0a714ecce2c92b5763beeea42579e1cd65a60ab1b297e39971bcf1f731d382e8",
+      "population": "secondary_historical_diagnostic",
+      "episode_csv": "confirmation/rank_04/attempt_0000/episodes.csv",
+      "decisions_csv": "confirmation/rank_04/attempt_0000/decisions.csv",
+      "unique_seeds": 512
+    },
+    {
+      "result": "controls/G/result.json",
+      "payload_sha256": "88efd4c6f9fb1e1f6c4b2e5db8d50eb6542cf7de3927075769084d043a71fac2",
+      "population": "secondary_historical_diagnostic",
+      "episode_csv": "controls/G/attempt_0000/episodes.csv",
+      "decisions_csv": "controls/G/attempt_0000/decisions.csv",
+      "unique_seeds": 512
+    },
+    {
+      "result": "controls/R1_optimized/result.json",
+      "payload_sha256": "966d1d0243f24af3933c9cdfbfda44241312c81f97f982e750ec1b99b059e4b7",
+      "population": "secondary_historical_diagnostic",
+      "episode_csv": "controls/R1_optimized/attempt_0000/episodes.csv",
+      "decisions_csv": "controls/R1_optimized/attempt_0000/decisions.csv",
+      "unique_seeds": 512
+    },
+    {
+      "result": "controls/R2_neutral/result.json",
+      "payload_sha256": "9f75ff1e098c700d10cb8b219fb726f8d8bc58d010619b175c91bd735e5cc9c9",
+      "population": "secondary_historical_diagnostic",
+      "episode_csv": "controls/R2_neutral/attempt_0000/episodes.csv",
+      "decisions_csv": "controls/R2_neutral/attempt_0000/decisions.csv",
+      "unique_seeds": 512
+    }
+  ],
+  "normalizer": {
+    "frozen_moments": {
+      "mean": [
+        0.08743492513895035,
+        0.125156968832016,
+        0.9719548225402832
+      ],
+      "std": [
+        0.5260173678398132,
+        0.631344199180603,
+        1.916324257850647
+      ],
+      "signs": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "count": 7167
+    },
+    "calibration_episodes": 1024,
+    "calibration_decisions": 7167,
+    "calibration_seed_start": 380000000,
+    "population": {
+      "role": "training_side_calibration",
+      "policy": "frozen_selected_generalist",
+      "policy_pin": {
+        "path": "regime_market_runs/strategic20_G400_seed0/strategic_lots_20/generalist_checkpoint.pt",
+        "selected_update": 280,
+        "file_sha256": "3253b0e0e9e0c01b0b081619eb15f028b3ceb1505bb9a468b7f5685bc7eb3b4b",
+        "state_sha256": "9de3c884cd3aecb71fa83505b112a8be8e87ceff982a6327a38dee93446b7f22"
+      },
+      "deterministic": true,
+      "forced_direction": null,
+      "selection": "All manifest episodes and every valid observed pre-termination decision; no direction/reward selection.",
+      "original_G400_moments_reconstructed": false
+    },
+    "policy": "selected frozen Strategic G; all valid decisions",
+    "refitted": false,
+    "source_population_is_original_G400_training": false,
+    "note": "Fitted before Phase3 on separate training-side episodes, including later calibration decisions; no same-episode future or 430M/440M labels used."
+  },
+  "causal_evidence": {
+    "total_mof": "simulation/agents.py:1173-1180,1231; native inclusive processed log [t-15,t], zero if empty; requested total volumes, not fills.",
+    "short_drift": "simulation/agents.py:1198-1203,1231; bisect_left(t-15), native log last mid; obs[66]*10.",
+    "cumulative": "simulation/agents.py:1063-1073,1209; fixed post-warm-up reset reference; obs[3]*10, raw C0=0.",
+    "reset_timing": "simulation/market_gym.py:192-209,217-263,279-282; reset transitions to first observation_agent event before first policy action.",
+    "saved_timing": "optimize_strategic_router_r2.py:145-167,180-185; pre-step features saved, private label attached after termination only.",
+    "native_direction": "simulation/agents.py:1334-1337; reset-time RNG choice, not an observation field; persistent market effects may reveal it indirectly.",
+    "generator_shortcut_risk": "simulation/market_gym.py:78,120,125; Noise and Strategic have distinct RNG instances initialized with the same seed. Generator-specific statistical dependence is possible; this is not proof of portable market forecasting.",
+    "event_priority": "config/config.py:89-103,118-120; first observation at0 has priority-1, before RL priority0 and Strategic priority2. Processed warm-up evidence is available before the first execution action.",
+    "native_observation_side_effect": "simulation/agents.py:1078-1079,1091-1097; volume-log views are normalized in place by the native observation call. This script never calls it again or mutates native logs; it uses only saved copies.",
+    "live_feed_limitation": "Causal within native RLTE observations. Public executed-trade feeds may not expose total requested market-order volume, and cold-start deployment may lack warm-up quotes. Equivalent live observability is not established; do not replace requested MOF with trade flow silently.",
+    "normalizer": "strategic_router_r1_common.py:228-299,302-365; 1024 independent training-side frozen-G episodes, all valid decisions; not original G400 training moments."
+  },
+  "dataset_sha256": {
+    "development_oof": "3fd6ccde5d7a36067ebe70663ac3b2fe9971e56937cbf4e815c0d38dabda6bbb",
+    "secondary_historical_diagnostic": "84a417c63e533b378f415e3f0ff589aa00d10b2e8986a3619a42e51307005da5"
+  },
+  "reward_or_action_features": false,
+  "direction_is_target_only": true,
+  "development_source_rule": "Trial0 selected before classifier analysis; no pooling of repeated seed records.",
+  "secondary_role": "Already inspected confirmation; descriptive only, never pristine test.",
+  "cumulative_initial_raw_value": 0.0,
+  "cumulative_initial_normalized_value": -0.5071974992752075,
+  "implementation_sha256": {
+    "analyze_strategic_router_phase4a.py": "54cda21ca7bd17fc04f1dc5b1434af72cd427c80f1eabdbcac415af4dc8f3f29",
+    "tests/test_strategic_router_phase4a.py": "37f58d3f1d7cc8ccce51b60f9c2d891991942ebff477608d0130f6f5a53a4163",
+    "PHASE4A_CAUSAL_ORACLE_FEASIBILITY_HANDOFF.md": "484298fe4e764ee8d1db6344f1406c46260cbef5a28d4bef6b3bebaefe0a857d"
+  },
+  "runtime": {
+    "python": "3.11.0 | packaged by conda-forge | (main, Jan 14 2023, 12:27:40) [GCC 11.3.0]",
+    "executable": "/home/hiepday3324/miniforge3/envs/rlte/bin/python",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.11.3",
+      "scikit-learn": "1.4.1.post1",
+      "torch": "2.2.2+cu121"
+    }
+  }
+}

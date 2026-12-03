@@ -1,0 +1,7 @@
+policy,source,unit,Strategic20_n,Strategic20_mean,Strategic20_sd,Strategic20_mean_plus_minus_sd,Strategic60_n,Strategic60_mean,Strategic60_sd,Strategic60_mean_plus_minus_sd
+G,archived Stationary exact reproduction,native price ticks per initial parent-order lot,10000,1.1103399999999999,2.173711592325132,1.110340 ± 2.173712,10000,0.2652616666666667,2.202937965684503,0.265262 ± 2.202938
+F,archived Stationary exact reproduction,native price ticks per initial parent-order lot,10000,0.748815,2.6301916539652885,0.748815 ± 2.630192,10000,0.11862166666666667,2.4675558600117524,0.118622 ± 2.467556
+A,archived Stationary exact reproduction,native price ticks per initial parent-order lot,10000,-0.112125,0.8751064595273826,-0.112125 ± 0.875106,10000,-1.563713333333333,0.6105901097075285,-1.563713 ± 0.610590
+Static-Old,archived Stationary exact reproduction,native price ticks per initial parent-order lot,10000,1.196515,2.127050549276843,1.196515 ± 2.127051,10000,0.34632833333333335,2.1762849975366136,0.346328 ± 2.176285
+Hybrid-Temporal,archived Stationary exact reproduction,native price ticks per initial parent-order lot,10000,1.20606,2.1154723582996477,1.206060 ± 2.115472,10000,0.346505,2.1757438904150055,0.346505 ± 2.175744
+DualClock MoE,new native evaluation,native price ticks per initial parent-order lot,10000,0.8936799999999999,1.9158609317774062,0.893680 ± 1.915861,10000,0.04805333333333334,2.0571752792905333,0.048053 ± 2.057175

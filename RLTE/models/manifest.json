@@ -1,0 +1,294 @@
+{
+  "class_encoding": {
+    "buy": 1,
+    "sell": 0
+  },
+  "feature_names": {
+    "static_15s": [
+      "total_mof",
+      "short_term_price_drift",
+      "cumulative_price_change"
+    ],
+    "temporal_15s": [
+      "mof",
+      "short_mid_drift",
+      "obi",
+      "cumulative_mid_change",
+      "mof_mean_last3",
+      "mof_std_last3",
+      "short_mid_drift_std_last3"
+    ],
+    "temporal_5s": [
+      "total_mof_5s",
+      "short_mid_drift_5s",
+      "obi_5_levels",
+      "cumulative_mid_change",
+      "rolling_mof_mean",
+      "rolling_mof_population_sd",
+      "rolling_drift_population_sd"
+    ]
+  },
+  "format_version": 1,
+  "inventories": {
+    "20": {
+      "architecture": {
+        "action_dim": 7,
+        "hidden_dim": 128,
+        "observation_dim": 67
+      },
+      "classifiers": {
+        "static_15s": {
+          "model": {
+            "path": "strategic20/static_15s/classifier.json",
+            "sha256": "6494ced9e354305d6dbb74dde5bb9751f725a7dc54f949a9b970c77d8c100bb9",
+            "source_path": "regime_market_runs/strategic20_phase4a_causal_feasibility_v1/classifier_development_only.json"
+          },
+          "moments_source": {
+            "path": "strategic20/static_15s/frozen_moments_source.json",
+            "sha256": "6861ee647a252c6a357a6cf728c5acf4cb8ed01f11988585e070f22c7f46063b",
+            "source_path": "regime_market_runs/strategic20_phase4a_causal_feasibility_v1/dataset_provenance.json"
+          },
+          "normalizer": {
+            "path": "strategic20/static_15s/normalizer.pt",
+            "sha256": "410ca3044cba0d2a6290e15b41775b18988466b1ab2481c00c305501d35df8f5",
+            "source_path": "regime_market_runs/strategic20_R1_total_phase1/r1_normalizer.pt"
+          },
+          "normalizer_state_sha256": "70398c4aad9c7577a4e13b91b78d890942d0d0e51f2b26e715fc4c3457fc7561",
+          "orientation": [
+            "positive_buy",
+            "positive_buy",
+            "positive_buy"
+          ]
+        },
+        "temporal_15s": {
+          "model": {
+            "path": "strategic20/temporal_15s/model.json",
+            "sha256": "b5ea09598832ad564996bfc9343f90e34a9ab05c4205e0422af1b1566e792be8",
+            "source_path": "regime_market_runs/strategic20_temporal_router_isolated_v1/model.json"
+          },
+          "normalizer": {
+            "path": "strategic20/temporal_15s/normalizer.json",
+            "sha256": "7ea5e99d7469c13861fbac0f6090a9193732bbaa2985072779bdc1754155d7d6",
+            "source_path": "regime_market_runs/strategic20_temporal_router_isolated_v1/normalizer.json"
+          },
+          "window": 3
+        },
+        "temporal_5s": {
+          "model": {
+            "path": "strategic20/temporal_5s/classifier.json",
+            "sha256": "3dd7d3a63d8a2d277d2c6525a6c839200437569a3a97624289777f4c0472c08a",
+            "source_path": "regime_market_runs/regime_classifier_5s_v1/models/temporal20/classifier.json"
+          },
+          "normalizer": {
+            "path": "strategic20/temporal_5s/normalizer.json",
+            "sha256": "c72e0ae5e9dbe0b500683978b4c8abb93a28f340447a6aaedafced3825f7251d",
+            "source_path": "regime_market_runs/regime_classifier_5s_v1/models/temporal20/normalizer.json"
+          },
+          "selection_provenance": {
+            "sha256": "906eb8e89b9900e2be7a92ea12b9e321c7e542fc414d4aae594a92beb179bc2a",
+            "source_path": "regime_market_runs/regime_classifier_5s_v1/models/temporal20/selection.json"
+          },
+          "window": 3
+        }
+      },
+      "experts": {
+        "A": {
+          "checkpoint_kind": "specialist",
+          "file": {
+            "path": "strategic20/experts/A.pt",
+            "sha256": "532f59ad3842495bf920c75dd0f47d293b1656f4b3334ce2c2a88592cc441860",
+            "source_path": "regime_market_runs/strategic20_FA300_from_G400_seed0/adverse/best_checkpoint.pt"
+          },
+          "parent_generalist_state_sha256": "9de3c884cd3aecb71fa83505b112a8be8e87ceff982a6327a38dee93446b7f22",
+          "selected_update": 260,
+          "selection": "validation_best",
+          "stage": "adverse",
+          "state_sha256": "d014a7a789595ba4229d84b8cb0a4e2db5ff56767976421a6e5d1cbedc7d3396",
+          "training_config_sha256": "5612337b290e63177ea6694a5ba1d4b6c9973d93fc1c2f724a247529b0f96c17",
+          "training_receipt": "regime_market_runs/strategic20_FA300_from_G400_seed0/complete.json"
+        },
+        "F": {
+          "checkpoint_kind": "specialist",
+          "file": {
+            "path": "strategic20/experts/F.pt",
+            "sha256": "8542bdfc25c48116e0cb7d1889a9d8f9192515c6480c652e5f00e91643e61e34",
+            "source_path": "regime_market_runs/strategic20_FA300_from_G400_seed0/favorable/best_checkpoint.pt"
+          },
+          "parent_generalist_state_sha256": "9de3c884cd3aecb71fa83505b112a8be8e87ceff982a6327a38dee93446b7f22",
+          "selected_update": 140,
+          "selection": "validation_best",
+          "stage": "favorable",
+          "state_sha256": "9b5ac13582c1cda92deeff86b170ea9e147883659cc0d22d7dd34531d1595051",
+          "training_config_sha256": "5612337b290e63177ea6694a5ba1d4b6c9973d93fc1c2f724a247529b0f96c17",
+          "training_receipt": "regime_market_runs/strategic20_FA300_from_G400_seed0/complete.json"
+        },
+        "G": {
+          "checkpoint_kind": "strategic_generalist",
+          "file": {
+            "path": "strategic20/experts/G.pt",
+            "sha256": "3253b0e0e9e0c01b0b081619eb15f028b3ceb1505bb9a468b7f5685bc7eb3b4b",
+            "source_path": "regime_market_runs/strategic20_G400_seed0/strategic_lots_20/generalist_checkpoint.pt"
+          },
+          "parent_generalist_state_sha256": null,
+          "selected_update": 280,
+          "selection": "validation_best",
+          "stage": "generalist",
+          "state_sha256": "9de3c884cd3aecb71fa83505b112a8be8e87ceff982a6327a38dee93446b7f22",
+          "training_config_sha256": "9d39ceaa119da44a181e7fd4778b936a57cb28b3a0363a1406ff403dab1c333f",
+          "training_receipt": "regime_market_runs/strategic20_G400_seed0/complete.json"
+        }
+      },
+      "pov": {
+        "external_volume_coefficient": "1/9",
+        "file": {
+          "path": "baselines/pov_strategic20.json",
+          "sha256": "cb77ac78efa351c01cc4cee98181cb46ac36f465f5c11e16295981e709f91626",
+          "source_path": "regime_market_runs/external_baseline_pov_v1/frozen_config/pov_strategic20.json"
+        },
+        "total_volume_participation_percent": 10
+      }
+    },
+    "60": {
+      "architecture": {
+        "action_dim": 7,
+        "hidden_dim": 128,
+        "observation_dim": 147
+      },
+      "classifiers": {
+        "static_15s": {
+          "model": {
+            "path": "strategic60/static_15s/classifier.json",
+            "sha256": "5735fe30641bd021c09aaac6fae8fea2936ec888fe39842bfc027c171ec96811",
+            "source_path": "regime_market_runs/strategic60_causal_selector_classifier_v1/classifier.json"
+          },
+          "normalizer": {
+            "path": "strategic60/static_15s/normalizer.json",
+            "sha256": "d26bad986b4b8615e3c300649000a61c67e31e07cebbf30c3c5993816116c603",
+            "source_path": "regime_market_runs/strategic60_causal_selector_classifier_v1/normalizer.json"
+          },
+          "orientation": [
+            "positive_buy",
+            "positive_buy",
+            "negative_buy"
+          ]
+        },
+        "temporal_15s": {
+          "hysteresis": {
+            "path": "strategic60/temporal_15s/hysteresis.json",
+            "sha256": "bf5678d2b9bbd3ecd5c27fccde2a18c098302880e93c1170024a1b150ab869b5",
+            "source_path": "regime_market_runs/strategic60_temporal_router_phase1_v1/hysteresis/hysteresis.json"
+          },
+          "model": {
+            "path": "strategic60/temporal_15s/model.json",
+            "sha256": "1bf3a6d7ceba245400691d863f493af7ff52874a622623a2b22600e99bcc28da",
+            "source_path": "regime_market_runs/strategic60_temporal_router_phase1_v1/training/model.json"
+          },
+          "normalizer": {
+            "path": "strategic60/temporal_15s/normalizer.json",
+            "sha256": "290810ef8c579061443d70e6370c422eb38d5e2da4cb67ec0aee8d4cb512db3f",
+            "source_path": "regime_market_runs/strategic60_temporal_router_phase1_v1/training/normalizer.json"
+          },
+          "window": 3
+        },
+        "temporal_5s": {
+          "model": {
+            "path": "strategic60/temporal_5s/classifier.json",
+            "sha256": "52d2e4eb9d54a6f0358610dd857479fe1bedaf3cdb65936022f6b075bcfbc780",
+            "source_path": "regime_market_runs/regime_classifier_5s_v1/models/temporal60/classifier.json"
+          },
+          "normalizer": {
+            "path": "strategic60/temporal_5s/normalizer.json",
+            "sha256": "f5d22b478979aa4fffd34219f91809380b06d7b5989992914a5bdea8b01fef69",
+            "source_path": "regime_market_runs/regime_classifier_5s_v1/models/temporal60/normalizer.json"
+          },
+          "selection_provenance": {
+            "sha256": "d5ea1214eb2284f3380517aafa76bbde806ba1fe0e00486edf2d54d1125c2b4f",
+            "source_path": "regime_market_runs/regime_classifier_5s_v1/models/temporal60/selection.json"
+          },
+          "window": 3
+        }
+      },
+      "experts": {
+        "A": {
+          "checkpoint_kind": "strategic60_specialist",
+          "file": {
+            "path": "strategic60/experts/A.pt",
+            "sha256": "cc0a523d0ec2a67e424c1147d218ffca2adcb39214699101c28f05576350886a",
+            "source_path": "regime_market_runs/strategic60_FA300_from_G400_seed0/adverse/best_checkpoint.pt"
+          },
+          "parent_generalist_state_sha256": "72d86c06f8b19b530386e31dff7462551b921bf1ab93910cf25bf43b839c68d5",
+          "selected_update": 300,
+          "selection": "validation_best",
+          "stage": "adverse",
+          "state_sha256": "324afd4b8fc2da001185c973fa9781575bb491685815975a9a1ccaa6bf499e92",
+          "training_config_sha256": "bfd4345674de1a46c35609c94811d5a3aa9e03d977fb1118acf80cc6fa5464f7",
+          "training_receipt": "regime_market_runs/strategic60_FA300_from_G400_seed0/complete.json"
+        },
+        "F": {
+          "checkpoint_kind": "strategic60_specialist",
+          "file": {
+            "path": "strategic60/experts/F.pt",
+            "sha256": "a2f0e12f9a9ce1b5280b283ec0201a9bd17ee6565665d0950e8db3ec56d42191",
+            "source_path": "regime_market_runs/strategic60_FA300_from_G400_seed0/favorable/best_checkpoint.pt"
+          },
+          "parent_generalist_state_sha256": "72d86c06f8b19b530386e31dff7462551b921bf1ab93910cf25bf43b839c68d5",
+          "selected_update": 180,
+          "selection": "validation_best",
+          "stage": "favorable",
+          "state_sha256": "468bbf8ee1bf8482e92e04dfca1625452660ab7060aee2635f50ff9f2fa8f3cd",
+          "training_config_sha256": "bfd4345674de1a46c35609c94811d5a3aa9e03d977fb1118acf80cc6fa5464f7",
+          "training_receipt": "regime_market_runs/strategic60_FA300_from_G400_seed0/complete.json"
+        },
+        "G": {
+          "checkpoint_kind": "strategic60_generalist",
+          "file": {
+            "path": "strategic60/experts/G.pt",
+            "sha256": "556abbce08708f6e9fe75e06828b1e6adb275d6f3ea74904dcb5a6001ac356df",
+            "source_path": "regime_market_runs/strategic60_G400_seed0/strategic_lots_60/generalist_checkpoint.pt"
+          },
+          "parent_generalist_state_sha256": null,
+          "selected_update": 320,
+          "selection": "validation_best",
+          "stage": "generalist",
+          "state_sha256": "72d86c06f8b19b530386e31dff7462551b921bf1ab93910cf25bf43b839c68d5",
+          "training_config_sha256": "8e7dbc89cc130a50855d8e0e60ccca6a31b53fd34e6775589999e7df4d89d54b",
+          "training_receipt": "regime_market_runs/strategic60_G400_seed0/complete.json"
+        }
+      },
+      "pov": {
+        "external_volume_coefficient": "3/7",
+        "file": {
+          "path": "baselines/pov_strategic60.json",
+          "sha256": "92ec19ff05d1ed6bc54e3ceb44168258572aae01f46b827a774230873996ff80",
+          "source_path": "regime_market_runs/external_baseline_pov_v1/frozen_config/pov_strategic60.json"
+        },
+        "total_volume_participation_percent": 30
+      }
+    }
+  },
+  "routing": {
+    "dynamic_dual_clock": {
+      "execution_interval_s": 15,
+      "inference_interval_s": 15,
+      "observation_interval_s": 5,
+      "otherwise": "A",
+      "p_buy_F_gte": 0.5,
+      "static_model": "static_15s",
+      "temporal_model": "temporal_5s"
+    },
+    "stationary_hybrid_temporal": {
+      "confirmations": 2,
+      "execution_interval_s": 15,
+      "observation_interval_s": 15,
+      "otherwise": "G",
+      "p_buy_A_lte": 0.2,
+      "p_buy_F_gte": 0.6,
+      "static_model": "static_15s",
+      "temporal_model": "temporal_15s"
+    }
+  },
+  "source_checkout": {
+    "branch": "RegimeMoE-Execution",
+    "commit": "932dd55a3a074423121210d8ca5232136c915ad7"
+  }
+}

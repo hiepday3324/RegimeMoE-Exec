@@ -1,0 +1,150 @@
+{
+  "protocol": {
+    "schema": "native-dynamic-5s-restored-static-reset-v1",
+    "native": {
+      "inventory": [
+        20,
+        60
+      ],
+      "market": "Native Dynamic Strategic",
+      "execution_side": "SELL",
+      "warmup_seconds": 15,
+      "interval_seconds": 5,
+      "horizon_seconds": 150,
+      "strategic_cadence_seconds": 3,
+      "schedules": {
+        "single": [
+          75
+        ],
+        "double": [
+          45,
+          90
+        ],
+        "triple": [
+          30,
+          66,
+          102
+        ]
+      },
+      "inference": "original deterministic CUDA batch-one",
+      "native_workers": 8,
+      "reward": "unchanged",
+      "observation_width": {
+        "20": 67,
+        "60": 147
+      },
+      "action_width": 7
+    },
+    "source_benchmark_receipt_sha256": "fd348b6c340820ee138237cb49ee4afba4776b66aac60c861a6df44378010dbe",
+    "source_root_cause_sha256": "36cae76ab8263734f7e4ae90ec5070f42136d7b0f8f801fbb5fd63fdfa586e82",
+    "archived_policies": [
+      "G",
+      "Hybrid-5s",
+      "Binary-Immediate",
+      "Oracle-Hysteresis",
+      "Oracle-Immediate"
+    ],
+    "new_policies": [
+      "Hybrid-FixedReset",
+      "Binary-Immediate-FixedReset"
+    ],
+    "native_episodes": 120000,
+    "matched_seeds_per_cell": 10000,
+    "batch_seeds": 128,
+    "reset": {
+      "lookback_seconds": 15,
+      "phase": "first pre-action native t=0",
+      "model": "Static-Old",
+      "features": [
+        "native requested market-order imbalance",
+        "short midpoint drift in native price units",
+        "cumulative midpoint drift"
+      ],
+      "history": "already processed inclusive [-15,0], earliest actual midpoint row at or after left bound",
+      "sidecar_only": true,
+      "cutoffs": {
+        "Hybrid": {
+          "A_lte": 0.2,
+          "F_gte": 0.6
+        },
+        "Binary": {
+          "F_gte": 0.5
+        }
+      },
+      "positive_class": "BUY"
+    },
+    "temporal": {
+      "model": "Temporal-5s",
+      "native_observation_and_history": "original 5s, including first entry",
+      "thresholds": "unchanged per stack",
+      "confirmations": {
+        "Hybrid-FixedReset": 2,
+        "Binary-Immediate-FixedReset": 1
+      },
+      "experts": "unchanged feed-forward deterministic G/F/A",
+      "leak_free_inputs": "native causal observation and a reset-only 3-feature projection, no direction or schedule"
+    },
+    "analysis": {
+      "contrasts": [
+        [
+          "Hybrid-FixedReset",
+          "Hybrid-5s"
+        ],
+        [
+          "Binary-Immediate-FixedReset",
+          "Binary-Immediate"
+        ],
+        [
+          "Hybrid-FixedReset",
+          "G"
+        ],
+        [
+          "Binary-Immediate-FixedReset",
+          "G"
+        ],
+        [
+          "Oracle-Immediate",
+          "Binary-Immediate-FixedReset"
+        ],
+        [
+          "Oracle-Hysteresis",
+          "Hybrid-FixedReset"
+        ]
+      ],
+      "primary_cells": 6,
+      "family_size": 36,
+      "bootstrap_reps": 20000,
+      "bootstrap_seed": 85121157,
+      "seed_unit": "whole matched seed vector with shared draws per cell",
+      "complete_population": true,
+      "simultaneous_intervals": "95% max absolute centered standardized bootstrap mean over 36 primary contrasts",
+      "subgroup_intervals": "raw 95% percentile paired bootstrap exploratory BUY / SELL",
+      "oracle_gap_recovery": "ratio of paired means, 95% joint whole-seed percentile using the same main-cell draws; no clipping",
+      "reward_units": "unchanged native RLTE units",
+      "tail": "worst 5% mean, empirical 5th percentile and minimum",
+      "retained_prior_families": [
+        24,
+        30,
+        36
+      ],
+      "early_settlement": "completed prior native intervals carried forward at 5/10/15s; first reversal clock uses actual events",
+      "post_reversal": "strictly after event and before next reversal, eligible decisions and same-epoch exposed time; endogenous paths",
+      "interpretation": "full restoration of old static model and input, not a lookback-only reward intervention",
+      "global_history": "unverified"
+    }
+  },
+  "source_sha256": {
+    "code/fixed_io.py": "da4f816d34f33ac635cff382680590ed67bf5924d1d0f23e989443cb7f08ae0c",
+    "code/fixed_inputs.py": "7a8a488b69fbf5b631a31ef791597d4b380b24b6868dc74cc6c06101686398b3",
+    "code/fixed_native.py": "a15c29eb4f4c2a23ae32647e17905cc51a3de51427f46f218f39b3f23dd9290e",
+    "code/fixed_storage.py": "95f632c8f35b9d67acb51a0ccabc968ed1010eb938262b7ecf3419cd066a09a2",
+    "code/run_fixed_reset.py": "cfd8aea4185ca0b3978f3b929f45c8a728b47f201d069695ac3e3e5f6a58bd20",
+    "code/validate_fixed_reset.py": "68cd335d716c52320936f78b2981a6739ff5012cf01baa75c68555325edd2146",
+    "tests/test_fixed_reset.py": "790b381110bdf2d7db5cc0590e1bca8ef853ca9d2360e70d5135a0795f6b7520"
+  },
+  "preflight_sha256": "f4a1e2beb39300e7c5f694bc662a78877548ef72088f80ccb8d0161be1137f55",
+  "model_identity_sha256": "1673745206c201d538a80fef91dec98cdb89c534b44d0ae37ecf69c8b9277a92",
+  "seed_manifest_sha256": "1bfb3dd526b91baf528749a61bfae2b22f500eb61f35dcb8787db9d394c68fe9",
+  "registered_at": "2026-11-25T16:59:16.899686+00:00",
+  "payload_sha256": "5ee5567a6c6150069b9a9c6552b0b072b56aa15990541e6986b638c60b416e48"
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "strategic60_selector_stepwise_ablation_v1",
+  "config_sha256": "cc58a1238486d22888ce2d38b1d5407894bd04924d88c37c3f9460eb58f18cff",
+  "matched_seeds": 512,
+  "native_episodes": 1536,
+  "artifact_sha256": {
+    "seed_manifest.json": "967e1d8539d0e996d7a468243a05b014484f3a50c8cdae21f74e71eb9d169d33",
+    "run_config.json": "8d4ec1af5b21b83c0f5967495bc5b6c05ef1977d4b5ca4114a4a68add3f7e96e",
+    "seed_provenance.json": "a240e1819f87bc8bc783cc90731f8928be19bacbaee8ebf99ec86989f278aad1",
+    "steps.csv": "56290e4be9df9ce54279a6f6c537b5f10c071e151d23442d21f0d1e764049fd1",
+    "episodes.csv": "b8655837744d7fb0a2ca92eb455244b3488a0e47e9c017d5080d473684ffb241",
+    "paired_rewards.csv": "07b30adb3c25f23ae51b7b62a6ce5719f97580b3e869c4efdd9c062c48ca76d0",
+    "summary_metrics.json": "0efc7fccdb7ab9369834eeb5458f8668993dd90d519609f78743c7da86e5b709"
+  },
+  "payload_sha256": "365e8d3c5aff0f77106bb9bc2ac91aa57b32f7b4bd89131282529e9c797ac00f"
+}

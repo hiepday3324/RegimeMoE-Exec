@@ -1,0 +1,38 @@
+{
+  "schema": "independent_regime_classifier_5s_v1",
+  "inventory": 20,
+  "kind": "temporal",
+  "window": 3,
+  "feature_names": [
+    "total_mof_5s",
+    "short_mid_drift_5s",
+    "obi_5_levels",
+    "cumulative_mid_change",
+    "rolling_mof_mean",
+    "rolling_mof_population_sd",
+    "rolling_drift_population_sd"
+  ],
+  "mean": [
+    -0.15800396110870582,
+    -0.04359621475666151,
+    -0.03471711803375146,
+    -0.10700362934633834,
+    -0.13774431116517266,
+    0.35391276449439113,
+    0.2282430521738841
+  ],
+  "scale": [
+    0.746159435365295,
+    0.44001152050398523,
+    0.2497484741395441,
+    1.3374946708046158,
+    0.6047263274765385,
+    0.27005424816712226,
+    0.2421938063186788
+  ],
+  "floor": 1e-06,
+  "fit_partition": "TRAIN",
+  "train_artifact_sha256": "75f049d34873cbc32d8cff729c513930b082e942333e1c2ce2d029bc07e50cf2",
+  "variance": "weighted population variance",
+  "payload_sha256": "20d0066b7284240d53b5c9aedb11966adb8d200b80688706ad03cd2b2366ad92"
+}

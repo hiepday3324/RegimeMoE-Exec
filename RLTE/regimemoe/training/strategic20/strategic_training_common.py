@@ -7,6 +7,7 @@ only. Neither Flow weights nor a router are loaded by this pipeline.
 from __future__ import annotations
 
 from regimemoe.common.paths import source_path, verify_recorded_files
+from regimemoe.common.publication import load_protocol, require_unreserved, seed_registration_lock
 
 from regimemoe.common.paths import ROOT as PROJECT_ROOT
 import argparse
@@ -24,6 +25,9 @@ from types import SimpleNamespace
 
 import numpy as np
 import torch
+from regimemoe.training.expert_configuration import (
+    configuration_reference, expert_seed_plan, load_published_parent, published_generalist_path, verify_kernel,
+)
 from regimemoe.training.legacy import train_regime_moe_specialists as old
 from experiments.stationary import evaluate_regime_moe_specialists_v2 as audit_tools
 
@@ -38,11 +42,7 @@ STOP_REQUESTED=False
 
 
 def seed_plan(smoke=False, seed_offset=0):
-    offset=(400000000 if smoke else 0) + seed_offset
-    values={'train_generalist':(1700000000,900000),'validation_generalist':(1710000000,100000),
-        'train_favorable':(1720000000,9000000),'train_adverse':(1740000000,9000000),
-        'validation_favorable':(1760000000,100000),'validation_adverse':(1770000000,100000)}
-    return {k:dict(start=a+offset,capacity=n) for k,(a,n) in values.items()}
+    return expert_seed_plan(20, smoke, seed_offset)
 
 
 def check_plan(plan):
@@ -56,7 +56,8 @@ def check_plan(plan):
 def source_hashes():
     names=('strategic_training_common.py','train_strategic_generalist.py','train_strategic_specialists.py',
            'train_regime_moe_market_v6.py','train_regime_moe_specialists.py',
-           'evaluate_regime_moe_specialists_v2.py','evaluate_generalist_ablation_v6.py','regimemoe/common/paths.py')
+           'evaluate_regime_moe_specialists_v2.py','evaluate_generalist_ablation_v6.py','regimemoe/common/paths.py',
+           'regimemoe/common/publication.py','regimemoe/training/expert_configuration.py')
     return {str(path):old.hash_file(path) for path in map(source_path,names)}
 
 
@@ -264,15 +265,11 @@ def specialist_kernel():
 
 
 def configuration(args,stage,g_info=None):
-    ref_g=old.read_json(REF_G);ref_fa=old.read_json(REF_FA)
-    require(ref_g['config']['generalist_network_init']=='rlte-gains' and ref_g['config']['actor_initialization']=='paper'
-            and ref_g['config']['generalist_std_schedule']=='legacy-variance','Reference G initialization/schedule changed.')
-    for reference in (ref_g, ref_fa):
-        require(reference['config_sha256']==v6.configuration_fingerprint(reference['config']),
-                'Reference training configuration checksum mismatch.')
+    require(stage in ('generalist', 'specialists'), 'Unknown training stage.')
+    protocol = load_protocol('expert_training')
     base=v6.load_backend(ROOT);runtime=base.runtime_metadata();plan=seed_plan(args.check_pipeline, getattr(args, 'seed_offset', 0));check_plan(plan)
+    config = protocol['templates'][stage]
     if stage=='generalist':
-        config=copy.deepcopy(ref_g['config'])
         config.update(target_market='strategic',generalist_markets=['strategic'],specialist_markets='strategic',
             device=args.device,workers=args.workers,effective_workers=args.workers,seed=args.seed,
             source_sha256=runtime['source_sha256'],runner_sha256=old.hash_file(__file__),
@@ -289,7 +286,7 @@ def configuration(args,stage,g_info=None):
         if args.check_pipeline:config.update(num_envs=4,trajectories_per_env=1,batch_trajectories=4,generalist_updates=2,validation_episodes=4,validate_every=1)
         config['generalist_exploration']['horizon']=config['generalist_updates']
     else:
-        config=copy.deepcopy(ref_fa['config'])
+        require(g_info is not None, 'A completed G20 parent is required.')
         config.update(experiment='Strategic20_FA300_from_StrategicG400',market='strategic',seed=args.seed,device=args.device,workers=args.workers,
             generalist_file_sha256=g_info['checkpoint_sha256'],generalist_state_sha256=g_info['expert_sha256'],
             generalist_config_sha256=g_info['config_sha256'],native_source_sha256=runtime['source_sha256'],
@@ -300,15 +297,23 @@ def configuration(args,stage,g_info=None):
             selection='deterministic natural direction-conditioned validation; inherited G included at update0')
         if args.check_pipeline:config.update(updates_per_expert=2,num_envs=4,trajectories_per_env=1,accepted_per_update=4,validation_episodes=4,validation_every=1)
     config.update(protocol='strategic_natural_direction_v1',mode='pipeline_check' if args.check_pipeline else 'research',
-        seed_plan=plan,bundle_sha256=source_hashes(),reference_metadata_sha256={str(p):old.hash_file(p) for p in (REF_G,REF_FA)},
+        seed_plan=plan,bundle_sha256=source_hashes(),reference_metadata_sha256=configuration_reference(),
         direction_label_note='Latent trader direction is persistent; observable OBI/MOF/drift may reverse sign.',
         forced_direction=None,final_test_used_for_selection=False,no_router_or_bo=True,versions=runtime['versions'])
     config['training_gradient_kernel_ast_sha256']=old.learning_kernels(SimpleNamespace(
         device=args.device,training_diagnostics=True,max_grad_norm=1.)).ast_sha256
+    verify_kernel(config['training_gradient_kernel_ast_sha256'], protocol)
     return config
 
 
 def prepare(output,config,resume=False,parent=None,audit=True):
+    if audit:
+        with seed_registration_lock(ROOT / 'regime_market_runs'):
+            return _prepare(output, config, resume, parent, audit)
+    return _prepare(output, config, resume, parent, audit)
+
+
+def _prepare(output, config, resume, parent, audit):
     output=Path(output).resolve();fingerprint=v6.configuration_fingerprint(config)
     exclusions=[];owners=[]
     if output.exists():
@@ -317,9 +322,13 @@ def prepare(output,config,resume=False,parent=None,audit=True):
         require(previous['config']==config and previous['config_sha256']==fingerprint,'Resume source/config/checkpoint mismatch.')
         exclusions.append(output);owners.append(dict(path=str(output),reason='Verified identical same-run resume',config_sha256=fingerprint))
     if parent is not None:
-        exclusions.append(Path(parent));owners.append(dict(path=str(parent),reason='Verified completed parent G; same-pipeline reservations'))
+        parent = Path(parent).resolve()
+        require(not output.is_relative_to(parent) and not parent.is_relative_to(output),
+                'G and F/A outputs must be separate, non-nested owners.')
+        exclusions.append(parent);owners.append(dict(path=str(parent),reason='Verified completed parent G; same-pipeline reservations'))
     guard_sources(config)
     if audit:
+        require_unreserved(config['seed_plan'])
         print('[preflight] full Strategic seed capacities; global history remains unverified',flush=True)
         report=audit_tools.audit_seed_history([ROOT],config['seed_plan'],exclude=exclusions)
         report['verified_owner_exclusions']=owners
@@ -360,7 +369,8 @@ def load_strategic_g(checkpoint,device='cpu',allow_smoke=False):
 def arguments(kind):
     parser=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     parser.add_argument('--output-dir',type=Path,default=G_OUTPUT if kind=='generalist' else FA_OUTPUT)
-    parser.add_argument('--generalist-checkpoint',type=Path,default=G_OUTPUT/'strategic_lots_20/generalist_checkpoint.pt')
+    parser.add_argument('--generalist-checkpoint',type=Path,
+        help='Completed selected G20 export. With no path, use the authenticated publication G20.')
     parser.add_argument('--device',choices=('cpu','cuda'),default='cuda');parser.add_argument('--workers',type=int,default=8)
     parser.add_argument('--seed',type=int,default=0);parser.add_argument('--resume',action='store_true')
     parser.add_argument('--seed-offset', type=int, default=0,
@@ -368,6 +378,7 @@ def arguments(kind):
     parser.add_argument('--check-pipeline',action='store_true');parser.add_argument('--stop-after-updates',type=int)
     parser.add_argument('--then-specialists',action='store_true',help='After completed G, invoke the separately registered F/A stage.')
     args=parser.parse_args();require(args.seed==0 and args.workers>0,'Registered seed0 only; use a new registered plan for other seeds.')
+    require(kind == 'generalist' or not args.then_specialists, '--then-specialists is a G20 option.')
     require(args.stop_after_updates is None or args.stop_after_updates>=1,'Invalid operational stop.')
     require(args.device!='cuda' or torch.cuda.is_available(),'CUDA unavailable; no fallback.')
     return args
@@ -386,7 +397,8 @@ def generalist(args,audit=True):
     torch.manual_seed(args.seed);np.random.seed(args.seed);random.seed(args.seed)
     model=v6.initialize_generalist(base,torch,20,args.device,'rlte-gains','paper')
     initial=old.state_hash(model)
-    require(initial!=old.read_json(REF_FA)['config']['generalist_state_sha256'],'Scratch G equals completed Flow G unexpectedly.')
+    require(initial != load_protocol('expert_training')['excluded_flow_parent']['state_sha256'],
+            'Scratch G equals completed Flow G unexpectedly.')
     evidence=dict(initialization='fresh native constructor and V6 gains/bias adapter',parent_checkpoint=None,
         initial_model_sha256=initial,actor_final_bias=model.actor_mean[-1].bias.detach().cpu().tolist(),
         model_rng_seed=args.seed,flow_weights_loaded=False,architecture=dict(observation_dim=67,action_dim=7,hidden_dim=128))
@@ -426,7 +438,9 @@ def generalist(args,audit=True):
 
 def specialists(args,audit=True):
     torch.set_num_threads(1)
-    base,g,info=load_strategic_g(args.generalist_checkpoint,args.device,args.check_pipeline)
+    checkpoint = args.generalist_checkpoint or published_generalist_path(20)
+    base, g, info = (load_published_parent(20, checkpoint, args.device, v6.load_backend(ROOT))
+                     or load_strategic_g(checkpoint, args.device, args.check_pipeline))
     config=configuration(args,'specialists',info)
     # A different seed plan must be audited against the parent as well.
     parent=info['owner'] if info['training_config']['seed_plan']==config['seed_plan'] else None

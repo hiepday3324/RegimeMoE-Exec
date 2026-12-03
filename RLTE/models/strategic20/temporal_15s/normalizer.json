@@ -1,0 +1,34 @@
+{
+  "mean": [
+    -0.11060611495739102,
+    -0.06617411420766645,
+    -0.02265798815315314,
+    0.18379477254310472,
+    -0.09508255770988892,
+    0.20794133003729784,
+    0.3253700683237384
+  ],
+  "scale": [
+    0.5458486684529219,
+    0.6687594902113853,
+    0.26888333199111136,
+    1.9480188078346652,
+    0.47914896936318,
+    0.16963594815022626,
+    0.26043440958043745
+  ],
+  "std_floor": 1e-06,
+  "feature_names": [
+    "mof",
+    "short_mid_drift",
+    "obi",
+    "cumulative_mid_change",
+    "mof_mean_last3",
+    "mof_std_last3",
+    "short_mid_drift_std_last3"
+  ],
+  "fit_split": "train",
+  "data_sha256": "eb461e8587c2a133973537bc6c5749a12103c3f2c9d6c40c6c4f60f1f880212c",
+  "weighting": "Equal regime/source mass, equal episodes within cell, equal valid decisions within episode.",
+  "payload_sha256": "4d95692d4bd8bd1199500addcc3c092116d275604b1c3b00e53a95079e0ebb74"
+}

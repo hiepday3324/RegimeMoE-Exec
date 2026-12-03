@@ -1,0 +1,27 @@
+{
+  "schema": "strategic60_hybrid_vs_static_10k_v1",
+  "status": "complete",
+  "config_sha256": "39b1ae4f33c1e170798e6e70cc1bc8f85c926a3a163b0a3e9f21e5ca288ef889",
+  "policies": [
+    "Static-Old60",
+    "Hybrid-Temporal60"
+  ],
+  "matched_seeds": 10000,
+  "native_episodes": 20000,
+  "decision_rows": 124369,
+  "artifact_sha256": {
+    "workspace_inventory_before.json": "fa715af42058adb3b47bc02fdc4163e29658c59fbfe9f0856e723db49d51ed3c",
+    "seed_provenance.json": "68fdb96ca436288653a025e6d76667b6c3516a57eff142c8f56c7685411ee133",
+    "config.json": "7517d62fb5b3f5467d2fa27cebc8741a3c40a2c63afc8aac4fe27d4ecb92ea81",
+    "seed_manifest.json": "7d810538f65501c34a197fbb3531a0b2370e22712b4ff4af33be9aeafec7d2f5",
+    "smoke_verification.json": "3c6718e8eef0c90691dd1375863ce4703f40b6eec5e1e30dc7fe73dd241b4487",
+    "episodes.csv": "564c9e0ad1261d6d437da940f7edc9c0a7508a6648aa19ca75b7d4c144c2ac5c",
+    "steps.csv": "8636c80a72d4fea3d4357ac970fdc268e4c7535f946b611f1b570600898ee137",
+    "paired_rewards.csv": "65f13a6726bb3afa988e44d0dc464594a534967b6467cbd0a7a41222ba9d3279",
+    "summary_metrics.json": "828585fbb9b6605746b3192703aa5c461c1a475c1773de457d593e51398f0e30",
+    "integrity_verification.json": "8da38d24a0c86116a512f2b6a0fc8c7103a082e20f88881dfc369fcfd6f94a4a",
+    "REPORT.md": "f35bb0d39682d0703f4bd546a9f2d7a1c3b085294aa0f9afe1870b727bed2931"
+  },
+  "finished_at_utc": "2026-11-09T18:19:11.293025+00:00",
+  "payload_sha256": "14cd3770eeffd160542801f8e870ec09e293cf05919b46f95fa2078ec90275ef"
+}

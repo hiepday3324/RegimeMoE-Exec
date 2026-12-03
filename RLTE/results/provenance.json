@@ -1,0 +1,1188 @@
+{
+  "ablation_scope": "Unresolved. Original code, trials and all outcomes remain in the verified research archive.",
+  "archive_tree": "original",
+  "historical_verification": "Use the full archived checkout or restore it using metadata/restore_precleanup.py.",
+  "manifest_sha256": "d6331de03930a9db329fc3f63212e9a0cdfc656f9bc79cbad2c155a1e3611515",
+  "original_repo_root": "D:\\RegimeMoE-Exec",
+  "publication_files": {
+    "results/ablations/binary_5s/REPORT.md": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_5s_binary_router_ablation_10k_v1/REPORT.md",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_5s_binary_router_ablation_10k_v1/REPORT.md",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_5s_binary_router_ablation_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "15fb9e1e5e202b80b72bfd596862d5a7107a3debacf119851c45319cc3aaddbc"
+    },
+    "results/ablations/binary_5s/manifests/seed_manifest.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_5s_binary_router_ablation_10k_v1/manifests/seed_manifest.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_5s_binary_router_ablation_10k_v1/manifests/seed_manifest.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_5s_binary_router_ablation_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "06e04a24de037b2aabb81f87d3c1f4681a5dfb1974c3215f3111edb6e6690ddf"
+    },
+    "results/ablations/binary_5s/protocol.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_5s_binary_router_ablation_10k_v1/protocol.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_5s_binary_router_ablation_10k_v1/protocol.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_5s_binary_router_ablation_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "99c608d4e7a921643fcf758c48248246c195f06699989442ccb8aa11e636c8bb"
+    },
+    "results/ablations/binary_5s/source_receipt.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_5s_binary_router_ablation_10k_v1/complete.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_5s_binary_router_ablation_10k_v1/complete.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_5s_binary_router_ablation_10k_v1/complete.json",
+      "sealed_in_producer_receipt": false,
+      "sha256": "6900ed4b543cffabe647fee65a3d4fecee39e195deb1ed52e960d9fadd051d91"
+    },
+    "results/ablations/binary_5s/statistics/analysis_b12b61ac268c4d5199c4e24544d7e9ab/bootstrap_intervals.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_5s_binary_router_ablation_10k_v1/statistics/analysis_b12b61ac268c4d5199c4e24544d7e9ab/bootstrap_intervals.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_5s_binary_router_ablation_10k_v1/statistics/analysis_b12b61ac268c4d5199c4e24544d7e9ab/bootstrap_intervals.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_5s_binary_router_ablation_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "045c10270f09fd0ec41fd3c723c386ced534410dc3f763f12d74087481049f8c"
+    },
+    "results/ablations/binary_5s/statistics/analysis_b12b61ac268c4d5199c4e24544d7e9ab/reward_comparisons.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_5s_binary_router_ablation_10k_v1/statistics/analysis_b12b61ac268c4d5199c4e24544d7e9ab/reward_comparisons.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_5s_binary_router_ablation_10k_v1/statistics/analysis_b12b61ac268c4d5199c4e24544d7e9ab/reward_comparisons.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_5s_binary_router_ablation_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "c64469c58da24439d0469f158d5c174c2878734d780642166e25ae7c930a0699"
+    },
+    "results/ablations/fixed_reset_5s/REPORT.md": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_5s_fixed_reset15_10k_v1/REPORT.md",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_5s_fixed_reset15_10k_v1/REPORT.md",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_5s_fixed_reset15_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "d569960a9968d79f232092056013e93c579bb4ef38c25fe867f1ede35ebd9ec1"
+    },
+    "results/ablations/fixed_reset_5s/manifests/seed_manifest.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_5s_fixed_reset15_10k_v1/manifests/seed_manifest.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_5s_fixed_reset15_10k_v1/manifests/seed_manifest.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_5s_fixed_reset15_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "1bfb3dd526b91baf528749a61bfae2b22f500eb61f35dcb8787db9d394c68fe9"
+    },
+    "results/ablations/fixed_reset_5s/protocol.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_5s_fixed_reset15_10k_v1/protocol.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_5s_fixed_reset15_10k_v1/protocol.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_5s_fixed_reset15_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "2cc7b3220193f4fb946ddeb670faba5cd35c67ba527015b523f4dcd6ff941088"
+    },
+    "results/ablations/fixed_reset_5s/source_receipt.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_5s_fixed_reset15_10k_v1/complete.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_5s_fixed_reset15_10k_v1/complete.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_5s_fixed_reset15_10k_v1/complete.json",
+      "sealed_in_producer_receipt": false,
+      "sha256": "18c0344fc93f44a083e89e5d302fd26dc2062f3d6d843b5b77f331900a6c81d1"
+    },
+    "results/ablations/fixed_reset_5s/statistics/bootstrap_intervals.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_5s_fixed_reset15_10k_v1/statistics/bootstrap_intervals.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_5s_fixed_reset15_10k_v1/statistics/bootstrap_intervals.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_5s_fixed_reset15_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "8a6595e49616a1a582509c052d4dbe58626f7e4b3f8330f9337cbd2bbe247d0b"
+    },
+    "results/ablations/fixed_reset_5s/statistics/oracle_gap_recovery.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_5s_fixed_reset15_10k_v1/statistics/oracle_gap_recovery.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_5s_fixed_reset15_10k_v1/statistics/oracle_gap_recovery.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_5s_fixed_reset15_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "b3e2b1346cac761ca7515e8cbbe045bb8ff866a3a7c83445825534f37ad5e6ee"
+    },
+    "results/ablations/fixed_reset_5s/statistics/reward_comparisons.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_5s_fixed_reset15_10k_v1/statistics/reward_comparisons.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_5s_fixed_reset15_10k_v1/statistics/reward_comparisons.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_5s_fixed_reset15_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "d7e5921dc091e7f008bb088912757a7407ad9cac1985cd7ce7e51045d77c3d85"
+    },
+    "results/ablations/flow_a1/comparison.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/flow20_A1_eval_seeds60000000_v1/comparison.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/flow20_A1_eval_seeds60000000_v1/comparison.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/flow20_A1_eval_seeds60000000_v1/complete.json",
+      "sealed_in_producer_receipt": false,
+      "sha256": "dd6088b11698685e25fe1e84933214a1837d3fe47b04d9fdb34ef7cb4a269b51"
+    },
+    "results/ablations/flow_a1/seed_manifest.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/flow20_A1_eval_seeds60000000_v1/seed_manifest.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/flow20_A1_eval_seeds60000000_v1/seed_manifest.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/flow20_A1_eval_seeds60000000_v1/complete.json",
+      "sealed_in_producer_receipt": false,
+      "sha256": "d2d5459f8fb78bb7abcc4b860bb659ef1373fa3fd2c01d300043481994cff164"
+    },
+    "results/ablations/flow_a1/source_receipt.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/flow20_A1_eval_seeds60000000_v1/complete.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/flow20_A1_eval_seeds60000000_v1/complete.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/flow20_A1_eval_seeds60000000_v1/complete.json",
+      "sealed_in_producer_receipt": false,
+      "sha256": "48d0d114330f3a10930022b073e02d4788819a9e5e34e8fd0087db3fed29c91e"
+    },
+    "results/ablations/flow_a1i_vs_a2/comparison.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/flow20_A1I_vs_A2_eval_seeds70000000_v1/comparison.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/flow20_A1I_vs_A2_eval_seeds70000000_v1/comparison.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/flow20_A1I_vs_A2_eval_seeds70000000_v1/complete.json",
+      "sealed_in_producer_receipt": false,
+      "sha256": "d967677be3e8a1b7198da01a3d4217732e97c5998d0a143e8b677b491b6a5e0d"
+    },
+    "results/ablations/flow_a1i_vs_a2/seed_manifest.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/flow20_A1I_vs_A2_eval_seeds70000000_v1/seed_manifest.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/flow20_A1I_vs_A2_eval_seeds70000000_v1/seed_manifest.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/flow20_A1I_vs_A2_eval_seeds70000000_v1/complete.json",
+      "sealed_in_producer_receipt": false,
+      "sha256": "efab7f50192d17cdb6528571b92ed66f0bc32f830bef1e9ba5f1bd471d54940e"
+    },
+    "results/ablations/flow_a1i_vs_a2/source_receipt.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/flow20_A1I_vs_A2_eval_seeds70000000_v1/complete.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/flow20_A1I_vs_A2_eval_seeds70000000_v1/complete.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/flow20_A1I_vs_A2_eval_seeds70000000_v1/complete.json",
+      "sealed_in_producer_receipt": false,
+      "sha256": "31ad0cad7304323a2fbf6fb7a32bdbbc12222b9209d07544322a2336071917f1"
+    },
+    "results/ablations/stationary_dual_clock/REPORT.md": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/stationary_dual_clock_final_10k_v1/REPORT.md",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/stationary_dual_clock_final_10k_v1/REPORT.md",
+      "producer_receipt_path": "RLTE/regime_market_runs/stationary_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "c8a027a7b58505cc5a13b2debbf59d75f92e8019914a882f08810bd9c154357b"
+    },
+    "results/ablations/stationary_dual_clock/manifests/seed_manifest.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/stationary_dual_clock_final_10k_v1/manifests/seed_manifest.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/stationary_dual_clock_final_10k_v1/manifests/seed_manifest.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/stationary_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "66a14d88f6e6dff6dd3f60286b33d9ae5d7b5385254aa585fcfdeebe01a6bbac"
+    },
+    "results/ablations/stationary_dual_clock/manifests/statistical_registration.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/stationary_dual_clock_final_10k_v1/manifests/statistical_registration.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/stationary_dual_clock_final_10k_v1/manifests/statistical_registration.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/stationary_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "2c109d9ff65e8bb3e055a730792cc5d65f37c2516cb9bde3a450075e366e19f7"
+    },
+    "results/ablations/stationary_dual_clock/protocol.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/stationary_dual_clock_final_10k_v1/protocol.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/stationary_dual_clock_final_10k_v1/protocol.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/stationary_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "f0d871693a355a26b8a06c4b8aff96b5fcc00a2849b264c9547f07ce7a1112bb"
+    },
+    "results/ablations/stationary_dual_clock/source_receipt.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/stationary_dual_clock_final_10k_v1/complete.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/stationary_dual_clock_final_10k_v1/complete.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/stationary_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": false,
+      "sha256": "17b7c7eb8b736b0be13b2d3255e57bb77e9cc7ef1e39dbdc26971ab7dbd941c5"
+    },
+    "results/ablations/stationary_dual_clock/statistics/paper_results_table.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/stationary_dual_clock_final_10k_v1/statistics/paper_results_table.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/stationary_dual_clock_final_10k_v1/statistics/paper_results_table.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/stationary_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "7d2885b94f757c17d26feecf9a46f22fca259f33891b5138bc7de52065110316"
+    },
+    "results/ablations/stationary_dual_clock/statistics/primary_paired_comparisons.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/stationary_dual_clock_final_10k_v1/statistics/primary_paired_comparisons.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/stationary_dual_clock_final_10k_v1/statistics/primary_paired_comparisons.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/stationary_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "1f69232cfdb2dd7decec101b654395046b7402037d7f54df1d3b0cbf296923e5"
+    },
+    "results/ablations/strategic20_r1/PHASE2_RESULTS.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic20_R1_total_BO96/PHASE2_RESULTS.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic20_R1_total_BO96/PHASE2_RESULTS.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic20_R1_total_BO96/complete.json",
+      "sealed_in_producer_receipt": false,
+      "sha256": "5f1a7495387298e59e9479641089c00e7cbbfd24e83a316c73d553ecd7d1f701"
+    },
+    "results/ablations/strategic20_r1/confirmation_seed_manifest.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic20_R1_total_BO96/confirmation_seed_manifest.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic20_R1_total_BO96/confirmation_seed_manifest.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic20_R1_total_BO96/complete.json",
+      "sealed_in_producer_receipt": false,
+      "sha256": "6785e1a2f352fc8279ad6076c91f80771dbb310745f872d4eb634bed7d606db8"
+    },
+    "results/ablations/strategic20_r1/source_receipt.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic20_R1_total_BO96/complete.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic20_R1_total_BO96/complete.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic20_R1_total_BO96/complete.json",
+      "sealed_in_producer_receipt": false,
+      "sha256": "ad414352ea6c849535203be65ee4fa6936b6d5d48c14c62c9897bc73f555647b"
+    },
+    "results/ablations/strategic20_r1/validation_seed_manifest.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic20_R1_total_BO96/validation_seed_manifest.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic20_R1_total_BO96/validation_seed_manifest.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic20_R1_total_BO96/complete.json",
+      "sealed_in_producer_receipt": false,
+      "sha256": "0ed52ad9b4291dd8edff9923dcf7c91c4143f2b2ad4d9da83c52385a42494460"
+    },
+    "results/ablations/strategic20_r2/PHASE3_R2_RESULTS.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic20_R2_total_BO96/PHASE3_R2_RESULTS.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic20_R2_total_BO96/PHASE3_R2_RESULTS.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic20_R2_total_BO96/complete.json",
+      "sealed_in_producer_receipt": false,
+      "sha256": "85474a0370fedc95585b0f9cbc158f5f8da295bda3ac1e61062539f627de1549"
+    },
+    "results/ablations/strategic20_r2/confirmation_seed_manifest.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic20_R2_total_BO96/confirmation_seed_manifest.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic20_R2_total_BO96/confirmation_seed_manifest.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic20_R2_total_BO96/complete.json",
+      "sealed_in_producer_receipt": false,
+      "sha256": "42a99bf4613010f14c9a7f665b4c26c273c62b336eb9f831cdaaaeb5a4b5c1ef"
+    },
+    "results/ablations/strategic20_r2/source_receipt.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic20_R2_total_BO96/complete.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic20_R2_total_BO96/complete.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic20_R2_total_BO96/complete.json",
+      "sealed_in_producer_receipt": false,
+      "sha256": "42cbdecae2c9921f6b710c809aaeeaf807295f5c81f60b3b0d764be84d84bb0d"
+    },
+    "results/ablations/strategic20_r2/validation_seed_manifest.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic20_R2_total_BO96/validation_seed_manifest.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic20_R2_total_BO96/validation_seed_manifest.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic20_R2_total_BO96/complete.json",
+      "sealed_in_producer_receipt": false,
+      "sha256": "5e5aa30b80a5eb0a376464d3706fd2feee4c2579238195863e68229960207591"
+    },
+    "results/ablations/strategic60_stepwise/paired_rewards.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic60_selector_stepwise_ablation_v1/paired_rewards.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic60_selector_stepwise_ablation_v1/paired_rewards.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic60_selector_stepwise_ablation_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "07b30adb3c25f23ae51b7b62a6ce5719f97580b3e869c4efdd9c062c48ca76d0"
+    },
+    "results/ablations/strategic60_stepwise/run_config.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic60_selector_stepwise_ablation_v1/run_config.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic60_selector_stepwise_ablation_v1/run_config.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic60_selector_stepwise_ablation_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "8d4ec1af5b21b83c0f5967495bc5b6c05ef1977d4b5ca4114a4a68add3f7e96e"
+    },
+    "results/ablations/strategic60_stepwise/seed_manifest.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic60_selector_stepwise_ablation_v1/seed_manifest.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic60_selector_stepwise_ablation_v1/seed_manifest.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic60_selector_stepwise_ablation_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "967e1d8539d0e996d7a468243a05b014484f3a50c8cdae21f74e71eb9d169d33"
+    },
+    "results/ablations/strategic60_stepwise/source_receipt.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic60_selector_stepwise_ablation_v1/complete.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic60_selector_stepwise_ablation_v1/complete.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic60_selector_stepwise_ablation_v1/complete.json",
+      "sealed_in_producer_receipt": false,
+      "sha256": "2f6badd85d6fcb682afde70a1e4d130b2994745fd76218d15751f200f98341ef"
+    },
+    "results/ablations/strategic60_stepwise/summary_metrics.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic60_selector_stepwise_ablation_v1/summary_metrics.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic60_selector_stepwise_ablation_v1/summary_metrics.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic60_selector_stepwise_ablation_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "0efc7fccdb7ab9369834eeb5458f8668993dd90d519609f78743c7da86e5b709"
+    },
+    "results/dynamic/REPORT.md": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/REPORT.md",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/REPORT.md",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "db1b3d02082c6dce00a05e0c2911903ff8a1990cfb6170e7a4ecfa031e9918c3"
+    },
+    "results/dynamic/figures/01_absolute_mean_reward.png": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/figures/01_absolute_mean_reward.png",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/figures/01_absolute_mean_reward.png",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "9cff91a89b4318e07f518c703c2c765d287711f8edf25a9d4b32c83e7c10c9e1"
+    },
+    "results/dynamic/figures/01_absolute_mean_reward.svg": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/figures/01_absolute_mean_reward.svg",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/figures/01_absolute_mean_reward.svg",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "e89417f62123bc12157aa6f3f195af802b1bb4518dd43d7508873815e0828acd"
+    },
+    "results/dynamic/figures/02_dualclock_vs_generalist.png": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/figures/02_dualclock_vs_generalist.png",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/figures/02_dualclock_vs_generalist.png",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "03efaf0e5f3aea1e1fed8f516e57773396d426f9e34d063700ead8e7597ee556"
+    },
+    "results/dynamic/figures/02_dualclock_vs_generalist.svg": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/figures/02_dualclock_vs_generalist.svg",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/figures/02_dualclock_vs_generalist.svg",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "96b0a2b76068cd322b6adec943c7dd0d9516cc811075a34956d88d578b66b6e3"
+    },
+    "results/dynamic/figures/03_dualclock_vs_fixed_specialists.png": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/figures/03_dualclock_vs_fixed_specialists.png",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/figures/03_dualclock_vs_fixed_specialists.png",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "4af36d94bb7a8247b21ca41ba8dbe8a7cf2ec02894ea00341fd5f057b3607b5b"
+    },
+    "results/dynamic/figures/03_dualclock_vs_fixed_specialists.svg": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/figures/03_dualclock_vs_fixed_specialists.svg",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/figures/03_dualclock_vs_fixed_specialists.svg",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "74b422a471dffc4276551e30a7f603c479821feefdc32801aa5c52ed45adcd56"
+    },
+    "results/dynamic/figures/04_oracle_vs_dualclock.png": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/figures/04_oracle_vs_dualclock.png",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/figures/04_oracle_vs_dualclock.png",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "a4e31809571c1ab244f8a53a8911b29018fd1d1f5d96316ca51fda965d90c7be"
+    },
+    "results/dynamic/figures/04_oracle_vs_dualclock.svg": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/figures/04_oracle_vs_dualclock.svg",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/figures/04_oracle_vs_dualclock.svg",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "4ffe15e532689068e25078d12b35232aa868c32921ad17d3c424fefda62a8203"
+    },
+    "results/dynamic/figures/05_temporal_and_post_reversal_accuracy.png": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/figures/05_temporal_and_post_reversal_accuracy.png",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/figures/05_temporal_and_post_reversal_accuracy.png",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "19b1f5671002b37e65a8f502c0a0728451656237588a9732969e991f402951be"
+    },
+    "results/dynamic/figures/05_temporal_and_post_reversal_accuracy.svg": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/figures/05_temporal_and_post_reversal_accuracy.svg",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/figures/05_temporal_and_post_reversal_accuracy.svg",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "eab652eb7b4621fcf6a54e3453dd9647fb5567ccfc64dca6240c417896e15372"
+    },
+    "results/dynamic/figures/figure_manifest.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/figures/figure_manifest.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/figures/figure_manifest.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "a317357ee19b57606cee97b3d58d2d2088b352ca5ed87a7e258138a3ccce381e"
+    },
+    "results/dynamic/manifests/configuration_manifest.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/manifests/configuration_manifest.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/manifests/configuration_manifest.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "793df579c1d8b110415d5e649005f731094783268727dcffd8679a944e1082de"
+    },
+    "results/dynamic/manifests/seed_manifest.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/manifests/seed_manifest.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/manifests/seed_manifest.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "f2b92c8e58cce38d048f9e3b4947609a4db54d9a318a94539b28900447163edf"
+    },
+    "results/dynamic/manifests/statistical_registration.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/manifests/statistical_registration.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/manifests/statistical_registration.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "0c01b2bf6157062370cc8c1415cef4db08f887ab7207c94001f338bea787f520"
+    },
+    "results/dynamic/protocol.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/protocol.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/protocol.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "49947163d6ba1a306e08ab7d4de42bb5cd782f6f694275911ad1e491269394e2"
+    },
+    "results/dynamic/source_receipt.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": false,
+      "sha256": "f5936d34bc0492407c4c0f03127d0a298025f18ac7ac73ff571fac1ddf48c4a1"
+    },
+    "results/dynamic/statistics/absolute_rewards.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/statistics/absolute_rewards.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/statistics/absolute_rewards.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "25180ffec34ef4d82929bf4bcd1e2e092cd3e80dda1114669eb6f853e263ad9a"
+    },
+    "results/dynamic/statistics/bootstrap_intervals.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/statistics/bootstrap_intervals.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/statistics/bootstrap_intervals.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "15d9e580c0c7be339720ec203ba1643d099a7e4356e13c8d50b55fe5d9c69b06"
+    },
+    "results/dynamic/statistics/execution_metrics.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/statistics/execution_metrics.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/statistics/execution_metrics.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "9e878acaf5bc6e055fb1c3c246ed13ed31ace6222ad56e5b276cb7a8e145f9a6"
+    },
+    "results/dynamic/statistics/oracle_advantage_analysis.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/statistics/oracle_advantage_analysis.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/statistics/oracle_advantage_analysis.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "c64ea90430a40061675f9e31f64fa30c2002b84c31af617d337c85b0f80dbf0e"
+    },
+    "results/dynamic/statistics/paper_results_table.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/statistics/paper_results_table.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/statistics/paper_results_table.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "43d583c70ab758deca7917a7f167dc68f4eb431ad9155718c361a2aabff56e7f"
+    },
+    "results/dynamic/statistics/pilot_vs_final_comparison.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/statistics/pilot_vs_final_comparison.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/statistics/pilot_vs_final_comparison.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "707d22e00b1186867043c864577e44375e2ee02993b9c8fcd2ef22835d4d5d81"
+    },
+    "results/dynamic/statistics/post_reversal_accuracy.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/statistics/post_reversal_accuracy.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/statistics/post_reversal_accuracy.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "2b39e9d6a50be5d9bd8005e8c8771eeeeeb0bb26a690c05d2d2268d0ac302d7b"
+    },
+    "results/dynamic/statistics/primary_paired_comparisons.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/statistics/primary_paired_comparisons.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/statistics/primary_paired_comparisons.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "2310f9f74e664a88a74a8034dc627d2cfda126ab3d2268a75088053175763589"
+    },
+    "results/dynamic/statistics/routing_accuracy.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/statistics/routing_accuracy.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/statistics/routing_accuracy.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "7fe382306ae852f9cfe1b21b87a3b0341c1867f225b03647fac06dded1dcf8e8"
+    },
+    "results/external_baselines/REPORT.md": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/REPORT.md",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/REPORT.md",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "c87662af84b284890b1b1527cdfdc6d9c69c13d44906e13bffa3f9a9ecd4d31b"
+    },
+    "results/external_baselines/figures/dynamic_reward_comparison.png": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/figures/dynamic_reward_comparison.png",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/figures/dynamic_reward_comparison.png",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "b790d1f1d2ba7ca24a433aca2291d5f9eced987c845c20d8c59bca63a6f9cfb2"
+    },
+    "results/external_baselines/figures/dynamic_reward_comparison.svg": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/figures/dynamic_reward_comparison.svg",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/figures/dynamic_reward_comparison.svg",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "5800067b6ae93180d1fb84f1e4b0c9d701a3de86a368bd1e211a3ad534d50133"
+    },
+    "results/external_baselines/figures/natural_completion_comparison.png": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/figures/natural_completion_comparison.png",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/figures/natural_completion_comparison.png",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "97b24a233448b87d501ec7fdc17673b71590b855d075f89e119760fb790ee724"
+    },
+    "results/external_baselines/figures/natural_completion_comparison.svg": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/figures/natural_completion_comparison.svg",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/figures/natural_completion_comparison.svg",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "94f27b499fbf368b92979dcd068678c26b4503dd989d4b18e12053605416122c"
+    },
+    "results/external_baselines/figures/primary_paired_forest.png": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/figures/primary_paired_forest.png",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/figures/primary_paired_forest.png",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "933be1a5efa866202da7a8667502ebb78880972a976ec7bdb9faeabcf95d0103"
+    },
+    "results/external_baselines/figures/primary_paired_forest.svg": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/figures/primary_paired_forest.svg",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/figures/primary_paired_forest.svg",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "3f2ffaad473ca5af304fa3554e2e4553e01ea97f904ddbb0944d1c6c99c4c94b"
+    },
+    "results/external_baselines/figures/stationary_reward_comparison.png": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/figures/stationary_reward_comparison.png",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/figures/stationary_reward_comparison.png",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "22fdd39b5b4792797ca6c82198cb5d3591f2f2773b2562f13e06bdd9a28e03d4"
+    },
+    "results/external_baselines/figures/stationary_reward_comparison.svg": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/figures/stationary_reward_comparison.svg",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/figures/stationary_reward_comparison.svg",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "5797c0125aec836e2d6e6d9879b01f3d8fc82e6a658e28fa8bbafdaf04dc0c54"
+    },
+    "results/external_baselines/manifests/configuration_manifest.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/manifests/configuration_manifest.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/manifests/configuration_manifest.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "88c37851c3fd83ea9eca648ef64cea782fd1e700cb63b7545effccb8f42f30af"
+    },
+    "results/external_baselines/manifests/matched_seed_manifest.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/manifests/matched_seed_manifest.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/manifests/matched_seed_manifest.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "445af7b5c398b8d4c7a8e7ce5da6be0a71cc5db81a9c7b788411de5ff0cadc6c"
+    },
+    "results/external_baselines/manifests/statistical_registration.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/manifests/statistical_registration.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/manifests/statistical_registration.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "9360819ab5679a3fce8a9a51d3012d8815698cbe19fd32205695bd0a50868ce3"
+    },
+    "results/external_baselines/source_receipt.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": false,
+      "sha256": "da7bd7582e438a25bf4d5c23affb90e499013c9e1786db12886310c6effb5ed5"
+    },
+    "results/external_baselines/statistics/bootstrap_intervals.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/bootstrap_intervals.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/bootstrap_intervals.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "d9e48c35f537e74b66fc54845f9cf116cf81585b607a0cecc60eab1e517dcbfc"
+    },
+    "results/external_baselines/statistics/dynamic_direction_analysis.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/dynamic_direction_analysis.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/dynamic_direction_analysis.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "f2982ab7865020cec21c740567942014b82e66f0b4c3b19e4807ced9ef525de2"
+    },
+    "results/external_baselines/statistics/dynamic_direction_paired.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/dynamic_direction_paired.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/dynamic_direction_paired.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "a740d7aa0561c4a9c0bbb6e3cd0637cc053f35d84731aef62be40b4beef11b57"
+    },
+    "results/external_baselines/statistics/dynamic_paper_results_table.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/dynamic_paper_results_table.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/dynamic_paper_results_table.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "80851f331840fc3815ef2041c79132b5479af4596a0a54447b64b9bff5b82228"
+    },
+    "results/external_baselines/statistics/dynamic_primary_paired_comparisons.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/dynamic_primary_paired_comparisons.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/dynamic_primary_paired_comparisons.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "594ee01d37bae013617052f43b57fa59262b9d3c8069f5674c6c04becc46c525"
+    },
+    "results/external_baselines/statistics/execution_metrics.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/execution_metrics.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/execution_metrics.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "80f93ba45a9a4a68e9281d5b6506b1cb3c27c37f7436c652452bdd309067b60f"
+    },
+    "results/external_baselines/statistics/lower_tail_metrics.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/lower_tail_metrics.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/lower_tail_metrics.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "06c62a4ea43b158db64fac3d5c091542edd81f69cd703b4aec625473f05af885"
+    },
+    "results/external_baselines/statistics/plotting_data/dynamic_reward_points.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/plotting_data/dynamic_reward_points.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/plotting_data/dynamic_reward_points.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "80851f331840fc3815ef2041c79132b5479af4596a0a54447b64b9bff5b82228"
+    },
+    "results/external_baselines/statistics/plotting_data/natural_completion_points.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/plotting_data/natural_completion_points.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/plotting_data/natural_completion_points.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "80f93ba45a9a4a68e9281d5b6506b1cb3c27c37f7436c652452bdd309067b60f"
+    },
+    "results/external_baselines/statistics/plotting_data/paired_forest_points.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/plotting_data/paired_forest_points.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/plotting_data/paired_forest_points.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "2d7f63325f81b46d4992f3983e99012c8f858904fe32eca95ab2a6d50b67bf62"
+    },
+    "results/external_baselines/statistics/plotting_data/stationary_reward_points.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/plotting_data/stationary_reward_points.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/plotting_data/stationary_reward_points.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "b50ef3002cabc6d517de35f66b7122e88a674c1fbcd1d46e2949fa1d8c935b94"
+    },
+    "results/external_baselines/statistics/pov_participation_metrics.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/pov_participation_metrics.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/pov_participation_metrics.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "ff01257e834d718f5f78a04227f64dcdcc935a6565c86071eee69016c6703678"
+    },
+    "results/external_baselines/statistics/stationary_direction_analysis.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/stationary_direction_analysis.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/stationary_direction_analysis.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "43d1c89807935326ccd46555aaf83a4803aa9ebdd8eb5d210915192abc7308fb"
+    },
+    "results/external_baselines/statistics/stationary_direction_paired.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/stationary_direction_paired.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/stationary_direction_paired.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "04471a525fd37eca90c82cedaf65d5df73ce950a564d0ba60413f0e2927759da"
+    },
+    "results/external_baselines/statistics/stationary_paper_results_table.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/stationary_paper_results_table.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/stationary_paper_results_table.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "b50ef3002cabc6d517de35f66b7122e88a674c1fbcd1d46e2949fa1d8c935b94"
+    },
+    "results/external_baselines/statistics/stationary_primary_paired_comparisons.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/stationary_primary_paired_comparisons.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/statistics/stationary_primary_paired_comparisons.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "bd48c02d17004228e0cdcafa11c86070d3b68685c442be447b22bbcbacc64d07"
+    },
+    "results/stationary/strategic20/REPORT.md": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic20_five_policy_10k_v1/REPORT.md",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic20_five_policy_10k_v1/REPORT.md",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic20_five_policy_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "7593a1e80d1ecc620525cd72a3e46bd8c7def21ad4259f7ebc5ee53e4c635e45"
+    },
+    "results/stationary/strategic20/config.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic20_five_policy_10k_v1/config.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic20_five_policy_10k_v1/config.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic20_five_policy_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "ab69b365a3de0eb6c7c5d1245c9feef79d33827bab3b42403d6be6f308d34f7c"
+    },
+    "results/stationary/strategic20/paired_rewards.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic20_five_policy_10k_v1/paired_rewards.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic20_five_policy_10k_v1/paired_rewards.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic20_five_policy_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "4134819fd782e07c745969f2b036c4fee307b9ae74c360840733eb61fe6328fe"
+    },
+    "results/stationary/strategic20/seed_manifest.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic20_five_policy_10k_v1/seed_manifest.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic20_five_policy_10k_v1/seed_manifest.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic20_five_policy_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "f214bd9ee3d3061bf8adf492d1d782c96aa058744b107428aa90c5407770e524"
+    },
+    "results/stationary/strategic20/source_receipt.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic20_five_policy_10k_v1/complete.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic20_five_policy_10k_v1/complete.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic20_five_policy_10k_v1/complete.json",
+      "sealed_in_producer_receipt": false,
+      "sha256": "d50f414f628d34d42870194f193ccc90cfe928c7392b505444aba26ef7f75543"
+    },
+    "results/stationary/strategic20/summary_metrics.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic20_five_policy_10k_v1/summary_metrics.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic20_five_policy_10k_v1/summary_metrics.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic20_five_policy_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "6fe08322ad5c8c29658d94e4afa887e7ae9b0d9f1bdd63d27caabf3757b0451f"
+    },
+    "results/stationary/strategic20_parity/REPORT.md": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic20_10k_reproduction_postmigration_v1/REPORT.md",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic20_10k_reproduction_postmigration_v1/REPORT.md",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic20_10k_reproduction_postmigration_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "dbcc4a3a5f5789917aa55efc69fd060bb5ee58bf39c8d7be1f638141d9cb045f"
+    },
+    "results/stationary/strategic20_parity/comparison.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic20_10k_reproduction_postmigration_v1/comparison.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic20_10k_reproduction_postmigration_v1/comparison.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic20_10k_reproduction_postmigration_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "02e9fa839afce18885e52aaf72906934f27be183c3e1d90f3bcb96a72a01607d"
+    },
+    "results/stationary/strategic20_parity/config.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic20_10k_reproduction_postmigration_v1/config.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic20_10k_reproduction_postmigration_v1/config.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic20_10k_reproduction_postmigration_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "4c35c7af35e61f324de4a83bf832f53c4b1634cfd2a069d29adcd82189a800da"
+    },
+    "results/stationary/strategic20_parity/seed_manifest.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic20_10k_reproduction_postmigration_v1/seed_manifest.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic20_10k_reproduction_postmigration_v1/seed_manifest.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic20_10k_reproduction_postmigration_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "e26694caf2bf8b5a448e707d3c213a483f43a96737163d876382a8c39ae936ed"
+    },
+    "results/stationary/strategic20_parity/source_receipt.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic20_10k_reproduction_postmigration_v1/complete.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic20_10k_reproduction_postmigration_v1/complete.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic20_10k_reproduction_postmigration_v1/complete.json",
+      "sealed_in_producer_receipt": false,
+      "sha256": "c863ae12ebbda9ffae07a6f215546300976a5f4989eba002cce9457d7ef512d2"
+    },
+    "results/stationary/strategic60_experts/REPORT.md": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic60_gfa_10k_v1/REPORT.md",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic60_gfa_10k_v1/REPORT.md",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic60_gfa_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "990a944b77b7f82616ca481dcaf39b85f480a2d7404b7f545e3c010e6252b09d"
+    },
+    "results/stationary/strategic60_experts/config.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic60_gfa_10k_v1/config.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic60_gfa_10k_v1/config.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic60_gfa_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "01f43dba67b8e08ab594244968916de1fbd465e83d18f1117ee86b30bc8b4b5d"
+    },
+    "results/stationary/strategic60_experts/paired_comparisons.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic60_gfa_10k_v1/paired_comparisons.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic60_gfa_10k_v1/paired_comparisons.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic60_gfa_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "cb51bf5c6fa6a98fde1b3525ac189fdfd47d18feed1db86e7a89d7525ebc5250"
+    },
+    "results/stationary/strategic60_experts/seed_manifest.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic60_gfa_10k_v1/seed_manifest.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic60_gfa_10k_v1/seed_manifest.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic60_gfa_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "7d810538f65501c34a197fbb3531a0b2370e22712b4ff4af33be9aeafec7d2f5"
+    },
+    "results/stationary/strategic60_experts/source_receipt.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic60_gfa_10k_v1/complete.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic60_gfa_10k_v1/complete.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic60_gfa_10k_v1/complete.json",
+      "sealed_in_producer_receipt": false,
+      "sha256": "0cab10e3b9e3b28f180b3fb6f405500e2550eeb7b9f25d0dd8a8a7c72603edf3"
+    },
+    "results/stationary/strategic60_experts/summary_metrics.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic60_gfa_10k_v1/summary_metrics.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic60_gfa_10k_v1/summary_metrics.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic60_gfa_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "b3eee24748ee5c221e66a70a0676a5843dedecdeba9be095777bd0c08ae4488a"
+    },
+    "results/stationary/strategic60_parity/REPORT.md": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic60_10k_reproduction_postmigration_v1/REPORT.md",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic60_10k_reproduction_postmigration_v1/REPORT.md",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic60_10k_reproduction_postmigration_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "0653f9e64e2bf580a3fc5217c50e2e21cbe3ad093892eb498b3c086568672f8b"
+    },
+    "results/stationary/strategic60_parity/comparison.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic60_10k_reproduction_postmigration_v1/comparison.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic60_10k_reproduction_postmigration_v1/comparison.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic60_10k_reproduction_postmigration_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "b74cd377f78a496c23fb0203f46165f2eae17ed2a8d0a441ce43dd0ebcaf511b"
+    },
+    "results/stationary/strategic60_parity/config.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic60_10k_reproduction_postmigration_v1/config.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic60_10k_reproduction_postmigration_v1/config.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic60_10k_reproduction_postmigration_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "2675109ae4d8920333a3e427f45817ac9c4b112ff8e9c5ac7ef10c5a5b86604c"
+    },
+    "results/stationary/strategic60_parity/seed_manifest.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic60_10k_reproduction_postmigration_v1/seed_manifest.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic60_10k_reproduction_postmigration_v1/seed_manifest.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic60_10k_reproduction_postmigration_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "e3a37921698ffe56d2b75ed06bd7bf1ff234df44bfc2a1d7cfcac9d969674794"
+    },
+    "results/stationary/strategic60_parity/source_receipt.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic60_10k_reproduction_postmigration_v1/complete.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic60_10k_reproduction_postmigration_v1/complete.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic60_10k_reproduction_postmigration_v1/complete.json",
+      "sealed_in_producer_receipt": false,
+      "sha256": "c62cad0f158443ee742c622dddfcca91997958f863cc7043ea397ac22ec4fcfd"
+    },
+    "results/stationary/strategic60_routing/REPORT.md": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic60_hybrid_vs_static_10k_v1/REPORT.md",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic60_hybrid_vs_static_10k_v1/REPORT.md",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic60_hybrid_vs_static_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "f35bb0d39682d0703f4bd546a9f2d7a1c3b085294aa0f9afe1870b727bed2931"
+    },
+    "results/stationary/strategic60_routing/config.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic60_hybrid_vs_static_10k_v1/config.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic60_hybrid_vs_static_10k_v1/config.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic60_hybrid_vs_static_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "7517d62fb5b3f5467d2fa27cebc8741a3c40a2c63afc8aac4fe27d4ecb92ea81"
+    },
+    "results/stationary/strategic60_routing/paired_rewards.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic60_hybrid_vs_static_10k_v1/paired_rewards.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic60_hybrid_vs_static_10k_v1/paired_rewards.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic60_hybrid_vs_static_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "65f13a6726bb3afa988e44d0dc464594a534967b6467cbd0a7a41222ba9d3279"
+    },
+    "results/stationary/strategic60_routing/seed_manifest.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic60_hybrid_vs_static_10k_v1/seed_manifest.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic60_hybrid_vs_static_10k_v1/seed_manifest.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic60_hybrid_vs_static_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "7d810538f65501c34a197fbb3531a0b2370e22712b4ff4af33be9aeafec7d2f5"
+    },
+    "results/stationary/strategic60_routing/source_receipt.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic60_hybrid_vs_static_10k_v1/complete.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic60_hybrid_vs_static_10k_v1/complete.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic60_hybrid_vs_static_10k_v1/complete.json",
+      "sealed_in_producer_receipt": false,
+      "sha256": "b0a2318b8f1d79bdee9524a9c3b39f4f2931ed8a3409d3e9c93f64d81ab429a3"
+    },
+    "results/stationary/strategic60_routing/summary_metrics.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/strategic60_hybrid_vs_static_10k_v1/summary_metrics.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/strategic60_hybrid_vs_static_10k_v1/summary_metrics.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/strategic60_hybrid_vs_static_10k_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "828585fbb9b6605746b3192703aa5c461c1a475c1773de457d593e51398f0e30"
+    },
+    "results/verification/phase3v/REPORT.md": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/phase3v_native_parity_v1/REPORT.md",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/phase3v_native_parity_v1/REPORT.md",
+      "producer_receipt_path": "RLTE/regime_market_runs/phase3v_native_parity_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "a7a5c25aba1eef3de230838a5202c3b5c3f201aded7cde15b9018631823b4838"
+    },
+    "results/verification/phase3v/comparisons/cell_results.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/phase3v_native_parity_v1/comparisons/cell_results.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/phase3v_native_parity_v1/comparisons/cell_results.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/phase3v_native_parity_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "f4a973c91db1e945fb65c12ff6e379653309843641a1ea1df26e4187e4714cf6"
+    },
+    "results/verification/phase3v/comparisons/field_level.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/phase3v_native_parity_v1/comparisons/field_level.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/phase3v_native_parity_v1/comparisons/field_level.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/phase3v_native_parity_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "dfc52199593d334536ef5806ba05f71eeede5d6dddd32e8f0e47b751b7fc93da"
+    },
+    "results/verification/phase3v/comparisons/independent_cross_checks.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/phase3v_native_parity_v1/comparisons/independent_cross_checks.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/phase3v_native_parity_v1/comparisons/independent_cross_checks.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/phase3v_native_parity_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "0110fffe6902c5023df82ece3eca162fdef7c9f3a0f2e256c072a64bf4ad11ec"
+    },
+    "results/verification/phase3v/comparisons/seeds.csv": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/phase3v_native_parity_v1/comparisons/seeds.csv",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/phase3v_native_parity_v1/comparisons/seeds.csv",
+      "producer_receipt_path": "RLTE/regime_market_runs/phase3v_native_parity_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "cf367ea481b4a327ea6ad5922061ce28e34225a60b5f9f10e577d156f3edc8d0"
+    },
+    "results/verification/phase3v/comparisons/summary.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/phase3v_native_parity_v1/comparisons/summary.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/phase3v_native_parity_v1/comparisons/summary.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/phase3v_native_parity_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "abba04f56d35ce9ea95e661f493d462b917639edda8c3e7d99ebaa376ca1ebe2"
+    },
+    "results/verification/phase3v/manifests/integrity.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/phase3v_native_parity_v1/manifests/integrity.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/phase3v_native_parity_v1/manifests/integrity.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/phase3v_native_parity_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "ad548bd652196053b3fb3360039b70427e264e0c280255963faff845c1f55d73"
+    },
+    "results/verification/phase3v/manifests/selection.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/phase3v_native_parity_v1/manifests/selection.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/phase3v_native_parity_v1/manifests/selection.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/phase3v_native_parity_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "362840d02aa23cc12cb165affc0cb6b7364d3de4c12ac7f88fa15e3c17f777d8"
+    },
+    "results/verification/phase3v/manifests/source_artifacts.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/phase3v_native_parity_v1/manifests/source_artifacts.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/phase3v_native_parity_v1/manifests/source_artifacts.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/phase3v_native_parity_v1/complete.json",
+      "sealed_in_producer_receipt": true,
+      "sha256": "ed46215c7a32eeb4462a9b582444e1a41e914e1cc0f5389a438fe3091ec030fe"
+    },
+    "results/verification/phase3v/source_receipt.json": {
+      "archive_checkout_path": "original/RLTE/regime_market_runs/phase3v_native_parity_v1/complete.json",
+      "normalization_or_recomputation": false,
+      "original_repo_path": "RLTE/regime_market_runs/phase3v_native_parity_v1/complete.json",
+      "producer_receipt_path": "RLTE/regime_market_runs/phase3v_native_parity_v1/complete.json",
+      "sealed_in_producer_receipt": false,
+      "sha256": "7ac31c2bfc43dc0535ad817de8c2ef02b1172f395ab99e06d8d637a532ba6086"
+    }
+  },
+  "research_archive": "D:\\RegimeMoE-Exec-ResearchArchive-Phase3F-v1",
+  "result_policy": "Copies of archived outputs, unchanged bytes.",
+  "studies": {
+    "ablations/binary_5s": {
+      "owner": "dynamic_5s_binary_router_ablation_10k_v1",
+      "receipt_archive_path": "RLTE/regime_market_runs/dynamic_5s_binary_router_ablation_10k_v1/complete.json",
+      "receipt_sha256": "6900ed4b543cffabe647fee65a3d4fecee39e195deb1ed52e960d9fadd051d91",
+      "registered_statistics": [
+        "statistics/analysis_b12b61ac268c4d5199c4e24544d7e9ab/bootstrap_intervals.json",
+        "code/binary_statistics.py"
+      ]
+    },
+    "ablations/fixed_reset_5s": {
+      "owner": "dynamic_5s_fixed_reset15_10k_v1",
+      "receipt_archive_path": "RLTE/regime_market_runs/dynamic_5s_fixed_reset15_10k_v1/complete.json",
+      "receipt_sha256": "18c0344fc93f44a083e89e5d302fd26dc2062f3d6d843b5b77f331900a6c81d1",
+      "registered_statistics": [
+        "statistics/bootstrap_intervals.json",
+        "code/fixed_statistics.py"
+      ]
+    },
+    "ablations/flow_a1": {
+      "owner": "flow20_A1_eval_seeds60000000_v1",
+      "receipt_archive_path": "RLTE/regime_market_runs/flow20_A1_eval_seeds60000000_v1/complete.json",
+      "receipt_sha256": "48d0d114330f3a10930022b073e02d4788819a9e5e34e8fd0087db3fed29c91e",
+      "registered_statistics": []
+    },
+    "ablations/flow_a1i_vs_a2": {
+      "owner": "flow20_A1I_vs_A2_eval_seeds70000000_v1",
+      "receipt_archive_path": "RLTE/regime_market_runs/flow20_A1I_vs_A2_eval_seeds70000000_v1/complete.json",
+      "receipt_sha256": "31ad0cad7304323a2fbf6fb7a32bdbbc12222b9209d07544322a2336071917f1",
+      "registered_statistics": []
+    },
+    "ablations/stationary_dual_clock": {
+      "owner": "stationary_dual_clock_final_10k_v1",
+      "receipt_archive_path": "RLTE/regime_market_runs/stationary_dual_clock_final_10k_v1/complete.json",
+      "receipt_sha256": "17b7c7eb8b736b0be13b2d3255e57bb77e9cc7ef1e39dbdc26971ab7dbd941c5",
+      "registered_statistics": []
+    },
+    "ablations/strategic20_r1": {
+      "owner": "strategic20_R1_total_BO96",
+      "receipt_archive_path": "RLTE/regime_market_runs/strategic20_R1_total_BO96/complete.json",
+      "receipt_sha256": "ad414352ea6c849535203be65ee4fa6936b6d5d48c14c62c9897bc73f555647b",
+      "registered_statistics": []
+    },
+    "ablations/strategic20_r2": {
+      "owner": "strategic20_R2_total_BO96",
+      "receipt_archive_path": "RLTE/regime_market_runs/strategic20_R2_total_BO96/complete.json",
+      "receipt_sha256": "42cbdecae2c9921f6b710c809aaeeaf807295f5c81f60b3b0d764be84d84bb0d",
+      "registered_statistics": []
+    },
+    "ablations/strategic60_stepwise": {
+      "owner": "strategic60_selector_stepwise_ablation_v1",
+      "receipt_archive_path": "RLTE/regime_market_runs/strategic60_selector_stepwise_ablation_v1/complete.json",
+      "receipt_sha256": "2f6badd85d6fcb682afde70a1e4d130b2994745fd76218d15751f200f98341ef",
+      "registered_statistics": []
+    },
+    "dynamic": {
+      "owner": "dynamic_dual_clock_final_10k_v1",
+      "receipt_archive_path": "RLTE/regime_market_runs/dynamic_dual_clock_final_10k_v1/complete.json",
+      "receipt_sha256": "f5936d34bc0492407c4c0f03127d0a298025f18ac7ac73ff571fac1ddf48c4a1",
+      "registered_statistics": [
+        "manifests/statistical_registration.json",
+        "statistics/bootstrap_intervals.json",
+        "code/df_statistics.py"
+      ]
+    },
+    "external_baselines": {
+      "owner": "external_baseline_final_10k_v1",
+      "receipt_archive_path": "RLTE/regime_market_runs/external_baseline_final_10k_v1/complete.json",
+      "receipt_sha256": "da7bd7582e438a25bf4d5c23affb90e499013c9e1786db12886310c6effb5ed5",
+      "registered_statistics": [
+        "manifests/statistical_registration.json",
+        "statistics/bootstrap_intervals.json",
+        "scripts/analyze_benchmark.py"
+      ]
+    },
+    "stationary/strategic20": {
+      "owner": "strategic20_five_policy_10k_v1",
+      "receipt_archive_path": "RLTE/regime_market_runs/strategic20_five_policy_10k_v1/complete.json",
+      "receipt_sha256": "d50f414f628d34d42870194f193ccc90cfe928c7392b505444aba26ef7f75543",
+      "registered_statistics": [
+        "paired_rewards.csv",
+        "config.json"
+      ]
+    },
+    "stationary/strategic20_parity": {
+      "owner": "strategic20_10k_reproduction_postmigration_v1",
+      "receipt_archive_path": "RLTE/regime_market_runs/strategic20_10k_reproduction_postmigration_v1/complete.json",
+      "receipt_sha256": "c863ae12ebbda9ffae07a6f215546300976a5f4989eba002cce9457d7ef512d2",
+      "registered_statistics": []
+    },
+    "stationary/strategic60_experts": {
+      "owner": "strategic60_gfa_10k_v1",
+      "receipt_archive_path": "RLTE/regime_market_runs/strategic60_gfa_10k_v1/complete.json",
+      "receipt_sha256": "0cab10e3b9e3b28f180b3fb6f405500e2550eeb7b9f25d0dd8a8a7c72603edf3",
+      "registered_statistics": [
+        "paired_comparisons.json",
+        "config.json"
+      ]
+    },
+    "stationary/strategic60_parity": {
+      "owner": "strategic60_10k_reproduction_postmigration_v1",
+      "receipt_archive_path": "RLTE/regime_market_runs/strategic60_10k_reproduction_postmigration_v1/complete.json",
+      "receipt_sha256": "c62cad0f158443ee742c622dddfcca91997958f863cc7043ea397ac22ec4fcfd",
+      "registered_statistics": []
+    },
+    "stationary/strategic60_routing": {
+      "owner": "strategic60_hybrid_vs_static_10k_v1",
+      "receipt_archive_path": "RLTE/regime_market_runs/strategic60_hybrid_vs_static_10k_v1/complete.json",
+      "receipt_sha256": "b0a2318b8f1d79bdee9524a9c3b39f4f2931ed8a3409d3e9c93f64d81ab429a3",
+      "registered_statistics": [
+        "paired_rewards.csv",
+        "config.json"
+      ]
+    },
+    "verification/phase3v": {
+      "owner": "phase3v_native_parity_v1",
+      "receipt_archive_path": "RLTE/regime_market_runs/phase3v_native_parity_v1/complete.json",
+      "receipt_sha256": "7ac31c2bfc43dc0535ad817de8c2ef02b1172f395ab99e06d8d637a532ba6086",
+      "registered_statistics": []
+    }
+  }
+}

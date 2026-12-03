@@ -1,0 +1,17 @@
+family,inventory,scenario,policy,source,source_records,n,mean_reward,sample_sd,unit
+Stationary,20,Stationary,SL,new external benchmark,episodes/stationary_episode_records.csv,10000,-1.688995,2.952881489474999,native price ticks per initial parent-order lot
+Stationary,20,Stationary,TWAP,new external benchmark,episodes/stationary_episode_records.csv,10000,-0.40631500000000004,3.0443908589971223,native price ticks per initial parent-order lot
+Stationary,20,Stationary,Heuristic POV,new external benchmark,episodes/stationary_episode_records.csv,10000,-0.33816,2.815199699725569,native price ticks per initial parent-order lot
+Stationary,20,Stationary,G,sealed archival control,regime_market_runs/strategic20_10k_reproduction_postmigration_v1/episodes.csv,10000,1.1103399999999999,2.173711592325132,native price ticks per initial parent-order lot
+Stationary,20,Stationary,F,sealed archival control,regime_market_runs/strategic20_10k_reproduction_postmigration_v1/episodes.csv,10000,0.748815,2.6301916539652885,native price ticks per initial parent-order lot
+Stationary,20,Stationary,A,sealed archival control,regime_market_runs/strategic20_10k_reproduction_postmigration_v1/episodes.csv,10000,-0.112125,0.8751064595273826,native price ticks per initial parent-order lot
+Stationary,20,Stationary,Static-Old,sealed archival control,regime_market_runs/strategic20_10k_reproduction_postmigration_v1/episodes.csv,10000,1.196515,2.127050549276843,native price ticks per initial parent-order lot
+Stationary,20,Stationary,Hybrid-Temporal,sealed archival control,regime_market_runs/strategic20_10k_reproduction_postmigration_v1/episodes.csv,10000,1.20606,2.1154723582996477,native price ticks per initial parent-order lot
+Stationary,60,Stationary,SL,new external benchmark,episodes/stationary_episode_records.csv,10000,-2.4639149999999996,3.6749473589465946,native price ticks per initial parent-order lot
+Stationary,60,Stationary,TWAP,new external benchmark,episodes/stationary_episode_records.csv,10000,-1.4047966666666662,3.4483578939490784,native price ticks per initial parent-order lot
+Stationary,60,Stationary,Heuristic POV,new external benchmark,episodes/stationary_episode_records.csv,10000,-1.0070616666666665,2.3957479948484734,native price ticks per initial parent-order lot
+Stationary,60,Stationary,G,sealed archival control,regime_market_runs/strategic60_10k_reproduction_postmigration_v1/episodes.csv,10000,0.26526166666666684,2.2029379656845034,native price ticks per initial parent-order lot
+Stationary,60,Stationary,F,sealed archival control,regime_market_runs/strategic60_10k_reproduction_postmigration_v1/episodes.csv,10000,0.11862166666666678,2.4675558600117524,native price ticks per initial parent-order lot
+Stationary,60,Stationary,A,sealed archival control,regime_market_runs/strategic60_10k_reproduction_postmigration_v1/episodes.csv,10000,-1.563713333333333,0.6105901097075286,native price ticks per initial parent-order lot
+Stationary,60,Stationary,Static-Old,sealed archival control,regime_market_runs/strategic60_10k_reproduction_postmigration_v1/episodes.csv,10000,0.34632833333333346,2.176284997536614,native price ticks per initial parent-order lot
+Stationary,60,Stationary,Hybrid-Temporal,sealed archival control,regime_market_runs/strategic60_10k_reproduction_postmigration_v1/episodes.csv,10000,0.3465050000000001,2.1757438904150055,native price ticks per initial parent-order lot

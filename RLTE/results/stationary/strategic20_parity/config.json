@@ -1,0 +1,59 @@
+{
+  "schema": "strategic_stationary_100k_reproduction_v1",
+  "inventory": 20,
+  "market": {
+    "market": "strategic",
+    "execution_direction": "sell",
+    "num_lots": 20,
+    "terminal_time": 150,
+    "time_delta": 15,
+    "drop_feature": null,
+    "forced_direction": null,
+    "observation_dim": 67,
+    "action_dim": 7,
+    "hidden_dim": 128
+  },
+  "device": "cuda",
+  "workers": 8,
+  "policies": [
+    "G20",
+    "F20",
+    "A20",
+    "Static-Old20",
+    "Hybrid-Temporal20"
+  ],
+  "blocks": {
+    "20": {
+      "start": 3330000000,
+      "capacity": 10000
+    },
+    "60": {
+      "start": 3260000000,
+      "capacity": 10000
+    }
+  },
+  "producer_commit": "168bbfbceeae69f830bee91c0b1f1f15c09d0ac0",
+  "approved_sha256": {
+    "regime_market_runs/strategic20_five_policy_10k_v1/REPORT.md": "7593a1e80d1ecc620525cd72a3e46bd8c7def21ad4259f7ebc5ee53e4c635e45",
+    "regime_market_runs/strategic20_five_policy_10k_v1/config.json": "ab69b365a3de0eb6c7c5d1245c9feef79d33827bab3b42403d6be6f308d34f7c",
+    "regime_market_runs/strategic20_five_policy_10k_v1/episodes.csv": "a29a1766f35c81655c0a3c5900f675224c2c0556af7bf7947366ba7fda162bcb",
+    "regime_market_runs/strategic20_five_policy_10k_v1/input_identity.json": "25c04284219a4a4e5630c099330955379dcfe969b3947a3ac70d8606413abaa4",
+    "regime_market_runs/strategic20_five_policy_10k_v1/integrity_verification.json": "6eda1bf50a9646b3ec5f9c6d719a40627b0a73bcb4eec4785d9755174509e8de",
+    "regime_market_runs/strategic20_five_policy_10k_v1/paired_rewards.csv": "4134819fd782e07c745969f2b036c4fee307b9ae74c360840733eb61fe6328fe",
+    "regime_market_runs/strategic20_five_policy_10k_v1/routing_diagnostics.json": "fd2da1f6225d83065c6bd9b00738237ec07d94566c6f3639ebd18db41f88a703",
+    "regime_market_runs/strategic20_five_policy_10k_v1/seed_manifest.json": "f214bd9ee3d3061bf8adf492d1d782c96aa058744b107428aa90c5407770e524",
+    "regime_market_runs/strategic20_five_policy_10k_v1/smoke_verification.json": "4cf5229bf19e21a5152c0b29548eb12644833e351a470257dcb862fe3c7a61cc",
+    "regime_market_runs/strategic20_five_policy_10k_v1/steps.csv": "79f7ceedc232cd344e03839f5468bc983f5ee8ce4963abce31f59b8ee2042b53",
+    "regime_market_runs/strategic20_five_policy_10k_v1/summary_metrics.json": "6fe08322ad5c8c29658d94e4afa887e7ae9b0d9f1bdd63d27caabf3757b0451f",
+    "regime_market_runs/strategic20_five_policy_10k_v1/complete.json": "d50f414f628d34d42870194f193ccc90cfe928c7392b505444aba26ef7f75543"
+  },
+  "frozen_tensor_sha256": {
+    "generalist": "9de3c884cd3aecb71fa83505b112a8be8e87ceff982a6327a38dee93446b7f22",
+    "favorable": "9b5ac13582c1cda92deeff86b170ea9e147883659cc0d22d7dd34531d1595051",
+    "adverse": "d014a7a789595ba4229d84b8cb0a4e2db5ff56767976421a6e5d1cbedc7d3396"
+  },
+  "audit_sha256": "779887205d88541042bd88c2de0dba9113abe4a04b6486e6d29d20f9f82dc8d2",
+  "inventory_sha256": "afe17c8028bd744074b81c8526d2dc1a6f2f7fdfca6a6107e2954544ec5875fe",
+  "global_history": "unverified",
+  "payload_sha256": "d663a6a3072813d369f4c5da9f8fb81282e836e9c7961d6f4b91a2367e3e0b23"
+}

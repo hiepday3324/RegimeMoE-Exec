@@ -1,0 +1,696 @@
+{
+  "external_seed_join": {
+    "path": "regime_market_runs/external_baseline_final_10k_v1/manifests/matched_seed_manifest.json",
+    "sha256": "445af7b5c398b8d4c7a8e7ce5da6be0a71cc5db81a9c7b788411de5ff0cadc6c"
+  },
+  "global_history": "unverified",
+  "market": {
+    "execution_interval_s": 15,
+    "horizon_s": 150,
+    "inventory": [
+      20,
+      60
+    ],
+    "market_pressure": {
+      "action_book_levels": 5,
+      "action_shape": [
+        7
+      ],
+      "actor_action": "seven nonnegative simplex coordinates",
+      "gym_action_high": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "gym_action_low": [
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0
+      ],
+      "initial_agent_count": 1,
+      "initial_ask": 1001,
+      "initial_bid": 1000,
+      "initial_depth_levels_per_side": 30,
+      "initial_depth_lots_on_each_side": [
+        4.0,
+        11.0,
+        16.0,
+        19.0,
+        20.0,
+        20.0,
+        20.0,
+        19.0,
+        18.0,
+        18.0,
+        17.0,
+        16.0,
+        15.0,
+        14.0,
+        14.0,
+        13.0,
+        12.0,
+        12.0,
+        11.0,
+        11.0,
+        10.0,
+        9.0,
+        9.0,
+        8.0,
+        8.0,
+        7.0,
+        7.0,
+        6.0,
+        6.0,
+        6.0
+      ],
+      "initial_depth_owner": "initial_shape/noise_flow_65.npz",
+      "native_agent_priorities": {
+        "initial_agent": -2,
+        "noise_agent": 1,
+        "observation_agent": -1,
+        "rl_agent": 0,
+        "strategic_agent": 2
+      },
+      "native_terminal_sell": "remaining lots sold at the configured horizon by the unchanged RLAgent",
+      "noise_agent_count": 1,
+      "noise_cancel_intensities_by_level": [
+        0.073406,
+        0.0393975,
+        0.012639500000000001,
+        0.009316000000000001,
+        0.003417,
+        0.0028984999999999996,
+        0.0026435,
+        0.0020145000000000002,
+        0.0019805,
+        0.001513,
+        0.0010795,
+        0.00010199999999999999,
+        8.5e-06,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "noise_damping_factor": 0.65,
+      "noise_depth_levels": 30,
+      "noise_empty_side_fallback_lots": 5,
+      "noise_imbalance_factor": 2.0,
+      "noise_imbalance_reaction": true,
+      "noise_intensity_scaling": 0.85,
+      "noise_limit_intensities_by_level": [
+        0.24157,
+        0.44667499999999993,
+        0.25253499999999995,
+        0.196095,
+        0.07021000000000001,
+        0.057969999999999994,
+        0.053635,
+        0.040885,
+        0.03927,
+        0.027284999999999997,
+        0.01513,
+        0.001275,
+        8.5e-05,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "noise_market_intensity": 0.105145,
+      "noise_min_wait_s": 1e-06,
+      "noise_unit_volume": false,
+      "noise_volume_distribution": "half_normal",
+      "noise_volume_limits": [
+        1,
+        20
+      ],
+      "noise_volume_parameters": {
+        "cancel": [
+          0,
+          2
+        ],
+        "limit": [
+          0,
+          2
+        ],
+        "market": [
+          0,
+          2
+        ]
+      },
+      "noise_warmup_start_s": -15,
+      "observation_book_levels": 5,
+      "observation_clock_agent_count": 1,
+      "reward": "sum[(fill price \u2212 initial native reference bid) \u00d7 filled lots] / initial parent-order lots",
+      "rng": "separate native numpy PCG64 generators for StrategicAgent and NoiseAgent, initialized from the same seed",
+      "strategic_agent_count": 1,
+      "strategic_cadence_s": 3,
+      "strategic_forced_direction": null,
+      "strategic_limit_lots": 2,
+      "strategic_market_lots": 1,
+      "strategic_warmup_start_s": -15
+    },
+    "native_terminal_liquidation": true,
+    "natural_termination": true,
+    "reversals": {
+      "S1": [
+        75
+      ],
+      "S4": [
+        36,
+        111
+      ],
+      "S5": [
+        36,
+        75,
+        114
+      ],
+      "Stationary": []
+    },
+    "reward": "Native (priced fill proceeds minus warmed reference bid times realized lots) / parent lots.",
+    "side": "SELL",
+    "warmup_s": 15
+  },
+  "policies": {
+    "baselines": [
+      "SL",
+      "TWAP",
+      "Heuristic POV"
+    ],
+    "dynamic": [
+      "G15",
+      "F15",
+      "A15",
+      "DualClock MoE",
+      "Oracle15"
+    ],
+    "stationary": [
+      "G",
+      "F",
+      "A",
+      "Static-Old",
+      "Hybrid-Temporal"
+    ]
+  },
+  "schema": 1,
+  "seed_cohorts": {
+    "dynamic": {
+      "capacity": 10000,
+      "count": 10000,
+      "count_per_cell": 10000,
+      "source": {
+        "path": "regime_market_runs/dynamic_dual_clock_final_10k_v1/manifests/seed_manifest.json",
+        "sha256": "f2b92c8e58cce38d048f9e3b4947609a4db54d9a318a94539b28900447163edf"
+      },
+      "start": 4255700000
+    },
+    "stationary20": {
+      "capacity": 10000,
+      "count": 10000,
+      "count_per_cell": 10000,
+      "source": {
+        "path": "regime_market_runs/strategic20_10k_reproduction_postmigration_v1/seed_manifest.json",
+        "sha256": "e26694caf2bf8b5a448e707d3c213a483f43a96737163d876382a8c39ae936ed"
+      },
+      "start": 3330000000
+    },
+    "stationary60": {
+      "capacity": 10000,
+      "count": 10000,
+      "count_per_cell": 10000,
+      "source": {
+        "path": "regime_market_runs/strategic60_10k_reproduction_postmigration_v1/seed_manifest.json",
+        "sha256": "e3a37921698ffe56d2b75ed06bd7bf1ff234df44bfc2a1d7cfcac9d969674794"
+      },
+      "start": 3260000000
+    }
+  },
+  "statistics": {
+    "baselines": {
+      "method": {
+        "conclusion": "Interval wholly positive means supported superiority; wholly negative means supported lower reward; otherwise inconclusive.",
+        "conditional": "BUY/SELL descriptive matched subgroup means and counts, outside primary inference.",
+        "dynamic": "One shared multiplicity vector over the common evaluation seeds for all policies, scenarios and inventories.",
+        "families": {
+          "Dynamic": [
+            {
+              "candidate": "DualClock MoE",
+              "comparator": "SL",
+              "inventory": 20,
+              "scenario": "S1"
+            },
+            {
+              "candidate": "DualClock MoE",
+              "comparator": "TWAP",
+              "inventory": 20,
+              "scenario": "S1"
+            },
+            {
+              "candidate": "DualClock MoE",
+              "comparator": "Heuristic POV",
+              "inventory": 20,
+              "scenario": "S1"
+            },
+            {
+              "candidate": "DualClock MoE",
+              "comparator": "SL",
+              "inventory": 20,
+              "scenario": "S4"
+            },
+            {
+              "candidate": "DualClock MoE",
+              "comparator": "TWAP",
+              "inventory": 20,
+              "scenario": "S4"
+            },
+            {
+              "candidate": "DualClock MoE",
+              "comparator": "Heuristic POV",
+              "inventory": 20,
+              "scenario": "S4"
+            },
+            {
+              "candidate": "DualClock MoE",
+              "comparator": "SL",
+              "inventory": 20,
+              "scenario": "S5"
+            },
+            {
+              "candidate": "DualClock MoE",
+              "comparator": "TWAP",
+              "inventory": 20,
+              "scenario": "S5"
+            },
+            {
+              "candidate": "DualClock MoE",
+              "comparator": "Heuristic POV",
+              "inventory": 20,
+              "scenario": "S5"
+            },
+            {
+              "candidate": "DualClock MoE",
+              "comparator": "SL",
+              "inventory": 60,
+              "scenario": "S1"
+            },
+            {
+              "candidate": "DualClock MoE",
+              "comparator": "TWAP",
+              "inventory": 60,
+              "scenario": "S1"
+            },
+            {
+              "candidate": "DualClock MoE",
+              "comparator": "Heuristic POV",
+              "inventory": 60,
+              "scenario": "S1"
+            },
+            {
+              "candidate": "DualClock MoE",
+              "comparator": "SL",
+              "inventory": 60,
+              "scenario": "S4"
+            },
+            {
+              "candidate": "DualClock MoE",
+              "comparator": "TWAP",
+              "inventory": 60,
+              "scenario": "S4"
+            },
+            {
+              "candidate": "DualClock MoE",
+              "comparator": "Heuristic POV",
+              "inventory": 60,
+              "scenario": "S4"
+            },
+            {
+              "candidate": "DualClock MoE",
+              "comparator": "SL",
+              "inventory": 60,
+              "scenario": "S5"
+            },
+            {
+              "candidate": "DualClock MoE",
+              "comparator": "TWAP",
+              "inventory": 60,
+              "scenario": "S5"
+            },
+            {
+              "candidate": "DualClock MoE",
+              "comparator": "Heuristic POV",
+              "inventory": 60,
+              "scenario": "S5"
+            }
+          ],
+          "Stationary": [
+            {
+              "candidate": "Hybrid-Temporal",
+              "comparator": "SL",
+              "inventory": 20,
+              "scenario": "Stationary"
+            },
+            {
+              "candidate": "Hybrid-Temporal",
+              "comparator": "TWAP",
+              "inventory": 20,
+              "scenario": "Stationary"
+            },
+            {
+              "candidate": "Hybrid-Temporal",
+              "comparator": "Heuristic POV",
+              "inventory": 20,
+              "scenario": "Stationary"
+            },
+            {
+              "candidate": "Hybrid-Temporal",
+              "comparator": "SL",
+              "inventory": 60,
+              "scenario": "Stationary"
+            },
+            {
+              "candidate": "Hybrid-Temporal",
+              "comparator": "TWAP",
+              "inventory": 60,
+              "scenario": "Stationary"
+            },
+            {
+              "candidate": "Hybrid-Temporal",
+              "comparator": "Heuristic POV",
+              "inventory": 60,
+              "scenario": "Stationary"
+            }
+          ]
+        },
+        "lower_tail": "Linear fifth percentile; arithmetic mean of the 500 smallest observed rewards in each 10,000-episode cell.",
+        "method": "Center bootstrap paired means at the observed mean, standardize by the fixed observed paired sample SD / sqrt(n), take the replicate maximum absolute statistic, and use its 0.95 empirical higher quantile separately per family.",
+        "pcg64_seeds": {
+          "Dynamic": 304778619,
+          "Stationary": 41204183
+        },
+        "resamples": 20000,
+        "stationarity": "Independent within-inventory counts for disjoint historical cohorts, shared across policies within each inventory.",
+        "status": "LOCKED",
+        "tie": "Exact zero difference in integer native priced reward ticks (before dividing by parent size)."
+      },
+      "source": {
+        "path": "regime_market_runs/external_baseline_final_10k_v1/manifests/statistical_registration.json",
+        "sha256": "9360819ab5679a3fce8a9a51d3012d8815698cbe19fd32205695bd0a50868ce3"
+      }
+    },
+    "dynamic": {
+      "method": {
+        "absolute_reward_interval": "marginal whole-seed percentile 95%",
+        "bootstrap_replicates": 20000,
+        "bootstrap_seed": 39488115,
+        "domain": "matched seed episode reward in native price ticks per initial lot, all seeds including early completion",
+        "family_size": 30,
+        "intervals": "two-sided centered maximum absolute standardized paired mean, fixed observed standard errors across the single 30-contrast family",
+        "lower_performance": "simultaneous upper endpoint strictly less than zero; otherwise report inconclusive",
+        "oracle_fraction": "secondary descriptive ratio only where simultaneous Oracle15\u2212G15 lower endpoint is positive; no clipping",
+        "policies": [
+          "G15",
+          "F15",
+          "A15",
+          "DualClock MoE",
+          "Oracle15"
+        ],
+        "primary": [
+          {
+            "candidate": "DualClock MoE",
+            "comparator": "G15",
+            "id": 1,
+            "inventory": 20,
+            "scenario": "S1"
+          },
+          {
+            "candidate": "DualClock MoE",
+            "comparator": "F15",
+            "id": 2,
+            "inventory": 20,
+            "scenario": "S1"
+          },
+          {
+            "candidate": "DualClock MoE",
+            "comparator": "A15",
+            "id": 3,
+            "inventory": 20,
+            "scenario": "S1"
+          },
+          {
+            "candidate": "Oracle15",
+            "comparator": "DualClock MoE",
+            "id": 4,
+            "inventory": 20,
+            "scenario": "S1"
+          },
+          {
+            "candidate": "Oracle15",
+            "comparator": "G15",
+            "id": 5,
+            "inventory": 20,
+            "scenario": "S1"
+          },
+          {
+            "candidate": "DualClock MoE",
+            "comparator": "G15",
+            "id": 6,
+            "inventory": 20,
+            "scenario": "S4"
+          },
+          {
+            "candidate": "DualClock MoE",
+            "comparator": "F15",
+            "id": 7,
+            "inventory": 20,
+            "scenario": "S4"
+          },
+          {
+            "candidate": "DualClock MoE",
+            "comparator": "A15",
+            "id": 8,
+            "inventory": 20,
+            "scenario": "S4"
+          },
+          {
+            "candidate": "Oracle15",
+            "comparator": "DualClock MoE",
+            "id": 9,
+            "inventory": 20,
+            "scenario": "S4"
+          },
+          {
+            "candidate": "Oracle15",
+            "comparator": "G15",
+            "id": 10,
+            "inventory": 20,
+            "scenario": "S4"
+          },
+          {
+            "candidate": "DualClock MoE",
+            "comparator": "G15",
+            "id": 11,
+            "inventory": 20,
+            "scenario": "S5"
+          },
+          {
+            "candidate": "DualClock MoE",
+            "comparator": "F15",
+            "id": 12,
+            "inventory": 20,
+            "scenario": "S5"
+          },
+          {
+            "candidate": "DualClock MoE",
+            "comparator": "A15",
+            "id": 13,
+            "inventory": 20,
+            "scenario": "S5"
+          },
+          {
+            "candidate": "Oracle15",
+            "comparator": "DualClock MoE",
+            "id": 14,
+            "inventory": 20,
+            "scenario": "S5"
+          },
+          {
+            "candidate": "Oracle15",
+            "comparator": "G15",
+            "id": 15,
+            "inventory": 20,
+            "scenario": "S5"
+          },
+          {
+            "candidate": "DualClock MoE",
+            "comparator": "G15",
+            "id": 16,
+            "inventory": 60,
+            "scenario": "S1"
+          },
+          {
+            "candidate": "DualClock MoE",
+            "comparator": "F15",
+            "id": 17,
+            "inventory": 60,
+            "scenario": "S1"
+          },
+          {
+            "candidate": "DualClock MoE",
+            "comparator": "A15",
+            "id": 18,
+            "inventory": 60,
+            "scenario": "S1"
+          },
+          {
+            "candidate": "Oracle15",
+            "comparator": "DualClock MoE",
+            "id": 19,
+            "inventory": 60,
+            "scenario": "S1"
+          },
+          {
+            "candidate": "Oracle15",
+            "comparator": "G15",
+            "id": 20,
+            "inventory": 60,
+            "scenario": "S1"
+          },
+          {
+            "candidate": "DualClock MoE",
+            "comparator": "G15",
+            "id": 21,
+            "inventory": 60,
+            "scenario": "S4"
+          },
+          {
+            "candidate": "DualClock MoE",
+            "comparator": "F15",
+            "id": 22,
+            "inventory": 60,
+            "scenario": "S4"
+          },
+          {
+            "candidate": "DualClock MoE",
+            "comparator": "A15",
+            "id": 23,
+            "inventory": 60,
+            "scenario": "S4"
+          },
+          {
+            "candidate": "Oracle15",
+            "comparator": "DualClock MoE",
+            "id": 24,
+            "inventory": 60,
+            "scenario": "S4"
+          },
+          {
+            "candidate": "Oracle15",
+            "comparator": "G15",
+            "id": 25,
+            "inventory": 60,
+            "scenario": "S4"
+          },
+          {
+            "candidate": "DualClock MoE",
+            "comparator": "G15",
+            "id": 26,
+            "inventory": 60,
+            "scenario": "S5"
+          },
+          {
+            "candidate": "DualClock MoE",
+            "comparator": "F15",
+            "id": 27,
+            "inventory": 60,
+            "scenario": "S5"
+          },
+          {
+            "candidate": "DualClock MoE",
+            "comparator": "A15",
+            "id": 28,
+            "inventory": 60,
+            "scenario": "S5"
+          },
+          {
+            "candidate": "Oracle15",
+            "comparator": "DualClock MoE",
+            "id": 29,
+            "inventory": 60,
+            "scenario": "S5"
+          },
+          {
+            "candidate": "Oracle15",
+            "comparator": "G15",
+            "id": 30,
+            "inventory": 60,
+            "scenario": "S5"
+          }
+        ],
+        "shared_draw": "same PCG64 seed multiplicities per replicate across policies, all three scenarios and both inventories",
+        "status": "LOCKED",
+        "supported_superiority": "simultaneous 95% lower endpoint strictly greater than zero"
+      },
+      "source": {
+        "path": "regime_market_runs/dynamic_dual_clock_final_10k_v1/manifests/statistical_registration.json",
+        "sha256": "0c01b2bf6157062370cc8c1415cef4db08f887ab7207c94001f338bea787f520"
+      }
+    },
+    "stationary": {
+      "20": {
+        "bootstrap_replicates": 20000,
+        "bootstrap_seed": 20261106,
+        "paired_statistics_source": "experiments/stationary/reproduce_strategic_stationary_100k.py",
+        "source": {
+          "path": "regime_market_runs/strategic20_five_policy_10k_v1/config.json",
+          "sha256": "ab69b365a3de0eb6c7c5d1245c9feef79d33827bab3b42403d6be6f308d34f7c"
+        },
+        "tie_tolerance": 1e-12
+      },
+      "60": {
+        "bootstrap_replicates": 20000,
+        "bootstrap_seed": 20261106,
+        "paired_statistics_source": "experiments/stationary/reproduce_strategic_stationary_100k.py",
+        "source": {
+          "path": "regime_market_runs/strategic60_hybrid_vs_static_10k_v1/config.json",
+          "sha256": "7517d62fb5b3f5467d2fa27cebc8741a3c40a2c63afc8aac4fe27d4ecb92ea81"
+        },
+        "tie_tolerance": 1e-12
+      }
+    }
+  }
+}

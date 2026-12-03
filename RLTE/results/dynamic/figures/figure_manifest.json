@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "analysis_sha256": "43b608627f803fd68773615a09947720c496c2036a8c931b59608a428eabe57f",
+  "figure_pairs": 5,
+  "artifacts": {
+    "figures/01_absolute_mean_reward.png": "9cff91a89b4318e07f518c703c2c765d287711f8edf25a9d4b32c83e7c10c9e1",
+    "figures/01_absolute_mean_reward.svg": "e89417f62123bc12157aa6f3f195af802b1bb4518dd43d7508873815e0828acd",
+    "figures/02_dualclock_vs_generalist.png": "03efaf0e5f3aea1e1fed8f516e57773396d426f9e34d063700ead8e7597ee556",
+    "figures/02_dualclock_vs_generalist.svg": "96b0a2b76068cd322b6adec943c7dd0d9516cc811075a34956d88d578b66b6e3",
+    "figures/03_dualclock_vs_fixed_specialists.png": "4af36d94bb7a8247b21ca41ba8dbe8a7cf2ec02894ea00341fd5f057b3607b5b",
+    "figures/03_dualclock_vs_fixed_specialists.svg": "74b422a471dffc4276551e30a7f603c479821feefdc32801aa5c52ed45adcd56",
+    "figures/04_oracle_vs_dualclock.png": "a4e31809571c1ab244f8a53a8911b29018fd1d1f5d96316ca51fda965d90c7be",
+    "figures/04_oracle_vs_dualclock.svg": "4ffe15e532689068e25078d12b35232aa868c32921ad17d3c424fefda62a8203",
+    "figures/05_temporal_and_post_reversal_accuracy.png": "19b1f5671002b37e65a8f502c0a0728451656237588a9732969e991f402951be",
+    "figures/05_temporal_and_post_reversal_accuracy.svg": "eab652eb7b4621fcf6a54e3453dd9647fb5567ccfc64dca6240c417896e15372"
+  },
+  "payload_sha256": "b1d1aaea322f74d90f79af301e342099fa388cceab9f14ab93f4386a76e6c04e"
+}

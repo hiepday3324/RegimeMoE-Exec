@@ -1,0 +1,129 @@
+{
+  "protocol": {
+    "schema": "native-dynamic-5s-binary-routing-ablation-v1",
+    "native": {
+      "inventory": [
+        20,
+        60
+      ],
+      "market": "Native Dynamic Strategic",
+      "execution_side": "SELL",
+      "warmup_seconds": 15,
+      "interval_seconds": 5,
+      "horizon_seconds": 150,
+      "strategic_cadence_seconds": 3,
+      "schedules": {
+        "single": [
+          75
+        ],
+        "double": [
+          45,
+          90
+        ],
+        "triple": [
+          30,
+          66,
+          102
+        ]
+      },
+      "inference": "original deterministic frozen lot-specific CUDA batch-one",
+      "native_workers": 8,
+      "reward": "unchanged",
+      "observation_width": {
+        "20": 67,
+        "60": 147
+      },
+      "action_width": 7
+    },
+    "archived_policies": [
+      "G",
+      "Hybrid-5s",
+      "Oracle-Hysteresis",
+      "Oracle-Immediate"
+    ],
+    "new_policies": [
+      "Binary-Hysteresis",
+      "Binary-Immediate"
+    ],
+    "oracle_receipt_sha256": "73b23010293366ce6b01e3329e6b01bd14d891b753beae268579887a2ae4100c",
+    "native_episodes": 120000,
+    "matched_seeds_per_cell": 10000,
+    "batch_seeds": 128,
+    "seed_role": "same sealed previously inspected evaluation population, no new registrations",
+    "binary": {
+      "cutoff": 0.5,
+      "buy_includes_equality": true,
+      "classes": {
+        "sell": 0,
+        "buy": 1
+      },
+      "mapping": {
+        "buy": "F",
+        "sell": "A"
+      },
+      "reset": "frozen Static-5s",
+      "later": "frozen Temporal-5s",
+      "abstention": false,
+      "confirmation": {
+        "Binary-Hysteresis": 2,
+        "Binary-Immediate": 1
+      },
+      "inputs": "native causal observation only"
+    },
+    "fill_prices": "actual execution prices from native MarketOrderFill passive match legs; mode 0 active, 1 passive",
+    "inference_plan": {
+      "contrasts": [
+        [
+          "Binary-Hysteresis",
+          "Hybrid-5s"
+        ],
+        [
+          "Binary-Immediate",
+          "Binary-Hysteresis"
+        ],
+        [
+          "Oracle-Immediate",
+          "Binary-Immediate"
+        ],
+        [
+          "Oracle-Hysteresis",
+          "Binary-Hysteresis"
+        ],
+        [
+          "Binary-Immediate",
+          "G"
+        ],
+        [
+          "Binary-Hysteresis",
+          "G"
+        ]
+      ],
+      "family_size": 36,
+      "population": "all matched seeds",
+      "bootstrap_reps": 20000,
+      "bootstrap_seed": 92187632,
+      "bootstrap": "PCG64 complete matched seed vectors, shared draws within a cell; independent draws across disjoint cells",
+      "intervals": "two-sided 95% max absolute centered bootstrap mean divided by observed SE across all 36 contrasts",
+      "raw_intervals": "percentile paired whole-seed bootstrap",
+      "conditional": "BUY/SELL start are exploratory subgroup intervals",
+      "archived_families": "retain prior 24 and 30 separately, no adjustment with these 36",
+      "exact_bridges": "native integer ticks and exact rational differences of recorded binary64 rewards",
+      "lower_tail": "mean of smallest ceil(.05*n); also minimum and empirical fifth percentile",
+      "post_reversal": "effective event strictly precedes decision; rule-specific and common two-observation opportunities; censoring separate",
+      "uncertainty": "old neutral zone 0.20 < p_buy < 0.60 as descriptive nominated-only decision stratum"
+    }
+  },
+  "source_sha256": {
+    "code/binary_io.py": "091b27f069d2e6f66f9bc7c896b43812f461e23d7b86b497e94753daa29e3da8",
+    "code/binary_policy.py": "a338990ce80ead5615aa4abee12ff117632cb459d30588cdf456cd082f65dadd",
+    "code/binary_native.py": "4af628c91595554390893e9968d5108de7b5bc6f61898be291f8b7b20d0e8b9c",
+    "code/binary_storage.py": "53d0b880ef01337c267d3ad85f7be127ebc9e618c62ce7bdfa54c2dc3b577fa2",
+    "code/run_binary.py": "3d3467a2692028ad80364095b8451cda6809621b8029f32ce2277deefdb90b40",
+    "tests/test_binary.py": "a3875d37498d1659bdbe2a559ecc21fc797f77aa10f3d04b59bb0253897c8db7"
+  },
+  "preflight_sha256": "daf0f80b00773c37ea21547d64af86985134962e6020a5aeeea3de444f388d0d",
+  "model_identity_sha256": "45456a3b1a86f5ecc92bdf1b704d123d5cb85cfe7e11295b5cb2697d99d5430d",
+  "seed_manifest_sha256": "06e04a24de037b2aabb81f87d3c1f4681a5dfb1974c3215f3111edb6e6690ddf",
+  "registered_at": "2026-11-23T12:27:59.017014+00:00",
+  "payload_sha256": "956f77a174bb4d3663b569e1f4bd9645071d00f3990b7564ace726ad83f6b97f"
+}

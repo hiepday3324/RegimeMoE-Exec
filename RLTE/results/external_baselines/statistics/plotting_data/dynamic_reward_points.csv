@@ -1,0 +1,49 @@
+family,inventory,scenario,policy,source,source_records,n,mean_reward,sample_sd,unit
+Dynamic,20,S1,SL,new external benchmark,episodes/dynamic_episode_records.csv,10000,0.59852,0.9467021358872121,native price ticks per initial parent-order lot
+Dynamic,20,S1,TWAP,new external benchmark,episodes/dynamic_episode_records.csv,10000,0.06716999999999998,0.80998536945421,native price ticks per initial parent-order lot
+Dynamic,20,S1,Heuristic POV,new external benchmark,episodes/dynamic_episode_records.csv,10000,-0.34681999999999996,0.7342991945594882,native price ticks per initial parent-order lot
+Dynamic,20,S1,G15,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-0.93774,0.7861173515761148,native price ticks per initial parent-order lot
+Dynamic,20,S1,F15,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-1.537415,0.8768524703737112,native price ticks per initial parent-order lot
+Dynamic,20,S1,A15,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-0.426545,0.4830610186816744,native price ticks per initial parent-order lot
+Dynamic,20,S1,DualClock MoE,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-0.23476,0.8059808948854135,native price ticks per initial parent-order lot
+Dynamic,20,S1,Oracle15,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-0.098585,0.821298484654081,native price ticks per initial parent-order lot
+Dynamic,20,S4,SL,new external benchmark,episodes/dynamic_episode_records.csv,10000,0.78735,0.8164527769649029,native price ticks per initial parent-order lot
+Dynamic,20,S4,TWAP,new external benchmark,episodes/dynamic_episode_records.csv,10000,0.21559500000000004,0.781759336842915,native price ticks per initial parent-order lot
+Dynamic,20,S4,Heuristic POV,new external benchmark,episodes/dynamic_episode_records.csv,10000,-0.35488000000000003,0.7940530445907014,native price ticks per initial parent-order lot
+Dynamic,20,S4,G15,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-1.116285,0.7736856000442115,native price ticks per initial parent-order lot
+Dynamic,20,S4,F15,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-1.2150599999999998,0.9199528943009925,native price ticks per initial parent-order lot
+Dynamic,20,S4,A15,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-0.49259500000000006,0.42007387705166593,native price ticks per initial parent-order lot
+Dynamic,20,S4,DualClock MoE,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-0.572105,0.6114695482817174,native price ticks per initial parent-order lot
+Dynamic,20,S4,Oracle15,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-0.480875,0.5817936341678859,native price ticks per initial parent-order lot
+Dynamic,20,S5,SL,new external benchmark,episodes/dynamic_episode_records.csv,10000,0.4882250000000001,1.0520585925238244,native price ticks per initial parent-order lot
+Dynamic,20,S5,TWAP,new external benchmark,episodes/dynamic_episode_records.csv,10000,0.26216500000000004,0.6746801331766116,native price ticks per initial parent-order lot
+Dynamic,20,S5,Heuristic POV,new external benchmark,episodes/dynamic_episode_records.csv,10000,-0.34303500000000003,0.6781981524955704,native price ticks per initial parent-order lot
+Dynamic,20,S5,G15,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-0.9848600000000001,0.7146896938782968,native price ticks per initial parent-order lot
+Dynamic,20,S5,F15,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-1.191825,0.8849744275111767,native price ticks per initial parent-order lot
+Dynamic,20,S5,A15,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-0.453615,0.42460771418580545,native price ticks per initial parent-order lot
+Dynamic,20,S5,DualClock MoE,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-0.50468,0.6048736932769369,native price ticks per initial parent-order lot
+Dynamic,20,S5,Oracle15,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-0.41516000000000003,0.597747358497266,native price ticks per initial parent-order lot
+Dynamic,60,S1,SL,new external benchmark,episodes/dynamic_episode_records.csv,10000,-1.3708866666666666,1.586185259941844,native price ticks per initial parent-order lot
+Dynamic,60,S1,TWAP,new external benchmark,episodes/dynamic_episode_records.csv,10000,-0.8931916666666668,0.9320292603932685,native price ticks per initial parent-order lot
+Dynamic,60,S1,Heuristic POV,new external benchmark,episodes/dynamic_episode_records.csv,10000,-1.0658766666666666,0.9690632394400178,native price ticks per initial parent-order lot
+Dynamic,60,S1,G15,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-1.6101166666666669,0.7938900436571299,native price ticks per initial parent-order lot
+Dynamic,60,S1,F15,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-2.1036799999999998,0.7729850058655992,native price ticks per initial parent-order lot
+Dynamic,60,S1,A15,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-1.5928783333333332,0.5204517343169808,native price ticks per initial parent-order lot
+Dynamic,60,S1,DualClock MoE,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-1.2651483333333333,0.8461959941650954,native price ticks per initial parent-order lot
+Dynamic,60,S1,Oracle15,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-1.0901566666666667,0.842651834983102,native price ticks per initial parent-order lot
+Dynamic,60,S4,SL,new external benchmark,episodes/dynamic_episode_records.csv,10000,-1.8961449999999997,1.3208266614148023,native price ticks per initial parent-order lot
+Dynamic,60,S4,TWAP,new external benchmark,episodes/dynamic_episode_records.csv,10000,-0.8244166666666668,0.8375089197914157,native price ticks per initial parent-order lot
+Dynamic,60,S4,Heuristic POV,new external benchmark,episodes/dynamic_episode_records.csv,10000,-1.0650433333333333,0.8658077438531274,native price ticks per initial parent-order lot
+Dynamic,60,S4,G15,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-2.050815,0.7529740326701172,native price ticks per initial parent-order lot
+Dynamic,60,S4,F15,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-2.180415,0.9468446407393423,native price ticks per initial parent-order lot
+Dynamic,60,S4,A15,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-1.6659633333333335,0.43953737316665237,native price ticks per initial parent-order lot
+Dynamic,60,S4,DualClock MoE,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-1.7442533333333332,0.6864856087058251,native price ticks per initial parent-order lot
+Dynamic,60,S4,Oracle15,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-1.5496716666666668,0.5851723358475382,native price ticks per initial parent-order lot
+Dynamic,60,S5,SL,new external benchmark,episodes/dynamic_episode_records.csv,10000,-2.1970216666666667,1.303299387713933,native price ticks per initial parent-order lot
+Dynamic,60,S5,TWAP,new external benchmark,episodes/dynamic_episode_records.csv,10000,-0.87426,0.7416038213227854,native price ticks per initial parent-order lot
+Dynamic,60,S5,Heuristic POV,new external benchmark,episodes/dynamic_episode_records.csv,10000,-1.0571016666666668,0.6773763767372518,native price ticks per initial parent-order lot
+Dynamic,60,S5,G15,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-1.8427650000000002,0.7239935460857442,native price ticks per initial parent-order lot
+Dynamic,60,S5,F15,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-1.9970783333333333,0.7671376868291707,native price ticks per initial parent-order lot
+Dynamic,60,S5,A15,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-1.6552866666666666,0.44837018344707386,native price ticks per initial parent-order lot
+Dynamic,60,S5,DualClock MoE,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-1.7105133333333336,0.6626212583904812,native price ticks per initial parent-order lot
+Dynamic,60,S5,Oracle15,sealed archival control,regime_market_runs/dynamic_dual_clock_final_10k_v1/episodes/native_episode_summary.csv,10000,-1.5403916666666668,0.5929092826104424,native price ticks per initial parent-order lot

@@ -19,6 +19,7 @@ on separately reserved verification seeds, without research training.
 from __future__ import annotations
 
 from regimemoe.common.paths import project_path, source_path, verify_recorded_files
+from regimemoe.common.publication import load_protocol, require_unreserved, seed_registration_lock
 
 from regimemoe.common.paths import ROOT as PROJECT_ROOT
 
@@ -34,6 +35,9 @@ from types import SimpleNamespace
 import numpy as np
 import torch
 
+from regimemoe.training.expert_configuration import (
+    configuration_reference, expert_seed_plan, load_published_parent, published_generalist_path, verify_kernel,
+)
 from regimemoe.training.strategic20 import strategic_training_common as method
 
 old = method.old
@@ -64,22 +68,7 @@ def seed_plan(smoke=False, seed_offset=0):
     Starts are proposals until the mandatory local audit passes. External and
     deleted history stays unverified. No held-out/final-test role is consumed.
     """
-    # Unregistered verification proposals at 1.300B/1.310B and 1.400B were
-    # rejected by the full auditor (old Flow evaluator CUDA/fixture artifacts).
-    # A quick inspection also found a prior 1.600B router-test reservation.
-    # +600M is a distinct proposal, audited before any ownership or execution;
-    # no prior reservation, fixture, manifest or exposed seed is exempted.
-    offset = (600000000 if smoke else 0) + seed_offset
-    values = {
-        'train_generalist': (1200000000, 900000),
-        'validation_generalist': (1210000000, 100000),
-        'train_favorable': (1220000000, 9000000),
-        'train_adverse': (1240000000, 9000000),
-        'validation_favorable': (1260000000, 100000),
-        'validation_adverse': (1270000000, 100000),
-    }
-    return {name: dict(start=start + offset, capacity=count)
-            for name, (start, count) in values.items()}
+    return expert_seed_plan(LOTS, smoke, seed_offset)
 
 
 def check_plan(plan):
@@ -92,6 +81,7 @@ def check_plan(plan):
 
 
 def reference_configuration():
+    """Authenticate the archived Strategic20 producer for historical inspection."""
     g, fa = old.read_json(REF_G), old.read_json(REF_FA)
     for metadata, path in ((g, REF_G), (fa, REF_FA)):
         require(metadata['config_sha256'] == v6.configuration_fingerprint(metadata['config']),
@@ -134,11 +124,16 @@ def reference_configuration():
 
 def configuration(args, stage, g_info=None):
     require(stage in ('generalist', 'specialists'), 'Unknown training stage.')
-    g20, fa20, references, sources = reference_configuration()
+    protocol = load_protocol('expert_training')
+    references = configuration_reference()
+    sources = method.source_hashes()
+    sources.update({str(path): old.hash_file(path) for path in map(source_path,
+                    ('strategic60_training_common.py', 'train_strategic60_generalist.py',
+                     'train_strategic60_specialists.py'))})
     runtime = v6.load_backend(ROOT).runtime_metadata()
     plan = seed_plan(args.check_pipeline, getattr(args, 'seed_offset', 0))
     check_plan(plan)
-    config = copy.deepcopy(g20 if stage == 'generalist' else fa20)
+    config = protocol['templates'][stage]
     config.update(device=args.device, workers=args.workers, seed=args.seed,
                   seed_plan=plan, source_sha256=runtime['source_sha256'],
                   runner_sha256=old.hash_file(__file__), bundle_sha256=sources,
@@ -148,10 +143,10 @@ def configuration(args, stage, g_info=None):
     config['architecture'].update(ARCHITECTURE)
     config['training_gradient_kernel_ast_sha256'] = old.learning_kernels(SimpleNamespace(
         device=args.device, training_diagnostics=True, max_grad_norm=config['max_grad_norm'])).ast_sha256
-    require(config['training_gradient_kernel_ast_sha256'] == g20['training_gradient_kernel_ast_sha256']
-            == fa20['training_gradient_kernel_ast_sha256'], 'Native learning kernel changed.')
-    config['reference_method'] = dict(market='Strategic20', generalist_config_sha256=v6.configuration_fingerprint(g20),
-                                    specialists_config_sha256=v6.configuration_fingerprint(fa20),
+    verify_kernel(config['training_gradient_kernel_ast_sha256'], protocol)
+    reference = protocol['historical']['20']
+    config['reference_method'] = dict(market='Strategic20', generalist_config_sha256=reference['generalist']['config_sha256'],
+                                    specialists_config_sha256=reference['specialists']['config_sha256'],
                                     intentional_changes=['inventory 20 -> 60', 'observation/model input 67 -> 147',
                                                          'independent seed ownership and checkpoint provenance'])
     if stage == 'generalist':
@@ -165,7 +160,7 @@ def configuration(args, stage, g_info=None):
         config['generalist_exploration']['horizon'] = config['generalist_updates']
     else:
         require(g_info is not None, 'A completed G60 parent is required.')
-        require(g_info['training_config']['seed_plan'] == plan
+        require((g_info.get('published_parent') or g_info['training_config']['seed_plan'] == plan)
                 and g_info['training_config']['mode'] == config['mode'],
                 'G60/F60/A60 must share the registered pipeline seed plan and mode.')
         config.update(experiment='Strategic60_FA300_from_StrategicG400', lots=LOTS,
@@ -209,6 +204,7 @@ def audit_plan(config, output, resume=False, parent=None):
         exclusions.append(parent)
         owners.append(dict(path=str(parent), reason='Strictly loaded completed G60; same-pipeline reservations'))
     guard_sources(config)
+    require_unreserved(config['seed_plan'])
     print('[preflight] complete Strategic60 candidate capacities; global history remains unverified', flush=True)
     report = audit_tools.audit_seed_history([ROOT], config['seed_plan'], exclude=exclusions)
     report['verified_owner_exclusions'] = owners
@@ -217,22 +213,23 @@ def audit_plan(config, output, resume=False, parent=None):
 
 
 def prepare(args, config, parent=None):
-    output = Path(args.output_dir).resolve()
-    report = audit_plan(config, output, args.resume, parent)
-    if not output.exists():
-        output.mkdir(parents=True, exist_ok=False)
-        old.atomic_json(output / 'run_config.json', dict(config=config,
-            config_sha256=v6.configuration_fingerprint(config), runtime=v6.load_backend(ROOT).runtime_metadata()))
-        old.atomic_json(output / 'seed_reservations.json', dict(seed_plan=config['seed_plan'],
-            owner=str(output), protocol=SCHEMA, global_history='unverified', final_test_reserved=False))
-        old.atomic_json(output / 'seed_provenance.json', report)
+    with seed_registration_lock(ROOT / 'regime_market_runs'):
+        output = Path(args.output_dir).resolve()
+        report = audit_plan(config, output, args.resume, parent)
+        if not output.exists():
+            output.mkdir(parents=True, exist_ok=False)
+            old.atomic_json(output / 'run_config.json', dict(config=config,
+                config_sha256=v6.configuration_fingerprint(config), runtime=v6.load_backend(ROOT).runtime_metadata()))
+            old.atomic_json(output / 'seed_reservations.json', dict(seed_plan=config['seed_plan'],
+                owner=str(output), protocol=SCHEMA, global_history='unverified', final_test_reserved=False))
+            old.atomic_json(output / 'seed_provenance.json', report)
     return output
 
 
 def preflight(args, stage):
     info = None
     if stage == 'specialists':
-        _, _, info = load_strategic60_g(args.generalist_checkpoint, args.device, args.check_pipeline)
+        _, _, info = training_parent(args)
     cfg = configuration(args, stage, info)
     report = audit_plan(cfg, args.output_dir, args.resume, info['owner'] if info else None)
     print(json.dumps(dict(config_sha256=v6.configuration_fingerprint(cfg), seed_plan=cfg['seed_plan'],
@@ -405,6 +402,12 @@ def load_strategic60_g(checkpoint, device='cpu', allow_smoke=False):
         owner=str(owner), training_config=config, router_normalizer_state=payload['normalizer_state_dict'])
 
 
+def training_parent(args):
+    checkpoint = args.generalist_checkpoint or published_generalist_path(LOTS)
+    return (load_published_parent(LOTS, checkpoint, args.device, v6.load_backend(ROOT))
+            or load_strategic60_g(checkpoint, args.device, args.check_pipeline))
+
+
 def _namespace(args, config):
     ns = SimpleNamespace(**config)
     ns.market = 'strategic'
@@ -487,7 +490,7 @@ def generalist(args):
 
 def specialists(args):
     torch.set_num_threads(1)
-    base, g, info = load_strategic60_g(args.generalist_checkpoint, args.device, args.check_pipeline)
+    base, g, info = training_parent(args)
     config = configuration(args, 'specialists', info)
     output = prepare(args, config, parent=info['owner'])
     experts = {stage: copy.deepcopy(g).train().requires_grad_(True) for stage in old.REGIMES}
@@ -531,7 +534,8 @@ def arguments(kind):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--output-dir', type=Path)
     parser.add_argument('--specialists-output-dir', type=Path)
-    parser.add_argument('--generalist-checkpoint', type=Path)
+    parser.add_argument('--generalist-checkpoint', type=Path,
+                        help='Completed selected G60 export. With no path, use the authenticated publication G60.')
     parser.add_argument('--device', choices=('cpu', 'cuda'), default='cuda')
     parser.add_argument('--workers', type=int, default=8)
     parser.add_argument('--seed', type=int, default=0)
@@ -555,7 +559,8 @@ def arguments(kind):
     args.specialists_output_dir = (args.specialists_output_dir or
         (args.output_dir.parent / args.output_dir.name.replace('_G400_', '_FA300_from_G400_')
          if kind == 'generalist' and '_G400_' in args.output_dir.name else fadir)).resolve()
-    args.generalist_checkpoint = (args.generalist_checkpoint or gdir / CASE / 'generalist_checkpoint.pt').resolve()
+    if args.generalist_checkpoint is not None:
+        args.generalist_checkpoint = args.generalist_checkpoint.resolve()
     return args
 
 
