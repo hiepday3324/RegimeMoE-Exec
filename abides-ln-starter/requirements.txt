@@ -1,3 +1,0 @@
-# Python 3.8 starter + test dependencies. This editable install includes the
-# local abides-ln package; training and external ABIDES extras stay optional.
--e .[dev]

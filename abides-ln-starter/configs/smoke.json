@@ -1,9 +1,0 @@
-{
-  "initial_inventory": 100,
-  "limit_levels": 5,
-  "tick_size": 1,
-  "horizon_steps": 10,
-  "step_seconds": 15,
-  "terminal_penalty_ticks": 100.0,
-  "price_scale_ticks": 10.0
-}
